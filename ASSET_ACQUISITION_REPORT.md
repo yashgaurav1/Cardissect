@@ -9,10 +9,9 @@ Updated: 2026-12-26 (IST)
 - **Educational approximation:** `59 / 60` (dimension-scaled lofted envelope + architecture-conditioned procedural assemblies)
 
 ## Local Tooling & Blender Onboarding Status
-- **Blender:** **NOT installed** (`which blender` returned empty; no `/Applications/Blender*`).
-- **Owner-approval install command:** `brew install --cask blender` *(not executed without explicit owner approval)*.
-- **Installed pipeline tools:** Node.js `v22.24.0`, Python 3, `@gltf-transform/cli`, `@gltf-transform/core`, `meshoptimizer`.
-- **Repeatable workflow:** Documented in [ASSET_QUALITY_PIPELINE.md](ASSET_QUALITY_PIPELINE.md) (STEP/IGES via `occt-import-js` or Blender CAD add-on; FBX/OBJ via headless Blender Python script → `meshopt` GLB 2.0).
+- **Blender:** **Installed — `Blender 5.3.1`** (`arm64`, build `2026-12-08`, SHA-256 verified from official `download.blender.org`) at `/Applications/Blender.app/Contents/MacOS/Blender`. GLB round-trip validated; see [docs/CAD_ASSET_PIPELINE.md](docs/CAD_ASSET_PIPELINE.md).
+- **Installed pipeline tools:** Node.js `v22.24.0`, Python 3, `@gltf-transform/cli`, `@gltf-transform/core`, `meshoptimizer`, `scripts/blender/convert_to_glb.py`, `scripts/blender/generate_test_assembly.py`.
+- **Repeatable workflow:** Documented in [docs/CAD_ASSET_PIPELINE.md](docs/CAD_ASSET_PIPELINE.md) and [ASSET_QUALITY_PIPELINE.md](ASSET_QUALITY_PIPELINE.md) (GLB/FBX/OBJ via headless Blender Python script → `meshopt` GLB 2.0; STEP/IGES requires CAD add-on or `occt-import-js`).
 
 ## 5 Priority Reference Vehicles — Candidate Evaluation
 
@@ -32,6 +31,6 @@ Per project rules (`ASSET_QUALITY_PIPELINE.md`, `verify.ts` Check 6):
 3. None of the candidate exterior meshes contain separated, mechanically authentic engines, transaxles, suspensions, or EV battery packs required for true dissection.
 
 ## Path to Upgrade Asset Class Beyond `Educational approximation`
-1. **Owner approval to install Blender** (`brew install --cask blender`) to unlock FBX/OBJ/STEP headless optimization.
+1. **Blender `5.3.1` is ready** (`/Applications/Blender.app/Contents/MacOS/Blender`) for FBX/OBJ/GLB headless optimization once authorized source assets exist.
 2. **Acquire written licenses** (manufacturer media/engineering kit or licensed CAD vendors such as TurboSquid/Hum3D/CADNav commercial redistribution agreement, or direct OEM collaboration) for exterior bodies first, pairing them with dedicated procedural internal assemblies (`systems/20–70.glb`).
 3. **Never label procedural proxies or community exterior rips as OEM CAD.**
