@@ -1,0 +1,769 @@
+{
+  "id": "mclaren-f1",
+  "slug": "mclaren-f1",
+  "make": "McLaren",
+  "model": "F1",
+  "generation": "XP / Base Road Car",
+  "productionStart": 1992,
+  "productionEnd": 1998,
+  "category": "hypercar",
+  "assemblyLocation": "Woking, Surrey, England",
+  "layout": "Mid-RWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 13500,
+    "unit": "Nm/deg",
+    "source": "https://cars.mclaren.com/",
+    "confidence": "estimated",
+    "notes": "World's first full carbon-fibre reinforced polymer (CFRP) monocoque chassis on a production road car.; Source is a bare domain or homepage, not specific document evidence",
+    "sourceStatus": "not-evidence",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4287,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1820,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 1860,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1140,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2718,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1568,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1472,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 120,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 810,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 759,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1138,
+      "unit": "kg",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1018,
+      "unit": "kg",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 42,
+      "unit": "%",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 58,
+      "unit": "%",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.32,
+      "unit": "Cd",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.79,
+      "unit": "m²",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 80,
+      "unit": "kg",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Twin Floor Boundary Layer Bleed Fans",
+      "Active Pop-Up Rear Brake Aerofoil Deployed up to 30 Degrees",
+      "Roof Scoop Ram-Air Cold Intake"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "BMW Motorsport 6.1L 60-Degree S70/2 V12",
+    "architecture": "V12",
+    "bankAngleDeg": 60,
+    "aspiration": "Naturally Aspirated",
+    "displacementCC": {
+      "value": 6064,
+      "unit": "cc",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 86,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 87,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 11,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "valvetrain": "DOHC 4 valves per cylinder (48 valves total) with continuously variable intake timing (VANOS)",
+    "firingOrder": "1-7-5-11-3-9-6-12-2-8-4-10",
+    "lubrication": "Dry sump lubrication with magnesium casing and oil-to-water heat exchanger",
+    "redlineRPM": {
+      "value": 7500,
+      "unit": "rpm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 461,
+      "unit": "kW",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 618,
+      "unit": "hp",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 7400,
+      "unit": "rpm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 650,
+      "unit": "Nm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 5600,
+      "unit": "rpm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "Manual",
+    "designation": "McLaren Transverse 6-Speed Manual Transaxle",
+    "speeds": 6,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.23
+      },
+      {
+        "gear": 2,
+        "ratio": 2.19
+      },
+      {
+        "gear": 3,
+        "ratio": 1.71
+      },
+      {
+        "gear": 4,
+        "ratio": 1.39
+      },
+      {
+        "gear": 5,
+        "ratio": 1.16
+      },
+      {
+        "gear": 6,
+        "ratio": 0.93
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 2.37,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 2.5,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "differential": "Salisbury 40% locking limited-slip differential"
+  },
+  "chassis": {
+    "frontSuspension": "Double wishbones, ground-plane shear control (GPS), Bilstein coil-over dampers",
+    "rearSuspension": "Double wishbones with inclined subframe mounting, coil springs, coaxial Bilstein dampers",
+    "damperType": "Bilstein monotube motorsport dampers",
+    "antiRollBarFront": "Tubular steel anti-roll bar",
+    "antiRollBarRear": "Tubular steel anti-roll bar",
+    "steeringType": "Unassisted rack and pinion (2.8 turns lock-to-lock)",
+    "steeringRatio": {
+      "value": 15,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "discDiameterMM": {
+        "value": 332,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4,
+      "material": "Cast Iron Ventilated Rotor with Billet Aluminum Brembo Caliper"
+    },
+    "brakesRear": {
+      "discDiameterMM": {
+        "value": 305,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 28,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4,
+      "material": "Cast Iron Ventilated Rotor with Billet Aluminum Brembo Caliper"
+    },
+    "wheelsFront": "17 x 9.0J O.Z. Racing 5-spoke forged magnesium alloy with central locking nut",
+    "wheelsRear": "17 x 11.5J O.Z. Racing 5-spoke forged magnesium alloy with central locking nut",
+    "tyresFront": "Goodyear Eagle F1 / Michelin Pilot SX MXX3 235/45 ZR17",
+    "tyresRear": "Goodyear Eagle F1 / Michelin Pilot SX MXX3 315/45 ZR17"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 3.2,
+      "unit": "s",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 9.4,
+      "unit": "s",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 386.4,
+      "unit": "km/h",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "notes": "Verified by Guinness World Records at Ehra-Lessien on 31 March 1998 with Andy Wallace.; Source is a bare domain or homepage, not specific document evidence",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 38,
+      "unit": "m",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-carbon-monocoque-tub",
+      "systemCode": "10",
+      "subCode": "10",
+      "side": "C",
+      "name": "Full Carbon-Fibre Reinforced Monocoque Safety Tub",
+      "material": "Pre-preg Carbon Fibre & Aluminum Honeycomb Core",
+      "massKG": {
+        "value": 100,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Composite Technology",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "geo_f1_monocoque",
+      "notes": "First road car in history with a 100% carbon-fibre structural tub."
+    },
+    {
+      "id": "15-10-L-dihedral-door-assembly",
+      "systemCode": "15",
+      "subCode": "10",
+      "side": "L",
+      "name": "Left Dihedral Butterfly Door with Integrated Glazing",
+      "material": "Carbon Fibre Composite & Toughened Safety Glass",
+      "massKG": {
+        "value": 7.5,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Automotive",
+      "explodeVector": [
+        -300,
+        250,
+        -100
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "geo_f1_door_l",
+      "notes": "Opens forward and upward to grant access to central driver and flanking passenger seats."
+    },
+    {
+      "id": "20-10-C-bmw-s70-2-v12-engine",
+      "systemCode": "20",
+      "subCode": "10",
+      "side": "C",
+      "name": "BMW Motorsport 6.1L 60-Degree S70/2 V12 Engine Assembly",
+      "material": "Alusil Alloy Block, Forged Pistons, Titanium Connecting Rods",
+      "massKG": {
+        "value": 266,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "BMW M GmbH (Paul Rosche)",
+      "explodeVector": [
+        0,
+        -180,
+        250
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "geo_f1_engine_v12",
+      "notes": "Produces 103.4 PS/litre without forced induction."
+    },
+    {
+      "id": "20-20-C-gold-foil-heat-shielding",
+      "systemCode": "20",
+      "subCode": "20",
+      "side": "C",
+      "name": "Pure Gold Leaf Thermal Reflection Lining",
+      "material": "24-Karat Gold Foil Insulation Shielding (16 grams)",
+      "massKG": {
+        "value": 0.5,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Aerospace Supply",
+      "explodeVector": [
+        0,
+        150,
+        220
+      ],
+      "explodeDistanceMM": 250,
+      "meshIdentifier": "geo_f1_gold_shield",
+      "notes": "Optimum thermal reflectivity protecting carbon engine bay from extreme exhaust heat."
+    },
+    {
+      "id": "30-10-C-transverse-6spd-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "side": "C",
+      "name": "Transverse 6-Speed Manual Transaxle & AP Carbon Clutch",
+      "material": "Magnesium Alloy Casing, Forged Alloy Gears",
+      "massKG": {
+        "value": 52,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren / Weismann",
+      "explodeVector": [
+        0,
+        -120,
+        400
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "geo_f1_transaxle",
+      "notes": "Custom transverse architecture keeps powertrain length compact for optimum weight distribution."
+    },
+    {
+      "id": "40-10-FL-double-wishbone-gps-suspension",
+      "systemCode": "40",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left Ground-Plane Shear Double Wishbone Corner",
+      "material": "Forged Aluminum Wishbones, Bilstein Monotube Damper",
+      "massKG": {
+        "value": 14.5,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bilstein / Eibach",
+      "explodeVector": [
+        -350,
+        0,
+        -180
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "geo_f1_susp_fl",
+      "notes": "Patented Ground-Plane Shear geometry isolates compliance steer without elastomeric squirm."
+    },
+    {
+      "id": "50-10-FL-brembo-monobloc-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left 332mm Ventilated Disc & 4-Piston Monobloc Caliper",
+      "material": "Cast Iron Rotor with Billet Aluminum 4-Piston Caliper",
+      "massKG": {
+        "value": 11,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo",
+      "explodeVector": [
+        -420,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "geo_f1_brake_fl",
+      "notes": "Deliberately designed without ABS or servo assistance to provide pure hydraulic pedal feedback."
+    },
+    {
+      "id": "55-10-FL-forged-magnesium-wheels",
+      "systemCode": "55",
+      "subCode": "10",
+      "side": "FL",
+      "name": "17\" 5-Spoke Forged Magnesium Center-Lock Road Wheel",
+      "material": "Forged Magnesium Alloy",
+      "massKG": {
+        "value": 13.8,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "O.Z. Racing",
+      "explodeVector": [
+        -520,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 520,
+      "meshIdentifier": "geo_f1_wheel_fl",
+      "notes": "Ultra-lightweight magnesium alloy with custom center-lock drive pegs."
+    },
+    {
+      "id": "65-10-C-active-brake-aerofoil-diffuser",
+      "systemCode": "65",
+      "subCode": "10",
+      "side": "C",
+      "name": "Active Pop-up Rear Airbrake & Dual Venturi Underfloor Diffuser",
+      "material": "Carbon Fibre Composite",
+      "massKG": {
+        "value": 8.5,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Automotive",
+      "explodeVector": [
+        0,
+        180,
+        380
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "geo_f1_aero",
+      "notes": "Deploys automatically to shift center of pressure rearward during high-speed deceleration."
+    },
+    {
+      "id": "80-10-C-central-driver-cockpit",
+      "systemCode": "80",
+      "subCode": "10",
+      "side": "C",
+      "name": "Central Monoposto Driver Seat with Flanking Passenger Seats",
+      "material": "Carbon Fibre Seat Shell, Connolly Leather, Titanium Pedals",
+      "massKG": {
+        "value": 24,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Automotive",
+      "explodeVector": [
+        0,
+        100,
+        -80
+      ],
+      "explodeDistanceMM": 150,
+      "meshIdentifier": "geo_f1_cockpit",
+      "notes": "Arrowhead 3-seat layout provides flawless zero-offset central sightlines for the driver."
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

@@ -1,0 +1,576 @@
+{
+  "id": "rimac-nevera",
+  "slug": "rimac-nevera",
+  "make": "Rimac",
+  "model": "Nevera",
+  "generation": "Production (150 units; distinct from 2024 Nevera R)",
+  "productionStart": 2021,
+  "productionEnd": null,
+  "category": "electric",
+  "assemblyLocation": "Sveta Nedelja, Zagreb, Croatia",
+  "layout": "Quad-Motor-AWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 70000,
+    "unit": "Nm/deg",
+    "source": "https://www.rimac-automobili.com/nevera/",
+    "confidence": "published",
+    "notes": "Highest torsional rigidity of any production road car (70,000 Nm/degree)",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-20",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4750,
+      "unit": "mm",
+      "source": "https://cloudfront.rimac-automobili.com/wp-content/uploads/2023/11/20171226/Nevera_Technical-specifications.pdf",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Length 4750mm"
+    },
+    "widthMM": {
+      "value": 2052,
+      "unit": "mm",
+      "source": "https://cloudfront.rimac-automobili.com/wp-content/uploads/2023/11/20171226/Nevera_Technical-specifications.pdf",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "previousValue": 1986,
+      "quote": "Width 2052 mm",
+      "notes": "Official Rimac PDF body width 2,052 mm (prior entry 1,986 mm)."
+    },
+    "widthWithMirrorsMM": {
+      "value": 2185,
+      "unit": "mm",
+      "source": "https://www.rimac-automobili.com/nevera/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1240,
+      "unit": "mm",
+      "source": "https://cloudfront.rimac-automobili.com/wp-content/uploads/2023/11/20171226/Nevera_Technical-specifications.pdf",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "previousValue": 1208,
+      "quote": "Height 1240 mm",
+      "notes": "Reconciled from official Rimac Nevera Technical Specifications PDF (prior entry 1,208 mm)."
+    },
+    "wheelbaseMM": {
+      "value": 2745,
+      "unit": "mm",
+      "source": "https://cloudfront.rimac-automobili.com/wp-content/uploads/2023/11/20171226/Nevera_Technical-specifications.pdf",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "quote": "Wheelbase 2745 mm",
+      "figureFound": true
+    },
+    "trackFrontMM": {
+      "value": 1720,
+      "unit": "mm",
+      "source": "https://www.rimac-automobili.com/nevera/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1690,
+      "unit": "mm",
+      "source": "https://www.rimac-automobili.com/nevera/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 105,
+      "unit": "mm",
+      "source": "https://www.rimac-automobili.com/nevera/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 985,
+      "unit": "mm",
+      "source": "https://www.rimac-automobili.com/nevera/",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 1020,
+      "unit": "mm",
+      "source": "https://www.rimac-automobili.com/nevera/",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 2300,
+      "unit": "kg",
+      "source": "https://www.rimac-automobili.com/nevera/",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "quote": "Wheelbase 2745 mm Weight 2300 kg",
+      "figureFound": true
+    },
+    "dryWeightKG": {
+      "value": 2150,
+      "unit": "kg",
+      "source": "https://www.rimac-automobili.com/nevera/",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 48,
+      "unit": "%",
+      "source": "https://www.rimac-automobili.com/nevera/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 52,
+      "unit": "%",
+      "source": "https://www.rimac-automobili.com/nevera/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.3,
+      "unit": "Cd",
+      "source": "https://cloudfront.rimac-automobili.com/wp-content/uploads/2023/11/20171226/Nevera_Technical-specifications.pdf",
+      "confidence": "published",
+      "notes": "Low drag profile; 0.40 Cd in high downforce track mode",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "quote": "Cd in low-drag mode 0.3",
+      "figureFound": true
+    },
+    "frontalAreaM2": {
+      "value": 2.12,
+      "unit": "m²",
+      "source": "https://www.rimac-automobili.com/nevera/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 400,
+      "unit": "kg",
+      "source": "https://www.rimac-automobili.com/nevera/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 350,
+      "unit": "km/h",
+      "source": "https://www.rimac-automobili.com/nevera/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Active front bonnet flap",
+      "Active underbody front and rear diffuser flaps",
+      "Active rear wing with airbrake profile"
+    ],
+    "dragReductionSystemDRS": true
+  },
+  "engine": null,
+  "electricDrive": {
+    "motorCount": 4,
+    "motorType": "Permanent Magnet Synchronous Motors (PMSM) with carbon sleeve rotors",
+    "systemVoltageV": {
+      "value": 730,
+      "unit": "V",
+      "source": "https://cloudfront.rimac-automobili.com/wp-content/uploads/2023/11/20171226/Nevera_Technical-specifications.pdf",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "quote": "Maximum voltage: 730V",
+      "figureFound": true
+    },
+    "batteryGrossKWH": {
+      "value": 120,
+      "unit": "kWh",
+      "source": "https://cloudfront.rimac-automobili.com/wp-content/uploads/2023/11/20171226/Nevera_Technical-specifications.pdf",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "quote": "Capacity: 120 kWh",
+      "figureFound": true
+    },
+    "batteryNetKWH": {
+      "value": 117,
+      "unit": "kWh",
+      "source": "https://www.rimac-automobili.com/nevera/",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputPowerKW": {
+      "value": 1408,
+      "unit": "kW",
+      "source": "https://cloudfront.rimac-automobili.com/wp-content/uploads/2023/11/20171226/Nevera_Technical-specifications.pdf",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "quote": "Power output: 1408 kW/ 1914hp",
+      "figureFound": true
+    },
+    "combinedOutputTorqueNM": {
+      "value": 2340,
+      "unit": "Nm",
+      "source": "https://cloudfront.rimac-automobili.com/wp-content/uploads/2023/11/20171226/Nevera_Technical-specifications.pdf",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "previousValue": 2360,
+      "quote": "Motor torque: 2340 Nm",
+      "notes": "Reconciled from official Rimac Nevera Technical Specifications PDF (2,340 Nm motor torque; 13,430 Nm wheel torque). Earlier pre-production press cited 2,360 Nm."
+    },
+    "thermalManagement": "5 cooling systems and 2 refrigerant circuits; liquid battery cooling (pumps and fans 48V)"
+  },
+  "transmission": {
+    "type": "DirectDrive",
+    "designation": "Front: two independent single-speed gearboxes (one per outer end); Rear: double single-speed gearbox in one housing",
+    "speeds": 1,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 1
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 9.42,
+      "unit": ":1",
+      "source": "https://www.rimac-automobili.com/nevera/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 9.42,
+      "unit": ":1",
+      "source": "https://www.rimac-automobili.com/nevera/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "differential": "Rimac All-Wheel Torque Vectoring (R-AWTV) with individual motor torque calculations 100 times per second"
+  },
+  "chassis": {
+    "frontSuspension": "Double wishbone with electronically controlled dampers and active hydraulic lift",
+    "rearSuspension": "Double wishbone with active damper management",
+    "damperType": "Continuous damping control (CDC) with electric anti-roll bar actuators",
+    "antiRollBarFront": "Active electro-hydraulic anti-roll control",
+    "antiRollBarRear": "Active electro-hydraulic anti-roll control",
+    "steeringType": "Electric power-assisted steering with variable gear ratio",
+    "steeringRatio": {
+      "value": 14.5,
+      "unit": ":1",
+      "source": "https://www.rimac-automobili.com/nevera/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "material": "Brembo CCMR carbon-ceramic matrix with integrated regenerative braking",
+      "discDiameterMM": {
+        "value": 390,
+        "unit": "mm",
+        "source": "https://www.rimac-automobili.com/nevera/",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2026-12-26",
+        "quote": "Front brakes CCMR 390 mm 6- piston, with ducted cooling",
+        "figureFound": true
+      },
+      "discThicknessMM": {
+        "value": 36,
+        "unit": "mm",
+        "source": "https://www.rimac-automobili.com/nevera/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6
+    },
+    "brakesRear": {
+      "material": "Brembo CCMR carbon-ceramic matrix with integrated regenerative braking",
+      "discDiameterMM": {
+        "value": 390,
+        "unit": "mm",
+        "source": "https://www.rimac-automobili.com/nevera/",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2026-12-26",
+        "quote": "Rear brakes CCMR 390 mm",
+        "figureFound": true
+      },
+      "discThicknessMM": {
+        "value": 36,
+        "unit": "mm",
+        "source": "https://www.rimac-automobili.com/nevera/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6
+    },
+    "wheelsFront": "20-inch forged aluminum aerodynamic alloy wheels",
+    "wheelsRear": "20-inch forged aluminum aerodynamic alloy wheels",
+    "tyresFront": "275/35 R20 Michelin Pilot Sport 4S / Cup 2 R",
+    "tyresRear": "315/35 R20 Michelin Pilot Sport 4S / Cup 2 R"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 1.81,
+      "unit": "s",
+      "source": "https://cloudfront.rimac-automobili.com/wp-content/uploads/2023/11/20171226/Nevera_Technical-specifications.pdf",
+      "confidence": "published",
+      "notes": "Verified at Automotive Testing Papenburg (ATP)",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "quote": "Acceleration*: 0-100 km/h (0-62 mph) 1.81 sec",
+      "figureFound": true
+    },
+    "acceleration0to200KMH": {
+      "value": 4.42,
+      "unit": "s",
+      "source": "https://www.rimac-automobili.com/nevera/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 412,
+      "unit": "km/h",
+      "source": "https://cloudfront.rimac-automobili.com/wp-content/uploads/2023/11/20171226/Nevera_Technical-specifications.pdf",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "quote": "Top speed: 412 km/h / 258 mph",
+      "figureFound": true
+    },
+    "braking100to0M": {
+      "value": 29.1,
+      "unit": "m",
+      "source": "https://www.rimac-automobili.com/nevera/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": {
+      "value": 425.298,
+      "unit": "s",
+      "source": "https://www.rimac-automobili.com/nevera/",
+      "confidence": "published",
+      "notes": "7:05.298 official EV production record on 20.832 km loop",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    }
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-nevera-carbon-monocoque",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Single-Piece Carbon Monocoque with Bonded Carbon Roof",
+      "side": "C",
+      "material": "Autoclaved T700/T800 Prepreg Carbon Fiber",
+      "massKG": {
+        "value": 180,
+        "unit": "kg",
+        "source": "https://www.rimac-automobili.com/nevera/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Rimac Technology",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_monocoque"
+    },
+    {
+      "id": "25-10-C-carbon-battery-pack-120kwh",
+      "systemCode": "25",
+      "subCode": "10",
+      "name": "120 kWh Structural H-Shaped Carbon Battery Housing",
+      "side": "C",
+      "material": "Carbon Fiber Casing with Liquid Immersion Cooling",
+      "massKG": {
+        "value": 680,
+        "unit": "kg",
+        "source": "https://www.rimac-automobili.com/nevera/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Rimac Technology",
+      "explodeVector": [
+        0,
+        -0.4,
+        0
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_25_10_battery_pack"
+    },
+    {
+      "id": "25-20-FL-pmsm-electric-motor",
+      "systemCode": "25",
+      "subCode": "20",
+      "name": "Front-Left 220 kW (280 Nm) Carbon-Sleeve PMSM Motor",
+      "side": "FL",
+      "material": "Silicon-Steel Stator with Carbon-Sleeve Neodymium Rotor",
+      "massKG": {
+        "value": 36,
+        "unit": "kg",
+        "source": "https://cloudfront.rimac-automobili.com/wp-content/uploads/2023/11/20171226/Nevera_Technical-specifications.pdf",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://www.rimac-technology.com/products/e-axles/",
+        "notes": "Power (220 kW / 280 Nm each) from official Rimac PDF; individual motor mass not printed in PDF (retained as estimated)."
+      },
+      "supplierOEM": "Rimac Technology",
+      "explodeVector": [
+        -0.8,
+        0,
+        -0.4
+      ],
+      "explodeDistanceMM": 320,
+      "meshIdentifier": "mesh_25_20_motor_fl"
+    },
+    {
+      "id": "25-20-RL-pmsm-electric-motor",
+      "systemCode": "25",
+      "subCode": "20",
+      "name": "Rear-Left 480 kW (900 Nm) Carbon-Sleeve PMSM Motor",
+      "side": "RL",
+      "material": "Silicon-Steel Stator with Carbon-Sleeve Neodymium Rotor",
+      "massKG": {
+        "value": 48,
+        "unit": "kg",
+        "source": "https://cloudfront.rimac-automobili.com/wp-content/uploads/2023/11/20171226/Nevera_Technical-specifications.pdf",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://www.rimac-technology.com/products/e-axles/",
+        "notes": "Power (480 kW / 900 Nm each) from official Rimac PDF; individual motor mass not printed in PDF (retained as estimated)."
+      },
+      "supplierOEM": "Rimac Technology",
+      "explodeVector": [
+        -0.8,
+        0,
+        0.4
+      ],
+      "explodeDistanceMM": 320,
+      "meshIdentifier": "mesh_25_20_motor_rl"
+    },
+    {
+      "id": "50-10-FL-ccmr-rotor-caliper",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "Front-Left 390mm Brembo CCMR Rotor & 6-Piston Caliper",
+      "side": "FL",
+      "material": "Carbon-Ceramic Matrix with Monobloc Caliper",
+      "massKG": {
+        "value": 11.2,
+        "unit": "kg",
+        "source": "https://www.brembo.com/en/company/news/brembo-rimac-nevera",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo S.p.A.",
+      "explodeVector": [
+        -1.2,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 480,
+      "meshIdentifier": "mesh_50_10_ccmr_fl"
+    },
+    {
+      "id": "65-10-C-active-rear-wing-airbrake",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Active Carbon Rear Wing with Automatic Airbrake Profile",
+      "side": "C",
+      "material": "High-Modulus Prepreg Carbon Fiber",
+      "massKG": {
+        "value": 16.5,
+        "unit": "kg",
+        "source": "https://www.rimac-automobili.com/nevera/",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Rimac Technology",
+      "explodeVector": [
+        0,
+        0.7,
+        0.4
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "mesh_65_10_active_wing"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Reconciled 2026-12-26 against official Rimac Nevera Technical Specifications PDF (HTTP 200)."
+  }
+}

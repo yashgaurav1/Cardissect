@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "pagani-huayra-bc",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Pagani",
+    "model": "Huayra BC",
+    "generation": "Benny Caiola Edition",
+    "productionStart": 2016,
+    "productionEnd": 2019,
+    "category": "hypercar",
+    "layout": "Mid-RWD",
+    "structureType": "carbon_titanium_tub",
+    "assemblyLocation": "San Cesario sul Panaro, Modena, Italy",
+    "torsionalRigidityNMPerDeg": 52000
+  },
+  "exterior": {
+    "lengthMM": 4605,
+    "widthMM": 2036,
+    "heightMM": 1169,
+    "wheelbaseMM": 2795,
+    "trackFrontMM": 1654,
+    "trackRearMM": 1660,
+    "overhangFrontMM": 985,
+    "groundClearanceMM": 100,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 8
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "V12",
+      "bankAngleDeg": 60,
+      "aspiration": "Twin-Turbo",
+      "turboCount": 2,
+      "displacementCC": 5980,
+      "boreMM": 82.6,
+      "strokeMM": 93,
+      "firingOrder": "1-12-5-8-3-10-6-7-2-11-4-9",
+      "valvetrain": "SOHC per cylinder bank, 3 valves per cylinder (36 valves total)",
+      "redlineRPM": 6500,
+      "peakPowerKW": 590,
+      "peakPowerHP": 802,
+      "maxTorqueNM": 1100
+    },
+    "performance": {
+      "acceleration0to100KMH": 2.8,
+      "acceleration0to200KMH": 7.8,
+      "topSpeedKMH": 370
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "Manual",
+      "designation": "Xtrac 7-speed transverse automated manual gearbox with carbon synchronizers",
+      "speeds": 7,
+      "finalDriveRatio": 3.42,
+      "differential": "Mechanical limited-slip differential with electro-hydraulic electronic lock",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Independent double wishbone in forged Avional aluminum with pushrod coil springs and adjustable Öhlins dampers",
+      "rearSuspension": "Independent double wishbone in Avional aluminum with pushrod coil springs and adjustable Öhlins dampers",
+      "pushrodInboardMentioned": true,
+      "damperType": "Öhlins bespoke adjustable racing dampers with high/low speed compression and rebound",
+      "steeringType": "Hydraulic power-assisted rack and pinion",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Brembo Carbon-Ceramic Matrix (CCM)",
+        "discDiameterMM": 398,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "Brembo Carbon-Ceramic Matrix (CCM)",
+        "discDiameterMM": 380,
+        "caliperPistons": 4
+      },
+      "tyresFront": "255/30 ZR20 Pirelli P Zero Corsa",
+      "tyresRear": "355/25 ZR21 Pirelli P Zero Corsa",
+      "wheelsFront": "9.0J x 20 forged APP aluminum alloy",
+      "wheelsRear": "12.5J x 21 forged APP aluminum alloy"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 267,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD",
+      "Record documents pushrod/inboard suspension; rendered geometry uses illustrative wishbone/coilover proxy"
+    ]
+  },
+  "provenance": {
+    "published": 41,
+    "derived": 3,
+    "estimated": 5,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "pagani.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4605 mm, WB=2795 mm, W=2036 mm, H=1169 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to 255/30 ZR20 Pirelli P Zero Corsa / 355/25 ZR21 Pirelli P Zero Corsa."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: carbon_titanium_tub. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V12 5980 cc, Twin-Turbo."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "Manual · Xtrac 7-speed transverse automated manual gearbox with carbon synchronizers."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Independent double wishbone in forged Avional aluminum with pushrod coil springs and adjustable Öhlins dampers front / Independent double wishbone in Avional aluminum with pushrod coil springs and adjustable Öhlins dampers rear (record names pushrod/inboard layout; rendered with illustrative wishbone+coilover proxy)."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 398 mm / Rear 380 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Dual nose radiators + twin side-pod charge-air intercoolers behind door intakes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (no-wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (centre-drive aware)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "267 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "pass",
+      "note": "41 published, 3 derived, 5 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 4,
+    "partial": 10,
+    "gap": 1
+  }
+}

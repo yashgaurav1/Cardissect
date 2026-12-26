@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "porsche-917k",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Porsche",
+    "model": "917K",
+    "generation": "Kurzheck (Short Tail)",
+    "productionStart": 1969,
+    "productionEnd": 1971,
+    "category": "icon",
+    "layout": "Mid-RWD",
+    "structureType": "tubular_spaceframe",
+    "assemblyLocation": "Stuttgart-Zuffenhausen, Baden-Württemberg, Germany",
+    "torsionalRigidityNMPerDeg": 12500
+  },
+  "exterior": {
+    "lengthMM": 4120,
+    "widthMM": 1980,
+    "heightMM": 940,
+    "wheelbaseMM": 2300,
+    "trackFrontMM": 1564,
+    "trackRearMM": 1584,
+    "overhangFrontMM": 960,
+    "groundClearanceMM": 90,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 8
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "V12",
+      "bankAngleDeg": 180,
+      "aspiration": "Naturally Aspirated",
+      "turboCount": 0,
+      "displacementCC": 4907,
+      "boreMM": 86,
+      "strokeMM": 70.4,
+      "firingOrder": "1-9-5-12-3-8-6-10-2-7-4-11",
+      "valvetrain": "DOHC per cylinder bank (4 camshafts) driven by central gear train taking power from center of crankshaft, 2 valves per cylinder with sodium-cooled exhaust valves",
+      "redlineRPM": 8500,
+      "peakPowerKW": 447,
+      "peakPowerHP": 600,
+      "maxTorqueNM": 549
+    },
+    "performance": {
+      "acceleration0to100KMH": 2.7,
+      "acceleration0to200KMH": 5.3,
+      "topSpeedKMH": 362
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "Manual",
+      "designation": "Porsche Type 920 5-Speed Manual Transaxle",
+      "speeds": 5,
+      "finalDriveRatio": 3.09,
+      "differential": "ZF multi-disc limited-slip differential with 75% locking factor under acceleration",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Double wishbone with titanium coil springs over Bilstein gas-pressurized dampers and adjustable anti-roll bar",
+      "rearSuspension": "Double wishbone with titanium coil springs, Bilstein dampers, trailing radius rods and anti-squat geometry",
+      "pushrodInboardMentioned": false,
+      "damperType": "Bilstein monotube high-pressure gas competition dampers",
+      "steeringType": "Direct rack-and-pinion steering without power assistance",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "ATE Cross-Drilled Ventilated Cast Iron Discs",
+        "discDiameterMM": 304,
+        "caliperPistons": 4
+      },
+      "brakesRear": {
+        "material": "ATE Cross-Drilled Ventilated Cast Iron Discs",
+        "discDiameterMM": 304,
+        "caliperPistons": 4
+      },
+      "tyresFront": "Firestone Indy / Le Mans Racing 10.5-15",
+      "tyresRear": "Firestone Indy / Le Mans Racing 15.0-15",
+      "wheelsFront": "10.5J x 15 center-lock cast magnesium alloy",
+      "wheelsRear": "15.0J x 15 center-lock cast magnesium alloy"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 246,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [
+      "Front tyre size",
+      "Rear tyre size"
+    ],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 44,
+    "derived": 2,
+    "estimated": 2,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "newsroom.porsche.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4120 mm, WB=2300 mm, W=1980 mm, H=940 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to Firestone Indy / Le Mans Racing 10.5-15 / Firestone Indy / Le Mans Racing 15.0-15."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: tubular_spaceframe. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V12 4907 cc, Naturally Aspirated."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "Manual · Porsche Type 920 5-Speed Manual Transaxle."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Double wishbone with titanium coil springs over Bilstein gas-pressurized dampers and adjustable anti-roll bar front / Double wishbone with titanium coil springs, Bilstein dampers, trailing radius rods and anti-squat geometry rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 304 mm / Rear 304 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Layout-appropriate nose radiator(s), cooling fan(s), and tunnel pipes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (no-wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "246 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "pass",
+      "note": "44 published, 2 derived, 2 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 4,
+    "partial": 10,
+    "gap": 1
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "mercedes-amg-one",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Mercedes-AMG",
+    "model": "ONE",
+    "generation": "W298",
+    "productionStart": 2022,
+    "productionEnd": null,
+    "category": "hypercar",
+    "layout": "Mid-AWD",
+    "structureType": "carbon_monocoque",
+    "assemblyLocation": "Coventry & Affalterbach, United Kingdom & Germany",
+    "torsionalRigidityNMPerDeg": 45000
+  },
+  "exterior": {
+    "lengthMM": 4756,
+    "widthMM": 2014,
+    "heightMM": 1261,
+    "wheelbaseMM": 2720,
+    "trackFrontMM": 1721,
+    "trackRearMM": 1669,
+    "overhangFrontMM": 1090,
+    "groundClearanceMM": 90,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 10
+  },
+  "mechanical": {
+    "powertrainType": "hybrid",
+    "engine": {
+      "architecture": "V6",
+      "bankAngleDeg": 90,
+      "aspiration": "Twin-Turbo",
+      "turboCount": 2,
+      "displacementCC": 1599,
+      "boreMM": 80,
+      "strokeMM": 53,
+      "firingOrder": "1-2-3-4-5-6",
+      "valvetrain": "Gear-driven DOHC with pneumatic valve springs and mechanical bucket tappets",
+      "redlineRPM": 11000,
+      "peakPowerKW": 422,
+      "peakPowerHP": 574,
+      "maxTorqueNM": 550
+    },
+    "performance": {
+      "acceleration0to100KMH": 2.9,
+      "acceleration0to200KMH": 7,
+      "topSpeedKMH": 352
+    },
+    "electricDrive": {
+      "motorCount": 4,
+      "motorType": "Formula 1 Derived MGU-K, MGU-H, and Twin Front Axle MGU-FL/FR",
+      "systemVoltageV": 800,
+      "batteryGrossKWH": 8.4,
+      "batteryNetKWH": 7.8,
+      "totalPowerKW": null,
+      "totalTorqueNM": null
+    },
+    "transmission": {
+      "type": "Sequential",
+      "designation": "Xtrac 7-Speed Automated Manual Transmission (AMT) with 4-plate carbon clutch",
+      "speeds": 7,
+      "finalDriveRatio": 3.65,
+      "differential": "Torque-vectoring front e-axle and mechanical multi-plate rear locking differential",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Pushrod 5-link aluminum suspension with transversal adjustable coilover struts",
+      "rearSuspension": "Pushrod 5-link aluminum suspension with transversal adjustable coilover struts",
+      "pushrodInboardMentioned": true,
+      "damperType": "Adaptive pushrod dampers with active ride-height hydraulic leveling",
+      "steeringType": "Speed-sensitive electro-hydraulic rack and pinion",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "AMG Carbon Ceramic Composite with 6-piston monobloc calipers",
+        "discDiameterMM": 398,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "AMG Carbon Ceramic Composite with 4-piston monobloc calipers",
+        "discDiameterMM": 380,
+        "caliperPistons": 4
+      },
+      "tyresFront": "Michelin Pilot Sport Cup 2R MO1 285/35 ZR19",
+      "tyresRear": "Michelin Pilot Sport Cup 2R MO1 335/30 ZR20",
+      "wheelsFront": "19 x 10.0J center-lock forged magnesium 9-spoke wheels with carbon aero rings",
+      "wheelsRear": "20 x 12.0J center-lock forged magnesium 9-spoke wheels with carbon aero rings"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 256,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD",
+      "Record documents pushrod/inboard suspension; rendered geometry uses illustrative wishbone/coilover proxy"
+    ]
+  },
+  "provenance": {
+    "published": 0,
+    "derived": 0,
+    "estimated": 56,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "media.mercedes-benz.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4756 mm, WB=2720 mm, W=2014 mm, H=1261 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to Michelin Pilot Sport Cup 2R MO1 285/35 ZR19 / Michelin Pilot Sport Cup 2R MO1 335/30 ZR20."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V6 1599 cc, Twin-Turbo + 4 hybrid motor(s)."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "Sequential · Xtrac 7-Speed Automated Manual Transmission (AMT) with 4-plate carbon clutch."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Pushrod 5-link aluminum suspension with transversal adjustable coilover struts front / Pushrod 5-link aluminum suspension with transversal adjustable coilover struts rear (record names pushrod/inboard layout; rendered with illustrative wishbone+coilover proxy)."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 398 mm / Rear 380 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Dual nose radiators + twin side-pod charge-air intercoolers behind door intakes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (no-wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "256 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "partial",
+      "note": "0 published, 0 derived, 56 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 3,
+    "partial": 11,
+    "gap": 1
+  }
+}

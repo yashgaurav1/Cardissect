@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "porsche-911-gt3-rs-4-0-997",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Porsche",
+    "model": "911 GT3 RS 4.0",
+    "generation": "Type 997.2",
+    "productionStart": 2011,
+    "productionEnd": 2011,
+    "category": "supercar",
+    "layout": "Rear-RWD",
+    "structureType": "steel_monocoque",
+    "assemblyLocation": "Stuttgart-Zuffenhausen, Germany",
+    "torsionalRigidityNMPerDeg": 32000
+  },
+  "exterior": {
+    "lengthMM": 4460,
+    "widthMM": 1852,
+    "heightMM": 1280,
+    "wheelbaseMM": 2355,
+    "trackFrontMM": 1497,
+    "trackRearMM": 1524,
+    "overhangFrontMM": 1130,
+    "groundClearanceMM": 95,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 4
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "Flat-6",
+      "bankAngleDeg": 180,
+      "aspiration": "Naturally Aspirated",
+      "turboCount": 0,
+      "displacementCC": 3996,
+      "boreMM": 102.7,
+      "strokeMM": 80.4,
+      "firingOrder": "1-6-2-4-3-5",
+      "valvetrain": "DOHC 4 valves per cylinder with VarioCam variable valve timing",
+      "redlineRPM": 8500,
+      "peakPowerKW": 368,
+      "peakPowerHP": 500,
+      "maxTorqueNM": 460
+    },
+    "performance": {
+      "acceleration0to100KMH": 3.9,
+      "acceleration0to200KMH": 11.9,
+      "topSpeedKMH": 310
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "Manual",
+      "designation": "6-Speed GT Sports Manual Transaxle with Single-Mass Flywheel",
+      "speeds": 6,
+      "finalDriveRatio": 3.89,
+      "differential": "Mechanical asymmetric limited slip differential (28% lock on accel, 40% on overrun)",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "McPherson strut with lightweight springs and uniball spherical joints",
+      "rearSuspension": "Multi-link LSA rear axle with uniball spherical joints",
+      "pushrodInboardMentioned": false,
+      "damperType": "Porsche Active Suspension Management (PASM) with specific track tuning",
+      "steeringType": "Hydraulic power-assisted rack and pinion steering with variable ratio",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Porsche Ceramic Composite Brake (PCCB) ventilated and cross-drilled",
+        "discDiameterMM": 380,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "Porsche Ceramic Composite Brake (PCCB) ventilated and cross-drilled",
+        "discDiameterMM": 350,
+        "caliperPistons": 4
+      },
+      "tyresFront": "Michelin Pilot Sport Cup 245/35 ZR19",
+      "tyresRear": "Michelin Pilot Sport Cup 325/30 ZR19",
+      "wheelsFront": "19 x 9.0J Forged GT3 central-locking wheels",
+      "wheelsRear": "19 x 12.0J Forged GT3 central-locking wheels"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 234,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 36,
+    "derived": 3,
+    "estimated": 6,
+    "deadLinks": 45,
+    "nullFields": 0,
+    "sourceHosts": [
+      "newsroom.porsche.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4460 mm, WB=2355 mm, W=1852 mm, H=1280 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to Michelin Pilot Sport Cup 245/35 ZR19 / Michelin Pilot Sport Cup 325/30 ZR19."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: steel_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "Flat-6 3996 cc, Naturally Aspirated."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "Manual · 6-Speed GT Sports Manual Transaxle with Single-Mass Flywheel."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "McPherson strut with lightweight springs and uniball spherical joints front / Multi-link LSA rear axle with uniball spherical joints rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 380 mm / Rear 350 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Layout-appropriate nose radiator(s), cooling fan(s), and tunnel pipes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "234 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "partial",
+      "note": "36 published, 3 derived, 6 estimated, 45 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 3,
+    "partial": 11,
+    "gap": 1
+  }
+}

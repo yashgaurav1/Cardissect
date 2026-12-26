@@ -1,0 +1,212 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "bugatti-tourbillon",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Bugatti",
+    "model": "Tourbillon",
+    "generation": "PHEV Flagship",
+    "productionStart": 2026,
+    "productionEnd": null,
+    "category": "hypercar",
+    "layout": "Mid-AWD",
+    "structureType": "carbon_monocoque",
+    "assemblyLocation": "Molsheim, Alsace, France",
+    "torsionalRigidityNMPerDeg": 65000
+  },
+  "exterior": {
+    "lengthMM": 4671,
+    "widthMM": 2051,
+    "heightMM": 1189,
+    "wheelbaseMM": 2740,
+    "trackFrontMM": 1740,
+    "trackRearMM": 1690,
+    "overhangFrontMM": 980,
+    "groundClearanceMM": 115,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 10
+  },
+  "mechanical": {
+    "powertrainType": "hybrid",
+    "engine": {
+      "architecture": "V16",
+      "bankAngleDeg": 90,
+      "aspiration": "Naturally Aspirated",
+      "turboCount": 0,
+      "displacementCC": 8300,
+      "boreMM": 88,
+      "strokeMM": 85.3,
+      "firingOrder": "1-12-8-11-7-14-5-16-4-15-3-10-6-9-2-13",
+      "valvetrain": "DOHC 64-valve naturally aspirated quad-cam",
+      "redlineRPM": 9000,
+      "peakPowerKW": 735,
+      "peakPowerHP": 1000,
+      "maxTorqueNM": 900
+    },
+    "performance": {
+      "acceleration0to100KMH": 2,
+      "acceleration0to200KMH": 5,
+      "topSpeedKMH": 445
+    },
+    "electricDrive": {
+      "motorCount": 3,
+      "motorType": "Dual front axial flux motors + one rear axial flux motor",
+      "systemVoltageV": 800,
+      "batteryGrossKWH": 24.8,
+      "batteryNetKWH": 21,
+      "totalPowerKW": null,
+      "totalTorqueNM": null
+    },
+    "transmission": {
+      "type": "DCT",
+      "designation": "8-speed longitudinal dual-clutch transmission",
+      "speeds": 8,
+      "finalDriveRatio": 3.36,
+      "differential": "Electronic limited-slip rear differential with torque-vectoring dual front e-axle",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "3D-printed organic aluminium double-wishbone with pushrods",
+      "rearSuspension": "3D-printed organic aluminium multi-link with aero wishbones",
+      "pushrodInboardMentioned": true,
+      "damperType": "Adaptive electronically controlled magnetorheological dampers",
+      "steeringType": "Speed-sensitive electric power steering with rear wheel steering",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Carbon-Ceramic Matrix Plus",
+        "discDiameterMM": 420,
+        "caliperPistons": 8
+      },
+      "brakesRear": {
+        "material": "Carbon-Ceramic Matrix Plus",
+        "discDiameterMM": 400,
+        "caliperPistons": 6
+      },
+      "tyresFront": "285/35 R20 Michelin Pilot Sport Cup 2",
+      "tyresRear": "345/30 R21 Michelin Pilot Sport Cup 2",
+      "wheelsFront": "20-inch Forged Aerodynamic Alloy Wheels",
+      "wheelsRear": "21-inch Forged Aerodynamic Alloy Wheels"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 293,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD",
+      "Record documents pushrod/inboard suspension; rendered geometry uses illustrative wishbone/coilover proxy"
+    ]
+  },
+  "provenance": {
+    "published": 0,
+    "derived": 0,
+    "estimated": 55,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "tourbillon.bugatti.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4671 mm, WB=2740 mm, W=2051 mm, H=1189 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to 285/35 R20 Michelin Pilot Sport Cup 2 / 345/30 R21 Michelin Pilot Sport Cup 2."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V16 8300 cc, Naturally Aspirated + 3 hybrid motor(s)."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "DCT · 8-speed longitudinal dual-clutch transmission."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "3D-printed organic aluminium double-wishbone with pushrods front / 3D-printed organic aluminium multi-link with aero wishbones rear (record names pushrod/inboard layout; rendered with illustrative wishbone+coilover proxy)."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 420 mm / Rear 400 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Layout-appropriate nose radiator(s), cooling fan(s), and tunnel pipes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (centre-drive aware)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "293 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "partial",
+      "note": "0 published, 0 derived, 55 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 3,
+    "partial": 11,
+    "gap": 1
+  }
+}

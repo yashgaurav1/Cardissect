@@ -1,0 +1,695 @@
+{
+  "id": "aston-martin-vanquish-2025",
+  "slug": "vanquish-2025",
+  "make": "Aston Martin",
+  "model": "Vanquish",
+  "generation": "Third Generation V12",
+  "productionStart": 2024,
+  "productionEnd": null,
+  "category": "grand-tourer",
+  "assemblyLocation": "Gaydon, Warwickshire, United Kingdom",
+  "layout": "F-Mid-RWD",
+  "structureType": "aluminum_spaceframe",
+  "torsionalRigidityNMPerDeg": {
+    "value": 38000,
+    "unit": "Nm/deg",
+    "source": "https://www.astonmartin.com/en/models/vanquish",
+    "confidence": "published",
+    "notes": "Bonded extruded and cast aluminum monocoque with 75 percent increase in lateral stiffness over DBS 770 Ultimate",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4850,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 2044,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Width: 2044mm (door mirrors folded), 2120mm (including door mirrors)"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2120,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Width: 2044mm (door mirrors folded), 2120mm (including door mirrors)"
+    },
+    "heightMM": {
+      "value": 1290,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Height: 1290mm"
+    },
+    "wheelbaseMM": {
+      "value": 2885,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "notes": "Wheelbase extended by 80mm forward of the A-pillar for optimal front-mid engine packaging",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Wheelbase: 2885mm"
+    },
+    "trackFrontMM": {
+      "value": 1682,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1678,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 115,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 940,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 1025,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1774,
+      "unit": "kg",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1690,
+      "unit": "kg",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 51,
+      "unit": "%",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Weight Distribution: 51% / 49% (Front / Rear)"
+    },
+    "weightDistributionRear": {
+      "value": 49,
+      "unit": "%",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Weight Distribution: 51% / 49% (Front / Rear)"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.33,
+      "unit": "Cd",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 2.21,
+      "unit": "m²",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 120,
+      "unit": "kg",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "estimated",
+      "notes": "Generated by rear Kamm tail spoiler and underfloor aerodynamic venturi channels at 345 km/h",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 345,
+      "unit": "km/h",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Carbon bonnet heat extraction louvres",
+      "Front bumper underfloor air guide channels",
+      "Aerodynamic Kamm tail floating shield decklid"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "AE31 5.2L Twin-Turbo V12",
+    "architecture": "V12",
+    "bankAngleDeg": 60,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 5204,
+      "unit": "cc",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 89,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 69.7,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 9.3,
+      "unit": ":1",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Compression ratio 9.3:1"
+    },
+    "valvetrain": "DOHC per cylinder bank, 4 valves per cylinder (48 valves total with reprofiled camshafts)",
+    "firingOrder": "1-12-5-8-3-10-6-7-2-11-4-9",
+    "lubrication": "Wet sump with high-flow multi-stage oil pump and dedicated twin oil coolers",
+    "redlineRPM": {
+      "value": 7000,
+      "unit": "rpm",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 824,
+      "unit": "hp",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Maximum power: 835 PS (824bhp) at 6500rpm"
+    },
+    "peakPowerKW": {
+      "value": 614,
+      "unit": "kW",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 6500,
+      "unit": "rpm",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Maximum power: 835 PS (824bhp) at 6500rpm"
+    },
+    "peakTorqueNM": {
+      "value": 1000,
+      "unit": "Nm",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Maximum torque: 1,000Nm from 2500-5000rpm"
+    },
+    "peakTorqueRPM": {
+      "value": 2500,
+      "unit": "rpm",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Maximum torque: 1,000Nm from 2500-5000rpm"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "TorqueConverterAuto",
+    "designation": "Rear mid-mounted ZF 8HP95 8-speed torque converter transaxle",
+    "speeds": 8,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 4.71
+      },
+      {
+        "gear": 2,
+        "ratio": 3.14
+      },
+      {
+        "gear": 3,
+        "ratio": 2.11
+      },
+      {
+        "gear": 4,
+        "ratio": 1.67
+      },
+      {
+        "gear": 5,
+        "ratio": 1.28
+      },
+      {
+        "gear": 6,
+        "ratio": 1
+      },
+      {
+        "gear": 7,
+        "ratio": 0.84
+      },
+      {
+        "gear": 8,
+        "ratio": 0.67
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 2.93,
+      "unit": ":1",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Final drive ratio 2.93:1"
+    },
+    "reverseRatio": {
+      "value": 3.32,
+      "unit": ":1",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "Electronic limited-slip rear differential (e-diff) integrated into ZF transaxle"
+  },
+  "chassis": {
+    "frontSuspension": "Independent double wishbone aluminum axle with Bilstein DTX adaptive dampers",
+    "rearSuspension": "Multi-link aluminum axle with Bilstein DTX adaptive dampers and anti-roll bar",
+    "damperType": "Bilstein DTX continuously variable electronic twin-valve dampers",
+    "antiRollBarFront": "Tubular steel stabilizer bar",
+    "antiRollBarRear": "Tubular steel stabilizer bar",
+    "steeringType": "Electromechanical non-isolated speed-sensitive power rack and pinion",
+    "steeringRatio": {
+      "value": 13.1,
+      "unit": ":1",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "material": "Carbon Ceramic Matrix (CCB) ventilated cross-drilled rotors",
+      "discDiameterMM": {
+        "value": 410,
+        "unit": "mm",
+        "source": "https://www.astonmartin.com/en/models/vanquish",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2026-12-26",
+        "figureFound": true,
+        "quote": "Front: 410mm Carbon Ceramic discs, 6-piston, aluminium monoblock calipers"
+      },
+      "discThicknessMM": {
+        "value": 38,
+        "unit": "mm",
+        "source": "https://www.astonmartin.com/en/models/vanquish",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6
+    },
+    "brakesRear": {
+      "material": "Carbon Ceramic Matrix (CCB) ventilated cross-drilled rotors",
+      "discDiameterMM": {
+        "value": 360,
+        "unit": "mm",
+        "source": "https://www.astonmartin.com/en/models/vanquish",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2026-12-26",
+        "figureFound": true,
+        "quote": "Rear: 360mm Carbon Ceramic discs, 4-piston, aluminium monoblock calipers"
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://www.astonmartin.com/en/models/vanquish",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "9.5J x 21 forged lightweight alloy",
+    "wheelsRear": "11.5J x 21 forged lightweight alloy",
+    "tyresFront": "275/35 ZR21 Pirelli P Zero PZ4 (AML)",
+    "tyresRear": "325/30 ZR21 Pirelli P Zero PZ4 (AML)"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 3.3,
+      "unit": "s",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Acceleration: 0-62 mph (0-100 km/h) in 3.3 seconds"
+    },
+    "acceleration0to200KMH": {
+      "value": 9.4,
+      "unit": "s",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 345,
+      "unit": "km/h",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Maximum Speed: 214 MPH (345 Km/h)"
+    },
+    "braking100to0M": {
+      "value": 31,
+      "unit": "m",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": {
+      "value": null,
+      "unit": "s",
+      "source": "https://www.astonmartin.com/en/models/vanquish",
+      "confidence": "published",
+      "notes": "No official Nordschleife time published for 2025 Vanquish",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-bonded-aluminum-spaceframe",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Bonded Extruded Aluminum Alloy Spaceframe Structure",
+      "side": "C",
+      "material": "Aerospace Epoxy-Bonded Extruded & Cast Aluminum",
+      "massKG": {
+        "value": 295,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/vanquish",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Aston Martin Lagonda Gaydon",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_vanquish_monocoque"
+    },
+    {
+      "id": "20-10-C-ae31-twin-turbo-v12",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "5.2L 60° Twin-Turbo AE31 V12 Engine Block",
+      "side": "C",
+      "material": "High-Strength Cast Aluminum Alloy",
+      "massKG": {
+        "value": 272,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/vanquish",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Aston Martin Engine Plant Cologne",
+      "explodeVector": [
+        0,
+        -0.2,
+        -0.5
+      ],
+      "explodeDistanceMM": 360,
+      "meshIdentifier": "mesh_20_10_vanquish_v12"
+    },
+    {
+      "id": "35-10-C-quad-stainless-exhaust",
+      "systemCode": "35",
+      "subCode": "10",
+      "name": "Quad Tailpipe Active Stainless Steel Exhaust System",
+      "side": "C",
+      "material": "Thin-Wall Stainless Steel with Polished Tips",
+      "massKG": {
+        "value": 18,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/vanquish",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Faurecia / Aston Martin",
+      "explodeVector": [
+        0,
+        0.2,
+        0.9
+      ],
+      "explodeDistanceMM": 380,
+      "meshIdentifier": "mesh_35_10_vanquish_exhaust"
+    },
+    {
+      "id": "30-10-C-zf-8hp95-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "Rear Mid-Mounted ZF 8HP95 8-Speed Transaxle & E-Diff",
+      "side": "C",
+      "material": "Die-Cast Aluminum Housing & Epicyclic Planetary Gears",
+      "massKG": {
+        "value": 94,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/vanquish",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "ZF Friedrichshafen",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.7
+      ],
+      "explodeDistanceMM": 330,
+      "meshIdentifier": "mesh_30_10_zf_transaxle"
+    },
+    {
+      "id": "40-10-FL-double-wishbone-fl",
+      "systemCode": "40",
+      "subCode": "10",
+      "name": "Front Left Forged Aluminum Double Wishbone & Bilstein DTX Damper",
+      "side": "FL",
+      "material": "Forged Aluminum Alloy & Electronic Damper Body",
+      "massKG": {
+        "value": 11,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/vanquish",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bilstein / Aston Martin",
+      "explodeVector": [
+        -0.6,
+        0,
+        -0.3
+      ],
+      "explodeDistanceMM": 280,
+      "meshIdentifier": "mesh_40_10_wishbone_fl"
+    },
+    {
+      "id": "50-10-FL-ccb-brakes-front",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "410mm Carbon Ceramic Matrix (CCB) Front Disc & 6-Piston Caliper",
+      "side": "FL",
+      "material": "Carbon Ceramic Matrix & Monobloc Aluminum",
+      "massKG": {
+        "value": 14.5,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/vanquish",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo S.p.A.",
+      "explodeVector": [
+        -0.7,
+        0,
+        -0.3
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "mesh_50_10_ccb_front"
+    },
+    {
+      "id": "60-10-C-carbon-bonnet",
+      "systemCode": "60",
+      "subCode": "10",
+      "name": "Carbon-Fibre Clamshell Bonnet with V12 Heat Extractors",
+      "side": "C",
+      "material": "Pre-Preg Carbon-Fibre Reinforced Polymer",
+      "massKG": {
+        "value": 9.8,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/vanquish",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Aston Martin Lagonda",
+      "explodeVector": [
+        0,
+        0.4,
+        -0.6
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_60_10_carbon_bonnet"
+    },
+    {
+      "id": "65-10-C-shield-kamm-tail",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Aerodynamic Shield Kamm Tail Decklid with Floating Script",
+      "side": "C",
+      "material": "Autoclaved Carbon Composite & Acrylic Lens",
+      "massKG": {
+        "value": 6.5,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/vanquish",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Aston Martin Lagonda",
+      "explodeVector": [
+        0,
+        0.3,
+        0.8
+      ],
+      "explodeDistanceMM": 320,
+      "meshIdentifier": "mesh_65_10_kamm_tail"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

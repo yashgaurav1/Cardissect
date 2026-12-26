@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "bugatti-eb110-super-sport",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Bugatti",
+    "model": "EB110 Super Sport",
+    "generation": "EB110 SS",
+    "productionStart": 1992,
+    "productionEnd": 1995,
+    "category": "hypercar",
+    "layout": "Mid-AWD",
+    "structureType": "carbon_monocoque",
+    "assemblyLocation": "Campogalliano, Modena, Italy",
+    "torsionalRigidityNMPerDeg": 19000
+  },
+  "exterior": {
+    "lengthMM": 4400,
+    "widthMM": 1940,
+    "heightMM": 1125,
+    "wheelbaseMM": 2550,
+    "trackFrontMM": 1550,
+    "trackRearMM": 1618,
+    "overhangFrontMM": 980,
+    "groundClearanceMM": 110,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 9
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "V12",
+      "bankAngleDeg": 60,
+      "aspiration": "Quad-Turbo",
+      "turboCount": 4,
+      "displacementCC": 3500,
+      "boreMM": 81,
+      "strokeMM": 56.6,
+      "firingOrder": "1-12-5-8-3-10-6-7-2-11-4-9",
+      "valvetrain": "DOHC 5 valves per cylinder (3 intake, 2 exhaust, 60 valves total) with titanium connecting rods",
+      "redlineRPM": 8500,
+      "peakPowerKW": 450,
+      "peakPowerHP": 603,
+      "maxTorqueNM": 650
+    },
+    "performance": {
+      "acceleration0to100KMH": 3.26,
+      "acceleration0to200KMH": 10.9,
+      "topSpeedKMH": 355
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "Manual",
+      "designation": "Bugatti Longitudinal 6-Speed Manual with Permanent All-Wheel Drive",
+      "speeds": 6,
+      "finalDriveRatio": 3.73,
+      "differential": "Permanent central epicyclic differential with 27% front / 73% rear torque split and viscous lock",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Independent double wishbones, coaxial coil springs, pushrod dampers, anti-roll bar",
+      "rearSuspension": "Independent double wishbones, twin shock absorbers per wheel, anti-roll bar",
+      "pushrodInboardMentioned": true,
+      "damperType": "Bilstein competition dampers",
+      "steeringType": "Hydraulically power-assisted rack and pinion (2.8 turns lock-to-lock)",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Cross-drilled ventilated cast iron Brembo discs with 4-piston calipers and Bosch ABS",
+        "discDiameterMM": 332,
+        "caliperPistons": 4
+      },
+      "brakesRear": {
+        "material": "Cross-drilled ventilated cast iron Brembo discs with 4-piston calipers and Bosch ABS",
+        "discDiameterMM": 332,
+        "caliperPistons": 4
+      },
+      "tyresFront": "Michelin Pilot MXX3 245/40 ZR18",
+      "tyresRear": "Michelin Pilot MXX3 325/30 ZR18",
+      "wheelsFront": "18 x 9.0J BBS 7-spoke one-piece forged magnesium wheels",
+      "wheelsRear": "18 x 12.0J BBS 7-spoke one-piece forged magnesium wheels"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 278,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD",
+      "Record documents pushrod/inboard suspension; rendered geometry uses illustrative wishbone/coilover proxy"
+    ]
+  },
+  "provenance": {
+    "published": 0,
+    "derived": 0,
+    "estimated": 49,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "newsroom.bugatti.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4400 mm, WB=2550 mm, W=1940 mm, H=1125 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to Michelin Pilot MXX3 245/40 ZR18 / Michelin Pilot MXX3 325/30 ZR18."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V12 3500 cc, Quad-Turbo."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "Manual · Bugatti Longitudinal 6-Speed Manual with Permanent All-Wheel Drive."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Independent double wishbones, coaxial coil springs, pushrod dampers, anti-roll bar front / Independent double wishbones, twin shock absorbers per wheel, anti-roll bar rear (record names pushrod/inboard layout; rendered with illustrative wishbone+coilover proxy)."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 332 mm / Rear 332 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Dual nose radiators + twin side-pod charge-air intercoolers behind door intakes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (centre-drive aware)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "278 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "partial",
+      "note": "0 published, 0 derived, 49 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 3,
+    "partial": 11,
+    "gap": 1
+  }
+}

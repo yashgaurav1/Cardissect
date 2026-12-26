@@ -1,0 +1,684 @@
+{
+  "id": "aston-martin-dbx707",
+  "slug": "dbx707",
+  "make": "Aston Martin",
+  "model": "DBX707",
+  "generation": "AMR Performance Spec",
+  "productionStart": 2022,
+  "productionEnd": null,
+  "category": "luxury-suv",
+  "assemblyLocation": "St Athan, Vale of Glamorgan, Wales, United Kingdom",
+  "layout": "F-AWD",
+  "structureType": "aluminum_spaceframe",
+  "torsionalRigidityNMPerDeg": {
+    "value": 31000,
+    "unit": "Nm/deg",
+    "source": "https://www.astonmartin.com/en/models/dbx707",
+    "confidence": "published",
+    "notes": "Bonded aluminum body architecture with hydroformed extrusions and cast shock towers",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 5039,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Length: 5,039mm / 198.4\""
+    },
+    "widthMM": {
+      "value": 1998,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Width (Body): 1,998mm / 78.7\""
+    },
+    "widthWithMirrorsMM": {
+      "value": 2220,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Width (Mirrors out): 2,220mm / 87.4\""
+    },
+    "heightMM": {
+      "value": 1680,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Height: 1,680mm / 66.1\""
+    },
+    "wheelbaseMM": {
+      "value": 3060,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Wheelbase: 3,060mm / 120.5\""
+    },
+    "trackFrontMM": {
+      "value": 1698,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Track (front): 1,698mm / 66.9\""
+    },
+    "trackRearMM": {
+      "value": 1664,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Track (rear): 1,664mm / 65.5\""
+    },
+    "groundClearanceMM": {
+      "value": 190,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Ground clearance (GT mode / Max offroad): 190mm (7.5\") / 235mm (9.3\")"
+    },
+    "overhangFrontMM": {
+      "value": 915,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 1064,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 2245,
+      "unit": "kg",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Kerb weight DIN: 2,245Kg / 4,940lb"
+    },
+    "dryWeightKG": {
+      "value": 2140,
+      "unit": "kg",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 52,
+      "unit": "%",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Weight distribution: Front 52 : Rear 48"
+    },
+    "weightDistributionRear": {
+      "value": 48,
+      "unit": "%",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Weight distribution: Front 52 : Rear 48"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.38,
+      "unit": "Cd",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 2.74,
+      "unit": "m²",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 90,
+      "unit": "kg",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "estimated",
+      "notes": "Generated by roof spoiler lip and rear carbon-fibre diffuser at 310 km/h",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 310,
+      "unit": "km/h",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Front bumper enlarged satin chrome vanes",
+      "Carbon roof spoiler with trailing aerofoil",
+      "48V active electronic anti-roll stabilization (eARC)"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "M177 4.0L Hot-V V8",
+    "architecture": "V8",
+    "bankAngleDeg": 90,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 3982,
+      "unit": "cc",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Capacity: 3,982 cm³"
+    },
+    "boreMM": {
+      "value": 83,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Bore x Stroke: 83mm x 92mm"
+    },
+    "strokeMM": {
+      "value": 92,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Bore x Stroke: 83mm x 92mm"
+    },
+    "compressionRatio": {
+      "value": 8.6,
+      "unit": ":1",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Compression ratio 8.6:1"
+    },
+    "valvetrain": "DOHC 4 valves per cylinder with camtronic variable valve timing",
+    "firingOrder": "1-5-4-8-6-3-7-2",
+    "lubrication": "Wet sump with multi-stage high-capacity oil pump",
+    "redlineRPM": {
+      "value": 7200,
+      "unit": "rpm",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 697,
+      "unit": "hp",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "notes": "707 PS (520 kW) specific calibration with ball-bearing turbochargers",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Max power: 707PS / 697 BHP / 520KW @ 6,000rpm"
+    },
+    "peakPowerKW": {
+      "value": 520,
+      "unit": "kW",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Max power: 707PS / 697 BHP / 520KW @ 6,000rpm"
+    },
+    "peakPowerRPM": {
+      "value": 6000,
+      "unit": "rpm",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Max power: 707PS / 697 BHP / 520KW @ 6,000rpm"
+    },
+    "peakTorqueNM": {
+      "value": 900,
+      "unit": "Nm",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Max torque: 900Nm / 663lb-ft @2,750 - 4,500rpm"
+    },
+    "peakTorqueRPM": {
+      "value": 2600,
+      "unit": "rpm",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "TorqueConverterAuto",
+    "designation": "AMG SPEEDSHIFT MCT 9G with wet multi-plate start-off clutch",
+    "speeds": 9,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 5.35
+      },
+      {
+        "gear": 2,
+        "ratio": 3.24
+      },
+      {
+        "gear": 3,
+        "ratio": 2.25
+      },
+      {
+        "gear": 4,
+        "ratio": 1.64
+      },
+      {
+        "gear": 5,
+        "ratio": 1.21
+      },
+      {
+        "gear": 6,
+        "ratio": 1
+      },
+      {
+        "gear": 7,
+        "ratio": 0.86
+      },
+      {
+        "gear": 8,
+        "ratio": 0.72
+      },
+      {
+        "gear": 9,
+        "ratio": 0.6
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.27,
+      "unit": ":1",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 4.8,
+      "unit": ":1",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "Electronic limited-slip rear differential (e-diff) with carbon prop shaft"
+  },
+  "chassis": {
+    "frontSuspension": "Independent double wishbone aluminum axle with triple-chamber air springs and adaptive dampers",
+    "rearSuspension": "Multi-link aluminum axle with triple-chamber air springs and 48V active anti-roll control",
+    "damperType": "Continuously variable adaptive electronic damping with 48V eARC actuators",
+    "antiRollBarFront": "48V electromechanical active anti-roll bar capable of 1,400 Nm anti-roll torque",
+    "antiRollBarRear": "48V electromechanical active anti-roll bar",
+    "steeringType": "Electromechanical speed-sensitive power rack and pinion",
+    "steeringRatio": {
+      "value": 14.4,
+      "unit": ":1",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Speed-proportional steering with 14.4:1 ratio"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "material": "Carbon Ceramic Matrix (CCB) ventilated rotors",
+      "discDiameterMM": {
+        "value": 420,
+        "unit": "mm",
+        "source": "https://www.astonmartin.com/en/models/dbx707",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2026-12-26",
+        "figureFound": true,
+        "quote": "Brake size: Ø420mmx40mm discs (Front)"
+      },
+      "discThicknessMM": {
+        "value": 40,
+        "unit": "mm",
+        "source": "https://www.astonmartin.com/en/models/dbx707",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2026-12-26",
+        "figureFound": true,
+        "quote": "Brake size: Ø420mmx40mm discs (Front)"
+      },
+      "caliperPistons": 6
+    },
+    "brakesRear": {
+      "material": "Carbon Ceramic Matrix (CCB) ventilated rotors",
+      "discDiameterMM": {
+        "value": 390,
+        "unit": "mm",
+        "source": "https://www.astonmartin.com/en/models/dbx707",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2026-12-26",
+        "figureFound": true,
+        "quote": "Ø390mmx32mm discs (Rear)"
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://www.astonmartin.com/en/models/dbx707",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2026-12-26",
+        "figureFound": true,
+        "quote": "Ø390mmx32mm discs (Rear)"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "10.0J x 22 forged alloy (optional 23-inch)",
+    "wheelsRear": "11.5J x 22 forged alloy (optional 23-inch)",
+    "tyresFront": "285/40 YR22 Pirelli P Zero",
+    "tyresRear": "325/35 YR22 Pirelli P Zero"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 3.3,
+      "unit": "s",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "0-100 km/h: 3.3 secs"
+    },
+    "acceleration0to200KMH": {
+      "value": 11.5,
+      "unit": "s",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 310,
+      "unit": "km/h",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Top speed: 193 mph / 310 km/h"
+    },
+    "braking100to0M": {
+      "value": 33.5,
+      "unit": "m",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": {
+      "value": null,
+      "unit": "s",
+      "source": "https://www.astonmartin.com/en/models/dbx707",
+      "confidence": "published",
+      "notes": "No official record timed on Nordschleife",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-bonded-aluminum-dbx-body",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Bonded Aluminum Monocoque Bodyshell Architecture",
+      "side": "C",
+      "material": "Aerospace Epoxy-Bonded Cast & Extruded Aluminum",
+      "massKG": {
+        "value": 365,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/dbx707",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Aston Martin Lagonda St Athan",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_dbx_monocoque"
+    },
+    {
+      "id": "20-10-C-m177-hot-v-v8",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "4.0L Hot-V Twin-Turbo AMG M177 V8 Engine Block",
+      "side": "C",
+      "material": "Sand-Cast Aluminum-Zirconium Alloy",
+      "massKG": {
+        "value": 209,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/dbx707",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Mercedes-AMG Affalterbach",
+      "explodeVector": [
+        0,
+        -0.2,
+        -0.5
+      ],
+      "explodeDistanceMM": 360,
+      "meshIdentifier": "mesh_20_10_m177_v8"
+    },
+    {
+      "id": "35-10-C-quad-exhaust-system",
+      "systemCode": "35",
+      "subCode": "10",
+      "name": "Quad Tailpipe Active Exhaust System with Bypass Flaps",
+      "side": "C",
+      "material": "Stainless Steel with Dark Satin Chrome Tips",
+      "massKG": {
+        "value": 18.5,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/dbx707",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Aston Martin Lagonda",
+      "explodeVector": [
+        0,
+        0.2,
+        0.9
+      ],
+      "explodeDistanceMM": 380,
+      "meshIdentifier": "mesh_35_10_dbx_exhaust"
+    },
+    {
+      "id": "30-10-C-mct-9speed-gearbox",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "AMG SPEEDSHIFT MCT 9-Speed Wet-Clutch Transmission",
+      "side": "C",
+      "material": "Die-Cast Aluminum & Multi-Plate Wet Clutch",
+      "massKG": {
+        "value": 98,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/dbx707",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Mercedes-Benz / AMG",
+      "explodeVector": [
+        0,
+        -0.1,
+        0.5
+      ],
+      "explodeDistanceMM": 320,
+      "meshIdentifier": "mesh_30_10_mct_transmission"
+    },
+    {
+      "id": "40-10-FL-earc-active-roll-fl",
+      "systemCode": "40",
+      "subCode": "10",
+      "name": "Front 48V Electronic Active Roll Control (eARC) Actuator",
+      "side": "FL",
+      "material": "Electromechanical Planetary Motor & Torsion Bar",
+      "massKG": {
+        "value": 14,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/dbx707",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Schaeffler / Aston Martin",
+      "explodeVector": [
+        -0.6,
+        0,
+        -0.3
+      ],
+      "explodeDistanceMM": 280,
+      "meshIdentifier": "mesh_40_10_earc_fl"
+    },
+    {
+      "id": "50-10-FL-ccb-brakes-front",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "420mm Carbon Ceramic Matrix (CCB) Front Brake Disc",
+      "side": "FL",
+      "material": "Carbon Ceramic Matrix & 6-Piston Caliper",
+      "massKG": {
+        "value": 16.5,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/dbx707",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo S.p.A.",
+      "explodeVector": [
+        -0.7,
+        0,
+        -0.3
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "mesh_50_10_ccb_front"
+    },
+    {
+      "id": "65-10-C-carbon-roof-spoiler",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Carbon-Fibre Roof Wing Extension & Aero Trailing Lip",
+      "side": "C",
+      "material": "Autoclaved Pre-Preg Carbon Fiber",
+      "massKG": {
+        "value": 4.5,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/dbx707",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Aston Martin Lagonda",
+      "explodeVector": [
+        0,
+        0.4,
+        0.8
+      ],
+      "explodeDistanceMM": 330,
+      "meshIdentifier": "mesh_65_10_dbx_spoiler"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

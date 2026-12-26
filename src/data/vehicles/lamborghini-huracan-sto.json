@@ -1,0 +1,582 @@
+{
+  "id": "lamborghini-huracan-sto",
+  "slug": "huracan-sto",
+  "make": "Lamborghini",
+  "model": "Huracán STO",
+  "generation": "Super Trofeo Omologata",
+  "productionStart": 2021,
+  "productionEnd": 2024,
+  "category": "supercar",
+  "assemblyLocation": "Sant'Agata Bolognese, Italy",
+  "layout": "Mid-RWD",
+  "structureType": "aluminum_spaceframe",
+  "torsionalRigidityNMPerDeg": {
+    "value": 40000,
+    "unit": "Nm/deg",
+    "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+    "confidence": "estimated",
+    "notes": "Hybrid chassis in aluminum and carbon fiber with integrated roll cage",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4549,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1945,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2236,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1220,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2620,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1692,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1618,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 100,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1075,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 854,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1440,
+      "unit": "kg",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1339,
+      "unit": "kg",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 41,
+      "unit": "%",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 59,
+      "unit": "%",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.39,
+      "unit": "Cd",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 2.07,
+      "unit": "m²",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 420,
+      "unit": "kg",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "notes": "420 kg downforce at 280 km/h (450 kg in maximum high-downforce position, +53% vs Performante)",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 280,
+      "unit": "km/h",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Manually adjustable 3-position double-airfoil rear aerofoil wing",
+      "Cofango one-piece front clamshell with radiator air extractors",
+      "Dorsal shark fin and overhead ram-air roof scoop snorkel"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "5.2L V10 40V",
+    "architecture": "V10",
+    "bankAngleDeg": 90,
+    "aspiration": "Naturally Aspirated",
+    "displacementCC": {
+      "value": 5204,
+      "unit": "cc",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Displacement 5,204 cm³"
+    },
+    "boreMM": {
+      "value": 84.5,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 92.8,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 12.7,
+      "unit": ":1",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "valvetrain": "DOHC 4 valves per cylinder (40 valves total) with continuous variable valve timing",
+    "firingOrder": "1-6-5-10-2-7-3-8-4-9",
+    "lubrication": "Dry sump lubrication system with multi-stage scavenge pumps",
+    "redlineRPM": {
+      "value": 8500,
+      "unit": "rpm",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 640,
+      "unit": "hp",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "produces an output of 640 CV (470 kW) at 8,000 rpm"
+    },
+    "peakPowerKW": {
+      "value": 471,
+      "unit": "kW",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 8000,
+      "unit": "rpm",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "produces an output of 640 CV (470 kW) at 8,000 rpm"
+    },
+    "peakTorqueNM": {
+      "value": 565,
+      "unit": "Nm",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "maximum torque of 565 Nm at 6,500 rpm"
+    },
+    "peakTorqueRPM": {
+      "value": 6500,
+      "unit": "rpm",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "maximum torque of 565 Nm at 6,500 rpm"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "DCT",
+    "designation": "7-Speed Dual Clutch LDF (Lamborghini Doppia Frizione)",
+    "speeds": 7,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.13
+      },
+      {
+        "gear": 2,
+        "ratio": 2.1
+      },
+      {
+        "gear": 3,
+        "ratio": 1.52
+      },
+      {
+        "gear": 4,
+        "ratio": 1.15
+      },
+      {
+        "gear": 5,
+        "ratio": 0.91
+      },
+      {
+        "gear": 6,
+        "ratio": 0.74
+      },
+      {
+        "gear": 7,
+        "ratio": 0.62
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 4.88,
+      "unit": ":1",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 2.75,
+      "unit": ":1",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "Mechanical self-locking limited slip differential"
+  },
+  "chassis": {
+    "frontSuspension": "Double wishbone with MagneRide electromagnetic damper control",
+    "rearSuspension": "Double wishbone with MagneRide electromagnetic damper control",
+    "damperType": "MagneRide electromagnetic active magnetorheological dampers",
+    "antiRollBarFront": "Hollow steel anti-roll bar with stiffer bushings",
+    "antiRollBarRear": "Hollow steel anti-roll bar with stiffer bushings",
+    "steeringType": "Fixed-ratio electro-mechanical power steering with Rear-Wheel Steering (RWS)",
+    "steeringRatio": {
+      "value": 13.4,
+      "unit": ":1",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": true,
+    "brakesFront": {
+      "material": "Brembo CCM-R carbon-ceramic racing discs (F1 technology)",
+      "discDiameterMM": {
+        "value": 390,
+        "unit": "mm",
+        "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 34,
+        "unit": "mm",
+        "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6
+    },
+    "brakesRear": {
+      "material": "Brembo CCM-R carbon-ceramic racing discs",
+      "discDiameterMM": {
+        "value": 360,
+        "unit": "mm",
+        "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 28,
+        "unit": "mm",
+        "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "20 x 8.5J Forged Magnesium wheels",
+    "wheelsRear": "20 x 11.0J Forged Magnesium wheels",
+    "tyresFront": "Bridgestone Potenza Race 245/30 R20",
+    "tyresRear": "Bridgestone Potenza Race 305/30 R20"
+  },
+  "performance": {
+    "topSpeedKMH": {
+      "value": 310,
+      "unit": "km/h",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "310 km/h Max speed"
+    },
+    "acceleration0to100KMH": {
+      "value": 3,
+      "unit": "s",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "3.0 s 0-100 km/h"
+    },
+    "acceleration0to200KMH": {
+      "value": 9,
+      "unit": "s",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "0 to 200 km/h in 9.0 seconds"
+    },
+    "braking100to0M": {
+      "value": 30,
+      "unit": "m",
+      "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": {
+      "value": 468.86,
+      "unit": "s",
+      "source": "https://fastestlaps.com/models/lamborghini-huracan-sto",
+      "confidence": "published",
+      "notes": "Sport Auto official Nordschleife test time",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-hybrid-carbon-aluminum-chassis",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Hybrid Aluminum & Carbon Fiber Spaceframe Chassis",
+      "side": "C",
+      "material": "Carbon Fiber & Cast Aluminum Subframes",
+      "massKG": {
+        "value": 160,
+        "unit": "kg",
+        "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Automobili Lamborghini S.p.A.",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_hybrid_chassis"
+    },
+    {
+      "id": "15-10-C-cofango-clamshell",
+      "systemCode": "15",
+      "subCode": "10",
+      "name": "One-Piece Carbon-Fiber 'Cofango' Front Clamshell",
+      "side": "C",
+      "material": "Autoclaved Carbon Fiber (75% of exterior body)",
+      "massKG": {
+        "value": 12,
+        "unit": "kg",
+        "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Lamborghini Centro Stile",
+      "explodeVector": [
+        0,
+        0.4,
+        -0.6
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "mesh_15_10_cofango"
+    },
+    {
+      "id": "20-10-C-52l-v10-engine",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "5.2L Naturally Aspirated 90° V10 Engine Block",
+      "side": "C",
+      "material": "Cast Aluminum & Magnesium Dry Sump",
+      "massKG": {
+        "value": 195,
+        "unit": "kg",
+        "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Audi Hungaria / Lamborghini",
+      "explodeVector": [
+        0,
+        -0.3,
+        0.4
+      ],
+      "explodeDistanceMM": 380,
+      "meshIdentifier": "mesh_20_10_v10_engine"
+    },
+    {
+      "id": "65-10-C-adjustable-rear-wing-shark-fin",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Adjustable Double-Airfoil Rear Wing with Dorsal Shark Fin",
+      "side": "C",
+      "material": "Carbon Fiber & Aluminum Swan-Neck Mounts",
+      "massKG": {
+        "value": 9.5,
+        "unit": "kg",
+        "source": "https://www.lamborghini.com/en-en/models/huracan/huracan-sto",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Lamborghini Squadra Corse",
+      "explodeVector": [
+        0,
+        0.5,
+        0.3
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_65_10_shark_fin_wing"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

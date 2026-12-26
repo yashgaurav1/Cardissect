@@ -1,0 +1,821 @@
+{
+  "id": "bugatti-tourbillon",
+  "slug": "tourbillon",
+  "make": "Bugatti",
+  "model": "Tourbillon",
+  "generation": "PHEV Flagship",
+  "productionStart": 2026,
+  "productionEnd": null,
+  "category": "hypercar",
+  "assemblyLocation": "Molsheim, Alsace, France",
+  "layout": "Mid-AWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 65000,
+    "unit": "Nm/deg",
+    "source": "https://tourbillon.bugatti.com/",
+    "confidence": "estimated",
+    "notes": "T800 composite monocoque with integrated battery housing; Source is a bare domain or homepage, not specific document evidence",
+    "sourceStatus": "not-evidence",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4671,
+      "unit": "mm",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 2051,
+      "unit": "mm",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2185,
+      "unit": "mm",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1189,
+      "unit": "mm",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2740,
+      "unit": "mm",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1740,
+      "unit": "mm",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1690,
+      "unit": "mm",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 115,
+      "unit": "mm",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 980,
+      "unit": "mm",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 951,
+      "unit": "mm",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1995,
+      "unit": "kg",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "notes": "Under 1,995 kg curb weight, lighter than Chiron despite hybrid battery; Source is a bare domain or homepage, not specific document evidence",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1890,
+      "unit": "kg",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 45,
+      "unit": "%",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 55,
+      "unit": "%",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.35,
+      "unit": "Cd",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 2.05,
+      "unit": "m²",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 600,
+      "unit": "kg",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 380,
+      "unit": "km/h",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Active deployable rear airbrake wing",
+      "Active front underbody diffuser tunnels",
+      "Active rear aerodynamic venturi diffuser"
+    ],
+    "dragReductionSystemDRS": true
+  },
+  "engine": {
+    "engineCode": "Cosworth-V16",
+    "architecture": "V16",
+    "bankAngleDeg": 90,
+    "aspiration": "Naturally Aspirated",
+    "displacementCC": {
+      "value": 8300,
+      "unit": "cc",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 88,
+      "unit": "mm",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 85.3,
+      "unit": "mm",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 14.5,
+      "unit": ":1",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "firingOrder": "1-12-8-11-7-14-5-16-4-15-3-10-6-9-2-13",
+    "valvetrain": "DOHC 64-valve naturally aspirated quad-cam",
+    "lubrication": "Dry sump with multi-stage pressure pumps",
+    "redlineRPM": {
+      "value": 9000,
+      "unit": "rpm",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 735,
+      "unit": "kW",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 1000,
+      "unit": "hp",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 9000,
+      "unit": "rpm",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 900,
+      "unit": "Nm",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 6700,
+      "unit": "rpm",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": {
+    "motorCount": 3,
+    "motorType": "Dual front axial flux motors + one rear axial flux motor",
+    "systemVoltageV": {
+      "value": 800,
+      "unit": "V",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "batteryGrossKWH": {
+      "value": 24.8,
+      "unit": "kWh",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "batteryNetKWH": {
+      "value": 21,
+      "unit": "kWh",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputPowerKW": {
+      "value": 1324,
+      "unit": "kW",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputTorqueNM": {
+      "value": 1900,
+      "unit": "Nm",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "thermalManagement": "Liquid immersion-cooled dielectric fluid central battery tunnel"
+  },
+  "transmission": {
+    "type": "DCT",
+    "designation": "8-speed longitudinal dual-clutch transmission",
+    "speeds": 8,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.16
+      },
+      {
+        "gear": 2,
+        "ratio": 2.24
+      },
+      {
+        "gear": 3,
+        "ratio": 1.68
+      },
+      {
+        "gear": 4,
+        "ratio": 1.32
+      },
+      {
+        "gear": 5,
+        "ratio": 1.05
+      },
+      {
+        "gear": 6,
+        "ratio": 0.86
+      },
+      {
+        "gear": 7,
+        "ratio": 0.72
+      },
+      {
+        "gear": 8,
+        "ratio": 0.59
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.36,
+      "unit": ":1",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 2.85,
+      "unit": ":1",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "differential": "Electronic limited-slip rear differential with torque-vectoring dual front e-axle"
+  },
+  "chassis": {
+    "frontSuspension": "3D-printed organic aluminium double-wishbone with pushrods",
+    "rearSuspension": "3D-printed organic aluminium multi-link with aero wishbones",
+    "damperType": "Adaptive electronically controlled magnetorheological dampers",
+    "antiRollBarFront": "Active tubular anti-roll bar",
+    "antiRollBarRear": "Tubular composite anti-roll bar",
+    "steeringType": "Speed-sensitive electric power steering with rear wheel steering",
+    "steeringRatio": {
+      "value": 13.5,
+      "unit": ":1",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": true,
+    "brakesFront": {
+      "material": "Carbon-Ceramic Matrix Plus",
+      "discDiameterMM": {
+        "value": 420,
+        "unit": "mm",
+        "source": "https://tourbillon.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 40,
+        "unit": "mm",
+        "source": "https://tourbillon.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 8
+    },
+    "brakesRear": {
+      "material": "Carbon-Ceramic Matrix Plus",
+      "discDiameterMM": {
+        "value": 400,
+        "unit": "mm",
+        "source": "https://tourbillon.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 38,
+        "unit": "mm",
+        "source": "https://tourbillon.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6
+    },
+    "wheelsFront": "20-inch Forged Aerodynamic Alloy Wheels",
+    "wheelsRear": "21-inch Forged Aerodynamic Alloy Wheels",
+    "tyresFront": "285/35 R20 Michelin Pilot Sport Cup 2",
+    "tyresRear": "345/30 R21 Michelin Pilot Sport Cup 2"
+  },
+  "performance": {
+    "topSpeedKMH": {
+      "value": 445,
+      "unit": "km/h",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to100KMH": {
+      "value": 2,
+      "unit": "s",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 5,
+      "unit": "s",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 29.5,
+      "unit": "m",
+      "source": "https://tourbillon.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-tourbillon-monocoque-cell",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "T800 Structural Carbon Monocoque Cell",
+      "side": "C",
+      "material": "T800 Carbon Fiber Composite",
+      "massKG": {
+        "value": 135,
+        "unit": "kg",
+        "source": "https://tourbillon.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bugatti Composite Atelier",
+      "explodeVector": [
+        0,
+        0.4,
+        0
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "mesh_10_10_tourbillon_tub"
+    },
+    {
+      "id": "15-10-L-tourbillon-dihedral-door-left",
+      "systemCode": "15",
+      "subCode": "10",
+      "name": "Electrically Actuated Dihedral Door",
+      "side": "L",
+      "material": "Prepreg Carbon Fiber",
+      "massKG": {
+        "value": 16.5,
+        "unit": "kg",
+        "source": "https://tourbillon.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bugatti Exterior Engineering",
+      "explodeVector": [
+        -1,
+        0.8,
+        0
+      ],
+      "explodeDistanceMM": 650,
+      "meshIdentifier": "mesh_15_10_door_l"
+    },
+    {
+      "id": "20-10-C-tourbillon-cosworth-v16-block",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "8.3L Naturally Aspirated 90° V16 Engine Assembly",
+      "side": "C",
+      "material": "Billet Aluminium Alloy & Titanium",
+      "massKG": {
+        "value": 252,
+        "unit": "kg",
+        "source": "https://tourbillon.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Cosworth Engineering",
+      "explodeVector": [
+        0,
+        -0.4,
+        0.8
+      ],
+      "explodeDistanceMM": 700,
+      "meshIdentifier": "mesh_20_10_v16_assembly"
+    },
+    {
+      "id": "25-10-F-tourbillon-front-dual-axial-flux",
+      "systemCode": "25",
+      "subCode": "10",
+      "name": "Dual Front Axial Flux E-Motor Module (600 hp)",
+      "side": "C",
+      "material": "Silicon Carbide & Copper",
+      "massKG": {
+        "value": 42,
+        "unit": "kg",
+        "source": "https://tourbillon.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Rimac Technology",
+      "explodeVector": [
+        0,
+        -0.2,
+        -0.8
+      ],
+      "explodeDistanceMM": 500,
+      "meshIdentifier": "mesh_25_10_front_motors"
+    },
+    {
+      "id": "25-20-C-tourbillon-central-800v-battery",
+      "systemCode": "25",
+      "subCode": "20",
+      "name": "24.8 kWh 800V Structural Central Tunnel Battery",
+      "side": "C",
+      "material": "Lithium-Ion Immersion Cooled Cells",
+      "massKG": {
+        "value": 148,
+        "unit": "kg",
+        "source": "https://tourbillon.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Rimac Technology",
+      "explodeVector": [
+        0,
+        -0.5,
+        0
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_25_20_battery_tunnel"
+    },
+    {
+      "id": "30-10-C-tourbillon-8speed-dual-clutch",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "8-Speed Longitudinal DCT & Rear E-Motor Integration",
+      "side": "C",
+      "material": "Cast Aluminium & Titanium Gearsets",
+      "massKG": {
+        "value": 118,
+        "unit": "kg",
+        "source": "https://tourbillon.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bugatti Powertrain",
+      "explodeVector": [
+        0,
+        -0.2,
+        1
+      ],
+      "explodeDistanceMM": 600,
+      "meshIdentifier": "mesh_30_10_dct_gearbox"
+    },
+    {
+      "id": "40-10-FL-tourbillon-3d-printed-front-wishbone",
+      "systemCode": "40",
+      "subCode": "10",
+      "name": "Organic Generative 3D-Printed Aluminium Wishbones",
+      "side": "FL",
+      "material": "Scalmalloy / AlSi10Mg 3D-Printed",
+      "massKG": {
+        "value": 8.5,
+        "unit": "kg",
+        "source": "https://tourbillon.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Divergent 3D / CZinger",
+      "explodeVector": [
+        -0.8,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "mesh_40_10_wishbone_fl"
+    },
+    {
+      "id": "50-10-FL-tourbillon-420mm-carbon-ceramic-disc",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "420mm Carbon-Silicon-Carbide Front Brake Rotors",
+      "side": "FL",
+      "material": "C/SiC Carbon Ceramic",
+      "massKG": {
+        "value": 6.8,
+        "unit": "kg",
+        "source": "https://tourbillon.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "AP Racing / Brembo",
+      "explodeVector": [
+        -1,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 550,
+      "meshIdentifier": "mesh_50_10_rotor_fl"
+    },
+    {
+      "id": "65-10-C-tourbillon-active-airbrake-wing",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Active Deployable Rear Carbon Airbrake Wing",
+      "side": "C",
+      "material": "High-Modulus Carbon Fiber",
+      "massKG": {
+        "value": 14.2,
+        "unit": "kg",
+        "source": "https://tourbillon.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bugatti Aerodynamics",
+      "explodeVector": [
+        0,
+        0.9,
+        0.4
+      ],
+      "explodeDistanceMM": 550,
+      "meshIdentifier": "mesh_65_10_rear_wing"
+    },
+    {
+      "id": "80-10-C-tourbillon-horological-gauge-cluster",
+      "systemCode": "80",
+      "subCode": "10",
+      "name": "Swiss Horological Mechanical Titanium Instrument Cluster",
+      "side": "C",
+      "material": "Titanium, Sapphire Crystal & Ruby Bearings",
+      "massKG": {
+        "value": 0.7,
+        "unit": "kg",
+        "source": "https://tourbillon.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Swiss Horologists Concept",
+      "explodeVector": [
+        0,
+        0.5,
+        -0.4
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "mesh_80_10_horology_dial"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

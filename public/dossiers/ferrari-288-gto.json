@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "ferrari-288-gto",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Ferrari",
+    "model": "288 GTO",
+    "generation": "Tipo F114",
+    "productionStart": 1984,
+    "productionEnd": 1987,
+    "category": "icon",
+    "layout": "Mid-RWD",
+    "structureType": "tubular_spaceframe",
+    "assemblyLocation": "Maranello, Emilia-Romagna, Italy",
+    "torsionalRigidityNMPerDeg": 18500
+  },
+  "exterior": {
+    "lengthMM": 4290,
+    "widthMM": 1910,
+    "heightMM": 1120,
+    "wheelbaseMM": 2450,
+    "trackFrontMM": 1559,
+    "trackRearMM": 1562,
+    "overhangFrontMM": 980,
+    "groundClearanceMM": 120,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 10
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "V8",
+      "bankAngleDeg": 90,
+      "aspiration": "Twin-Turbo",
+      "turboCount": 2,
+      "displacementCC": 2855,
+      "boreMM": 80,
+      "strokeMM": 71,
+      "firingOrder": "1-5-3-7-4-8-2-6",
+      "valvetrain": "DOHC 4 valves per cylinder with belt-driven camshafts and Weber-Marelli electronic fuel injection",
+      "redlineRPM": 7800,
+      "peakPowerKW": 294,
+      "peakPowerHP": 400,
+      "maxTorqueNM": 496
+    },
+    "performance": {
+      "acceleration0to100KMH": 4.8,
+      "acceleration0to200KMH": 15.2,
+      "topSpeedKMH": 305
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "Manual",
+      "designation": "Ferrari 5-Speed Synchronized Transaxle (Rear Overhung Dog-Leg)",
+      "speeds": 5,
+      "finalDriveRatio": 3.444,
+      "differential": "ZF mechanical multi-plate limited slip differential (40% lockup)",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Independent double wishbones with coil springs over Koni adjustable dampers",
+      "rearSuspension": "Independent double wishbones with coil springs over Koni adjustable dampers",
+      "pushrodInboardMentioned": false,
+      "damperType": "Koni hydraulic adjustable twin-tube gas-charged shock absorbers",
+      "steeringType": "Unassisted precision rack and pinion (3.0 turns lock-to-lock)",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Brembo ventilated steel discs with 4-piston aluminum fixed calipers",
+        "discDiameterMM": 306,
+        "caliperPistons": 4
+      },
+      "brakesRear": {
+        "material": "Brembo ventilated steel discs with 4-piston aluminum fixed calipers",
+        "discDiameterMM": 306,
+        "caliperPistons": 4
+      },
+      "tyresFront": "Goodyear NCT 225/55 VR16",
+      "tyresRear": "Goodyear NCT 255/50 VR16",
+      "wheelsFront": "16 x 8.0J Speedline modular split-rim forged magnesium wheels",
+      "wheelsRear": "16 x 10.0J Speedline modular split-rim forged magnesium wheels"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 240,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 0,
+    "derived": 0,
+    "estimated": 50,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "ferrari.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4290 mm, WB=2450 mm, W=1910 mm, H=1120 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to Goodyear NCT 225/55 VR16 / Goodyear NCT 255/50 VR16."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: tubular_spaceframe. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V8 2855 cc, Twin-Turbo."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "Manual · Ferrari 5-Speed Synchronized Transaxle (Rear Overhung Dog-Leg)."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Independent double wishbones with coil springs over Koni adjustable dampers front / Independent double wishbones with coil springs over Koni adjustable dampers rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 306 mm / Rear 306 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Dual nose radiators + twin side-pod charge-air intercoolers behind door intakes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "240 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "partial",
+      "note": "0 published, 0 derived, 50 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 3,
+    "partial": 11,
+    "gap": 1
+  }
+}

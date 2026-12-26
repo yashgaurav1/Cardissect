@@ -1,0 +1,626 @@
+{
+  "id": "rolls-royce-phantom-viii",
+  "slug": "phantom-viii",
+  "make": "Rolls-Royce",
+  "model": "Phantom VIII",
+  "generation": "Series II (Standard Wheelbase)",
+  "productionStart": 2017,
+  "productionEnd": null,
+  "category": "ultra-luxury",
+  "assemblyLocation": "Goodwood, West Sussex, England",
+  "layout": "FR",
+  "structureType": "aluminum_spaceframe",
+  "torsionalRigidityNMPerDeg": {
+    "value": 42000,
+    "unit": "Nm/deg",
+    "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+    "confidence": "published",
+    "notes": "Architecture of Luxury proprietary all-aluminum spaceframe, 30% stiffer than Phantom VII",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-20",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 5762,
+      "unit": "mm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 2018,
+      "unit": "mm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2164,
+      "unit": "mm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1646,
+      "unit": "mm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 3552,
+      "unit": "mm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1687,
+      "unit": "mm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1670,
+      "unit": "mm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 140,
+      "unit": "mm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 890,
+      "unit": "mm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 1320,
+      "unit": "mm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 2560,
+      "unit": "kg",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 2480,
+      "unit": "kg",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 50,
+      "unit": "%",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "published",
+      "notes": "Exact 50:50 front-to-rear axle weight distribution",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 50,
+      "unit": "%",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.38,
+      "unit": "Cd",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 2.85,
+      "unit": "m²",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 0,
+      "unit": "kg",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "estimated",
+      "notes": "Neutral aerodynamic lift profile for waftability",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "N74B68",
+    "architecture": "V12",
+    "bankAngleDeg": 60,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 6749,
+      "unit": "cc",
+      "source": "https://www.bmwgroup.com/en/company/plant-munich/engine-production.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "boreMM": {
+      "value": 89,
+      "unit": "mm",
+      "source": "https://www.bmwgroup.com/en/company/plant-munich/engine-production.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "strokeMM": {
+      "value": 90,
+      "unit": "mm",
+      "source": "https://www.bmwgroup.com/en/company/plant-munich/engine-production.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "compressionRatio": {
+      "value": 10,
+      "unit": ":1",
+      "source": "https://www.bmwgroup.com/en/company/plant-munich/engine-production.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "firingOrder": "1-7-5-11-3-9-6-12-2-8-4-10",
+    "valvetrain": "DOHC 4 valves per cylinder with variable valve timing (Double VANOS)",
+    "lubrication": "Wet sump with electronic oil-level sensor and high-volume twin-rotor oil pump",
+    "redlineRPM": {
+      "value": 5500,
+      "unit": "rpm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 420,
+      "unit": "kW",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 563,
+      "unit": "hp",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "published",
+      "notes": "571 PS metric rating",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 5000,
+      "unit": "rpm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 900,
+      "unit": "Nm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 1700,
+      "unit": "rpm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "TorqueConverterAuto",
+    "designation": "ZF 8HP90 8-Speed Satellite-Aided Automatic Transmission",
+    "speeds": 8,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 4.71
+      },
+      {
+        "gear": 2,
+        "ratio": 3.14
+      },
+      {
+        "gear": 3,
+        "ratio": 2.11
+      },
+      {
+        "gear": 4,
+        "ratio": 1.67
+      },
+      {
+        "gear": 5,
+        "ratio": 1.29
+      },
+      {
+        "gear": 6,
+        "ratio": 1
+      },
+      {
+        "gear": 7,
+        "ratio": 0.84
+      },
+      {
+        "gear": 8,
+        "ratio": 0.67
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 2.81,
+      "unit": ":1",
+      "source": "https://www.zf.com/products/en/cars/products_29289.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 3.32,
+      "unit": ":1",
+      "source": "https://www.zf.com/products/en/cars/products_29289.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "Open rear differential with brake-based traction intervention and GPS satellite gear pre-selection"
+  },
+  "chassis": {
+    "frontSuspension": "Double wishbone front axle with self-levelling high-volume air springs and active roll stabilisation",
+    "rearSuspension": "5-link rear axle with active rear-wheel steering (up to 3.0 deg)",
+    "damperType": "Flagbearer stereo-camera proactive electronically controlled continuous dampers",
+    "antiRollBarFront": "Active 48V electromechanical anti-roll bar",
+    "antiRollBarRear": "Active 48V electromechanical anti-roll bar",
+    "steeringType": "Speed-sensitive electromechanical power steering with rear-wheel steering",
+    "steeringRatio": {
+      "value": 16.5,
+      "unit": ":1",
+      "source": "https://www.caranddriver.com/reviews/a19662706/2018-rolls-royce-phantom-test-review/",
+      "confidence": "estimated",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "rearAxleSteering": true,
+    "brakesFront": {
+      "material": "Internally ventilated lightweight cast-iron composite discs with aluminum hats",
+      "discDiameterMM": {
+        "value": 410,
+        "unit": "mm",
+        "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 36,
+        "unit": "mm",
+        "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4
+    },
+    "brakesRear": {
+      "material": "Internally ventilated cast-iron composite discs",
+      "discDiameterMM": {
+        "value": 398,
+        "unit": "mm",
+        "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 2
+    },
+    "wheelsFront": "22-inch forged alloy wheels with self-righting center caps",
+    "wheelsRear": "22-inch forged alloy wheels with self-righting center caps",
+    "tyresFront": "255/45 R22 Continental ContiSportContact with Silent-Seal foam cavity",
+    "tyresRear": "285/40 R22 Continental ContiSportContact with Silent-Seal foam cavity"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 5.3,
+      "unit": "s",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 18.5,
+      "unit": "s",
+      "source": "https://www.caranddriver.com/reviews/a19662706/2018-rolls-royce-phantom-test-review/",
+      "confidence": "derived",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "topSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "confidence": "published",
+      "notes": "Electronically governed governor limit",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 36.8,
+      "unit": "m",
+      "source": "https://www.caranddriver.com/reviews/a19662706/2018-rolls-royce-phantom-test-review/",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-architecture-of-luxury-frame",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Architecture of Luxury All-Aluminum Spaceframe",
+      "side": "C",
+      "material": "Extruded & Cast Automotive Structural Aluminum 6000-Series",
+      "massKG": {
+        "value": 310,
+        "unit": "kg",
+        "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Rolls-Royce Motor Cars / Goodwood",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_spaceframe"
+    },
+    {
+      "id": "10-40-L-coach-door-rear-hinged",
+      "systemCode": "10",
+      "subCode": "40",
+      "name": "Rear-Hinged Powered Coach Door with Integrated Umbrella",
+      "side": "L",
+      "material": "Superformed Aluminum Outer Skin with Acoustic Foam Insulation",
+      "massKG": {
+        "value": 28.5,
+        "unit": "kg",
+        "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Rolls-Royce Bespoke",
+      "explodeVector": [
+        -1.2,
+        0,
+        0.4
+      ],
+      "explodeDistanceMM": 500,
+      "meshIdentifier": "mesh_10_40_coach_door_l"
+    },
+    {
+      "id": "20-10-C-675-v12-twin-turbo",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "6.75-Liter Twin-Turbo 60-Degree V12 Engine",
+      "side": "C",
+      "material": "Alusil Cast Aluminum Crankcase with Forged Steel Crankshaft",
+      "massKG": {
+        "value": 325,
+        "unit": "kg",
+        "source": "https://www.bmwgroup.com/en/company/plant-munich/engine-production.html",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked",
+        "auditStatus": "temporarily_unavailable"
+      },
+      "supplierOEM": "BMW Group Motorsport / Rolls-Royce",
+      "explodeVector": [
+        0,
+        -0.2,
+        -0.7
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "mesh_20_10_v12_engine"
+    },
+    {
+      "id": "30-10-C-zf-8hp-satellite-transmission",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "ZF 8HP90 8-Speed Satellite-Aided Automatic Gearbox",
+      "side": "C",
+      "material": "Die-Cast Aluminum with Planetary Gearsets",
+      "massKG": {
+        "value": 98,
+        "unit": "kg",
+        "source": "https://www.zf.com/products/en/cars/products_29289.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "ZF Friedrichshafen AG",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.3
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_30_10_zf8hp"
+    },
+    {
+      "id": "40-10-FL-magic-carpet-air-suspension",
+      "systemCode": "40",
+      "subCode": "10",
+      "name": "Front-Left Magic Carpet Self-Levelling High-Volume Air Strut",
+      "side": "FL",
+      "material": "Bespoke Multi-Chamber Air Spring with Continuous Damping Control",
+      "massKG": {
+        "value": 16.5,
+        "unit": "kg",
+        "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Continental AG / Rolls-Royce",
+      "explodeVector": [
+        -1,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "mesh_40_10_air_strut_fl"
+    },
+    {
+      "id": "80-10-C-the-gallery-glass-fascia",
+      "systemCode": "80",
+      "subCode": "10",
+      "name": "The Gallery Full-Width Toughened Glass Fascia & Analogue Clock",
+      "side": "C",
+      "material": "Laminated Display Glass with Hand-Turned Aluminum Clocks",
+      "massKG": {
+        "value": 8.2,
+        "unit": "kg",
+        "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Rolls-Royce Bespoke Collective",
+      "explodeVector": [
+        0,
+        0.4,
+        -0.3
+      ],
+      "explodeDistanceMM": 250,
+      "meshIdentifier": "mesh_80_10_gallery"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

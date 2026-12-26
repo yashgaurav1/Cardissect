@@ -1,0 +1,769 @@
+{
+  "id": "porsche-959",
+  "slug": "porsche-959",
+  "make": "Porsche",
+  "model": "959",
+  "generation": "Type 959 (Komfort)",
+  "productionStart": 1986,
+  "productionEnd": 1993,
+  "category": "icon",
+  "assemblyLocation": "Zuffenhausen, Stuttgart, Germany",
+  "layout": "Rear-AWD",
+  "structureType": "steel_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 24000,
+    "unit": "Nm/deg",
+    "source": "https://press.porsche.com/",
+    "confidence": "estimated",
+    "notes": "Hot-dip galvanized steel monocoque with aluminum doors/bonnet and Kevlar reinforced composite wings; Source is a bare domain or homepage, not specific document evidence",
+    "sourceStatus": "not-evidence",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4260,
+      "unit": "mm",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1840,
+      "unit": "mm",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 1930,
+      "unit": "mm",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1280,
+      "unit": "mm",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "notes": "Features 3-position hydraulic ride height lowering automatically to 120 mm above 160 km/h; Source is a bare domain or homepage, not specific document evidence",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2272,
+      "unit": "mm",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1504,
+      "unit": "mm",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1498,
+      "unit": "mm",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 120,
+      "unit": "mm",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1010,
+      "unit": "mm",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 978,
+      "unit": "mm",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1450,
+      "unit": "kg",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1350,
+      "unit": "kg",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 40,
+      "unit": "%",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 60,
+      "unit": "%",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.31,
+      "unit": "Cd",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.84,
+      "unit": "m²",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 50,
+      "unit": "kg",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Automatic 3-Stage Active Hydraulic Ride Height Lowering",
+      "Integrated Aerodynamic Rear Aerofoil Wing",
+      "Front Underbody Ground-Effect Venturi Channels"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "Porsche 2.85L Sequential Twin-Turbocharged Flat-6 Boxer",
+    "architecture": "Flat-6",
+    "bankAngleDeg": 180,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 2849,
+      "unit": "cc",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 95,
+      "unit": "mm",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 67,
+      "unit": "mm",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 8.3,
+      "unit": ":1",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "valvetrain": "DOHC 4 valves per cylinder with water-cooled cylinder heads and air-cooled cylinder barrels",
+    "firingOrder": "1-6-2-4-3-5",
+    "lubrication": "Dry sump lubrication with 7-scavenge pump system and separate oil tank",
+    "redlineRPM": {
+      "value": 7600,
+      "unit": "rpm",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 331,
+      "unit": "kW",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 444,
+      "unit": "hp",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 6500,
+      "unit": "rpm",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 500,
+      "unit": "Nm",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 5000,
+      "unit": "rpm",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "Manual",
+    "designation": "Porsche 6-Speed Manual Transaxle (G-Gear + 5 Forward Speeds)",
+    "speeds": 6,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.82
+      },
+      {
+        "gear": 2,
+        "ratio": 2.05
+      },
+      {
+        "gear": 3,
+        "ratio": 1.41
+      },
+      {
+        "gear": 4,
+        "ratio": 1.07
+      },
+      {
+        "gear": 5,
+        "ratio": 0.86
+      },
+      {
+        "gear": 6,
+        "ratio": 0.7
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 4.12,
+      "unit": ":1",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 3.5,
+      "unit": ":1",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "differential": "Porsche-Steuer-Kupplung (PSK) electronically controlled variable multi-plate AWD system"
+  },
+  "chassis": {
+    "frontSuspension": "Independent double wishbones with dual coilover dampers per wheel",
+    "rearSuspension": "Independent double wishbones with dual coilover dampers per wheel",
+    "damperType": "Hydraulically adjustable active dampers with 3-stage height leveling",
+    "antiRollBarFront": "Tubular steel anti-roll bar",
+    "antiRollBarRear": "Tubular steel anti-roll bar",
+    "steeringType": "Hydraulically power-assisted rack and pinion (2.8 turns lock-to-lock)",
+    "steeringRatio": {
+      "value": 16.5,
+      "unit": ":1",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "discDiameterMM": {
+        "value": 322,
+        "unit": "mm",
+        "source": "https://press.porsche.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://press.porsche.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4,
+      "material": "Cross-drilled ventilated steel discs with 4-piston aluminum calipers and ABS"
+    },
+    "brakesRear": {
+      "discDiameterMM": {
+        "value": 304,
+        "unit": "mm",
+        "source": "https://press.porsche.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 28,
+        "unit": "mm",
+        "source": "https://press.porsche.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4,
+      "material": "Cross-drilled ventilated steel discs with 4-piston aluminum calipers and ABS"
+    },
+    "wheelsFront": "17 x 8.0J hollow-spoke cast magnesium alloy wheels with Denloc bead",
+    "wheelsRear": "17 x 9.0J hollow-spoke cast magnesium alloy wheels with Denloc bead",
+    "tyresFront": "Bridgestone RE71 Denloc 235/45 VR17",
+    "tyresRear": "Bridgestone RE71 Denloc 255/40 VR17"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 3.7,
+      "unit": "s",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 12.7,
+      "unit": "s",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 317,
+      "unit": "km/h",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 33.5,
+      "unit": "m",
+      "source": "https://press.porsche.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-959-galvanized-steel-chassis",
+      "systemCode": "10",
+      "subCode": "10",
+      "side": "C",
+      "name": "Zinc-Galvanized Steel Monocoque with Kevlar Reinforcements",
+      "material": "Zinc-Coated Steel Sheet with Nomex/Kevlar Floor and Roof",
+      "massKG": {
+        "value": 155,
+        "unit": "kg",
+        "source": "https://press.porsche.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Porsche Zuffenhausen / Baur",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "geo_959_chassis",
+      "notes": "High-rigidity monocoque featuring composite roof and floor panels for mass reduction."
+    },
+    {
+      "id": "15-10-C-aluminum-doors-kevlar-wings",
+      "systemCode": "15",
+      "subCode": "10",
+      "side": "C",
+      "name": "Aluminum Doors, Bonnet & Integrated Polyurethane Rear Wing",
+      "material": "Aluminum Alloy & Kevlar/Epoxy Resin Composite",
+      "massKG": {
+        "value": 58,
+        "unit": "kg",
+        "source": "https://press.porsche.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Porsche Motorsport",
+      "explodeVector": [
+        0,
+        380,
+        0
+      ],
+      "explodeDistanceMM": 380,
+      "meshIdentifier": "geo_959_body",
+      "notes": "Full aerodynamic body envelope with seamless integrated wrap-around rear aerofoil wing."
+    },
+    {
+      "id": "20-10-R-sequential-turbo-flat6-engine",
+      "systemCode": "20",
+      "subCode": "10",
+      "side": "R",
+      "name": "2.85L Sequential Twin-Turbocharged Flat-6 Boxer",
+      "material": "Aluminum-Silicon Crankcase with Water-Cooled 4-Valve Heads",
+      "massKG": {
+        "value": 210,
+        "unit": "kg",
+        "source": "https://press.porsche.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Porsche Zuffenhausen",
+      "explodeVector": [
+        0,
+        -180,
+        280
+      ],
+      "explodeDistanceMM": 320,
+      "meshIdentifier": "geo_959_engine",
+      "notes": "World's first sequential twin-turbo road car engine, eliminating turbo lag with seamless boost transition."
+    },
+    {
+      "id": "30-10-C-psk-variable-awd-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "side": "C",
+      "name": "Porsche-Steuer-Kupplung (PSK) Variable All-Wheel Drive Transaxle",
+      "material": "Cast Magnesium Casing & Electronically Controlled Wet Clutches",
+      "massKG": {
+        "value": 110,
+        "unit": "kg",
+        "source": "https://press.porsche.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Porsche AG",
+      "explodeVector": [
+        0,
+        -140,
+        100
+      ],
+      "explodeDistanceMM": 250,
+      "meshIdentifier": "geo_959_psk_system",
+      "notes": "Computer-controlled multi-plate clutch sending up to 80% torque rearward under hard acceleration."
+    },
+    {
+      "id": "35-10-C-twin-sequential-kkk-turbos",
+      "systemCode": "35",
+      "subCode": "10",
+      "side": "C",
+      "name": "Staged Sequential KKK Turbochargers & Intercoolers",
+      "material": "Nickel-Alloy Inconel Turbines & Aluminum Intercoolers",
+      "massKG": {
+        "value": 24,
+        "unit": "kg",
+        "source": "https://press.porsche.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Kühnle, Kopp & Kausch (KKK)",
+      "explodeVector": [
+        0,
+        0,
+        420
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "geo_959_turbos",
+      "notes": "Primary turbo spools at low RPM; secondary valve opens at 4,000 RPM for full boost."
+    },
+    {
+      "id": "40-10-FL-dual-damper-pushrod-suspension",
+      "systemCode": "40",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left Double Wishbone with Dual Active Dampers",
+      "material": "Forged Aluminum Wishbones & Bilstein Hydraulic Dampers",
+      "massKG": {
+        "value": 22,
+        "unit": "kg",
+        "source": "https://press.porsche.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bilstein / Porsche",
+      "explodeVector": [
+        -300,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "geo_959_suspension_fl",
+      "notes": "Twin dampers per wheel: one controlling variable damping, one controlling hydraulic ride height."
+    },
+    {
+      "id": "50-10-FL-ventilated-cross-drilled-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left 322mm Cross-Drilled Rotor & 4-Piston Caliper with ABS",
+      "material": "Cast Iron Ventilated Rotor & Brembo 4-Piston Caliper",
+      "massKG": {
+        "value": 14,
+        "unit": "kg",
+        "source": "https://press.porsche.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo / Bosch",
+      "explodeVector": [
+        -420,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "geo_959_brake_fl",
+      "notes": "Advanced multi-channel ABS braking system operating under all 4-wheel drive lockup conditions."
+    },
+    {
+      "id": "55-10-FL-hollow-spoke-magnesium-wheels",
+      "systemCode": "55",
+      "subCode": "10",
+      "side": "FL",
+      "name": "17\" Hollow-Spoke Cast Magnesium Wheels with Denloc System",
+      "material": "Cast Magnesium Alloy with Internal Air Chambers",
+      "massKG": {
+        "value": 15.5,
+        "unit": "kg",
+        "source": "https://press.porsche.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Porsche / Bridgestone",
+      "explodeVector": [
+        -520,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 520,
+      "meshIdentifier": "geo_959_wheel_fl",
+      "notes": "World's first hollow-spoke wheels with integrated tire pressure monitoring sensors."
+    },
+    {
+      "id": "65-10-C-integrated-wrap-around-aerofoil",
+      "systemCode": "65",
+      "subCode": "10",
+      "side": "C",
+      "name": "Integrated Aerodynamic Rear Aerofoil Wing & Cooling Air Inlets",
+      "material": "Polyurethane & Kevlar Composite",
+      "massKG": {
+        "value": 11,
+        "unit": "kg",
+        "source": "https://press.porsche.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Porsche Zuffenhausen",
+      "explodeVector": [
+        0,
+        220,
+        420
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "geo_959_wing",
+      "notes": "Signature molded rear spoiler producing zero high-speed aerodynamic lift."
+    },
+    {
+      "id": "80-10-C-analog-five-dial-psk-cockpit",
+      "systemCode": "80",
+      "subCode": "10",
+      "side": "C",
+      "name": "Classic 5-Dial Porsche Instrument Cluster with PSK AWD Gauge",
+      "material": "Leather, Wool Carpeting & VDO Instruments",
+      "massKG": {
+        "value": 32,
+        "unit": "kg",
+        "source": "https://press.porsche.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "VDO / Porsche",
+      "explodeVector": [
+        0,
+        120,
+        -50
+      ],
+      "explodeDistanceMM": 150,
+      "meshIdentifier": "geo_959_cockpit",
+      "notes": "Features dedicated PSK torque-split gauge and rotary differential lock mode selector."
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

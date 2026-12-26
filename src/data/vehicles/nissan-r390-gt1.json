@@ -1,0 +1,753 @@
+{
+  "id": "nissan-r390-gt1",
+  "slug": "r390-gt1",
+  "make": "Nissan",
+  "model": "R390 GT1",
+  "generation": "1998 Le Mans Homologation Road Car",
+  "productionStart": 1997,
+  "productionEnd": 1998,
+  "category": "icon",
+  "assemblyLocation": "Tom Walkinshaw Racing (TWR), Leafield, England / Nissan Zama, Japan",
+  "layout": "Mid-RWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 17500,
+    "unit": "Nm/deg",
+    "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+    "confidence": "published",
+    "notes": "Autoclaved carbon-fibre composite monocoque chassis engineered in partnership with Tom Walkinshaw Racing (TWR) | Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted).",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-12-26",
+    "figureFound": "unchecked",
+    "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4585,
+      "unit": "mm",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "widthMM": {
+      "value": 1998,
+      "unit": "mm",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "widthWithMirrorsMM": {
+      "value": 2060,
+      "unit": "mm",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "heightMM": {
+      "value": 1140,
+      "unit": "mm",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "wheelbaseMM": {
+      "value": 2720,
+      "unit": "mm",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted).",
+      "quote": "Wheelbase 2,720mm"
+    },
+    "trackFrontMM": {
+      "value": 1640,
+      "unit": "mm",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "trackRearMM": {
+      "value": 1580,
+      "unit": "mm",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "groundClearanceMM": {
+      "value": 100,
+      "unit": "mm",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "overhangFrontMM": {
+      "value": 985,
+      "unit": "mm",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "overhangRearMM": {
+      "value": 880,
+      "unit": "mm",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1180,
+      "unit": "kg",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "notes": "Full road-specification homologation curb weight including leather interior and air conditioning | Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted).",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html"
+    },
+    "dryWeightKG": {
+      "value": 1120,
+      "unit": "kg",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "weightDistributionFront": {
+      "value": 45,
+      "unit": "%",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "weightDistributionRear": {
+      "value": 55,
+      "unit": "%",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.35,
+      "unit": "Cd",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "frontalAreaM2": {
+      "value": 1.8,
+      "unit": "m2",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "downforceMaxKG": {
+      "value": 290,
+      "unit": "kg",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "notes": "Extended long-tail rear aerofoil bodywork engineered by Ian Callum to optimize high-speed stability on the Mulsanne Straight | Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted).",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html"
+    },
+    "downforceSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "activeElements": [],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "Nissan VRH35L",
+    "architecture": "V8",
+    "bankAngleDeg": 90,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 3495,
+      "unit": "cc",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted).",
+      "quote": "VRH35L (V8, DOHC), 3,495cc"
+    },
+    "boreMM": {
+      "value": 85.5,
+      "unit": "mm",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "strokeMM": {
+      "value": 76,
+      "unit": "mm",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "compressionRatio": {
+      "value": 9,
+      "unit": ":1",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "firingOrder": "1-8-7-3-6-5-4-2",
+    "valvetrain": "DOHC 32V (4 valves per cylinder) with dual IHI turbochargers and dual side-mounted air-to-air charge coolers",
+    "lubrication": "Dry sump with aluminum multi-stage scavenge pumps and remote oil cooler matrix",
+    "redlineRPM": {
+      "value": 7200,
+      "unit": "RPM",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "peakPowerKW": {
+      "value": 410,
+      "unit": "kW",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "peakPowerHP": {
+      "value": 558,
+      "unit": "hp",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "peakPowerRPM": {
+      "value": 6800,
+      "unit": "RPM",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "peakTorqueNM": {
+      "value": 637,
+      "unit": "Nm",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "peakTorqueRPM": {
+      "value": 4400,
+      "unit": "RPM",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "Sequential",
+    "designation": "Xtrac 6-Speed Transverse Sequential Manual Transaxle",
+    "speeds": 6,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.1
+      },
+      {
+        "gear": 2,
+        "ratio": 2.12
+      },
+      {
+        "gear": 3,
+        "ratio": 1.61
+      },
+      {
+        "gear": 4,
+        "ratio": 1.28
+      },
+      {
+        "gear": 5,
+        "ratio": 1.05
+      },
+      {
+        "gear": 6,
+        "ratio": 0.88
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.2,
+      "unit": ":1",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "reverseRatio": {
+      "value": 2.8,
+      "unit": ":1",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "differential": "Mechanical multi-plate limited-slip differential with Salisbury ramp angles"
+  },
+  "chassis": {
+    "frontSuspension": "Double wishbones with pushrod-actuated coilover springs and Bilstein adjustable gas dampers",
+    "rearSuspension": "Double wishbones with pushrod-actuated coilover springs, Bilstein dampers and anti-squat geometry",
+    "damperType": "Bilstein competition gas-pressurized telescopic dampers with adjustable valving",
+    "antiRollBarFront": "Cockpit-adjustable tubular steel anti-roll bar",
+    "antiRollBarRear": "Cockpit-adjustable tubular steel anti-roll bar",
+    "steeringType": "Speed-sensitive rack-and-pinion power steering",
+    "steeringRatio": {
+      "value": 14,
+      "unit": ":1",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "material": "AP Racing Ventilated Cast Iron Discs",
+      "discDiameterMM": {
+        "value": 355,
+        "unit": "mm",
+        "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+        "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+        "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+      },
+      "caliperPistons": 6
+    },
+    "brakesRear": {
+      "material": "AP Racing Ventilated Cast Iron Discs",
+      "discDiameterMM": {
+        "value": 355,
+        "unit": "mm",
+        "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+        "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+      },
+      "discThicknessMM": {
+        "value": 28,
+        "unit": "mm",
+        "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+        "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "9.5J x 18 forged BBS magnesium center-lock alloy wheels",
+    "wheelsRear": "12.0J x 19 forged BBS magnesium center-lock alloy wheels",
+    "tyresFront": "Bridgestone Potenza RE010 245/40 ZR18",
+    "tyresRear": "Bridgestone Potenza RE010 295/35 ZR19"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 3.9,
+      "unit": "s",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "acceleration0to200KMH": {
+      "value": 11.2,
+      "unit": "s",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "topSpeedKMH": {
+      "value": 354,
+      "unit": "km/h",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "notes": "Verified 220 mph top speed capability engineered for the Mulsanne Straight | Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted).",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html"
+    },
+    "braking100to0M": {
+      "value": 33.8,
+      "unit": "m",
+      "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+      "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-twr-carbon-monocoque",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "TWR Carbon-Fibre Monocoque & Aluminum Honeycomb Core Tub",
+      "side": "C",
+      "material": "Autoclaved Pre-Preg Carbon Composite with Integrated Steel Cage",
+      "massKG": {
+        "value": 112,
+        "unit": "kg",
+        "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+        "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+      },
+      "supplierOEM": "Tom Walkinshaw Racing (TWR)",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_chassis"
+    },
+    {
+      "id": "20-10-C-nissan-vrh35l-v8",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "3.5L 90° Twin-Turbocharged Nissan VRH35L V8 Engine (558 hp)",
+      "side": "C",
+      "material": "Cast Aluminum Cylinder Block & Aluminum 4-Valve Cylinder Heads",
+      "massKG": {
+        "value": 178,
+        "unit": "kg",
+        "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+        "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+      },
+      "supplierOEM": "Nissan Motorsports International (NISMO)",
+      "explodeVector": [
+        0,
+        0.4,
+        0.3
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "mesh_20_10_vrh35l_v8"
+    },
+    {
+      "id": "25-10-C-twin-ihi-turbos",
+      "systemCode": "25",
+      "subCode": "10",
+      "name": "Dual IHI Turbochargers with Side-Mounted Air-to-Air Intercoolers",
+      "side": "C",
+      "material": "High-Grade Inconel Exhaust Manifolds & Aluminum Intercooler Cores",
+      "massKG": {
+        "value": 21,
+        "unit": "kg",
+        "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+        "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+      },
+      "supplierOEM": "IHI Corporation",
+      "explodeVector": [
+        0,
+        0.3,
+        0.5
+      ],
+      "explodeDistanceMM": 380,
+      "meshIdentifier": "mesh_25_10_twin_turbos"
+    },
+    {
+      "id": "30-10-C-xtrac-sequential-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "Xtrac 6-Speed Transverse Sequential Manual Transaxle",
+      "side": "C",
+      "material": "Cast Magnesium Alloy Casing & Hardened Dog-Ring Spur Gears",
+      "massKG": {
+        "value": 60,
+        "unit": "kg",
+        "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+        "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+      },
+      "supplierOEM": "Xtrac Ltd.",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.5
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_30_10_xtrac_transaxle"
+    },
+    {
+      "id": "40-10-FL-pushrod-suspension",
+      "systemCode": "40",
+      "subCode": "10",
+      "name": "Double Wishbones with Pushrod-Actuated Bilstein Inboard Dampers",
+      "side": "FL",
+      "material": "Seamless Chromoly Steel Tubing & CNC Machined Aluminum Upright",
+      "massKG": {
+        "value": 10.8,
+        "unit": "kg",
+        "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+        "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+      },
+      "supplierOEM": "TWR / Bilstein",
+      "explodeVector": [
+        -0.6,
+        0.2,
+        -0.4
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "mesh_40_10_suspension"
+    },
+    {
+      "id": "50-10-FL-ap-racing-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "AP Racing 355mm Ventilated Cast Iron Brake Disc & 6-Piston Caliper",
+      "side": "FL",
+      "material": "High-Carbon Ventilated Cast Iron & Forged Monobloc Aluminum",
+      "massKG": {
+        "value": 11.4,
+        "unit": "kg",
+        "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+        "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+      },
+      "supplierOEM": "AP Racing Ltd.",
+      "explodeVector": [
+        -0.8,
+        0,
+        -0.3
+      ],
+      "explodeDistanceMM": 340,
+      "meshIdentifier": "mesh_50_10_brakes_front"
+    },
+    {
+      "id": "60-10-C-callum-longtail-body",
+      "systemCode": "60",
+      "subCode": "10",
+      "name": "Ian Callum Designed Carbon-Composite Longtail Aerodynamic Bodywork",
+      "side": "C",
+      "material": "Autoclaved Carbon/Kevlar Composite with High-Gloss Gelcoat",
+      "massKG": {
+        "value": 42,
+        "unit": "kg",
+        "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+        "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+      },
+      "supplierOEM": "Tom Walkinshaw Racing",
+      "explodeVector": [
+        0,
+        0.5,
+        0
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "mesh_60_10_carbon_body"
+    },
+    {
+      "id": "65-10-C-gt-integrated-rear-wing",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Low-Drag Integrated Longtail Rear Wing & Venturi Diffuser",
+      "side": "C",
+      "material": "Carbon Fibre Composite with Aerodynamic Endplate Vanes",
+      "massKG": {
+        "value": 5.8,
+        "unit": "kg",
+        "source": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/nissan_r390_gt1.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://www.nissan-global.com/EN/HERITAGE/r390_gt1.html",
+        "notes": "Nissan Heritage archive documents 1997 Le Mans race car (road homologation specs differ where noted)."
+      },
+      "supplierOEM": "TWR",
+      "explodeVector": [
+        0,
+        0.4,
+        0.7
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "mesh_65_10_rear_wing"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

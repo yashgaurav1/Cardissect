@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Direction B: Monolith & Champagne Bronze — Automobile Dissection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400;1,9..144,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #0b0907;
+      --bg-surface: #14110d;
+      --bg-surface-elevated: #1e1913;
+      --border-hairline: rgba(212, 175, 55, 0.12);
+      --border-active: rgba(212, 175, 55, 0.35);
+      --text-ivory: #f9f5ed;
+      --text-muted: #9c9284;
+      --text-dim: #5c5448;
+      --accent-metal: #c89d56;
+      --accent-metal-bright: #e5c382;
+      --car-paint-saturated: #0c6fc4; /* Shark Blue */
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-ivory);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Direction Switcher Banner */
+    .direction-banner {
+      background: #060504;
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 8px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .direction-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .palette-swatches {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    /* Screen Selector Tabs */
+    .screen-toggle {
+      display: flex;
+      background: #0f0d0a;
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .screen-btn {
+      padding: 4px 12px;
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+    .screen-btn.active {
+      background: var(--bg-surface-elevated);
+      color: var(--accent-metal-bright);
+      border-bottom: 2px solid var(--accent-metal);
+    }
+
+    /* Global Nav Header */
+    header.masthead {
+      height: 54px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: 280px 1fr 340px;
+      align-items: center;
+      padding: 0 24px;
+      background: rgba(11, 9, 7, 0.88);
+      backdrop-filter: blur(16px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .brand-mark {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      letter-spacing: -0.01em;
+      color: var(--text-ivory);
+      font-weight: 300;
+    }
+    .brand-mark em {
+      font-style: italic;
+      color: var(--accent-metal-bright);
+    }
+    .sub-brand {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      text-transform: uppercase;
+      color: var(--accent-metal);
+      letter-spacing: 0.14em;
+      margin-left: 10px;
+    }
+    .nav-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      list-style: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .nav-tabs li a {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 6px 0;
+      position: relative;
+    }
+    .nav-tabs li.active a {
+      color: var(--text-ivory);
+    }
+    .nav-tabs li.active a::after {
+      content: '';
+      position: absolute;
+      bottom: -16px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--accent-metal);
+    }
+    .header-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .telemetry-pill {
+      border: 1px solid var(--border-hairline);
+      padding: 4px 10px;
+      border-radius: 2px;
+      color: var(--text-muted);
+      background: rgba(20, 17, 13, 0.6);
+    }
+    .telemetry-pill strong {
+      color: var(--accent-metal-bright);
+      font-weight: 500;
+    }
+
+    /* SCREEN 1: LANDING HERO */
+    .landing-screen {
+      min-height: calc(100vh - 84px);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .hero-stage {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 480px 1fr;
+      padding: 60px 48px;
+      gap: 40px;
+      align-items: center;
+    }
+    .hero-narrative {
+      z-index: 10;
+    }
+    .chapter-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-metal);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chapter-tag::before {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: var(--accent-metal);
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 60px;
+      line-height: 1.04;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent-metal-bright);
+      font-weight: 400;
+    }
+    .hero-synopsis {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      max-width: 400px;
+    }
+    .hero-specs-strip {
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      font-family: var(--font-mono);
+      margin-bottom: 40px;
+    }
+    .spec-item .label {
+      font-size: 9px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      letter-spacing: 0.12em;
+      margin-bottom: 4px;
+    }
+    .spec-item .val {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-ivory);
+    }
+    .spec-item .unit {
+      font-size: 10px;
+      color: var(--accent-metal);
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .btn-cad {
+      background: var(--accent-metal-bright);
+      color: #0b0907;
+      border: 1px solid var(--accent-metal-bright);
+      padding: 12px 26px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-cad:hover {
+      background: #f4d399;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-ivory);
+      border: 1px solid var(--border-hairline);
+      padding: 12px 24px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+    .btn-ghost:hover {
+      border-color: var(--border-active);
+    }
+
+    /* 3D Visualizer Canvas Mockup */
+    .viewport-3d-mockup {
+      height: 540px;
+      border: 1px solid var(--border-hairline);
+      background: radial-gradient(circle at 50% 60%, #1f1811 0%, #0b0907 72%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(to right, rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+    }
+    .hud-overlay-corner {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+    .hud-tl { top: 20px; left: 24px; }
+    .hud-tr { top: 20px; right: 24px; text-align: right; }
+    .hud-bl { bottom: 20px; left: 24px; }
+    .hud-br { bottom: 20px; right: 24px; text-align: right; }
+
+    /* SVG Car Silhouette */
+    .car-svg-container {
+      width: 90%;
+      height: 70%;
+      position: relative;
+      z-index: 5;
+    }
+
+    /* Dissection Level Pill Switcher */
+    .level-pills-bar {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      background: rgba(20, 17, 13, 0.92);
+      border: 1px solid var(--border-hairline);
+      backdrop-filter: blur(14px);
+      border-radius: 4px;
+      padding: 4px;
+      gap: 4px;
+      z-index: 20;
+    }
+    .level-pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 6px 14px;
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      cursor: pointer;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .level-pill.active {
+      background: var(--bg-surface-elevated);
+      color: var(--accent-metal-bright);
+      border: 1px solid var(--border-active);
+    }
+    .level-pill .dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent-metal);
+    }
+
+    /* SCREEN 2: CAD WORKBENCH */
+    .workbench-screen {
+      display: none;
+      height: calc(100vh - 84px);
+      grid-template-columns: 280px 1fr 340px;
+      grid-template-rows: 1fr 64px;
+      background: var(--bg-base);
+    }
+    .left-dock {
+      grid-column: 1;
+      grid-row: 1;
+      border-right: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .dock-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-metal-bright);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .search-box {
+      margin: 12px 16px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-hairline);
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-ivory);
+      border-radius: 2px;
+    }
+    .structure-tree {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 0;
+      list-style: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .tree-item {
+      padding: 7px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .tree-item:hover {
+      background: var(--bg-surface-elevated);
+      color: var(--text-ivory);
+    }
+    .tree-item.selected {
+      background: rgba(200, 157, 86, 0.12);
+      color: var(--accent-metal-bright);
+      border-left: 2px solid var(--accent-metal);
+    }
+    .tree-code {
+      color: var(--accent-metal);
+      font-size: 10px;
+      width: 22px;
+    }
+    .tree-badge {
+      margin-left: auto;
+      font-size: 9px;
+      color: var(--text-dim);
+      background: var(--bg-base);
+      padding: 1px 6px;
+      border-radius: 2px;
+    }
+
+    /* Central 3D CAD Area */
+    .center-canvas {
+      grid-column: 2;
+      grid-row: 1;
+      position: relative;
+      background: radial-gradient(circle at 50% 50%, #1a150f 0%, #0b0907 80%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .view-cube {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      width: 54px;
+      height: 54px;
+      border: 1px solid var(--border-active);
+      background: rgba(20, 17, 13, 0.85);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      text-transform: uppercase;
+      color: var(--accent-metal-bright);
+    }
+    .workbench-floating-toolbar {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(20, 17, 13, 0.92);
+      border: 1px solid var(--border-hairline);
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .tool-slider-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tool-slider-group label {
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .tool-slider-group input[type="range"] {
+      width: 80px;
+      accent-color: var(--accent-metal);
+    }
+
+    /* Callout Pin on 3D Car */
+    .callout-pin {
+      position: absolute;
+      top: 42%;
+      left: 48%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .pin-head {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-metal-bright);
+      box-shadow: 0 0 14px rgba(229, 195, 130, 0.9);
+    }
+    .pin-line {
+      width: 1px;
+      height: 36px;
+      background: var(--accent-metal);
+    }
+    .pin-card {
+      background: rgba(20, 17, 13, 0.96);
+      border: 1px solid var(--border-active);
+      padding: 8px 12px;
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      white-space: nowrap;
+    }
+    .pin-card strong {
+      display: block;
+      color: var(--accent-metal-bright);
+      font-size: 11px;
+    }
+
+    /* Bottom Timeline */
+    .bottom-timeline {
+      grid-column: 1 / span 3;
+      grid-row: 2;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      display: grid;
+      grid-template-columns: 200px 1fr 280px;
+      align-items: center;
+      padding: 0 24px;
+      gap: 20px;
+    }
+    .timeline-modes {
+      display: flex;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+    .timeline-mode-pill {
+      border: 1px solid var(--border-hairline);
+      padding: 4px 8px;
+      border-radius: 2px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .timeline-mode-pill.active {
+      border-color: var(--accent-metal);
+      color: var(--accent-metal-bright);
+      background: var(--bg-surface-elevated);
+    }
+    .timeline-track-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .timeline-track {
+      height: 4px;
+      background: #231d16;
+      border-radius: 2px;
+      position: relative;
+      cursor: pointer;
+    }
+    .timeline-fill {
+      width: 48%;
+      height: 100%;
+      background: var(--accent-metal);
+      border-radius: 2px;
+    }
+    .timeline-thumb {
+      position: absolute;
+      left: 48%;
+      top: -4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-metal-bright);
+      border: 2px solid var(--bg-base);
+    }
+    .timeline-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--text-dim);
+    }
+
+    /* Right Inspector Dock */
+    .right-dock {
+      grid-column: 3;
+      grid-row: 1;
+      border-left: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .inspector-section {
+      padding: 16px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .section-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-metal);
+      margin-bottom: 12px;
+    }
+    .inspector-prop-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .prop-name { color: var(--text-muted); }
+    .prop-val { color: var(--text-ivory); font-weight: 500; }
+    .confidence-tag {
+      font-size: 9px;
+      padding: 1px 4px;
+      border-radius: 2px;
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--accent-metal-bright);
+      text-transform: uppercase;
+    }
+
+    /* Dial Gauge */
+    .tach-gauge-container {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .gauge-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2px solid #2a2219;
+      border-top-color: var(--accent-metal);
+      border-right-color: var(--accent-metal-bright);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      position: relative;
+    }
+    .gauge-circle .val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-metal-bright);
+    }
+    .gauge-circle .unit {
+      font-size: 8px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Metadata Direction Banner -->
+  <aside class="direction-banner">
+    <div class="direction-badge">
+      <strong>VISUAL DIRECTION B:</strong> Monolith & Champagne Bronze
+      <span style="color:var(--text-dim);">|</span>
+      <span>Savile Row Coachbuilder & Tuscan Foundry</span>
+    </div>
+    <div class="palette-swatches">
+      <span style="color:var(--text-dim); margin-right:4px;">PALETTE:</span>
+      <div class="swatch" style="background:#0b0907" title="Ground: Bituminous Charcoal"></div>
+      <div class="swatch" style="background:#14110d" title="Surface: Foundry Peat"></div>
+      <div class="swatch" style="background:#c89d56" title="Accent: Polished Champagne Bronze"></div>
+      <div class="swatch" style="background:#f9f5ed" title="Text: Warm Ivory"></div>
+      <div class="swatch" style="background:#0c6fc4" title="Saturated Paint: Shark Blue"></div>
+    </div>
+    <div class="screen-toggle">
+      <button class="screen-btn active" id="btnLanding" onclick="switchScreen('landing')">01 · Landing Hero</button>
+      <button class="screen-btn" id="btnWorkbench" onclick="switchScreen('workbench')">02 · CAD Workbench</button>
+    </div>
+  </aside>
+
+  <!-- Global Header -->
+  <header class="masthead">
+    <div class="brand-area" style="display:flex; align-items:baseline;">
+      <h1 class="brand-mark">COACHWORK <em>/</em></h1>
+      <span class="sub-brand">Marque Atlas</span>
+    </div>
+    <ul class="nav-tabs">
+      <li class="active"><a href="#model">01 Model</a></li>
+      <li><a href="#cockpit">02 Driver's Seat</a></li>
+      <li><a href="#fleet">03 Fleet Data</a></li>
+      <li><a href="#datasheet">04 Data Sheet</a></li>
+    </ul>
+    <div class="header-actions">
+      <div class="telemetry-pill">VEHICLE: <strong>911 GT3 RS (992)</strong></div>
+      <div class="telemetry-pill">UNITS: <strong>METRIC</strong></div>
+    </div>
+  </header>
+
+  <!-- SCREEN 1: LANDING HERO -->
+  <main class="landing-screen" id="screenLanding">
+    <section class="hero-stage">
+      <div class="hero-narrative">
+        <div class="chapter-tag">00 · THE ATELIER ARCHIVE</div>
+        <h2 class="hero-title">The Sacred Mechanics of <em>Speed</em>.</h2>
+        <p class="hero-synopsis">
+          A bespoke digital coachbuilder and mechanical dissection archive. Explore 60 milestone automobiles isolated down to the forged aluminum wishbone, dry-sump oiling gallery, and active aerodynamic surfaces.
+        </p>
+
+        <div class="hero-specs-strip">
+          <div class="spec-item">
+            <div class="label">Powertrain</div>
+            <div class="val">4.0L <span class="unit">NATURAL BOXER-6</span></div>
+          </div>
+          <div class="spec-item">
+            <div class="label">Output</div>
+            <div class="val">525 <span class="unit">PS @ 8500</span></div>
+          </div>
+          <div class="spec-item">
+            <div class="label">Aero Balance</div>
+            <div class="val">860 <span class="unit">KG DOWNFORCE</span></div>
+          </div>
+        </div>
+
+        <div class="cta-group">
+          <button class="btn-cad" onclick="switchScreen('workbench')">Enter Atelier Workbench &rarr;</button>
+          <button class="btn-ghost" onclick="switchScreen('workbench')">Explore Master Fleet</button>
+        </div>
+      </div>
+
+      <!-- 3D Viewport Hero Mockup -->
+      <div class="viewport-3d-mockup">
+        <div class="grid-lines"></div>
+        <div class="hud-overlay-corner hud-tl">
+          STUDIO: TUSCAN TUNGSTEN RIG<br>
+          CALIBRATION: 1:1 METROLOGY SCALE
+        </div>
+        <div class="hud-overlay-corner hud-tr">
+          MARQUE: PORSCHE ZUFFENHAUSEN<br>
+          HOMOLOGATION: 992.1 GT3 RS
+        </div>
+        <div class="hud-overlay-corner hud-bl">
+          PITCH: 0.0° · SQUAT: 0.0° · RIDE HEIGHT: 100 MM
+        </div>
+        <div class="hud-overlay-corner hud-br">
+          DRY WEIGHT: 1,380 KG<br>
+          NORDSCHLEIFE: 6:49.328
+        </div>
+
+        <!-- Realistic SVG Silhouette of Porsche 911 GT3 RS in Shark Blue -->
+        <svg class="car-svg-container" viewBox="0 0 900 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="paintGradB" x1="100" y1="100" x2="800" y2="350" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1ea1f2"/>
+              <stop offset="45%" stop-color="#0c6fc4"/>
+              <stop offset="100%" stop-color="#053b6e"/>
+            </linearGradient>
+            <linearGradient id="glassGradB" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#555248" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#181512" stop-opacity="0.95"/>
+            </linearGradient>
+            <linearGradient id="carbonGradB" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#241e18"/>
+              <stop offset="100%" stop-color="#100e0a"/>
+            </linearGradient>
+            <filter id="shadowGlowB" x="-10%" y="-10%" width="120%" height="140%">
+              <feDropShadow dx="0" dy="25" stdDeviation="20" flood-color="#000000" flood-opacity="0.9"/>
+            </filter>
+          </defs>
+
+          <!-- Ground Contact Shadow -->
+          <ellipse cx="450" cy="335" rx="380" ry="25" fill="#000000" opacity="0.85" filter="blur(8px)"/>
+
+          <!-- Group: Car Body -->
+          <g filter="url(#shadowGlowB)">
+            <!-- Main Roof, Glass and Body Loft Silhouette -->
+            <path d="M 120 280 C 140 265 190 260 270 255 C 340 240 420 170 510 165 C 600 160 670 190 730 250 C 780 260 810 270 820 285 C 825 305 780 320 740 320 L 670 320 C 655 280 600 280 585 320 L 330 320 C 315 280 260 280 245 320 L 150 320 C 120 320 110 300 120 280 Z" 
+                  fill="url(#paintGradB)" stroke="#5eb9fa" stroke-width="1.5"/>
+
+            <!-- Green House / Cabin Glass -->
+            <path d="M 370 245 C 430 190 480 175 540 175 C 610 175 650 205 685 245 Z" 
+                  fill="url(#glassGradB)" stroke="#c89d56" stroke-width="1.2"/>
+
+            <!-- Pillars and Carbon Roof Accents -->
+            <path d="M 520 175 L 535 245" stroke="#111" stroke-width="4"/>
+
+            <!-- Swan-Neck Active Rear Wing Assembly -->
+            <path d="M 680 250 L 710 125 L 725 125 L 705 250 Z" fill="url(#carbonGradB)" stroke="#c89d56" stroke-width="1"/>
+            <rect x="660" y="115" width="130" height="12" rx="4" fill="url(#carbonGradB)" stroke="#e5c382" stroke-width="1.5"/>
+            <rect x="680" y="105" width="105" height="7" rx="2" fill="#1e1812" stroke="#e5c382" stroke-width="1.2" transform="rotate(-6 680 105)"/>
+
+            <!-- Front Fender Pressure Bleed Louvres -->
+            <g stroke="#16120e" stroke-width="2">
+              <line x1="280" y1="235" x2="310" y2="232"/>
+              <line x1="282" y1="240" x2="312" y2="237"/>
+              <line x1="284" y1="245" x2="314" y2="242"/>
+            </g>
+
+            <!-- Front Wheel Assembly (Weissach Magnesium in Warm Bronze) -->
+            <g transform="translate(287, 310)">
+              <circle r="46" fill="#18130e" stroke="#2c231a" stroke-width="4"/>
+              <circle r="36" fill="#100d09" stroke="#c89d56" stroke-width="1.5" stroke-dasharray="8 4"/>
+              <circle r="26" fill="#222" stroke="#444" stroke-width="1"/>
+              <!-- PCCB Caliper in Acid Yellow / Gold -->
+              <rect x="-24" y="-12" width="10" height="24" rx="2" fill="#e5c382"/>
+              <circle r="8" fill="#e5c382"/>
+            </g>
+
+            <!-- Rear Wheel Assembly -->
+            <g transform="translate(628, 310)">
+              <circle r="48" fill="#18130e" stroke="#2c231a" stroke-width="4"/>
+              <circle r="38" fill="#100d09" stroke="#c89d56" stroke-width="1.5" stroke-dasharray="8 4"/>
+              <circle r="28" fill="#222" stroke="#444" stroke-width="1"/>
+              <rect x="-26" y="-10" width="8" height="20" rx="2" fill="#e5c382"/>
+              <circle r="8" fill="#e5c382"/>
+            </g>
+
+            <!-- Splitter & Underbody -->
+            <rect x="110" y="320" width="130" height="6" fill="#14100c"/>
+            <rect x="330" y="322" width="250" height="5" fill="#14100c"/>
+            <rect x="670" y="320" width="90" height="8" fill="#14100c"/>
+          </g>
+        </svg>
+
+        <!-- 4-Level Dissection Mode Pill Strip -->
+        <div class="level-pills-bar">
+          <button class="level-pill active"><span class="dot"></span>L0 · Real Motion</button>
+          <button class="level-pill"><span class="dot"></span>L1 · Ghost Cutaway</button>
+          <button class="level-pill"><span class="dot"></span>L2 · Constraint Explode</button>
+          <button class="level-pill"><span class="dot"></span>L3 · Live Mechanism</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SCREEN 2: CAD WORKBENCH -->
+  <main class="workbench-screen" id="screenWorkbench">
+    <!-- Left Structure Dock -->
+    <aside class="left-dock">
+      <div class="dock-header">
+        <span>ADS-2026 Archive</span>
+        <span style="color:var(--accent-metal);">134 Nodes</span>
+      </div>
+      <input type="text" class="search-box" placeholder="Search archive (e.g. 20.20)..." value="20 Engine">
+      <ul class="structure-tree">
+        <li class="tree-item"><span class="tree-code">10</span> Structure & Spaceframe <span class="tree-badge">CFRP</span></li>
+        <li class="tree-item"><span class="tree-code">15</span> Coachwork Panels & Aero <span class="tree-badge">Carbon</span></li>
+        <li class="tree-item selected" style="padding-left:24px;">
+          <span class="tree-code">20</span> <strong>4.0L Boxer-6 Engine</strong> <span class="tree-badge">MA275</span>
+        </li>
+        <li class="tree-item selected" style="padding-left:36px; background:rgba(200,157,86,0.08);">
+          <span class="tree-code">20.20</span> <strong>Forged Crankshaft</strong> <span class="tree-badge">Pankl</span>
+        </li>
+        <li class="tree-item" style="padding-left:36px;">
+          <span class="tree-code">20.20</span> Titanium Connecting Rods (x6) <span class="tree-badge">Ti-6Al</span>
+        </li>
+        <li class="tree-item" style="padding-left:36px;">
+          <span class="tree-code">20.30</span> Rigid Valvetrain & ITBs <span class="tree-badge">DOHC</span>
+        </li>
+        <li class="tree-item"><span class="tree-code">30</span> 7-Speed PDK Dual-Clutch <span class="tree-badge">ZF</span></li>
+        <li class="tree-item"><span class="tree-code">40</span> Teardrop Wishbone Suspension <span class="tree-badge">Forged</span></li>
+        <li class="tree-item"><span class="tree-code">50</span> PCCB Carbon-Ceramic Brakes <span class="tree-badge">410mm</span></li>
+        <li class="tree-item"><span class="tree-code">55</span> Forged Magnesium Rims <span class="tree-badge">20"/21"</span></li>
+        <li class="tree-item"><span class="tree-code">65</span> Swan-Neck DRS Wing Blade <span class="tree-badge">Active</span></li>
+      </ul>
+    </aside>
+
+    <!-- Center 3D CAD Area -->
+    <section class="center-canvas">
+      <div class="view-cube">ISO</div>
+      
+      <div class="workbench-floating-toolbar">
+        <div class="tool-slider-group">
+          <label>Explode:</label>
+          <input type="range" min="0" max="100" value="45">
+          <span>45%</span>
+        </div>
+        <div style="width:1px; height:16px; background:var(--border-hairline);"></div>
+        <div class="tool-slider-group">
+          <label>Skin Alpha:</label>
+          <input type="range" min="0" max="100" value="15">
+        </div>
+        <div style="width:1px; height:16px; background:var(--border-hairline);"></div>
+        <button style="background:transparent; border:none; color:var(--accent-metal-bright); font-family:var(--font-mono); font-size:10px; cursor:pointer;">[E] EDGES</button>
+        <button style="background:transparent; border:none; color:var(--accent-metal-bright); font-family:var(--font-mono); font-size:10px; cursor:pointer;">[M] MEASURE</button>
+        <button style="background:transparent; border:none; color:var(--accent-metal-bright); font-family:var(--font-mono); font-size:10px; cursor:pointer;">[O] ORTHO</button>
+      </div>
+
+      <!-- Crankshaft Vector Art in Warm Bronze Tone -->
+      <svg width="600" height="340" viewBox="0 0 600 340">
+        <g stroke="#e5c382" stroke-width="1.2" fill="none">
+          <line x1="120" y1="170" x2="480" y2="170" stroke="#4a3b2b" stroke-width="8" stroke-linecap="round"/>
+          <rect x="160" y="130" width="30" height="80" rx="4" fill="#201a14" stroke="#c89d56"/>
+          <rect x="230" y="120" width="30" height="100" rx="4" fill="#201a14" stroke="#c89d56"/>
+          <rect x="300" y="130" width="30" height="80" rx="4" fill="#201a14" stroke="#c89d56"/>
+          <rect x="370" y="120" width="30" height="100" rx="4" fill="#201a14" stroke="#c89d56"/>
+          <rect x="440" y="130" width="30" height="80" rx="4" fill="#201a14" stroke="#c89d56"/>
+          <circle cx="480" cy="170" r="32" stroke="#e5c382" stroke-width="2"/>
+        </g>
+      </svg>
+
+      <!-- Pinned Inspection Callout -->
+      <div class="callout-pin">
+        <div class="pin-card">
+          <strong>20-20-C-crankshaft</strong>
+          Forged 42CrMo4 Flat-6 Crank · 13.8 kg
+        </div>
+        <div class="pin-line"></div>
+        <div class="pin-head"></div>
+      </div>
+    </section>
+
+    <!-- Right Inspector Dock -->
+    <aside class="right-dock">
+      <div class="inspector-section">
+        <div class="section-title">Selected Component (ADS 20.20)</div>
+        <div class="inspector-prop-row">
+          <span class="prop-name">Name</span>
+          <span class="prop-val">Forged Nitrided Crankshaft</span>
+        </div>
+        <div class="inspector-prop-row">
+          <span class="prop-name">Material</span>
+          <span class="prop-val">42CrMo4 Steel</span>
+        </div>
+        <div class="inspector-prop-row">
+          <span class="prop-name">OEM Supplier</span>
+          <span class="prop-val">Pankl Racing Systems AG</span>
+        </div>
+        <div class="inspector-prop-row">
+          <span class="prop-name">Component Mass</span>
+          <span class="prop-val">13.8 kg <span class="confidence-tag">Published</span></span>
+        </div>
+        <div class="inspector-prop-row">
+          <span class="prop-name">Firing Order</span>
+          <span class="prop-val">1-6-2-4-3-5</span>
+        </div>
+      </div>
+
+      <!-- Live Telemetry Section -->
+      <div class="inspector-section">
+        <div class="section-title">Telemetry & Engine Dynamics</div>
+        <div class="tach-gauge-container">
+          <div class="gauge-circle">
+            <span class="val">8,500</span>
+            <span class="unit">RPM</span>
+          </div>
+          <div style="flex:1;">
+            <div class="inspector-prop-row">
+              <span class="prop-name">Road Speed</span>
+              <span class="prop-val">248 km/h</span>
+            </div>
+            <div class="inspector-prop-row">
+              <span class="prop-name">Engaged Gear</span>
+              <span class="prop-val">6th (0.96:1)</span>
+            </div>
+            <div class="inspector-prop-row">
+              <span class="prop-name">Longitudinal G</span>
+              <span class="prop-val">+0.48 G</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thermal Gradient Section -->
+      <div class="inspector-section">
+        <div class="section-title">Thermal Dissipation Map</div>
+        <div class="inspector-prop-row">
+          <span class="prop-name">Exhaust Headers</span>
+          <span class="prop-val" style="color:#e5c382;">860°C (Inconel)</span>
+        </div>
+        <div class="inspector-prop-row">
+          <span class="prop-name">PCCB Front Rotors</span>
+          <span class="prop-val" style="color:#c89d56;">610°C (Carbon)</span>
+        </div>
+        <div class="inspector-prop-row">
+          <span class="prop-name">Cup 2 R Surface</span>
+          <span class="prop-val" style="color:#f9f5ed;">88°C (Optimal)</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Bottom Simulation Timeline -->
+    <footer class="bottom-timeline">
+      <div class="timeline-modes">
+        <span class="timeline-mode-pill active">0-Vmax Pull</span>
+        <span class="timeline-mode-pill">100-0 Brake</span>
+        <span class="timeline-mode-pill">Nordschleife</span>
+      </div>
+      <div class="timeline-track-wrap">
+        <div class="timeline-track">
+          <div class="timeline-fill"></div>
+          <div class="timeline-thumb"></div>
+        </div>
+        <div class="timeline-ticks">
+          <span>0.0s (Launch)</span>
+          <span>100 km/h (3.2s)</span>
+          <span>200 km/h (10.6s)</span>
+          <span>DRS Open (240 km/h)</span>
+          <span>Vmax (296 km/h)</span>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; align-items:center; gap:12px; font-family:var(--font-mono); font-size:10px;">
+        <span>SPACE: PLAY/PAUSE</span>
+        <span class="telemetry-pill">FPS: <strong>60.0</strong></span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    function switchScreen(screen) {
+      const landing = document.getElementById('screenLanding');
+      const workbench = document.getElementById('screenWorkbench');
+      const btnLanding = document.getElementById('btnLanding');
+      const btnWorkbench = document.getElementById('btnWorkbench');
+
+      if (screen === 'landing') {
+        landing.style.display = 'flex';
+        workbench.style.display = 'none';
+        btnLanding.classList.add('active');
+        btnWorkbench.classList.remove('active');
+      } else {
+        landing.style.display = 'none';
+        workbench.style.display = 'grid';
+        btnWorkbench.classList.add('active');
+        btnLanding.classList.remove('active');
+      }
+    }
+  </script>
+</body>
+</html>

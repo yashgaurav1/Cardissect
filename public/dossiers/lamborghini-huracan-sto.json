@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "lamborghini-huracan-sto",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Lamborghini",
+    "model": "Huracán STO",
+    "generation": "Super Trofeo Omologata",
+    "productionStart": 2021,
+    "productionEnd": 2024,
+    "category": "supercar",
+    "layout": "Mid-RWD",
+    "structureType": "aluminum_spaceframe",
+    "assemblyLocation": "Sant'Agata Bolognese, Italy",
+    "torsionalRigidityNMPerDeg": 40000
+  },
+  "exterior": {
+    "lengthMM": 4549,
+    "widthMM": 1945,
+    "heightMM": 1220,
+    "wheelbaseMM": 2620,
+    "trackFrontMM": 1692,
+    "trackRearMM": 1618,
+    "overhangFrontMM": 1075,
+    "groundClearanceMM": 100,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 4
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "V10",
+      "bankAngleDeg": 90,
+      "aspiration": "Naturally Aspirated",
+      "turboCount": 0,
+      "displacementCC": 5204,
+      "boreMM": 84.5,
+      "strokeMM": 92.8,
+      "firingOrder": "1-6-5-10-2-7-3-8-4-9",
+      "valvetrain": "DOHC 4 valves per cylinder (40 valves total) with continuous variable valve timing",
+      "redlineRPM": 8500,
+      "peakPowerKW": 471,
+      "peakPowerHP": 640,
+      "maxTorqueNM": 565
+    },
+    "performance": {
+      "acceleration0to100KMH": 3,
+      "acceleration0to200KMH": 9,
+      "topSpeedKMH": 310
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "DCT",
+      "designation": "7-Speed Dual Clutch LDF (Lamborghini Doppia Frizione)",
+      "speeds": 7,
+      "finalDriveRatio": 4.88,
+      "differential": "Mechanical self-locking limited slip differential",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Double wishbone with MagneRide electromagnetic damper control",
+      "rearSuspension": "Double wishbone with MagneRide electromagnetic damper control",
+      "pushrodInboardMentioned": false,
+      "damperType": "MagneRide electromagnetic active magnetorheological dampers",
+      "steeringType": "Fixed-ratio electro-mechanical power steering with Rear-Wheel Steering (RWS)",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Brembo CCM-R carbon-ceramic racing discs (F1 technology)",
+        "discDiameterMM": 390,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "Brembo CCM-R carbon-ceramic racing discs",
+        "discDiameterMM": 360,
+        "caliperPistons": 4
+      },
+      "tyresFront": "Bridgestone Potenza Race 245/30 R20",
+      "tyresRear": "Bridgestone Potenza Race 305/30 R20",
+      "wheelsFront": "20 x 8.5J Forged Magnesium wheels",
+      "wheelsRear": "20 x 11.0J Forged Magnesium wheels"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 285,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 38,
+    "derived": 3,
+    "estimated": 4,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "fastestlaps.com",
+      "lamborghini.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4549 mm, WB=2620 mm, W=1945 mm, H=1220 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to Bridgestone Potenza Race 245/30 R20 / Bridgestone Potenza Race 305/30 R20."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: aluminum_spaceframe. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V10 5204 cc, Naturally Aspirated."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "DCT · 7-Speed Dual Clutch LDF (Lamborghini Doppia Frizione)."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Double wishbone with MagneRide electromagnetic damper control front / Double wishbone with MagneRide electromagnetic damper control rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 390 mm / Rear 360 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Layout-appropriate nose radiator(s), cooling fan(s), and tunnel pipes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (wing, splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "285 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "pass",
+      "note": "38 published, 3 derived, 4 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 4,
+    "partial": 10,
+    "gap": 1
+  }
+}

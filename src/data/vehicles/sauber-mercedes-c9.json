@@ -1,0 +1,657 @@
+{
+  "id": "sauber-mercedes-c9",
+  "slug": "c9",
+  "make": "Sauber-Mercedes",
+  "model": "C9",
+  "generation": "Group C Le Mans Spec",
+  "productionStart": 1987,
+  "productionEnd": 1990,
+  "category": "icon",
+  "assemblyLocation": "Hinwil, Zurich, Switzerland / Stuttgart, Germany",
+  "layout": "Mid-RWD",
+  "structureType": "aluminum_spaceframe",
+  "torsionalRigidityNMPerDeg": {
+    "value": 18500,
+    "unit": "Nm/deg",
+    "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+    "confidence": "published",
+    "notes": "Sheet aluminum monocoque chassis engineered by Leo Ress with carbon-composite floor tunnels and Kevlar exterior bodywork",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4800,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1980,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2040,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1070,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2700,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1600,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1550,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 65,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1050,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 1050,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 905,
+      "unit": "kg",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "notes": "Built exactly to the FIA Group C minimum homologation mass limit of 900 kg (905 kg with fluids)",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 870,
+      "unit": "kg",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 45,
+      "unit": "%",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 55,
+      "unit": "%",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.32,
+      "unit": "Cd",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "notes": "Low-drag Le Mans aero trim enabling the historic 407 km/h (253 mph) speed down the Mulsanne Straight",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.72,
+      "unit": "m2",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 450,
+      "unit": "kg",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "notes": "Twin underbody Venturi tunnels channeling airflow through expansive rear ground-effect diffusers",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "Mercedes-Benz M119 Motorsport",
+    "architecture": "V8",
+    "bankAngleDeg": 90,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 4973,
+      "unit": "cc",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 96.5,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 85,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 8.5,
+      "unit": ":1",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "firingOrder": "1-5-4-8-6-3-7-2",
+    "valvetrain": "DOHC 32V (4 valves per cylinder) with dual KKK K27 twin-scroll turbochargers and Bosch Motronic MP 2.7 engine management",
+    "lubrication": "Dry sump with twin scavenge pumps and high-capacity dual water-to-oil heat exchangers",
+    "redlineRPM": {
+      "value": 7500,
+      "unit": "RPM",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 537,
+      "unit": "kW",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 720,
+      "unit": "hp",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "notes": "Race trim output at 1.2 bar boost (up to 800 hp in 1.6 bar qualifying trim)",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 7000,
+      "unit": "RPM",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 810,
+      "unit": "Nm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 3500,
+      "unit": "RPM",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "Manual",
+    "designation": "Hewland VGC 5-Speed Manual Longitudinal Transaxle",
+    "speeds": 5,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 2.45
+      },
+      {
+        "gear": 2,
+        "ratio": 1.72
+      },
+      {
+        "gear": 3,
+        "ratio": 1.31
+      },
+      {
+        "gear": 4,
+        "ratio": 1.05
+      },
+      {
+        "gear": 5,
+        "ratio": 0.88
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 2.91,
+      "unit": ":1",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 2.8,
+      "unit": ":1",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "Salisbury multi-plate mechanical limited-slip differential with variable ramp angles"
+  },
+  "chassis": {
+    "frontSuspension": "Double wishbones with pushrod-operated horizontally opposed spring/damper units",
+    "rearSuspension": "Double wishbones with pushrod-operated spring/damper units mounted above transmission",
+    "damperType": "Bilstein competition gas-pressurized telescopic dampers with adjustable bump/rebound",
+    "antiRollBarFront": "Cockpit-adjustable blade-type anti-roll bar",
+    "antiRollBarRear": "Cockpit-adjustable blade-type anti-roll bar",
+    "steeringType": "Direct unassisted rack-and-pinion steering",
+    "steeringRatio": {
+      "value": 13.2,
+      "unit": ":1",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "material": "Brembo Ventilated Cast Iron Discs",
+      "discDiameterMM": {
+        "value": 355,
+        "unit": "mm",
+        "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 35,
+        "unit": "mm",
+        "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4
+    },
+    "brakesRear": {
+      "material": "Brembo Ventilated Cast Iron Discs",
+      "discDiameterMM": {
+        "value": 355,
+        "unit": "mm",
+        "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 35,
+        "unit": "mm",
+        "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "13.0J x 17 center-lock forged magnesium Speedline alloy",
+    "wheelsRear": "14.5J x 19 center-lock forged magnesium Speedline alloy",
+    "tyresFront": "Michelin Radial Racing 32/65-17",
+    "tyresRear": "Michelin Radial Racing 34/70-19"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 2.8,
+      "unit": "s",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 6.2,
+      "unit": "s",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 407,
+      "unit": "km/h",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "notes": "Officially clocked at 407 km/h (253 mph) on the Mulsanne Straight during 1989 Le Mans practice",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 31.5,
+      "unit": "m",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-aluminum-monocoque",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Sheet Aluminum Monocoque Chassis & Steel Roll Hoop",
+      "side": "C",
+      "material": "Aviation-Grade Sheet Aluminum & Seamless High-Strength Steel",
+      "massKG": {
+        "value": 115,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Sauber Motorsport AG",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_chassis"
+    },
+    {
+      "id": "20-10-C-mercedes-m119-v8",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "5.0L Mercedes-Benz M119 Twin-Turbocharged 90° V8 Engine (720 hp)",
+      "side": "C",
+      "material": "Alusil Cast Aluminum Block & DOHC 4-Valve Aluminum Cylinder Heads",
+      "massKG": {
+        "value": 195,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Daimler-Benz AG Untertürkheim",
+      "explodeVector": [
+        0,
+        0.4,
+        0.3
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "mesh_20_10_m119_v8"
+    },
+    {
+      "id": "25-10-C-kkk-twin-turbos",
+      "systemCode": "25",
+      "subCode": "10",
+      "name": "Dual KKK K27 Twin-Scroll Turbochargers & Large Side Intercoolers",
+      "side": "C",
+      "material": "Inconel Turbine Wheels & High-Capacity Aluminum Intercooler Cores",
+      "massKG": {
+        "value": 24,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "KKK (Kühnle, Kopp & Kausch)",
+      "explodeVector": [
+        0,
+        0.3,
+        0.5
+      ],
+      "explodeDistanceMM": 380,
+      "meshIdentifier": "mesh_25_10_twin_turbos"
+    },
+    {
+      "id": "30-10-C-hewland-vgc-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "Hewland VGC 5-Speed Manual Longitudinal Transaxle",
+      "side": "C",
+      "material": "Magnesium Alloy Main Casing & Hardened Spur Gearsets",
+      "massKG": {
+        "value": 68,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Hewland Engineering Ltd.",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.5
+      ],
+      "explodeDistanceMM": 360,
+      "meshIdentifier": "mesh_30_10_hewland_transaxle"
+    },
+    {
+      "id": "40-10-FL-pushrod-suspension",
+      "systemCode": "40",
+      "subCode": "10",
+      "name": "Double Wishbone & Pushrod-Actuated Bilstein Inboard Damper Assembly",
+      "side": "FL",
+      "material": "Aerofoil Section Seamless Chromoly Tubing & Forged Upright",
+      "massKG": {
+        "value": 10.5,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Sauber Motorsport / Bilstein",
+      "explodeVector": [
+        -0.6,
+        0.2,
+        -0.4
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "mesh_40_10_suspension"
+    },
+    {
+      "id": "50-10-FL-brembo-racing-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "Brembo 355mm Ventilated Cast Iron Brake Disc & 4-Piston Monobloc Caliper",
+      "side": "FL",
+      "material": "High-Thermal Cast Iron Disc & Forged Aluminum Caliper",
+      "massKG": {
+        "value": 11.8,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo S.p.A.",
+      "explodeVector": [
+        -0.8,
+        0,
+        -0.3
+      ],
+      "explodeDistanceMM": 340,
+      "meshIdentifier": "mesh_50_10_brakes_front"
+    },
+    {
+      "id": "60-10-C-carbon-kevlar-bodywork",
+      "systemCode": "60",
+      "subCode": "10",
+      "name": "Full Carbon-Fibre & Aramid/Kevlar Aerodynamic Body Shell",
+      "side": "C",
+      "material": "Autoclaved Carbon/Kevlar Honeycomb Sandwich Composite",
+      "massKG": {
+        "value": 28,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Sauber Motorsport AG",
+      "explodeVector": [
+        0,
+        0.5,
+        0
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "mesh_60_10_bodywork"
+    },
+    {
+      "id": "65-10-C-underbody-venturi-tunnels",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Full-Length Carbon Composite Underbody Venturi Ground-Effect Tunnels",
+      "side": "C",
+      "material": "Carbon Composite with High-Wear Kevlar Skid Blocks",
+      "massKG": {
+        "value": 19.5,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Sauber Motorsport AG",
+      "explodeVector": [
+        0,
+        -0.4,
+        0.2
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_65_10_venturi_tunnels"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

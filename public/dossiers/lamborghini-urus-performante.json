@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "lamborghini-urus-performante",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Lamborghini",
+    "model": "Urus Performante",
+    "generation": "Tipo FML",
+    "productionStart": 2022,
+    "productionEnd": null,
+    "category": "luxury-suv",
+    "layout": "F-AWD",
+    "structureType": "steel_monocoque",
+    "assemblyLocation": "Sant'Agata Bolognese, Emilia-Romagna, Italy",
+    "torsionalRigidityNMPerDeg": 34000
+  },
+  "exterior": {
+    "lengthMM": 5137,
+    "widthMM": 2026,
+    "heightMM": 1618,
+    "wheelbaseMM": 3006,
+    "trackFrontMM": 1711,
+    "trackRearMM": 1726,
+    "overhangFrontMM": 1032,
+    "groundClearanceMM": 185,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 8
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "V8",
+      "bankAngleDeg": 90,
+      "aspiration": "Twin-Turbo",
+      "turboCount": 2,
+      "displacementCC": 3996,
+      "boreMM": 86,
+      "strokeMM": 86,
+      "firingOrder": "1-5-4-8-6-3-7-2",
+      "valvetrain": "DOHC 32V with variable valve timing and dual twin-scroll turbochargers in hot-inner V configuration",
+      "redlineRPM": 6800,
+      "peakPowerKW": 490,
+      "peakPowerHP": 666,
+      "maxTorqueNM": 850
+    },
+    "performance": {
+      "acceleration0to100KMH": 3.3,
+      "acceleration0to200KMH": 11.5,
+      "topSpeedKMH": 306
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "TorqueConverterAuto",
+      "designation": "ZF 8HP90 8-Speed Automatic with calibrated torque converter lockup and Torsen central differential",
+      "speeds": 8,
+      "finalDriveRatio": 3.154,
+      "differential": "Torsen T-3 central self-locking differential (40:60 nominal F/R split, up to 70% front / 87% rear) with active electro-mechanical rear torque vectoring",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Multi-link independent with recalibrated steel coil springs (-20mm ride height drop) and anti-dive kinematics",
+      "rearSuspension": "Multi-link independent with steel springs, active electromechanical 48V roll stabilization and active rear-wheel steering",
+      "pushrodInboardMentioned": false,
+      "damperType": "MagneRide magneto-rheological adaptive dampers with Rally / Strada / Sport / Corsa specific maps",
+      "steeringType": "Electromechanical speed-sensitive rack-and-pinion with rear-wheel steering (up to +/- 3.0 deg)",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Carbon Ceramic CCM-R Discs",
+        "discDiameterMM": 440,
+        "caliperPistons": 10
+      },
+      "brakesRear": {
+        "material": "Carbon Ceramic CCM Discs",
+        "discDiameterMM": 370,
+        "caliperPistons": 6
+      },
+      "tyresFront": "Pirelli P Zero Trofeo R 285/40 ZR22 106Y AO",
+      "tyresRear": "Pirelli P Zero Trofeo R 325/35 ZR22 110Y AO",
+      "wheelsFront": "10.0J x 22 forged lightweight titanium-finish alloy",
+      "wheelsRear": "11.5J x 22 forged lightweight titanium-finish alloy"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 245,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 42,
+    "derived": 4,
+    "estimated": 3,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "lamborghini.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=5137 mm, WB=3006 mm, W=2026 mm, H=1618 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to Pirelli P Zero Trofeo R 285/40 ZR22 106Y AO / Pirelli P Zero Trofeo R 325/35 ZR22 110Y AO."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: steel_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V8 3996 cc, Twin-Turbo."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "TorqueConverterAuto · ZF 8HP90 8-Speed Automatic with calibrated torque converter lockup and Torsen central differential."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Multi-link independent with recalibrated steel coil springs (-20mm ride height drop) and anti-dive kinematics front / Multi-link independent with steel springs, active electromechanical 48V roll stabilization and active rear-wheel steering rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 440 mm / Rear 370 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Layout-appropriate nose radiator(s), cooling fan(s), and tunnel pipes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "245 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "pass",
+      "note": "42 published, 4 derived, 3 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 4,
+    "partial": 10,
+    "gap": 1
+  }
+}

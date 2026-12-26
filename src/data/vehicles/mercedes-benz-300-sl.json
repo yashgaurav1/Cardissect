@@ -1,0 +1,760 @@
+{
+  "id": "mercedes-benz-300-sl",
+  "slug": "mercedes-benz-300-sl",
+  "make": "Mercedes-Benz",
+  "model": "300 SL Gullwing",
+  "generation": "W198 I",
+  "productionStart": 1954,
+  "productionEnd": 1957,
+  "category": "icon",
+  "assemblyLocation": "Sindelfingen, Baden-Württemberg, West Germany",
+  "layout": "FR",
+  "structureType": "tubular_spaceframe",
+  "torsionalRigidityNMPerDeg": {
+    "value": 14000,
+    "unit": "Nm/deg",
+    "source": "https://mercedes-benz-publicarchive.com/",
+    "confidence": "estimated",
+    "notes": "Ultra-lightweight multi-tubular steel spaceframe weighing only 82 kg, requiring upward-opening gullwing doors; Source is a bare domain or homepage, not specific document evidence",
+    "sourceStatus": "not-evidence",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4520,
+      "unit": "mm",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1790,
+      "unit": "mm",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 1880,
+      "unit": "mm",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1300,
+      "unit": "mm",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2400,
+      "unit": "mm",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1385,
+      "unit": "mm",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1435,
+      "unit": "mm",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 130,
+      "unit": "mm",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1050,
+      "unit": "mm",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 1070,
+      "unit": "mm",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1295,
+      "unit": "kg",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1160,
+      "unit": "kg",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 48,
+      "unit": "%",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 52,
+      "unit": "%",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.38,
+      "unit": "Cd",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.78,
+      "unit": "m²",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 45,
+      "unit": "kg",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 200,
+      "unit": "km/h",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Twin Aerodynamic Eyebrow Wheel Arch Air Deflectors",
+      "Low-Drag Tilted Radiator Inlet"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "Mercedes-Benz M198 3.0L Naturally Aspirated Slanted Inline-6",
+    "architecture": "I6",
+    "bankAngleDeg": 0,
+    "aspiration": "Naturally Aspirated",
+    "displacementCC": {
+      "value": 2996,
+      "unit": "cc",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 85,
+      "unit": "mm",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 88,
+      "unit": "mm",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 8.55,
+      "unit": ":1",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "valvetrain": "Chain-driven SOHC 12-valve with sodium-filled exhaust valves, canted at 50 degrees to the left",
+    "firingOrder": "1-5-3-6-2-4",
+    "lubrication": "Dry sump lubrication with 15-liter capacity oil tank and external radiator",
+    "redlineRPM": {
+      "value": 6600,
+      "unit": "rpm",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 158,
+      "unit": "kW",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 215,
+      "unit": "hp",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 5800,
+      "unit": "rpm",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 275,
+      "unit": "Nm",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 4600,
+      "unit": "rpm",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "Manual",
+    "designation": "Mercedes-Benz 4-Speed Fully Synchronized Manual Transmission",
+    "speeds": 4,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.34
+      },
+      {
+        "gear": 2,
+        "ratio": 1.97
+      },
+      {
+        "gear": 3,
+        "ratio": 1.39
+      },
+      {
+        "gear": 4,
+        "ratio": 1
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.64,
+      "unit": ":1",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 3.48,
+      "unit": ":1",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "differential": "Hypoid bevel mechanical final drive"
+  },
+  "chassis": {
+    "frontSuspension": "Double wishbones with coil springs and hydraulic telescopic shock absorbers",
+    "rearSuspension": "Single-joint low-pivot swing axle with coil springs and radius rods",
+    "damperType": "Hydraulic double-acting telescopic shock absorbers",
+    "antiRollBarFront": "Torsion bar stabilizer",
+    "antiRollBarRear": "None",
+    "steeringType": "Recirculating ball steering with steering damper",
+    "steeringRatio": {
+      "value": 16.5,
+      "unit": ":1",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "discDiameterMM": {
+        "value": 260,
+        "unit": "mm",
+        "source": "https://mercedes-benz-publicarchive.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 65,
+        "unit": "mm",
+        "source": "https://mercedes-benz-publicarchive.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 2,
+      "material": "Alfin aluminum-finned hydraulic drum brakes with vacuum servo assistance"
+    },
+    "brakesRear": {
+      "discDiameterMM": {
+        "value": 260,
+        "unit": "mm",
+        "source": "https://mercedes-benz-publicarchive.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 65,
+        "unit": "mm",
+        "source": "https://mercedes-benz-publicarchive.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 2,
+      "material": "Alfin aluminum-finned hydraulic drum brakes with vacuum servo assistance"
+    },
+    "wheelsFront": "15 x 5.5K steel/aluminum composite wheels with Rudge center-lock knock-off hubs",
+    "wheelsRear": "15 x 5.5K steel/aluminum composite wheels with Rudge center-lock knock-off hubs",
+    "tyresFront": "6.50-15 Dunlop Racing / Continental Super Sport",
+    "tyresRear": "6.50-15 Dunlop Racing / Continental Super Sport"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 7.4,
+      "unit": "s",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 24.5,
+      "unit": "s",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 260,
+      "unit": "km/h",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 46,
+      "unit": "m",
+      "source": "https://mercedes-benz-publicarchive.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-300sl-tubular-spaceframe",
+      "systemCode": "10",
+      "subCode": "10",
+      "side": "C",
+      "name": "Lightweight Tubular Steel Spaceframe Chassis",
+      "material": "Seamless Drawn Chrome-Molybdenum Steel Tubing (DIN 2391)",
+      "massKG": {
+        "value": 82,
+        "unit": "kg",
+        "source": "https://mercedes-benz-publicarchive.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Daimler-Benz AG",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "geo_300sl_spaceframe",
+      "notes": "Triangulated multi-tubular chassis structure providing extraordinary torsional stiffness at minimal weight."
+    },
+    {
+      "id": "15-10-C-300sl-gullwing-doors",
+      "systemCode": "15",
+      "subCode": "10",
+      "side": "C",
+      "name": "Roof-Hinged Gullwing Doors (Flügeltüren)",
+      "material": "Hand-Formed Aluminum Alloy Shell with Steel Inner Frame",
+      "massKG": {
+        "value": 24,
+        "unit": "kg",
+        "source": "https://mercedes-benz-publicarchive.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Sindelfingen Karosserie",
+      "explodeVector": [
+        0,
+        420,
+        0
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "geo_300sl_gullwing_doors",
+      "notes": "Iconic upward-opening doors engineered out of necessity due to high structural spaceframe sills."
+    },
+    {
+      "id": "20-10-C-m198-slanted-inline-six",
+      "systemCode": "20",
+      "subCode": "10",
+      "side": "C",
+      "name": "M198 3.0L Slanted Direct-Injected Inline-6 Engine",
+      "material": "Cast Iron Cylinder Block & Aluminum Cross-Flow Cylinder Head",
+      "massKG": {
+        "value": 235,
+        "unit": "kg",
+        "source": "https://mercedes-benz-publicarchive.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Daimler-Benz Untertürkheim",
+      "explodeVector": [
+        0,
+        -180,
+        -320
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "geo_300sl_engine",
+      "notes": "World's first production automotive direct injection engine, tilted at 50 degrees to the left for low hood profile."
+    },
+    {
+      "id": "20-10-C-bosch-mechanical-direct-injection",
+      "systemCode": "20",
+      "subCode": "10",
+      "side": "C",
+      "name": "Bosch 6-Plunger Mechanical Direct Fuel Injection Pump",
+      "material": "Hardened Alloy Steel & Bronze Bushings",
+      "massKG": {
+        "value": 14.5,
+        "unit": "kg",
+        "source": "https://mercedes-benz-publicarchive.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Robert Bosch GmbH",
+      "explodeVector": [
+        -150,
+        50,
+        -250
+      ],
+      "explodeDistanceMM": 250,
+      "meshIdentifier": "geo_300sl_bosch_pump",
+      "notes": "Mechanical 6-plunger high-pressure direct injection pump derived from Messerschmitt aircraft engines."
+    },
+    {
+      "id": "30-10-C-4speed-manual-transmission",
+      "systemCode": "30",
+      "subCode": "10",
+      "side": "C",
+      "name": "4-Speed Fully Synchronized Manual Gearbox",
+      "material": "Cast Aluminum Casing & Helical Hardened Steel Gears",
+      "massKG": {
+        "value": 52,
+        "unit": "kg",
+        "source": "https://mercedes-benz-publicarchive.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Daimler-Benz AG",
+      "explodeVector": [
+        0,
+        -140,
+        -50
+      ],
+      "explodeDistanceMM": 200,
+      "meshIdentifier": "geo_300sl_transmission",
+      "notes": "Single-plate dry clutch manual transmission delivering smooth synchronization across all forward speeds."
+    },
+    {
+      "id": "35-10-C-high-capacity-130l-fuel-tank",
+      "systemCode": "35",
+      "subCode": "10",
+      "side": "C",
+      "name": "130-Liter Long-Distance Touring Fuel Tank",
+      "material": "Tinned Sheet Steel with Internal Anti-Surge Baffles",
+      "massKG": {
+        "value": 26,
+        "unit": "kg",
+        "source": "https://mercedes-benz-publicarchive.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Daimler-Benz AG",
+      "explodeVector": [
+        0,
+        100,
+        350
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "geo_300sl_fuel_tank",
+      "notes": "Massive rear luggage-bay fuel tank permitting long high-speed Grand Touring sprints across Europe."
+    },
+    {
+      "id": "40-10-FL-double-wishbone-coilover",
+      "systemCode": "40",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left Unequal Length Double Wishbone Suspension",
+      "material": "Forged Steel Wishbones & Coil Springs",
+      "massKG": {
+        "value": 21,
+        "unit": "kg",
+        "source": "https://mercedes-benz-publicarchive.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Daimler-Benz AG",
+      "explodeVector": [
+        -300,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "geo_300sl_suspension_fl",
+      "notes": "Classic racing-derived double wishbones with hydraulic double-acting shock absorbers."
+    },
+    {
+      "id": "50-10-FL-alfin-finned-drum-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left Alfin Aluminum-Finned Drum Brakes",
+      "material": "Cast Aluminum Outer Fins with Molecular Cast-Iron Liner",
+      "massKG": {
+        "value": 14,
+        "unit": "kg",
+        "source": "https://mercedes-benz-publicarchive.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Wellworthy Alfin / Mercedes-Benz",
+      "explodeVector": [
+        -420,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "geo_300sl_brake_fl",
+      "notes": "260mm Alfin bi-metallic finned drum brakes engineered for rapid heat dissipation."
+    },
+    {
+      "id": "55-10-FL-rudge-knockoff-wheels",
+      "systemCode": "55",
+      "subCode": "10",
+      "side": "FL",
+      "name": "15\" Rudge-Whitworth Center-Lock Knock-Off Wheels",
+      "material": "Steel Rim with Forged Center and Chrome Wing Nut",
+      "massKG": {
+        "value": 18,
+        "unit": "kg",
+        "source": "https://mercedes-benz-publicarchive.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Rudge-Whitworth Ltd.",
+      "explodeVector": [
+        -520,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 520,
+      "meshIdentifier": "geo_300sl_wheel_fl",
+      "notes": "Quick-change central knock-off spinner wheels derived directly from the Carrera Panamericana race cars."
+    },
+    {
+      "id": "80-10-C-plaid-tilt-steering-cockpit",
+      "systemCode": "80",
+      "subCode": "10",
+      "side": "C",
+      "name": "Plaid Upholstered Atelier Cockpit with Folding Steering Wheel",
+      "material": "Gabardine Plaid Fabric, Leather & Billet Chrome Gauges",
+      "massKG": {
+        "value": 34,
+        "unit": "kg",
+        "source": "https://mercedes-benz-publicarchive.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Sindelfingen",
+      "explodeVector": [
+        0,
+        120,
+        -50
+      ],
+      "explodeDistanceMM": 150,
+      "meshIdentifier": "geo_300sl_cockpit",
+      "notes": "Features famous 90-degree tilting steering wheel to permit driver ingress over high tubular spaceframe sills."
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

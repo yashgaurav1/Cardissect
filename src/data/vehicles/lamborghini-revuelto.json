@@ -1,0 +1,669 @@
+{
+  "id": "lamborghini-revuelto",
+  "slug": "revuelto",
+  "make": "Lamborghini",
+  "model": "Revuelto",
+  "generation": "LB744",
+  "productionStart": 2023,
+  "productionEnd": null,
+  "category": "hypercar",
+  "assemblyLocation": "Sant'Agata Bolognese, Italy",
+  "layout": "Mid-AWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 61000,
+    "unit": "Nm/deg",
+    "source": "https://www.lamborghini.com/en-en/models/revuelto",
+    "confidence": "published",
+    "notes": "Forged Composites Carbon Monofuselage",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4947,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 2033,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2266,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1160,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2779,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1720,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1701,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 115,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1105,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 1063,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1845,
+      "unit": "kg",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1772,
+      "unit": "kg",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 44,
+      "unit": "%",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 56,
+      "unit": "%",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.33,
+      "unit": "Cd",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 2.12,
+      "unit": "m²",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 610,
+      "unit": "kg",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 300,
+      "unit": "km/h",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Active 3-Position Rear Wing",
+      "Active Underbody Vortex Generators"
+    ],
+    "dragReductionSystemDRS": true
+  },
+  "engine": {
+    "engineCode": "L545",
+    "architecture": "V12",
+    "bankAngleDeg": 60,
+    "aspiration": "Naturally Aspirated",
+    "displacementCC": {
+      "value": 6498,
+      "unit": "cc",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "quote": "Displacement 6498.5 cm³ (396.6 cu in)",
+      "figureFound": true
+    },
+    "boreMM": {
+      "value": 95,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 76.4,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 12.6,
+      "unit": ":1",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "firingOrder": "1-12-4-9-2-11-6-7-3-10-5-8",
+    "valvetrain": "DOHC 48-valve variable valve timing",
+    "lubrication": "Dry sump with multi-stage scavenge pumps",
+    "redlineRPM": {
+      "value": 9500,
+      "unit": "rpm",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 607,
+      "unit": "kW",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 814,
+      "unit": "hp",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 9250,
+      "unit": "rpm",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 725,
+      "unit": "Nm",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 6750,
+      "unit": "rpm",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": {
+    "motorCount": 3,
+    "motorType": "Axial Flux Permanent Magnet Synchronous Motors",
+    "systemVoltageV": {
+      "value": 450,
+      "unit": "V",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "batteryGrossKWH": {
+      "value": 3.8,
+      "unit": "kWh",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "batteryNetKWH": {
+      "value": 3.5,
+      "unit": "kWh",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputPowerKW": {
+      "value": 746.5,
+      "unit": "kW",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputTorqueNM": {
+      "value": 1062,
+      "unit": "Nm",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "thermalManagement": "Liquid immersion-cooled pouch cells in transmission tunnel"
+  },
+  "transmission": {
+    "type": "DCT",
+    "designation": "Transverse 8-speed Dual Clutch Transmission",
+    "speeds": 8,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.42
+      },
+      {
+        "gear": 2,
+        "ratio": 2.19
+      },
+      {
+        "gear": 3,
+        "ratio": 1.55
+      },
+      {
+        "gear": 4,
+        "ratio": 1.18
+      },
+      {
+        "gear": 5,
+        "ratio": 0.94
+      },
+      {
+        "gear": 6,
+        "ratio": 0.78
+      },
+      {
+        "gear": 7,
+        "ratio": 0.65
+      },
+      {
+        "gear": 8,
+        "ratio": 0.54
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.91,
+      "unit": ":1",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 3.12,
+      "unit": ":1",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "Electronic torque vectoring front e-axle and mechanical rear LSD"
+  },
+  "chassis": {
+    "frontSuspension": "Forged Aluminum Double Wishbone with pushrod coilover dampers",
+    "rearSuspension": "Forged Aluminum Multi-Link with active rear-wheel steering",
+    "damperType": "MagneRide III Active Magnetorheological Dampers",
+    "antiRollBarFront": "Tubular steel 28mm active anti-roll bar",
+    "antiRollBarRear": "Tubular steel 24mm anti-roll bar",
+    "steeringType": "Electric power steering with dynamic rear axle steering",
+    "steeringRatio": {
+      "value": 12.5,
+      "unit": ":1",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": true,
+    "brakesFront": {
+      "material": "Carbon-Ceramic Matrix Plus (CCB Plus) with 10-piston calipers",
+      "discDiameterMM": {
+        "value": 410,
+        "unit": "mm",
+        "source": "https://www.lamborghini.com/en-en/models/revuelto",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 38,
+        "unit": "mm",
+        "source": "https://www.lamborghini.com/en-en/models/revuelto",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 10
+    },
+    "brakesRear": {
+      "material": "Carbon-Ceramic Matrix Plus (CCB Plus) with 4-piston calipers",
+      "discDiameterMM": {
+        "value": 390,
+        "unit": "mm",
+        "source": "https://www.lamborghini.com/en-en/models/revuelto",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://www.lamborghini.com/en-en/models/revuelto",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "20-inch Forged Alloy Monoblock Wheels",
+    "wheelsRear": "21-inch Forged Alloy Monoblock Wheels",
+    "tyresFront": "265/35 ZR20 Bridgestone Potenza Sport",
+    "tyresRear": "345/30 ZR21 Bridgestone Potenza Sport"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 2.5,
+      "unit": "s",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "quote": "2.5 s 0-100 km/h",
+      "figureFound": true
+    },
+    "acceleration0to200KMH": {
+      "value": 7,
+      "unit": "s",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 350,
+      "unit": "km/h",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "quote": "350 km/h Max speed",
+      "figureFound": true
+    },
+    "braking100to0M": {
+      "value": 30,
+      "unit": "m",
+      "source": "https://www.lamborghini.com/en-en/models/revuelto",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-revuelto-carbon-monofuselage",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Carbon Monofuselage Passenger Cell",
+      "side": "C",
+      "material": "Forged Composite CFRP Monocoque",
+      "massKG": {
+        "value": 188,
+        "unit": "kg",
+        "source": "https://www.lamborghini.com/en-en/models/revuelto",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Lamborghini Advanced Composites",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_monofuselage"
+    },
+    {
+      "id": "20-10-C-l545-v12-engine",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "6.5L Naturally Aspirated L545 V12 Engine Block",
+      "side": "C",
+      "material": "Forged Aluminum Block & Titanium Rods",
+      "massKG": {
+        "value": 218,
+        "unit": "kg",
+        "source": "https://www.lamborghini.com/en-en/models/revuelto",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Automobili Lamborghini S.p.A.",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.6
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "mesh_20_10_v12_block"
+    },
+    {
+      "id": "25-10-FL-axial-flux-motor-front-left",
+      "systemCode": "25",
+      "subCode": "10",
+      "name": "Front Left 110 kW Axial Flux Electric Motor",
+      "side": "FL",
+      "material": "Axial Flux Magnetics & Aluminum Housing",
+      "massKG": {
+        "value": 18.5,
+        "unit": "kg",
+        "source": "https://www.lamborghini.com/en-en/models/revuelto",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "YASA / Lamborghini",
+      "explodeVector": [
+        -0.6,
+        0,
+        -0.8
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_25_10_front_motor_l"
+    },
+    {
+      "id": "25-20-C-transmission-tunnel-battery",
+      "systemCode": "25",
+      "subCode": "20",
+      "name": "Central Tunnel 3.8 kWh Liquid-Cooled Battery Pack",
+      "side": "C",
+      "material": "Structural Aluminum Housing & Pouch Cells",
+      "massKG": {
+        "value": 70,
+        "unit": "kg",
+        "source": "https://www.lamborghini.com/en-en/models/revuelto",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Lamborghini E-Mobility",
+      "explodeVector": [
+        0,
+        -0.3,
+        0
+      ],
+      "explodeDistanceMM": 250,
+      "meshIdentifier": "mesh_25_20_tunnel_pack"
+    },
+    {
+      "id": "30-10-C-transverse-8speed-dct",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "Transverse 8-Speed Dual Clutch Transaxle",
+      "side": "C",
+      "material": "Cast Aluminum Case & Steel Gearsets",
+      "massKG": {
+        "value": 193,
+        "unit": "kg",
+        "source": "https://www.lamborghini.com/en-en/models/revuelto",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Dana Graziano / Lamborghini",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.9
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "mesh_30_10_transaxle"
+    },
+    {
+      "id": "65-10-C-active-3pos-rear-wing",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Active 3-Position Carbon Aerodynamic Wing",
+      "side": "C",
+      "material": "Autoclaved Pre-preg Carbon Fiber",
+      "massKG": {
+        "value": 11.5,
+        "unit": "kg",
+        "source": "https://www.lamborghini.com/en-en/models/revuelto",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Lamborghini Centro Stile",
+      "explodeVector": [
+        0,
+        0.6,
+        0.4
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_65_10_rear_wing"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

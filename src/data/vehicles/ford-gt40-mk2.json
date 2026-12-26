@@ -1,0 +1,700 @@
+{
+  "id": "ford-gt40-mk2",
+  "slug": "gt40-mk2",
+  "make": "Ford",
+  "model": "GT40 Mk II",
+  "generation": "Mk II Le Mans 7.0L",
+  "productionStart": 1965,
+  "productionEnd": 1967,
+  "category": "icon",
+  "assemblyLocation": "Slough, Berkshire, England / Shelby American, Venice, California, USA",
+  "layout": "Mid-RWD",
+  "structureType": "steel_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 14000,
+    "unit": "Nm/deg",
+    "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+    "confidence": "published",
+    "notes": "Semi-monocoque steel chassis sheet tub with structural steel roof ring and fiberglass bodywork",
+    "sourceStatus": "dead",
+    "checkedAt": "2026-12-26",
+    "figureFound": "unchecked",
+    "auditStatus": "retired_unresolved"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4140,
+      "unit": "mm",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "widthMM": {
+      "value": 1778,
+      "unit": "mm",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "widthWithMirrorsMM": {
+      "value": 1820,
+      "unit": "mm",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "estimated",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "heightMM": {
+      "value": 1029,
+      "unit": "mm",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "notes": "40.5 inches measured to top of windscreen roof line (defining the GT40 nomenclature)",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "wheelbaseMM": {
+      "value": 2413,
+      "unit": "mm",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "trackFrontMM": {
+      "value": 1372,
+      "unit": "mm",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "trackRearMM": {
+      "value": 1372,
+      "unit": "mm",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "groundClearanceMM": {
+      "value": 102,
+      "unit": "mm",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "overhangFrontMM": {
+      "value": 940,
+      "unit": "mm",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "derived",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "overhangRearMM": {
+      "value": 787,
+      "unit": "mm",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "derived",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1200,
+      "unit": "kg",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "notes": "Full homologation racing trim with cast magnesium Halibrand wheels and dry-sump oil reserves",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "dryWeightKG": {
+      "value": 1130,
+      "unit": "kg",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "weightDistributionFront": {
+      "value": 44,
+      "unit": "%",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "weightDistributionRear": {
+      "value": 56,
+      "unit": "%",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.39,
+      "unit": "Cd",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "frontalAreaM2": {
+      "value": 1.48,
+      "unit": "m2",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "estimated",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "downforceMaxKG": {
+      "value": 80,
+      "unit": "kg",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "derived",
+      "notes": "Rear ducktail spoiler and front chin lip provide high-speed stability along Circuit de la Sarthe",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "downforceSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "activeElements": [],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "Ford 427 FE (Side Oiler Competition)",
+    "architecture": "V8",
+    "bankAngleDeg": 90,
+    "aspiration": "Naturally Aspirated",
+    "displacementCC": {
+      "value": 6997,
+      "unit": "cc",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "boreMM": {
+      "value": 107.4,
+      "unit": "mm",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "strokeMM": {
+      "value": 96,
+      "unit": "mm",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "compressionRatio": {
+      "value": 10.5,
+      "unit": ":1",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "firingOrder": "1-5-4-2-6-3-7-8",
+    "valvetrain": "Overhead Valve (OHV) 16V with pushrods, solid mechanical lifters and forged aluminum roller rockers",
+    "lubrication": "Dry sump with dual scavenge pumps and remote oil cooler matrix",
+    "redlineRPM": {
+      "value": 6500,
+      "unit": "RPM",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "peakPowerKW": {
+      "value": 362,
+      "unit": "kW",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "peakPowerHP": {
+      "value": 485,
+      "unit": "hp",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "peakPowerRPM": {
+      "value": 6200,
+      "unit": "RPM",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "peakTorqueNM": {
+      "value": 644,
+      "unit": "Nm",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "peakTorqueRPM": {
+      "value": 3200,
+      "unit": "RPM",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "Manual",
+    "designation": "Kar-Kraft / Ford T44 Heavy-Duty 4-Speed Manual Transaxle",
+    "speeds": 4,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 2.22
+      },
+      {
+        "gear": 2,
+        "ratio": 1.43
+      },
+      {
+        "gear": 3,
+        "ratio": 1.19
+      },
+      {
+        "gear": 4,
+        "ratio": 1
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 2.77,
+      "unit": ":1",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "reverseRatio": {
+      "value": 2.85,
+      "unit": ":1",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "differential": "Heavy-duty Detroit Locker mechanical positive-locking limited-slip differential"
+  },
+  "chassis": {
+    "frontSuspension": "Unequal-length double wishbones with coilover damper units and adjustable anti-roll bar",
+    "rearSuspension": "Inverted lower wishbone, single upper link, twin trailing radius rods and coil springs",
+    "damperType": "Koni competition twin-tube hydraulic telescopic dampers",
+    "antiRollBarFront": "Tubular steel torsion bar with rose-jointed drop links",
+    "antiRollBarRear": "Tubular steel torsion bar with rose-jointed drop links",
+    "steeringType": "Direct unassisted rack-and-pinion steering",
+    "steeringRatio": {
+      "value": 14.5,
+      "unit": ":1",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "material": "Ventilated Cast Iron Discs",
+      "discDiameterMM": {
+        "value": 305,
+        "unit": "mm",
+        "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "caliperPistons": 4
+    },
+    "brakesRear": {
+      "material": "Ventilated Cast Iron Discs",
+      "discDiameterMM": {
+        "value": 305,
+        "unit": "mm",
+        "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "discThicknessMM": {
+        "value": 28,
+        "unit": "mm",
+        "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "8.0J x 15 cast magnesium Halibrand pin-drive wheels with knock-off spinners",
+    "wheelsRear": "9.5J x 15 cast magnesium Halibrand pin-drive wheels with knock-off spinners",
+    "tyresFront": "Goodyear Blue Streak Racing 8.00-15",
+    "tyresRear": "Goodyear Blue Streak Racing 9.50-15"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 3.8,
+      "unit": "s",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "acceleration0to200KMH": {
+      "value": 10.2,
+      "unit": "s",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "topSpeedKMH": {
+      "value": 330,
+      "unit": "km/h",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "notes": "Recorded down the 3.7-mile Mulsanne Straight at 1966 24 Hours of Le Mans",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "braking100to0M": {
+      "value": 36.5,
+      "unit": "m",
+      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-chassis-monocoque",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Steel Semi-Monocoque Tub & Roof Ring Structure",
+      "side": "C",
+      "material": "Sheet Steel Welded Tub & Tubular Sub-Assemblies",
+      "massKG": {
+        "value": 240,
+        "unit": "kg",
+        "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+        "confidence": "estimated",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "supplierOEM": "Abbey Panels Ltd / Ford Advanced Vehicles",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_chassis"
+    },
+    {
+      "id": "20-10-C-ford-427-fe-v8",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "7.0L Ford 427 FE 'Side Oiler' Competition V8 Engine (485 hp)",
+      "side": "C",
+      "material": "Cast Iron Cylinder Block & High-Flow Aluminum Medium-Riser Cylinder Heads",
+      "massKG": {
+        "value": 265,
+        "unit": "kg",
+        "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "supplierOEM": "Ford Motor Company Engine & Foundry Division",
+      "explodeVector": [
+        0,
+        0.4,
+        0.3
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "mesh_20_10_ford_427_v8"
+    },
+    {
+      "id": "35-10-C-bundle-of-snakes-exhaust",
+      "systemCode": "35",
+      "subCode": "10",
+      "name": "'Bundle of Snakes' 8-into-2 Equal-Length Crossover Headers",
+      "side": "C",
+      "material": "Mandrel-Bent Mild Steel with Ceramic Thermal Coating",
+      "massKG": {
+        "value": 18.5,
+        "unit": "kg",
+        "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "supplierOEM": "Shelby American",
+      "explodeVector": [
+        0,
+        0.5,
+        0.6
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "mesh_35_10_crossover_exhaust"
+    },
+    {
+      "id": "30-10-C-kar-kraft-t44-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "Kar-Kraft / Ford T44 4-Speed Heavy-Duty Transaxle",
+      "side": "C",
+      "material": "Magnesium Alloy Casting & Case-Hardened Helical Gears",
+      "massKG": {
+        "value": 72,
+        "unit": "kg",
+        "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "supplierOEM": "Kar-Kraft Inc.",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.5
+      ],
+      "explodeDistanceMM": 360,
+      "meshIdentifier": "mesh_30_10_t44_transaxle"
+    },
+    {
+      "id": "40-10-FL-double-wishbone-suspension",
+      "systemCode": "40",
+      "subCode": "10",
+      "name": "Unequal-Length Double Wishbone & Koni Damper Strut",
+      "side": "FL",
+      "material": "Seamless 4130 Chromoly Steel Tubing & Forged Upright",
+      "massKG": {
+        "value": 12.4,
+        "unit": "kg",
+        "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "supplierOEM": "Ford Advanced Vehicles",
+      "explodeVector": [
+        -0.6,
+        0.2,
+        -0.4
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "mesh_40_10_suspension"
+    },
+    {
+      "id": "50-10-FL-girling-racing-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "Girling 305mm Ventilated Cast Iron Rotor & 4-Piston Caliper",
+      "side": "FL",
+      "material": "Cast Iron Alloy & Cast Aluminum Alloy Caliper",
+      "massKG": {
+        "value": 11.2,
+        "unit": "kg",
+        "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "supplierOEM": "Girling Ltd.",
+      "explodeVector": [
+        -0.8,
+        0,
+        -0.3
+      ],
+      "explodeDistanceMM": 340,
+      "meshIdentifier": "mesh_50_10_brakes_front"
+    },
+    {
+      "id": "60-10-C-fiberglass-front-clamshell",
+      "systemCode": "60",
+      "subCode": "10",
+      "name": "Lightweight Fiberglass Front Nose Clamshell with Twin Radiator Extraction Vents",
+      "side": "C",
+      "material": "Hand-Laid Fiberglass Reinforced Polyester Resin",
+      "massKG": {
+        "value": 16.5,
+        "unit": "kg",
+        "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "supplierOEM": "Specialized Mouldings Ltd.",
+      "explodeVector": [
+        0,
+        0.4,
+        -0.7
+      ],
+      "explodeDistanceMM": 480,
+      "meshIdentifier": "mesh_60_10_front_clamshell"
+    },
+    {
+      "id": "65-10-C-rear-ducktail-spoiler",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Integrated Aluminum Rear Ducktail Aerodynamic Lip & Decklid Gurney Flap",
+      "side": "C",
+      "material": "Sheet Aluminum Alloy 2024-T3",
+      "massKG": {
+        "value": 2.8,
+        "unit": "kg",
+        "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "supplierOEM": "Shelby American",
+      "explodeVector": [
+        0,
+        0.3,
+        0.7
+      ],
+      "explodeDistanceMM": 320,
+      "meshIdentifier": "mesh_65_10_rear_spoiler"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

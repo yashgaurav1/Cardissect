@@ -1,0 +1,764 @@
+{
+  "id": "lamborghini-miura-p400sv",
+  "slug": "lamborghini-miura-p400sv",
+  "make": "Lamborghini",
+  "model": "Miura P400SV",
+  "generation": "Spinto Veloce",
+  "productionStart": 1971,
+  "productionEnd": 1973,
+  "category": "icon",
+  "assemblyLocation": "Sant'Agata Bolognese, Emilia-Romagna, Italy",
+  "layout": "Mid-RWD",
+  "structureType": "steel_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 16000,
+    "unit": "Nm/deg",
+    "source": "https://media.lamborghini.com/",
+    "confidence": "estimated",
+    "notes": "Drilled boxed-sheet steel central monocoque tub engineered by Gian Paolo Dallara with tubular subframes; Source is a bare domain or homepage, not specific document evidence",
+    "sourceStatus": "not-evidence",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4390,
+      "unit": "mm",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1780,
+      "unit": "mm",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 1860,
+      "unit": "mm",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1050,
+      "unit": "mm",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2504,
+      "unit": "mm",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1412,
+      "unit": "mm",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1540,
+      "unit": "mm",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 120,
+      "unit": "mm",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1025,
+      "unit": "mm",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 861,
+      "unit": "mm",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1245,
+      "unit": "kg",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1160,
+      "unit": "kg",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 44,
+      "unit": "%",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 56,
+      "unit": "%",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.39,
+      "unit": "Cd",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.62,
+      "unit": "m²",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 35,
+      "unit": "kg",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 200,
+      "unit": "km/h",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Rear Black Slatted Louvred Engine Window",
+      "Pop-Up Retractable Headlamps (SV Eyelash-Free)"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "Lamborghini 3.9L Naturally Aspirated 60° Transverse V12",
+    "architecture": "V12",
+    "bankAngleDeg": 60,
+    "aspiration": "Naturally Aspirated",
+    "displacementCC": {
+      "value": 3929,
+      "unit": "cc",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 82,
+      "unit": "mm",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 62,
+      "unit": "mm",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 10.7,
+      "unit": ":1",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "valvetrain": "Gear-driven DOHC 2 valves per cylinder with four Weber 40 IDL 3L triple-choke downdraft carburetors",
+    "firingOrder": "1-7-4-10-2-8-6-12-3-9-5-11",
+    "lubrication": "Wet sump with split-sump system isolating engine oil from transmission",
+    "redlineRPM": {
+      "value": 8000,
+      "unit": "rpm",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 283,
+      "unit": "kW",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 380,
+      "unit": "hp",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 7850,
+      "unit": "rpm",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 400,
+      "unit": "Nm",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 5750,
+      "unit": "rpm",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "Manual",
+    "designation": "Lamborghini 5-Speed Transverse All-Synchromesh Transaxle",
+    "speeds": 5,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 2.52
+      },
+      {
+        "gear": 2,
+        "ratio": 1.73
+      },
+      {
+        "gear": 3,
+        "ratio": 1.22
+      },
+      {
+        "gear": 4,
+        "ratio": 0.96
+      },
+      {
+        "gear": 5,
+        "ratio": 0.81
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 4.09,
+      "unit": ":1",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 2.65,
+      "unit": ":1",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "differential": "ZF limited slip differential"
+  },
+  "chassis": {
+    "frontSuspension": "Independent unequal-length double wishbones with coil springs over Girling dampers",
+    "rearSuspension": "Independent unequal-length double wishbones with widened SV track and revised geometry",
+    "damperType": "Girling hydraulic double-acting shock absorbers",
+    "antiRollBarFront": "Tubular steel anti-roll bar",
+    "antiRollBarRear": "Tubular steel anti-roll bar",
+    "steeringType": "Unassisted rack and pinion (3.2 turns lock-to-lock)",
+    "steeringRatio": {
+      "value": 17,
+      "unit": ":1",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "discDiameterMM": {
+        "value": 305,
+        "unit": "mm",
+        "source": "https://media.lamborghini.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 20,
+        "unit": "mm",
+        "source": "https://media.lamborghini.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 2,
+      "material": "Girling ventilated steel discs with 2-piston calipers"
+    },
+    "brakesRear": {
+      "discDiameterMM": {
+        "value": 280,
+        "unit": "mm",
+        "source": "https://media.lamborghini.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 20,
+        "unit": "mm",
+        "source": "https://media.lamborghini.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 2,
+      "material": "Girling ventilated steel discs with 2-piston calipers"
+    },
+    "wheelsFront": "15 x 7.0J Campagnolo lightweight cast magnesium alloy wheels",
+    "wheelsRear": "15 x 9.0J Campagnolo lightweight cast magnesium alloy wheels",
+    "tyresFront": "Pirelli Cinturato CN12 215/70 VR15",
+    "tyresRear": "Pirelli Cinturato CN12 255/60 VR15"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 5.3,
+      "unit": "s",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 17.5,
+      "unit": "s",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 290,
+      "unit": "km/h",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 39.5,
+      "unit": "m",
+      "source": "https://media.lamborghini.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-miura-drilled-steel-chassis",
+      "systemCode": "10",
+      "subCode": "10",
+      "side": "C",
+      "name": "Lightweight Drilled Boxed-Steel Monocoque Chassis",
+      "material": "0.8mm Box-Section Sheet Steel Drilled for Lightness",
+      "massKG": {
+        "value": 130,
+        "unit": "kg",
+        "source": "https://media.lamborghini.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Marchesi & C. Modena / Lamborghini",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "geo_miura_chassis",
+      "notes": "Radical Dallara-designed chassis featuring lightening holes throughout the central tub and subframes."
+    },
+    {
+      "id": "15-10-C-gandini-aluminum-clamshells",
+      "systemCode": "15",
+      "subCode": "10",
+      "side": "C",
+      "name": "Marcello Gandini Front & Rear Aluminum Clamshells",
+      "material": "Hand-Wheeled Aluminum Alloy with Steel Doors",
+      "massKG": {
+        "value": 72,
+        "unit": "kg",
+        "source": "https://media.lamborghini.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Carrozzeria Bertone",
+      "explodeVector": [
+        0,
+        400,
+        0
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "geo_miura_clamshells",
+      "notes": "Full front and rear tilting clamshells granting total access to suspension, cooling, and transverse V12."
+    },
+    {
+      "id": "20-10-C-transverse-bizzarrini-v12",
+      "systemCode": "20",
+      "subCode": "10",
+      "side": "C",
+      "name": "3.9L Quad-Cam 60° Transverse V12 Engine",
+      "material": "Cast Aluminum-Silicon Block and Heads",
+      "massKG": {
+        "value": 240,
+        "unit": "kg",
+        "source": "https://media.lamborghini.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Automobili Lamborghini Sant'Agata",
+      "explodeVector": [
+        0,
+        -180,
+        240
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "geo_miura_v12",
+      "notes": "Iconic Giotto Bizzarrini designed quad-cam V12 mounted transversally behind the cockpit."
+    },
+    {
+      "id": "20-10-C-four-weber-triple-choke-carburetors",
+      "systemCode": "20",
+      "subCode": "10",
+      "side": "C",
+      "name": "Four Weber 40 IDL 3L Triple-Choke Downdraft Carburetors",
+      "material": "Cast Zinc/Aluminum Alloy & Brass Jets",
+      "massKG": {
+        "value": 16,
+        "unit": "kg",
+        "source": "https://media.lamborghini.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Fabbrica Italiana Carburatori Weber",
+      "explodeVector": [
+        0,
+        150,
+        240
+      ],
+      "explodeDistanceMM": 200,
+      "meshIdentifier": "geo_miura_webers",
+      "notes": "Four downdraft triple-choke carburetors providing instantaneous throttle response and symphonic intake roar."
+    },
+    {
+      "id": "30-10-C-transverse-5speed-gearbox",
+      "systemCode": "30",
+      "subCode": "10",
+      "side": "C",
+      "name": "5-Speed Integrated Transverse Gearbox with Split-Sump",
+      "material": "Cast Aluminum Crankcase Extension & Case-Hardened Gears",
+      "massKG": {
+        "value": 75,
+        "unit": "kg",
+        "source": "https://media.lamborghini.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Automobili Lamborghini",
+      "explodeVector": [
+        0,
+        -140,
+        380
+      ],
+      "explodeDistanceMM": 380,
+      "meshIdentifier": "geo_miura_gearbox",
+      "notes": "Compact transverse transmission casting located beneath the rear crankshaft with separate oil lubrication."
+    },
+    {
+      "id": "40-10-FL-dallara-double-wishbones",
+      "systemCode": "40",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left Unequal Length Double Wishbone Suspension",
+      "material": "Tubular Steel Wishbones & Girling Coilover Shocks",
+      "massKG": {
+        "value": 17.5,
+        "unit": "kg",
+        "source": "https://media.lamborghini.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Lamborghini / Girling",
+      "explodeVector": [
+        -300,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "geo_miura_suspension_fl",
+      "notes": "Classic racing double wishbones mounted to front tubular subframe."
+    },
+    {
+      "id": "50-10-FL-girling-ventilated-disc-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left 305mm Girling Disc & Caliper",
+      "material": "Cast Iron Ventilated Rotor & Aluminum Caliper",
+      "massKG": {
+        "value": 12,
+        "unit": "kg",
+        "source": "https://media.lamborghini.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Girling Ltd.",
+      "explodeVector": [
+        -420,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "geo_miura_brake_fl",
+      "notes": "Ventilated 305mm disc brakes providing adequate deceleration for 290 km/h runs."
+    },
+    {
+      "id": "55-10-FL-campagnolo-magnesium-wheels",
+      "systemCode": "55",
+      "subCode": "10",
+      "side": "FL",
+      "name": "15\" Campagnolo Cast Magnesium Wheels with Knock-Off Spinner",
+      "material": "Cast Magnesium Alloy & Chrome Central Spinner",
+      "massKG": {
+        "value": 15,
+        "unit": "kg",
+        "source": "https://media.lamborghini.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Campagnolo Bologna",
+      "explodeVector": [
+        -520,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 520,
+      "meshIdentifier": "geo_miura_wheel_fl",
+      "notes": "Sculpted cooling-slot magnesium wheels wrapped in 215/70 VR15 vintage radial tyres."
+    },
+    {
+      "id": "65-10-C-black-engine-louvres",
+      "systemCode": "65",
+      "subCode": "10",
+      "side": "C",
+      "name": "Matte-Black Slatted Aluminum Engine Bay Louvres",
+      "material": "Extruded Aluminum Slats in Steel Frame",
+      "massKG": {
+        "value": 8.5,
+        "unit": "kg",
+        "source": "https://media.lamborghini.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Carrozzeria Bertone",
+      "explodeVector": [
+        0,
+        200,
+        220
+      ],
+      "explodeDistanceMM": 250,
+      "meshIdentifier": "geo_miura_louvres",
+      "notes": "Signature rear window slats drawing hot engine bay air out via aerodynamic Bernoulli effect."
+    },
+    {
+      "id": "80-10-C-gated-shifter-central-console",
+      "systemCode": "80",
+      "subCode": "10",
+      "side": "C",
+      "name": "Open Metal Gated Shifter & Jaeger Instrumental Binnacles",
+      "material": "Leather, Wool Carpeting & Chromed Billet Gated Plate",
+      "massKG": {
+        "value": 28,
+        "unit": "kg",
+        "source": "https://media.lamborghini.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bertone / Jaeger",
+      "explodeVector": [
+        0,
+        120,
+        -50
+      ],
+      "explodeDistanceMM": 150,
+      "meshIdentifier": "geo_miura_cockpit",
+      "notes": "Low-slung dual binnacle instrument cluster with open chrome shift gate and roof-mounted secondary switches."
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "bentley-continental-gt-speed",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Bentley",
+    "model": "Continental GT Speed",
+    "generation": "Generation 4 Hybrid",
+    "productionStart": 2024,
+    "productionEnd": null,
+    "category": "grand-tourer",
+    "layout": "F-AWD",
+    "structureType": "aluminum_spaceframe",
+    "assemblyLocation": "Crewe, Cheshire, England",
+    "torsionalRigidityNMPerDeg": 35000
+  },
+  "exterior": {
+    "lengthMM": 4895,
+    "widthMM": 1966,
+    "heightMM": 1399,
+    "wheelbaseMM": 2851,
+    "trackFrontMM": 1672,
+    "trackRearMM": 1664,
+    "overhangFrontMM": 985,
+    "groundClearanceMM": 125,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 4
+  },
+  "mechanical": {
+    "powertrainType": "hybrid",
+    "engine": {
+      "architecture": "V8",
+      "bankAngleDeg": 90,
+      "aspiration": "Twin-Turbo",
+      "turboCount": 2,
+      "displacementCC": 3996,
+      "boreMM": 86,
+      "strokeMM": 86,
+      "firingOrder": "1-5-4-8-6-3-7-2",
+      "valvetrain": "32-valve DOHC variable valve timing",
+      "redlineRPM": 6800,
+      "peakPowerKW": 441,
+      "peakPowerHP": 592,
+      "maxTorqueNM": 800
+    },
+    "performance": {
+      "acceleration0to100KMH": 3.2,
+      "acceleration0to200KMH": 10.4,
+      "topSpeedKMH": 335
+    },
+    "electricDrive": {
+      "motorCount": 1,
+      "motorType": "Transmission-Integrated Permanent Magnet Synchronous Motor",
+      "systemVoltageV": 400,
+      "batteryGrossKWH": 25.9,
+      "batteryNetKWH": 21.8,
+      "totalPowerKW": null,
+      "totalTorqueNM": null
+    },
+    "transmission": {
+      "type": "DCT",
+      "designation": "8-Speed Dual Clutch Transmission with Integrated Electric Motor",
+      "speeds": 8,
+      "finalDriveRatio": 3.15,
+      "differential": "Electronic Limited Slip Differential (eLSD) with active torque vectoring by brake",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Aluminum Double Wishbone with dual-valve continuous damping",
+      "rearSuspension": "Multi-Link Aluminum rear axle with active rear-wheel steering",
+      "pushrodInboardMentioned": false,
+      "damperType": "Twin-Valve Air Suspension with independent compression and rebound",
+      "steeringType": "Speed-sensitive electronic power steering with active all-wheel steering",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Carbon-Silicon Carbide Matrix (CSiC) with 10-piston calipers",
+        "discDiameterMM": 440,
+        "caliperPistons": 10
+      },
+      "brakesRear": {
+        "material": "Carbon-Silicon Carbide Matrix (CSiC) with 4-piston calipers",
+        "discDiameterMM": 410,
+        "caliperPistons": 4
+      },
+      "tyresFront": "275/35 ZR22 Pirelli P Zero Noise Cancelling System",
+      "tyresRear": "315/30 ZR22 Pirelli P Zero Noise Cancelling System",
+      "wheelsFront": "22-inch Forged Alloy 10-Spoke Directional Wheels",
+      "wheelsRear": "22-inch Forged Alloy 10-Spoke Directional Wheels"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 253,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 33,
+    "derived": 3,
+    "estimated": 13,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "bentleymotors.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4895 mm, WB=2851 mm, W=1966 mm, H=1399 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to 275/35 ZR22 Pirelli P Zero Noise Cancelling System / 315/30 ZR22 Pirelli P Zero Noise Cancelling System."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: aluminum_spaceframe. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V8 3996 cc, Twin-Turbo + 1 hybrid motor(s)."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "DCT · 8-Speed Dual Clutch Transmission with Integrated Electric Motor."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Aluminum Double Wishbone with dual-valve continuous damping front / Multi-Link Aluminum rear axle with active rear-wheel steering rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 440 mm / Rear 410 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Layout-appropriate nose radiator(s), cooling fan(s), and tunnel pipes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (no-wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "253 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "pass",
+      "note": "33 published, 3 derived, 13 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 4,
+    "partial": 10,
+    "gap": 1
+  }
+}

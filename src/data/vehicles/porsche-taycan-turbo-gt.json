@@ -1,0 +1,651 @@
+{
+  "id": "porsche-taycan-turbo-gt",
+  "slug": "taycan-turbo-gt",
+  "make": "Porsche",
+  "model": "Taycan Turbo GT",
+  "generation": "Weissach Package",
+  "productionStart": 2024,
+  "productionEnd": null,
+  "category": "electric",
+  "assemblyLocation": "Zuffenhausen, Stuttgart, Germany",
+  "layout": "Rear-AWD",
+  "structureType": "aluminum_spaceframe",
+  "torsionalRigidityNMPerDeg": {
+    "value": 42000,
+    "unit": "Nm/deg",
+    "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+    "confidence": "estimated",
+    "notes": "Steel-aluminum hybrid monocoque with structural battery pack casing",
+    "sourceStatus": "dead",
+    "checkedAt": "2026-12-26",
+    "figureFound": "unchecked",
+    "auditStatus": "temporarily_unavailable"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4968,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "widthMM": {
+      "value": 1966,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2144,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "heightMM": {
+      "value": 1378,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "wheelbaseMM": {
+      "value": 2900,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "trackFrontMM": {
+      "value": 1702,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "trackRearMM": {
+      "value": 1667,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "groundClearanceMM": {
+      "value": 126,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "overhangFrontMM": {
+      "value": 952,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "derived",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "overhangRearMM": {
+      "value": 1116,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "derived",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 2220,
+      "unit": "kg",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "notes": "With Weissach package rear-seat delete and lightweight carbon bucket seats",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "dryWeightKG": {
+      "value": 2170,
+      "unit": "kg",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "derived",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "weightDistributionFront": {
+      "value": 49,
+      "unit": "%",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "weightDistributionRear": {
+      "value": 51,
+      "unit": "%",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.28,
+      "unit": "Cd",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "frontalAreaM2": {
+      "value": 2.33,
+      "unit": "m²",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "estimated",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "downforceMaxKG": {
+      "value": 220,
+      "unit": "kg",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "notes": "Generated by fixed carbon rear wing with Gurney flap and front aeroblades at 305 km/h",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "downforceSpeedKMH": {
+      "value": 305,
+      "unit": "km/h",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "activeElements": [
+      "Front air intake cooling louvres",
+      "Active front aeroblade underbody flaps",
+      "Adaptive ride height Porsche Active Ride suspension"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": null,
+  "electricDrive": {
+    "motorCount": 2,
+    "motorType": "Dual Permanent Magnet Synchronous Motors (PMSM) with hairpin winding and rear 900A Silicon Carbide (SiC) pulse inverter",
+    "systemVoltageV": {
+      "value": 800,
+      "unit": "V",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "batteryGrossKWH": {
+      "value": 105,
+      "unit": "kWh",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "batteryNetKWH": {
+      "value": 97,
+      "unit": "kWh",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "combinedOutputPowerKW": {
+      "value": 815,
+      "unit": "kW",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "notes": "1,108 PS (1,092 hp) in 2-second Attack Mode Launch Control overboost",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "combinedOutputTorqueNM": {
+      "value": 1340,
+      "unit": "Nm",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "thermalManagement": "800V high-voltage cooling loop with intelligent thermal pre-conditioning and cabin heat pump"
+  },
+  "transmission": {
+    "type": "DirectDrive",
+    "designation": "Single-speed front axle gearbox + Porsche two-speed rear axle transmission",
+    "speeds": 2,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 15
+      },
+      {
+        "gear": 2,
+        "ratio": 8.05
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 8.05,
+      "unit": ":1",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "reverseRatio": {
+      "value": 8.05,
+      "unit": ":1",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "derived",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "differential": "Electronically controlled rear differential lock (Porsche Torque Vectoring Plus)"
+  },
+  "chassis": {
+    "frontSuspension": "Double wishbone aluminum axle with Porsche Active Ride 48V active hydraulic actuators",
+    "rearSuspension": "Multi-link aluminum axle with Porsche Active Ride and rear-axle steering",
+    "damperType": "Porsche Active Ride electro-hydraulic 48V active damper pump units",
+    "antiRollBarFront": "Decoupled virtual anti-roll system with active wheel load distribution",
+    "antiRollBarRear": "Decoupled virtual anti-roll system with active wheel load distribution",
+    "steeringType": "Electromechanical speed-sensitive power steering with rear-axle steering",
+    "steeringRatio": {
+      "value": 14.2,
+      "unit": ":1",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "rearAxleSteering": true,
+    "brakesFront": {
+      "material": "Porsche Ceramic Composite Brake (PCCB) with lightweight aluminum hat",
+      "discDiameterMM": {
+        "value": 420,
+        "unit": "mm",
+        "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "temporarily_unavailable"
+      },
+      "discThicknessMM": {
+        "value": 40,
+        "unit": "mm",
+        "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "temporarily_unavailable"
+      },
+      "caliperPistons": 10
+    },
+    "brakesRear": {
+      "material": "Porsche Ceramic Composite Brake (PCCB)",
+      "discDiameterMM": {
+        "value": 410,
+        "unit": "mm",
+        "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "temporarily_unavailable"
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "temporarily_unavailable"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "9.5J x 21 ET54 forged lightweight alloy",
+    "wheelsRear": "11.5J x 21 ET60 forged lightweight alloy",
+    "tyresFront": "265/35 ZR21 Pirelli P Zero Trofeo RS",
+    "tyresRear": "305/30 ZR21 Pirelli P Zero Trofeo RS"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 2.2,
+      "unit": "s",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "acceleration0to200KMH": {
+      "value": 6.4,
+      "unit": "s",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "topSpeedKMH": {
+      "value": 305,
+      "unit": "km/h",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "braking100to0M": {
+      "value": 29.5,
+      "unit": "m",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "nurburgringLapTimeSec": {
+      "value": 427.55,
+      "unit": "s",
+      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "confidence": "published",
+      "notes": "7:07.55 official record lap driven by Lars Kern on the Nürburgring Nordschleife",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    }
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-aluminum-hybrid-monocoque",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Steel-Aluminum Hybrid Monocoque Body Shell",
+      "side": "C",
+      "material": "High-Strength Steel & Extruded Aluminum",
+      "massKG": {
+        "value": 380,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+        "confidence": "derived",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "temporarily_unavailable"
+      },
+      "supplierOEM": "Porsche AG Zuffenhausen",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_taycan_monocoque"
+    },
+    {
+      "id": "20-10-FL-front-pmsm-motor",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "Front Permanent Magnet Synchronous E-Motor Unit",
+      "side": "FL",
+      "material": "Cast Aluminum & Copper Hairpin Windings",
+      "massKG": {
+        "value": 76,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+        "confidence": "derived",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "temporarily_unavailable"
+      },
+      "supplierOEM": "Porsche AG / Magneti Marelli",
+      "explodeVector": [
+        0,
+        -0.2,
+        -0.6
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_20_10_front_motor"
+    },
+    {
+      "id": "20-20-RL-rear-pmsm-sic-motor",
+      "systemCode": "20",
+      "subCode": "20",
+      "name": "Rear High-Output E-Motor with 900A SiC Pulse Inverter",
+      "side": "RL",
+      "material": "Silicon Carbide & Neodymium Magnets",
+      "massKG": {
+        "value": 122,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "temporarily_unavailable"
+      },
+      "supplierOEM": "Porsche AG Zuffenhausen",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.7
+      ],
+      "explodeDistanceMM": 360,
+      "meshIdentifier": "mesh_20_20_rear_motor"
+    },
+    {
+      "id": "25-10-C-battery-800v-pack",
+      "systemCode": "25",
+      "subCode": "10",
+      "name": "800V Performance Battery Plus Structural Pack (97 kWh net)",
+      "side": "C",
+      "material": "Lithium-Ion Pouch Cells in Structural Aluminum Tray",
+      "massKG": {
+        "value": 625,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "temporarily_unavailable"
+      },
+      "supplierOEM": "Porsche / LG Energy Solution",
+      "explodeVector": [
+        0,
+        -0.4,
+        0
+      ],
+      "explodeDistanceMM": 280,
+      "meshIdentifier": "mesh_25_10_battery_pack"
+    },
+    {
+      "id": "30-10-C-rear-two-speed-transmission",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "Two-Speed Planetary Rear Axle Transmission with E-Diff",
+      "side": "C",
+      "material": "Case-Hardened Steel Gears in Aluminum Housing",
+      "massKG": {
+        "value": 38,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "temporarily_unavailable"
+      },
+      "supplierOEM": "Porsche AG / ZF",
+      "explodeVector": [
+        0,
+        -0.1,
+        0.8
+      ],
+      "explodeDistanceMM": 320,
+      "meshIdentifier": "mesh_30_10_rear_gearbox"
+    },
+    {
+      "id": "35-10-FL-porsche-active-ride-fl",
+      "systemCode": "35",
+      "subCode": "10",
+      "name": "Front Left Porsche Active Ride 48V Active Hydraulic Actuator",
+      "side": "FL",
+      "material": "Billet Aluminum & Electro-Hydraulic Motor Pump Unit",
+      "massKG": {
+        "value": 14.5,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "temporarily_unavailable"
+      },
+      "supplierOEM": "Multimatic / Porsche",
+      "explodeVector": [
+        -0.5,
+        0,
+        -0.3
+      ],
+      "explodeDistanceMM": 260,
+      "meshIdentifier": "mesh_35_10_active_ride_fl"
+    },
+    {
+      "id": "50-10-FL-pccb-brakes-front",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "420mm PCCB Carbon Ceramic Front Disc & 10-Piston Caliper",
+      "side": "FL",
+      "material": "Carbon-Silicon Carbide Matrix & Monobloc Aluminum",
+      "massKG": {
+        "value": 28.5,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "temporarily_unavailable"
+      },
+      "supplierOEM": "Brembo / Porsche",
+      "explodeVector": [
+        -0.7,
+        0,
+        -0.4
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "mesh_50_10_pccb_front"
+    },
+    {
+      "id": "65-10-C-fixed-carbon-wing",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Weissach Package Fixed Carbon-Fibre Aerofoil with Gurney Flap",
+      "side": "C",
+      "material": "Autoclaved Pre-Preg Carbon Fiber",
+      "massKG": {
+        "value": 6.8,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "temporarily_unavailable"
+      },
+      "supplierOEM": "Porsche Motorsport Weissach",
+      "explodeVector": [
+        0,
+        0.4,
+        0.8
+      ],
+      "explodeDistanceMM": 340,
+      "meshIdentifier": "mesh_65_10_taycan_wing"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

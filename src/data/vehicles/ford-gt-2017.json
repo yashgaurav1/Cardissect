@@ -1,0 +1,773 @@
+{
+  "id": "ford-gt-2017",
+  "slug": "ford-gt-2017",
+  "make": "Ford",
+  "model": "GT",
+  "generation": "Second Generation EcoBoost",
+  "productionStart": 2017,
+  "productionEnd": 2022,
+  "category": "supercar",
+  "assemblyLocation": "Multimatic, Markham, Ontario, Canada",
+  "layout": "Mid-RWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 37500,
+    "unit": "Nm/deg",
+    "source": "https://media.ford.com/",
+    "confidence": "estimated",
+    "notes": "Full carbon fiber monocoque with integrated high-strength steel FIA homologated roll cage; Source is a bare domain or homepage, not specific document evidence",
+    "sourceStatus": "not-evidence",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4779,
+      "unit": "mm",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 2003,
+      "unit": "mm",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2110,
+      "unit": "mm",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1109,
+      "unit": "mm",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "notes": "Drops to 1,060 mm in Track Mode (50 mm ride height drop); Source is a bare domain or homepage, not specific document evidence",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2710,
+      "unit": "mm",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1694,
+      "unit": "mm",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1664,
+      "unit": "mm",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 120,
+      "unit": "mm",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "notes": "50 mm in active Track Mode; Source is a bare domain or homepage, not specific document evidence",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1115,
+      "unit": "mm",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 954,
+      "unit": "mm",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1498,
+      "unit": "kg",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1385,
+      "unit": "kg",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 43,
+      "unit": "%",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 57,
+      "unit": "%",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.35,
+      "unit": "Cd",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.9,
+      "unit": "m²",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 270,
+      "unit": "kg",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 240,
+      "unit": "km/h",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Hollow Aerodynamic Carbon Flying Buttresses",
+      "Hydraulic Active Deployable Rear Aerofoil Wing",
+      "Integrated Cambered Gurney Flap and Airbrake System"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "Ford 3.5L Twin-Turbocharged EcoBoost DOHC V6",
+    "architecture": "V6",
+    "bankAngleDeg": 60,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 3496,
+      "unit": "cc",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 92.5,
+      "unit": "mm",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 86.7,
+      "unit": "mm",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 9,
+      "unit": ":1",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "valvetrain": "DOHC 24-valve with roller finger followers and dual independent variable camshaft timing (Ti-VCT)",
+    "firingOrder": "1-4-2-5-3-6",
+    "lubrication": "Dry sump lubrication with high-capacity external oil reservoir",
+    "redlineRPM": {
+      "value": 7000,
+      "unit": "rpm",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 492,
+      "unit": "kW",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 660,
+      "unit": "hp",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 6250,
+      "unit": "rpm",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 746,
+      "unit": "Nm",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 5900,
+      "unit": "rpm",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "DCT",
+    "designation": "Getrag 7DCL750 7-Speed Dual-Clutch Transaxle",
+    "speeds": 7,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.397
+      },
+      {
+        "gear": 2,
+        "ratio": 2.186
+      },
+      {
+        "gear": 3,
+        "ratio": 1.626
+      },
+      {
+        "gear": 4,
+        "ratio": 1.265
+      },
+      {
+        "gear": 5,
+        "ratio": 1.024
+      },
+      {
+        "gear": 6,
+        "ratio": 0.841
+      },
+      {
+        "gear": 7,
+        "ratio": 0.671
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.667,
+      "unit": ":1",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 3.25,
+      "unit": ":1",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "differential": "Mechanical limited slip differential"
+  },
+  "chassis": {
+    "frontSuspension": "Pushrod-actuated unequal-length double wishbones with torsion bars and spool-valve dampers",
+    "rearSuspension": "Pushrod-actuated unequal-length double wishbones with torsion bars and spool-valve dampers",
+    "damperType": "Multimatic Dynamic Suspensions Spool Valve (DSSV) dampers with dual spring rates",
+    "antiRollBarFront": "Tubular steel anti-roll bar",
+    "antiRollBarRear": "Tubular steel anti-roll bar",
+    "steeringType": "Hydraulically power-assisted rack and pinion (2.5 turns lock-to-lock)",
+    "steeringRatio": {
+      "value": 14.8,
+      "unit": ":1",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "discDiameterMM": {
+        "value": 394,
+        "unit": "mm",
+        "source": "https://media.ford.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 36,
+        "unit": "mm",
+        "source": "https://media.ford.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6,
+      "material": "Brembo carbon-ceramic matrix discs with 6-piston fixed monobloc calipers"
+    },
+    "brakesRear": {
+      "discDiameterMM": {
+        "value": 360,
+        "unit": "mm",
+        "source": "https://media.ford.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://media.ford.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4,
+      "material": "Brembo carbon-ceramic matrix discs with 4-piston fixed monobloc calipers"
+    },
+    "wheelsFront": "20 x 8.5J forged aluminum 10-spoke alloy wheels",
+    "wheelsRear": "20 x 11.5J forged aluminum 10-spoke alloy wheels",
+    "tyresFront": "Michelin Pilot Sport Cup 2 245/35 R20",
+    "tyresRear": "Michelin Pilot Sport Cup 2 325/30 R20"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 3,
+      "unit": "s",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 9.2,
+      "unit": "s",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 348,
+      "unit": "km/h",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 30.5,
+      "unit": "m",
+      "source": "https://media.ford.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-ford-gt-carbon-monocoque",
+      "systemCode": "10",
+      "subCode": "10",
+      "side": "C",
+      "name": "Carbon-Fiber Monocoque Tub with Integrated Steel Roll Cage",
+      "material": "Toray Carbon Fiber Composite & 4130 Chromoly Steel",
+      "massKG": {
+        "value": 125,
+        "unit": "kg",
+        "source": "https://media.ford.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Multimatic Inc.",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "geo_ford_gt_tub",
+      "notes": "Carbon structural passenger cell with integrated FIA-standard steel safety cell."
+    },
+    {
+      "id": "15-10-C-flying-buttresses-body",
+      "systemCode": "15",
+      "subCode": "10",
+      "side": "C",
+      "name": "Sculpted Carbon Bodywork & Aerodynamic Flying Buttresses",
+      "material": "Carbon Fiber Composite",
+      "massKG": {
+        "value": 65,
+        "unit": "kg",
+        "source": "https://media.ford.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Multimatic / Ford Performance",
+      "explodeVector": [
+        0,
+        380,
+        0
+      ],
+      "explodeDistanceMM": 380,
+      "meshIdentifier": "geo_ford_gt_buttresses",
+      "notes": "Hollow flying buttresses routing boundary air smoothly from the roof around the teardrop fuselage to the rear wing."
+    },
+    {
+      "id": "20-10-C-35l-ecoboost-twin-turbo-v6",
+      "systemCode": "20",
+      "subCode": "10",
+      "side": "C",
+      "name": "3.5L Twin-Turbocharged EcoBoost 60° V6 Engine",
+      "material": "Die-Cast Aluminum Block & Heads, Forged Steel Crankshaft",
+      "massKG": {
+        "value": 185,
+        "unit": "kg",
+        "source": "https://media.ford.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ford Performance / Roush",
+      "explodeVector": [
+        0,
+        -180,
+        260
+      ],
+      "explodeDistanceMM": 320,
+      "meshIdentifier": "geo_ford_gt_engine",
+      "notes": "Dry-sump twin-turbo V6 with anti-lag throttle calibration delivering 660 hp."
+    },
+    {
+      "id": "30-10-C-getrag-7speed-dct-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "side": "C",
+      "name": "Getrag 7DCL750 7-Speed Dual-Clutch Transaxle",
+      "material": "Cast Aluminum Housing & Dual Wet Clutches",
+      "massKG": {
+        "value": 98,
+        "unit": "kg",
+        "source": "https://media.ford.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Getrag / Magna PT",
+      "explodeVector": [
+        0,
+        -150,
+        480
+      ],
+      "explodeDistanceMM": 480,
+      "meshIdentifier": "geo_ford_gt_transaxle",
+      "notes": "Rear transaxle with paddle shift actuation delivering lightning-fast sub-100ms gear shifts."
+    },
+    {
+      "id": "35-10-C-twin-central-cannon-exhaust",
+      "systemCode": "35",
+      "subCode": "10",
+      "side": "C",
+      "name": "High-Mount Twin Central Cannon Titanium Exhaust",
+      "material": "Titanium Alloy (Akrapovic)",
+      "massKG": {
+        "value": 14.5,
+        "unit": "kg",
+        "source": "https://media.ford.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Akrapovič / Ford Performance",
+      "explodeVector": [
+        0,
+        50,
+        420
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "geo_ford_gt_exhaust",
+      "notes": "Iconic high-mounted central exhaust outlets designed to avoid disturbing rear diffuser aerodynamics."
+    },
+    {
+      "id": "40-10-FL-multimatic-dssv-pushrod",
+      "systemCode": "40",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left Multimatic DSSV Pushrod Suspension Corner",
+      "material": "Forged Aluminum Control Arms & Spool-Valve Dampers",
+      "massKG": {
+        "value": 19,
+        "unit": "kg",
+        "source": "https://media.ford.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Multimatic Inc.",
+      "explodeVector": [
+        -320,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 320,
+      "meshIdentifier": "geo_ford_gt_suspension_fl",
+      "notes": "Dual spring-rate pushrod suspension system dropping 50mm in Track Mode via hydraulic actuators."
+    },
+    {
+      "id": "50-10-FL-brembo-carbon-ceramic-394mm",
+      "systemCode": "50",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left 394mm Carbon-Ceramic Rotor & 6-Piston Caliper",
+      "material": "Carbon Ceramic Material & Monobloc Aluminum",
+      "massKG": {
+        "value": 15.5,
+        "unit": "kg",
+        "source": "https://media.ford.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo S.p.A.",
+      "explodeVector": [
+        -440,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 440,
+      "meshIdentifier": "geo_ford_gt_brake_fl",
+      "notes": "394mm carbon-ceramic ventilated brake disc with monobloc 6-piston aluminum caliper."
+    },
+    {
+      "id": "55-10-FL-20inch-forged-alloys",
+      "systemCode": "55",
+      "subCode": "10",
+      "side": "FL",
+      "name": "20\" Forged Aluminum Wheel & Michelin Cup 2",
+      "material": "Forged Aluminum Alloy & Synthetic Rubber Compound",
+      "massKG": {
+        "value": 21,
+        "unit": "kg",
+        "source": "https://media.ford.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "BBS / Michelin",
+      "explodeVector": [
+        -540,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 540,
+      "meshIdentifier": "geo_ford_gt_wheel_fl",
+      "notes": "Forged aluminum lightweight wheels wrapped in 245/35 R20 high-grip track tyres."
+    },
+    {
+      "id": "65-10-C-active-rear-wing-airbrake",
+      "systemCode": "65",
+      "subCode": "10",
+      "side": "C",
+      "name": "Hydraulic Active Rear Wing with Camber Flap Airbrake",
+      "material": "Carbon Fiber Aerofoil & Hydraulic Rams",
+      "massKG": {
+        "value": 12,
+        "unit": "kg",
+        "source": "https://media.ford.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Multimatic Inc.",
+      "explodeVector": [
+        0,
+        220,
+        440
+      ],
+      "explodeDistanceMM": 440,
+      "meshIdentifier": "geo_ford_gt_wing",
+      "notes": "Multi-position active aerofoil that tilts vertically under heavy braking to serve as an airbrake."
+    },
+    {
+      "id": "80-10-C-fixed-seat-adjustable-pedal-box",
+      "systemCode": "80",
+      "subCode": "10",
+      "side": "C",
+      "name": "Fixed-Seat Monocoque Cockpit & Sliding Pedal Box",
+      "material": "Carbon Fiber Shell, Alcantara & Cast Magnesium Pedals",
+      "massKG": {
+        "value": 22,
+        "unit": "kg",
+        "source": "https://media.ford.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ford Performance",
+      "explodeVector": [
+        0,
+        120,
+        -100
+      ],
+      "explodeDistanceMM": 150,
+      "meshIdentifier": "geo_ford_gt_cockpit",
+      "notes": "Directly integrated carbon seats bolted to tub with sliding adjustable pedal box and steering column."
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

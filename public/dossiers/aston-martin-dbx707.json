@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "aston-martin-dbx707",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Aston Martin",
+    "model": "DBX707",
+    "generation": "AMR Performance Spec",
+    "productionStart": 2022,
+    "productionEnd": null,
+    "category": "luxury-suv",
+    "layout": "F-AWD",
+    "structureType": "aluminum_spaceframe",
+    "assemblyLocation": "St Athan, Vale of Glamorgan, Wales, United Kingdom",
+    "torsionalRigidityNMPerDeg": 31000
+  },
+  "exterior": {
+    "lengthMM": 5039,
+    "widthMM": 1998,
+    "heightMM": 1680,
+    "wheelbaseMM": 3060,
+    "trackFrontMM": 1698,
+    "trackRearMM": 1664,
+    "overhangFrontMM": 915,
+    "groundClearanceMM": 190,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 7
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "V8",
+      "bankAngleDeg": 90,
+      "aspiration": "Twin-Turbo",
+      "turboCount": 2,
+      "displacementCC": 3982,
+      "boreMM": 83,
+      "strokeMM": 92,
+      "firingOrder": "1-5-4-8-6-3-7-2",
+      "valvetrain": "DOHC 4 valves per cylinder with camtronic variable valve timing",
+      "redlineRPM": 7200,
+      "peakPowerKW": 520,
+      "peakPowerHP": 697,
+      "maxTorqueNM": 900
+    },
+    "performance": {
+      "acceleration0to100KMH": 3.3,
+      "acceleration0to200KMH": 11.5,
+      "topSpeedKMH": 310
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "TorqueConverterAuto",
+      "designation": "AMG SPEEDSHIFT MCT 9G with wet multi-plate start-off clutch",
+      "speeds": 9,
+      "finalDriveRatio": 3.27,
+      "differential": "Electronic limited-slip rear differential (e-diff) with carbon prop shaft",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Independent double wishbone aluminum axle with triple-chamber air springs and adaptive dampers",
+      "rearSuspension": "Multi-link aluminum axle with triple-chamber air springs and 48V active anti-roll control",
+      "pushrodInboardMentioned": false,
+      "damperType": "Continuously variable adaptive electronic damping with 48V eARC actuators",
+      "steeringType": "Electromechanical speed-sensitive power rack and pinion",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Carbon Ceramic Matrix (CCB) ventilated rotors",
+        "discDiameterMM": 420,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "Carbon Ceramic Matrix (CCB) ventilated rotors",
+        "discDiameterMM": 390,
+        "caliperPistons": 4
+      },
+      "tyresFront": "285/40 YR22 Pirelli P Zero",
+      "tyresRear": "325/35 YR22 Pirelli P Zero",
+      "wheelsFront": "10.0J x 22 forged alloy (optional 23-inch)",
+      "wheelsRear": "11.5J x 22 forged alloy (optional 23-inch)"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 241,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 42,
+    "derived": 3,
+    "estimated": 3,
+    "deadLinks": 0,
+    "nullFields": 1,
+    "sourceHosts": [
+      "astonmartin.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=5039 mm, WB=3060 mm, W=1998 mm, H=1680 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to 285/40 YR22 Pirelli P Zero / 325/35 YR22 Pirelli P Zero."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: aluminum_spaceframe. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V8 3982 cc, Twin-Turbo."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "TorqueConverterAuto · AMG SPEEDSHIFT MCT 9G with wet multi-plate start-off clutch."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Independent double wishbone aluminum axle with triple-chamber air springs and adaptive dampers front / Multi-link aluminum axle with triple-chamber air springs and 48V active anti-roll control rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 420 mm / Rear 390 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Layout-appropriate nose radiator(s), cooling fan(s), and tunnel pipes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "241 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "pass",
+      "note": "42 published, 3 derived, 3 estimated, 0 dead source links, 1 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 4,
+    "partial": 10,
+    "gap": 1
+  }
+}

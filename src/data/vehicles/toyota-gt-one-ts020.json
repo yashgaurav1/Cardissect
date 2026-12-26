@@ -1,0 +1,751 @@
+{
+  "id": "toyota-gt-one-ts020",
+  "slug": "gt-one-ts020",
+  "make": "Toyota",
+  "model": "GT-One TS020",
+  "generation": "1998 Le Mans Homologation Road Car",
+  "productionStart": 1998,
+  "productionEnd": 1999,
+  "category": "icon",
+  "assemblyLocation": "Cologne, North Rhine-Westphalia, Germany",
+  "layout": "Mid-RWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 21000,
+    "unit": "Nm/deg",
+    "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+    "confidence": "published",
+    "notes": "Full carbon-fibre and aluminum honeycomb composite monocoque chassis engineered by Andre de Cortanze at TMG Cologne with Dallara | Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page).",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-12-26",
+    "figureFound": "unchecked",
+    "previousSource": "https://toyotagazooracing.com/heritage/gt-one/"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4840,
+      "unit": "mm",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "widthMM": {
+      "value": 2000,
+      "unit": "mm",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "widthWithMirrorsMM": {
+      "value": 2060,
+      "unit": "mm",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "heightMM": {
+      "value": 1125,
+      "unit": "mm",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "wheelbaseMM": {
+      "value": 2800,
+      "unit": "mm",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "trackFrontMM": {
+      "value": 1660,
+      "unit": "mm",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "trackRearMM": {
+      "value": 1600,
+      "unit": "mm",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "groundClearanceMM": {
+      "value": 90,
+      "unit": "mm",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "overhangFrontMM": {
+      "value": 1060,
+      "unit": "mm",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "overhangRearMM": {
+      "value": 980,
+      "unit": "mm",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1080,
+      "unit": "kg",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "notes": "Exact road version specification certified for German road homologation with catalytic converters and air conditioning | Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page).",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/"
+    },
+    "dryWeightKG": {
+      "value": 1020,
+      "unit": "kg",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "weightDistributionFront": {
+      "value": 44,
+      "unit": "%",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "weightDistributionRear": {
+      "value": 56,
+      "unit": "%",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.33,
+      "unit": "Cd",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "frontalAreaM2": {
+      "value": 1.78,
+      "unit": "m2",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "downforceMaxKG": {
+      "value": 420,
+      "unit": "kg",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "notes": "Radical aerodynamic layout featuring hollowed side air tunnels channeling airflow to dual underfloor diffusers and high-downforce rear wing | Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page).",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/"
+    },
+    "downforceSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "activeElements": [],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "Toyota R36V Competition",
+    "architecture": "V8",
+    "bankAngleDeg": 90,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 3576,
+      "unit": "cc",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "boreMM": {
+      "value": 86,
+      "unit": "mm",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "strokeMM": {
+      "value": 77,
+      "unit": "mm",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "compressionRatio": {
+      "value": 9,
+      "unit": ":1",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "firingOrder": "1-8-7-3-6-5-4-2",
+    "valvetrain": "DOHC 32V (4 valves per cylinder) with dual Garrett turbochargers and Denso electronic multi-point fuel injection",
+    "lubrication": "Dry sump with magnesium oil pump assembly and high-efficiency dual oil-to-water heat exchangers",
+    "redlineRPM": {
+      "value": 7500,
+      "unit": "RPM",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "peakPowerKW": {
+      "value": 441,
+      "unit": "kW",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "peakPowerHP": {
+      "value": 600,
+      "unit": "hp",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "peakPowerRPM": {
+      "value": 6000,
+      "unit": "RPM",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "peakTorqueNM": {
+      "value": 649,
+      "unit": "Nm",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "peakTorqueRPM": {
+      "value": 4800,
+      "unit": "RPM",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "Sequential",
+    "designation": "TTE 6-Speed Transverse Sequential Manual Transaxle",
+    "speeds": 6,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.05
+      },
+      {
+        "gear": 2,
+        "ratio": 2.1
+      },
+      {
+        "gear": 3,
+        "ratio": 1.58
+      },
+      {
+        "gear": 4,
+        "ratio": 1.25
+      },
+      {
+        "gear": 5,
+        "ratio": 1.02
+      },
+      {
+        "gear": 6,
+        "ratio": 0.85
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.12,
+      "unit": ":1",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "reverseRatio": {
+      "value": 2.8,
+      "unit": ":1",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "differential": "Mechanical multi-plate limited-slip differential with variable ramp angles"
+  },
+  "chassis": {
+    "frontSuspension": "Double wishbones with pushrod-actuated torsion bars, Sachs gas dampers and cockpit-adjustable anti-roll bar",
+    "rearSuspension": "Double wishbones with pushrod-actuated coil springs, Sachs dampers and anti-squat geometry",
+    "damperType": "Sachs competition gas-pressurized dampers with independent high/low-speed valving",
+    "antiRollBarFront": "Cockpit-adjustable tubular torsion bar with rose-jointed drop links",
+    "antiRollBarRear": "Cockpit-adjustable tubular torsion bar with rose-jointed drop links",
+    "steeringType": "Speed-sensitive rack-and-pinion power steering",
+    "steeringRatio": {
+      "value": 13.5,
+      "unit": ":1",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "material": "AP Racing Carbon-Carbon Discs",
+      "discDiameterMM": {
+        "value": 380,
+        "unit": "mm",
+        "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+        "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+      },
+      "discThicknessMM": {
+        "value": 35,
+        "unit": "mm",
+        "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+        "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+      },
+      "caliperPistons": 6
+    },
+    "brakesRear": {
+      "material": "AP Racing Carbon-Carbon Discs",
+      "discDiameterMM": {
+        "value": 355,
+        "unit": "mm",
+        "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+        "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+        "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "13.0J x 18 forged BBS magnesium center-lock alloy wheels",
+    "wheelsRear": "13.0J x 18 forged BBS magnesium center-lock alloy wheels",
+    "tyresFront": "Michelin Pilot Sport 33/65-18",
+    "tyresRear": "Michelin Pilot Sport 36/71-18"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 3.2,
+      "unit": "s",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "acceleration0to200KMH": {
+      "value": 7.8,
+      "unit": "s",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "topSpeedKMH": {
+      "value": 380,
+      "unit": "km/h",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "notes": "Clocked at 380 km/h (236 mph) down the Mulsanne Straight at Le Mans | Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page).",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/"
+    },
+    "braking100to0M": {
+      "value": 29.5,
+      "unit": "m",
+      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-carbon-monocoque",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Dallara-Engineered Carbon-Composite Monocoque Tub",
+      "side": "C",
+      "material": "Autoclaved Pre-Preg Carbon Composite with Aluminum Honeycomb Core",
+      "massKG": {
+        "value": 96,
+        "unit": "kg",
+        "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+        "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+      },
+      "supplierOEM": "TMG Cologne / Dallara Automobili",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_chassis"
+    },
+    {
+      "id": "20-10-C-toyota-r36v-v8",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "3.6L 90° Twin-Turbocharged Toyota R36V V8 Engine (600 hp)",
+      "side": "C",
+      "material": "Compact Cast Aluminum Block & DOHC 4-Valve Heads",
+      "massKG": {
+        "value": 172,
+        "unit": "kg",
+        "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+        "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+      },
+      "supplierOEM": "Toyota Motorsport GmbH / TRD",
+      "explodeVector": [
+        0,
+        0.4,
+        0.3
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "mesh_20_10_r36v_v8"
+    },
+    {
+      "id": "25-10-C-garrett-twin-turbos",
+      "systemCode": "25",
+      "subCode": "10",
+      "name": "Dual Garrett Turbochargers with Side Air-to-Air Intercoolers",
+      "side": "C",
+      "material": "Inconel Turbine Housings & High-Efficiency Aluminum Cores",
+      "massKG": {
+        "value": 20.5,
+        "unit": "kg",
+        "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+        "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+      },
+      "supplierOEM": "Garrett Motion",
+      "explodeVector": [
+        0,
+        0.3,
+        0.5
+      ],
+      "explodeDistanceMM": 380,
+      "meshIdentifier": "mesh_25_10_twin_turbos"
+    },
+    {
+      "id": "30-10-C-tte-sequential-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "TTE 6-Speed Transverse Sequential Manual Transaxle",
+      "side": "C",
+      "material": "Cast Magnesium Alloy Casing & Hardened Dog-Ring Spur Gears",
+      "massKG": {
+        "value": 58,
+        "unit": "kg",
+        "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+        "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+      },
+      "supplierOEM": "Toyota Team Europe (TTE)",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.5
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_30_10_tte_transaxle"
+    },
+    {
+      "id": "40-10-FL-torsion-bar-suspension",
+      "systemCode": "40",
+      "subCode": "10",
+      "name": "Double Wishbones with Pushrod-Actuated Torsion Bars & Sachs Dampers",
+      "side": "FL",
+      "material": "Carbon Composite Aerofoil Wishbones & Magnesium Hub Carrier",
+      "massKG": {
+        "value": 9.2,
+        "unit": "kg",
+        "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+        "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+      },
+      "supplierOEM": "TMG / Sachs",
+      "explodeVector": [
+        -0.6,
+        0.2,
+        -0.4
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "mesh_40_10_suspension"
+    },
+    {
+      "id": "50-10-FL-carbon-carbon-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "380mm AP Racing Carbon-Carbon Disc & 6-Piston Caliper",
+      "side": "FL",
+      "material": "Carbon-Carbon Composite Disc & Monobloc Aluminum Caliper",
+      "massKG": {
+        "value": 7.2,
+        "unit": "kg",
+        "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+        "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+      },
+      "supplierOEM": "AP Racing Ltd.",
+      "explodeVector": [
+        -0.8,
+        0,
+        -0.3
+      ],
+      "explodeDistanceMM": 340,
+      "meshIdentifier": "mesh_50_10_brakes_front"
+    },
+    {
+      "id": "60-10-C-cortanze-aero-body",
+      "systemCode": "60",
+      "subCode": "10",
+      "name": "Radical Andre de Cortanze Hollow-Sidepod Carbon Aerodynamic Body Shell",
+      "side": "C",
+      "material": "Autoclaved Carbon Fibre with High-Gloss Gelcoat",
+      "massKG": {
+        "value": 38,
+        "unit": "kg",
+        "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+        "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+      },
+      "supplierOEM": "TMG Cologne",
+      "explodeVector": [
+        0,
+        0.5,
+        0
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "mesh_60_10_carbon_body"
+    },
+    {
+      "id": "65-10-C-high-downforce-wing",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Full-Width High-Downforce Carbon-Fibre Rear Aerofoil with Dual Endplates",
+      "side": "C",
+      "material": "High-Modulus Carbon Composite with CNC Aluminum Pylons",
+      "massKG": {
+        "value": 6.5,
+        "unit": "kg",
+        "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
+        "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+      },
+      "supplierOEM": "TMG Cologne",
+      "explodeVector": [
+        0,
+        0.5,
+        0.7
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "mesh_65_10_rear_wing"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

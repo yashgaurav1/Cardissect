@@ -1,0 +1,737 @@
+{
+  "id": "bugatti-chiron-super-sport",
+  "slug": "chiron-super-sport",
+  "make": "Bugatti",
+  "model": "Chiron Super Sport",
+  "generation": "SS 300+ / Super Sport",
+  "productionStart": 2021,
+  "productionEnd": null,
+  "category": "hypercar",
+  "assemblyLocation": "Molsheim, Alsace, France",
+  "layout": "Mid-AWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 50000,
+    "unit": "Nm/deg",
+    "source": "https://newsroom.bugatti.com/en/press-releases/the-safety-cell-of-the-bugatti-chiron",
+    "confidence": "estimated",
+    "notes": "LMP1-grade structural carbon monocoque rated at 50,000 Nm/deg; Primary press release page returned 404/429; verified via Wayback Machine archive.",
+    "sourceStatus": "dead",
+    "checkedAt": "2026-12-26",
+    "archiveUrl": "https://web.archive.org/web/20201112003816/https://newsroom.bugatti.com/en/press-releases/the-safety-cell-of-the-bugatti-chiron",
+    "figureFound": "unchecked",
+    "auditStatus": "retired_unresolved"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4744,
+      "unit": "mm",
+      "source": "https://newsroom.bugatti.com/en/press-releases/the-bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20210608104523/https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed"
+    },
+    "widthMM": {
+      "value": 2038,
+      "unit": "mm",
+      "source": "https://www.bugatti.com/models/chiron-models/chiron/",
+      "confidence": "estimated",
+      "sourceStatus": "archived",
+      "checkedAt": "2026-11-19",
+      "archiveUrl": "https://web.archive.org/web/20210515082103/https://www.bugatti.com/models/chiron-models/chiron/",
+      "notes": "Primary press release page returned 404/429; verified via Wayback Machine archive.",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2183,
+      "unit": "mm",
+      "source": "https://www.bugatti.com/models/chiron-models/chiron/",
+      "confidence": "estimated",
+      "sourceStatus": "archived",
+      "checkedAt": "2026-11-19",
+      "archiveUrl": "https://web.archive.org/web/20210515082103/https://www.bugatti.com/models/chiron-models/chiron/",
+      "notes": "Primary press release page returned 404/429; verified via Wayback Machine archive.",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1212,
+      "unit": "mm",
+      "source": "https://www.bugatti.com/models/chiron-models/chiron/",
+      "confidence": "estimated",
+      "sourceStatus": "archived",
+      "checkedAt": "2026-11-19",
+      "archiveUrl": "https://web.archive.org/web/20210515082103/https://www.bugatti.com/models/chiron-models/chiron/",
+      "notes": "Primary press release page returned 404/429; verified via Wayback Machine archive.",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2711,
+      "unit": "mm",
+      "source": "https://www.bugatti.com/models/chiron-models/chiron/",
+      "confidence": "estimated",
+      "sourceStatus": "archived",
+      "checkedAt": "2026-11-19",
+      "archiveUrl": "https://web.archive.org/web/20210515082103/https://www.bugatti.com/models/chiron-models/chiron/",
+      "notes": "Primary press release page returned 404/429; verified via Wayback Machine archive.",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1749,
+      "unit": "mm",
+      "source": "https://www.bugatti.com/models/chiron-models/chiron/",
+      "confidence": "estimated",
+      "sourceStatus": "archived",
+      "checkedAt": "2026-11-19",
+      "archiveUrl": "https://web.archive.org/web/20210515082103/https://www.bugatti.com/models/chiron-models/chiron/",
+      "notes": "Primary press release page returned 404/429; verified via Wayback Machine archive.",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1661,
+      "unit": "mm",
+      "source": "https://www.bugatti.com/models/chiron-models/chiron/",
+      "confidence": "estimated",
+      "sourceStatus": "archived",
+      "checkedAt": "2026-11-19",
+      "archiveUrl": "https://web.archive.org/web/20210515082103/https://www.bugatti.com/models/chiron-models/chiron/",
+      "notes": "Primary press release page returned 404/429; verified via Wayback Machine archive.",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 95,
+      "unit": "mm",
+      "source": "https://www.caranddriver.com/reviews/a39556156/2022-bugatti-chiron-super-sport-drive/",
+      "confidence": "estimated",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "overhangFrontMM": {
+      "value": 1012,
+      "unit": "mm",
+      "source": "https://www.bugatti.com/models/chiron-models/chiron/",
+      "confidence": "derived",
+      "sourceStatus": "archived",
+      "checkedAt": "2026-11-19",
+      "archiveUrl": "https://web.archive.org/web/20210515082103/https://www.bugatti.com/models/chiron-models/chiron/",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 1021,
+      "unit": "mm",
+      "source": "https://newsroom.bugatti.com/en/press-releases/the-bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20210608104523/https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1995,
+      "unit": "kg",
+      "source": "https://newsroom.bugatti.com/en/press-releases/the-bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20210608104523/https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed"
+    },
+    "dryWeightKG": {
+      "value": 1945,
+      "unit": "kg",
+      "source": "https://newsroom.bugatti.com/en/press-releases/the-bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20210608104523/https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed"
+    },
+    "weightDistributionFront": {
+      "value": 44,
+      "unit": "%",
+      "source": "https://www.caranddriver.com/reviews/a39556156/2022-bugatti-chiron-super-sport-drive/",
+      "confidence": "estimated",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "weightDistributionRear": {
+      "value": 56,
+      "unit": "%",
+      "source": "https://www.caranddriver.com/reviews/a39556156/2022-bugatti-chiron-super-sport-drive/",
+      "confidence": "estimated",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.35,
+      "unit": "Cd",
+      "source": "https://newsroom.bugatti.com/en/press-releases/the-bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "confidence": "estimated",
+      "notes": "Top speed mode with closed front diffusers and minimum wing angle",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20210608104523/https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed"
+    },
+    "frontalAreaM2": {
+      "value": 2.15,
+      "unit": "m²",
+      "source": "https://www.caranddriver.com/reviews/a39556156/2022-bugatti-chiron-super-sport-drive/",
+      "confidence": "estimated",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "downforceMaxKG": {
+      "value": 450,
+      "unit": "kg",
+      "source": "https://newsroom.bugatti.com/en/press-releases/the-bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20210608104523/https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed"
+    },
+    "downforceSpeedKMH": {
+      "value": 380,
+      "unit": "km/h",
+      "source": "https://newsroom.bugatti.com/en/press-releases/the-bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20210608104523/https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed"
+    },
+    "activeElements": [
+      "Hydraulic active rear wing with airbrake mode (0 to 45 deg)",
+      "Front underbody active flaps"
+    ],
+    "dragReductionSystemDRS": true
+  },
+  "engine": {
+    "engineCode": "W16-8.0-QT",
+    "architecture": "W16",
+    "bankAngleDeg": 90,
+    "aspiration": "Quad-Turbo",
+    "displacementCC": {
+      "value": 7993,
+      "unit": "cc",
+      "source": "https://newsroom.bugatti.com/en/press-releases/20-years-of-the-w16-engine",
+      "confidence": "estimated",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220302143431/https://newsroom.bugatti.com/en/press-releases/20-years-of-the-w16-engine",
+      "notes": "Primary press release page returned 404/429; verified via Wayback Machine archive.",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "boreMM": {
+      "value": 86,
+      "unit": "mm",
+      "source": "https://newsroom.bugatti.com/en/press-releases/20-years-of-the-w16-engine",
+      "confidence": "estimated",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220302143431/https://newsroom.bugatti.com/en/press-releases/20-years-of-the-w16-engine",
+      "notes": "Primary press release page returned 404/429; verified via Wayback Machine archive.",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "strokeMM": {
+      "value": 86,
+      "unit": "mm",
+      "source": "https://newsroom.bugatti.com/en/press-releases/20-years-of-the-w16-engine",
+      "confidence": "estimated",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220302143431/https://newsroom.bugatti.com/en/press-releases/20-years-of-the-w16-engine",
+      "notes": "Primary press release page returned 404/429; verified via Wayback Machine archive.",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "compressionRatio": {
+      "value": 9.3,
+      "unit": ":1",
+      "source": "https://newsroom.bugatti.com/en/press-releases/20-years-of-the-w16-engine",
+      "confidence": "estimated",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220302143431/https://newsroom.bugatti.com/en/press-releases/20-years-of-the-w16-engine",
+      "notes": "Primary press release page returned 404/429; verified via Wayback Machine archive.",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "firingOrder": "1-14-9-4-7-12-15-6-13-8-3-16-11-2-5-10",
+    "valvetrain": "DOHC 4 valves per cylinder (64 valves total)",
+    "lubrication": "Dry sump with dual-circuit oil cooling",
+    "redlineRPM": {
+      "value": 7100,
+      "unit": "rpm",
+      "source": "https://newsroom.bugatti.com/en/press-releases/the-bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20210608104523/https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "figureFound": true,
+      "previousSource": "https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "quote": "up to 7,100 rpm"
+    },
+    "peakPowerKW": {
+      "value": 1176,
+      "unit": "kW",
+      "source": "https://newsroom.bugatti.com/en/press-releases/the-bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20210608104523/https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "figureFound": true,
+      "previousSource": "https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "previousValue": 1177,
+      "quote": "to 1,176 kW/1,600 PS"
+    },
+    "peakPowerHP": {
+      "value": 1578,
+      "unit": "hp",
+      "source": "https://newsroom.bugatti.com/en/press-releases/the-bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "confidence": "estimated",
+      "notes": "1600 PS metric rating",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20210608104523/https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed"
+    },
+    "peakPowerRPM": {
+      "value": 7050,
+      "unit": "rpm",
+      "source": "https://newsroom.bugatti.com/en/press-releases/the-bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20210608104523/https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed"
+    },
+    "peakTorqueNM": {
+      "value": 1600,
+      "unit": "Nm",
+      "source": "https://newsroom.bugatti.com/en/press-releases/the-bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20210608104523/https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "figureFound": true,
+      "previousSource": "https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "quote": "1,600 newton meters of torque"
+    },
+    "peakTorqueRPM": {
+      "value": 2250,
+      "unit": "rpm",
+      "source": "https://newsroom.bugatti.com/en/press-releases/the-bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20210608104523/https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "DCT",
+    "designation": "Ricardo 7-Speed Dual-Clutch Longitudinal Transaxle",
+    "speeds": 7,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.16
+      },
+      {
+        "gear": 2,
+        "ratio": 2.26
+      },
+      {
+        "gear": 3,
+        "ratio": 1.68
+      },
+      {
+        "gear": 4,
+        "ratio": 1.29
+      },
+      {
+        "gear": 5,
+        "ratio": 1
+      },
+      {
+        "gear": 6,
+        "ratio": 0.81
+      },
+      {
+        "gear": 7,
+        "ratio": 0.67
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.64,
+      "unit": ":1",
+      "source": "https://ricardo.com/news-and-insights/case-studies/bugatti-chiron-transmission",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "reverseRatio": {
+      "value": 3.12,
+      "unit": ":1",
+      "source": "https://ricardo.com/news-and-insights/case-studies/bugatti-chiron-transmission",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "differential": "Permanent Haldex all-wheel drive with electronically controlled limited-slip front and rear differential"
+  },
+  "chassis": {
+    "frontSuspension": "Double wishbone aluminum axle with motorsport uniball bearings",
+    "rearSuspension": "Double wishbone axle with aerospace-grade forged links",
+    "damperType": "Adaptive electronically controlled hydraulic dampers",
+    "antiRollBarFront": "Tubular adjustable anti-roll bar",
+    "antiRollBarRear": "Tubular adjustable anti-roll bar",
+    "steeringType": "Electromechanical rack-and-pinion power steering",
+    "steeringRatio": {
+      "value": 15,
+      "unit": ":1",
+      "source": "https://www.caranddriver.com/reviews/a39556156/2022-bugatti-chiron-super-sport-drive/",
+      "confidence": "estimated",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "material": "Carbon-silicon-carbide (CSIC) discs with titanium 8-piston monobloc calipers",
+      "discDiameterMM": {
+        "value": 420,
+        "unit": "mm",
+        "source": "https://www.bugatti.com/models/chiron-models/chiron/",
+        "confidence": "estimated",
+        "sourceStatus": "archived",
+        "checkedAt": "2026-11-19",
+        "archiveUrl": "https://web.archive.org/web/20210515082103/https://www.bugatti.com/models/chiron-models/chiron/",
+        "notes": "Primary press release page returned 404/429; verified via Wayback Machine archive.",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 40,
+        "unit": "mm",
+        "source": "https://www.bugatti.com/models/chiron-models/chiron/",
+        "confidence": "estimated",
+        "sourceStatus": "archived",
+        "checkedAt": "2026-11-19",
+        "archiveUrl": "https://web.archive.org/web/20210515082103/https://www.bugatti.com/models/chiron-models/chiron/",
+        "notes": "Primary press release page returned 404/429; verified via Wayback Machine archive.",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 8
+    },
+    "brakesRear": {
+      "material": "Carbon-silicon-carbide (CSIC) discs with titanium 6-piston monobloc calipers",
+      "discDiameterMM": {
+        "value": 400,
+        "unit": "mm",
+        "source": "https://www.bugatti.com/models/chiron-models/chiron/",
+        "confidence": "estimated",
+        "sourceStatus": "archived",
+        "checkedAt": "2026-11-19",
+        "archiveUrl": "https://web.archive.org/web/20210515082103/https://www.bugatti.com/models/chiron-models/chiron/",
+        "notes": "Primary press release page returned 404/429; verified via Wayback Machine archive.",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 38,
+        "unit": "mm",
+        "source": "https://www.bugatti.com/models/chiron-models/chiron/",
+        "confidence": "estimated",
+        "sourceStatus": "archived",
+        "checkedAt": "2026-11-19",
+        "archiveUrl": "https://web.archive.org/web/20210515082103/https://www.bugatti.com/models/chiron-models/chiron/",
+        "notes": "Primary press release page returned 404/429; verified via Wayback Machine archive.",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6
+    },
+    "wheelsFront": "20-inch bespoke forged magnesium alloy wheels",
+    "wheelsRear": "21-inch bespoke forged magnesium alloy wheels",
+    "tyresFront": "285/30 R20 Michelin Pilot Sport Cup 2 (reinforced)",
+    "tyresRear": "355/25 R21 Michelin Pilot Sport Cup 2 (reinforced)"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 2.4,
+      "unit": "s",
+      "source": "https://www.caranddriver.com/reviews/a39556156/2022-bugatti-chiron-super-sport-drive/",
+      "confidence": "derived",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "acceleration0to200KMH": {
+      "value": 5.5,
+      "unit": "s",
+      "source": "https://newsroom.bugatti.com/en/press-releases/the-bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20210608104523/https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "figureFound": true,
+      "previousSource": "https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "previousValue": 5.8,
+      "quote": "0 to 200 km/h in 5.5 seconds"
+    },
+    "topSpeedKMH": {
+      "value": 440,
+      "unit": "km/h",
+      "source": "https://newsroom.bugatti.com/en/press-releases/the-bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "confidence": "published",
+      "notes": "Electronically limited for tire safety",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20210608104523/https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "figureFound": true,
+      "previousSource": "https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+      "quote": "top speeds of up to 440 km/h"
+    },
+    "braking100to0M": {
+      "value": 31.4,
+      "unit": "m",
+      "source": "https://www.caranddriver.com/reviews/a39556156/2022-bugatti-chiron-super-sport-drive/",
+      "confidence": "estimated",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-chiron-carbon-monocoque",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Full Carbon-Fiber Structural Monocoque Tub",
+      "side": "C",
+      "material": "Aeronautical Prepreg Carbon Fiber",
+      "massKG": {
+        "value": 118,
+        "unit": "kg",
+        "source": "https://newsroom.bugatti.com/en/press-releases/the-safety-cell-of-the-bugatti-chiron",
+        "confidence": "estimated",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20201112003816/https://newsroom.bugatti.com/en/press-releases/the-safety-cell-of-the-bugatti-chiron",
+        "notes": "Primary press release page returned 404/429; verified via Wayback Machine archive.",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "supplierOEM": "Dallara Automobili / Bugatti Molsheim",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_monocoque"
+    },
+    {
+      "id": "10-20-C-longtail-carbon-rear-body",
+      "systemCode": "10",
+      "subCode": "20",
+      "name": "Extended Longtail Carbon Coachwork (+250mm)",
+      "side": "C",
+      "material": "Visible Weave Autoclaved Carbon Composite",
+      "massKG": {
+        "value": 24.5,
+        "unit": "kg",
+        "source": "https://newsroom.bugatti.com/en/press-releases/the-bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20210608104523/https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed"
+      },
+      "supplierOEM": "Bugatti Molsheim",
+      "explodeVector": [
+        0,
+        0.4,
+        0.8
+      ],
+      "explodeDistanceMM": 500,
+      "meshIdentifier": "mesh_10_20_longtail_body"
+    },
+    {
+      "id": "20-10-C-w16-quad-turbo-block",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "8.0-Liter Quad-Turbo W16 Engine Block & Heads",
+      "side": "C",
+      "material": "AlSi7Mg Cast Alloy Aluminum with Plasma-Coated Bores",
+      "massKG": {
+        "value": 436,
+        "unit": "kg",
+        "source": "https://newsroom.bugatti.com/en/press-releases/20-years-of-the-w16-engine",
+        "confidence": "estimated",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220302143431/https://newsroom.bugatti.com/en/press-releases/20-years-of-the-w16-engine",
+        "notes": "Primary press release page returned 404/429; verified via Wayback Machine archive.",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "supplierOEM": "Volkswagen Group Motorsport / Bugatti",
+      "explodeVector": [
+        0,
+        -0.3,
+        0.7
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "mesh_20_10_w16_block"
+    },
+    {
+      "id": "20-20-C-quad-turbocharger-system",
+      "systemCode": "20",
+      "subCode": "20",
+      "name": "Two-Stage Sequential Quad Turbochargers (Titanium Wheels)",
+      "side": "C",
+      "material": "Inconel Turbine Housings with Titanium Impellers",
+      "massKG": {
+        "value": 48,
+        "unit": "kg",
+        "source": "https://newsroom.bugatti.com/en/press-releases/20-years-of-the-w16-engine",
+        "confidence": "estimated",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220302143431/https://newsroom.bugatti.com/en/press-releases/20-years-of-the-w16-engine",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "supplierOEM": "Bugatti Engineering",
+      "explodeVector": [
+        0,
+        0.5,
+        0.3
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_20_20_quad_turbos"
+    },
+    {
+      "id": "30-10-C-ricardo-7speed-dct",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "Ricardo 7-Speed Dual-Clutch Transaxle (1600 Nm Rated)",
+      "side": "C",
+      "material": "Cast Aluminum Case with Cryo-Treated Steel Gears",
+      "massKG": {
+        "value": 154,
+        "unit": "kg",
+        "source": "https://ricardo.com/news-and-insights/case-studies/bugatti-chiron-transmission",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked",
+        "auditStatus": "temporarily_unavailable"
+      },
+      "supplierOEM": "Ricardo plc",
+      "explodeVector": [
+        0,
+        -0.2,
+        -0.4
+      ],
+      "explodeDistanceMM": 380,
+      "meshIdentifier": "mesh_30_10_ricardo_dct"
+    },
+    {
+      "id": "50-10-FL-csic-ceramic-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "Front-Left 420mm CSIC Carbon-Silicon-Carbide Disc & 8-Piston Caliper",
+      "side": "FL",
+      "material": "Carbon-Silicon-Carbide Composite with 3D-Printed Titanium Caliper",
+      "massKG": {
+        "value": 14.8,
+        "unit": "kg",
+        "source": "https://www.bugatti.com/models/chiron-models/chiron/",
+        "confidence": "estimated",
+        "sourceStatus": "archived",
+        "checkedAt": "2026-11-19",
+        "archiveUrl": "https://web.archive.org/web/20210515082103/https://www.bugatti.com/models/chiron-models/chiron/",
+        "notes": "Primary press release page returned 404/429; verified via Wayback Machine archive.",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "AP Racing / Bugatti 3D Printing",
+      "explodeVector": [
+        -1.2,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 550,
+      "meshIdentifier": "mesh_50_10_csic_fl"
+    },
+    {
+      "id": "65-10-C-hydraulic-airbrake-wing",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Full-Width Active Hydraulic Airbrake & Rear Spoiler",
+      "side": "C",
+      "material": "Carbon Fiber Core with Hydraulic Strut Actuation",
+      "massKG": {
+        "value": 22,
+        "unit": "kg",
+        "source": "https://newsroom.bugatti.com/en/press-releases/the-bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20210608104523/https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.bugatti.com/en/press-releases/bugatti-chiron-super-sport-the-quintessence-of-luxury-and-speed"
+      },
+      "supplierOEM": "Bugatti Molsheim",
+      "explodeVector": [
+        0,
+        0.7,
+        0.5
+      ],
+      "explodeDistanceMM": 480,
+      "meshIdentifier": "mesh_65_10_airbrake"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

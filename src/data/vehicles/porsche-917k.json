@@ -1,0 +1,747 @@
+{
+  "id": "porsche-917k",
+  "slug": "917k",
+  "make": "Porsche",
+  "model": "917K",
+  "generation": "Kurzheck (Short Tail)",
+  "productionStart": 1969,
+  "productionEnd": 1971,
+  "category": "icon",
+  "assemblyLocation": "Stuttgart-Zuffenhausen, Baden-Württemberg, Germany",
+  "layout": "Mid-RWD",
+  "structureType": "tubular_spaceframe",
+  "torsionalRigidityNMPerDeg": {
+    "value": 12500,
+    "unit": "Nm/deg",
+    "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+    "confidence": "published",
+    "notes": "Ultra-lightweight aluminum tubular spaceframe weighing just 42 kg, pressurized with nitrogen gas for continuous chassis integrity monitoring via a cockpit dial | Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page).",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-12-26",
+    "figureFound": "unchecked",
+    "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4120,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "widthMM": {
+      "value": 1980,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "widthWithMirrorsMM": {
+      "value": 2040,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "heightMM": {
+      "value": 940,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "wheelbaseMM": {
+      "value": 2300,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "trackFrontMM": {
+      "value": 1564,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "trackRearMM": {
+      "value": 1584,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "groundClearanceMM": {
+      "value": 90,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "overhangFrontMM": {
+      "value": 960,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "overhangRearMM": {
+      "value": 860,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 800,
+      "unit": "kg",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "notes": "Exact homologation weight achieved via titanium suspension components, magnesium wheel hubs and balsa wood gear lever knob | Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page).",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917"
+    },
+    "dryWeightKG": {
+      "value": 760,
+      "unit": "kg",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "weightDistributionFront": {
+      "value": 42,
+      "unit": "%",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "weightDistributionRear": {
+      "value": 58,
+      "unit": "%",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.42,
+      "unit": "Cd",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "frontalAreaM2": {
+      "value": 1.45,
+      "unit": "m2",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "downforceMaxKG": {
+      "value": 120,
+      "unit": "kg",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "notes": "John Wyer / John Horsman developed upswept short-tail (Kurzheck) bodywork that eliminated dangerous high-speed aerodynamic lift | Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page).",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917"
+    },
+    "downforceSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "activeElements": [],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "Porsche Type 912/10 4.9L",
+    "architecture": "V12",
+    "bankAngleDeg": 180,
+    "aspiration": "Naturally Aspirated",
+    "displacementCC": {
+      "value": 4907,
+      "unit": "cc",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "boreMM": {
+      "value": 86,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "strokeMM": {
+      "value": 70.4,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "compressionRatio": {
+      "value": 10.5,
+      "unit": ":1",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "firingOrder": "1-9-5-12-3-8-6-10-2-7-4-11",
+    "valvetrain": "DOHC per cylinder bank (4 camshafts) driven by central gear train taking power from center of crankshaft, 2 valves per cylinder with sodium-cooled exhaust valves",
+    "lubrication": "Dry sump with multi-stage scavenge pumps and horizontal engine-driven cooling fan running at up to 7,400 RPM",
+    "redlineRPM": {
+      "value": 8500,
+      "unit": "RPM",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "peakPowerKW": {
+      "value": 447,
+      "unit": "kW",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "peakPowerHP": {
+      "value": 600,
+      "unit": "hp",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "peakPowerRPM": {
+      "value": 8400,
+      "unit": "RPM",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "peakTorqueNM": {
+      "value": 549,
+      "unit": "Nm",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "peakTorqueRPM": {
+      "value": 6400,
+      "unit": "RPM",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "Manual",
+    "designation": "Porsche Type 920 5-Speed Manual Transaxle",
+    "speeds": 5,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 2.2
+      },
+      {
+        "gear": 2,
+        "ratio": 1.58
+      },
+      {
+        "gear": 3,
+        "ratio": 1.26
+      },
+      {
+        "gear": 4,
+        "ratio": 1.04
+      },
+      {
+        "gear": 5,
+        "ratio": 0.89
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.09,
+      "unit": ":1",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "reverseRatio": {
+      "value": 2.75,
+      "unit": ":1",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "differential": "ZF multi-disc limited-slip differential with 75% locking factor under acceleration"
+  },
+  "chassis": {
+    "frontSuspension": "Double wishbone with titanium coil springs over Bilstein gas-pressurized dampers and adjustable anti-roll bar",
+    "rearSuspension": "Double wishbone with titanium coil springs, Bilstein dampers, trailing radius rods and anti-squat geometry",
+    "damperType": "Bilstein monotube high-pressure gas competition dampers",
+    "antiRollBarFront": "Tubular steel torsion bar with rose-jointed drop links",
+    "antiRollBarRear": "Tubular steel torsion bar with rose-jointed drop links",
+    "steeringType": "Direct rack-and-pinion steering without power assistance",
+    "steeringRatio": {
+      "value": 13.8,
+      "unit": ":1",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "material": "ATE Cross-Drilled Ventilated Cast Iron Discs",
+      "discDiameterMM": {
+        "value": 304,
+        "unit": "mm",
+        "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+        "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+        "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+      },
+      "caliperPistons": 4
+    },
+    "brakesRear": {
+      "material": "ATE Cross-Drilled Ventilated Cast Iron Discs",
+      "discDiameterMM": {
+        "value": 304,
+        "unit": "mm",
+        "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+        "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+      },
+      "discThicknessMM": {
+        "value": 28,
+        "unit": "mm",
+        "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+        "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "10.5J x 15 center-lock cast magnesium alloy",
+    "wheelsRear": "15.0J x 15 center-lock cast magnesium alloy",
+    "tyresFront": "Firestone Indy / Le Mans Racing 10.5-15",
+    "tyresRear": "Firestone Indy / Le Mans Racing 15.0-15"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 2.7,
+      "unit": "s",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "acceleration0to200KMH": {
+      "value": 5.3,
+      "unit": "s",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "topSpeedKMH": {
+      "value": 362,
+      "unit": "km/h",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "notes": "Verified speed clocked on Circuit de la Sarthe Mulsanne Straight | Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page).",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917"
+    },
+    "braking100to0M": {
+      "value": 34,
+      "unit": "m",
+      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-tubular-spaceframe",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Gas-Pressurized Tubular Aluminum Spaceframe Chassis (42 kg)",
+      "side": "C",
+      "material": "AlMgSi0.5 Lightweight Seamless Aluminum Alloy Tubing",
+      "massKG": {
+        "value": 42,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+        "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+      },
+      "supplierOEM": "Dr. Ing. h.c. F. Porsche AG",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_spaceframe"
+    },
+    {
+      "id": "20-10-C-type-912-flat12",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "4.9L Type 912 180° Flat-12 Racing Engine with Horizontal Cooling Fan",
+      "side": "C",
+      "material": "Cast Magnesium Crankcase & Forged Titanium Connecting Rods",
+      "massKG": {
+        "value": 240,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+        "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+      },
+      "supplierOEM": "Porsche Motorsport / Hans Mezger",
+      "explodeVector": [
+        0,
+        0.4,
+        0.3
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "mesh_20_10_flat12_engine"
+    },
+    {
+      "id": "25-10-C-horizontal-cooling-fan",
+      "systemCode": "25",
+      "subCode": "10",
+      "name": "Horizontally Mounted Fiberglass Engine Cooling Fan (7,400 RPM)",
+      "side": "C",
+      "material": "Fiberglass Reinforced Plastic & Magnesium Bevel Drive",
+      "massKG": {
+        "value": 4.8,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+        "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+      },
+      "supplierOEM": "Dr. Ing. h.c. F. Porsche AG",
+      "explodeVector": [
+        0,
+        0.6,
+        0.2
+      ],
+      "explodeDistanceMM": 380,
+      "meshIdentifier": "mesh_25_10_cooling_fan"
+    },
+    {
+      "id": "30-10-C-type-920-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "Type 920 5-Speed Manual Transaxle with Magnesium Casing",
+      "side": "C",
+      "material": "Electron Cast Magnesium Housing & Straight-Cut Spur Gears",
+      "massKG": {
+        "value": 58,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+        "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+      },
+      "supplierOEM": "Dr. Ing. h.c. F. Porsche AG",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.5
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_30_10_transaxle"
+    },
+    {
+      "id": "40-10-FL-titanium-suspension",
+      "systemCode": "40",
+      "subCode": "10",
+      "name": "Titanium Coil Spring & Magnesium Wheel Upright Assembly",
+      "side": "FL",
+      "material": "Titanium Alloy Springs & Sand-Cast Magnesium Hub Carrier",
+      "massKG": {
+        "value": 8.6,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+        "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+      },
+      "supplierOEM": "Porsche Motorsport",
+      "explodeVector": [
+        -0.6,
+        0.2,
+        -0.4
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "mesh_40_10_suspension"
+    },
+    {
+      "id": "50-10-FL-ate-perforated-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "ATE 304mm Ventilated & Cross-Drilled Rotor with 4-Piston Caliper",
+      "side": "FL",
+      "material": "High-Carbon Cast Iron & Lightweight Aluminum Caliper",
+      "massKG": {
+        "value": 9.8,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+        "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+      },
+      "supplierOEM": "ATE / Alfred Teves GmbH",
+      "explodeVector": [
+        -0.8,
+        0,
+        -0.3
+      ],
+      "explodeDistanceMM": 340,
+      "meshIdentifier": "mesh_50_10_brakes_front"
+    },
+    {
+      "id": "60-10-C-fiberglass-cockpit-shell",
+      "systemCode": "60",
+      "subCode": "10",
+      "name": "Ultra-Thin Polyester Resin Fiberglass Cockpit Canopy (1.2 mm thick)",
+      "side": "C",
+      "material": "Hand-Laid Fiberglass Reinforced Polyester Resin",
+      "massKG": {
+        "value": 18,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+        "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+      },
+      "supplierOEM": "Waggonfabrik Rastatt / Porsche",
+      "explodeVector": [
+        0,
+        0.5,
+        0
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "mesh_60_10_canopy"
+    },
+    {
+      "id": "65-10-C-kurzheck-rear-tail",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Kurzheck Upswept Rear Decklid with Dual Gurney Aero Flaps",
+      "side": "C",
+      "material": "Lightweight Fiberglass with Integrated Aluminum Stiffeners",
+      "massKG": {
+        "value": 14.5,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
+        "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+      },
+      "supplierOEM": "JW Automotive Engineering / Porsche",
+      "explodeVector": [
+        0,
+        0.3,
+        0.7
+      ],
+      "explodeDistanceMM": 460,
+      "meshIdentifier": "mesh_65_10_kurzheck_tail"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

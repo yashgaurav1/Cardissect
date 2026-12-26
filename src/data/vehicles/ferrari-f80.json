@@ -1,0 +1,718 @@
+{
+  "id": "ferrari-f80",
+  "slug": "f80",
+  "make": "Ferrari",
+  "model": "F80",
+  "generation": "Halo Supercar",
+  "productionStart": 2025,
+  "productionEnd": null,
+  "category": "hypercar",
+  "assemblyLocation": "Maranello, Emilia-Romagna, Italy",
+  "layout": "Mid-AWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 68000,
+    "unit": "Nm/deg",
+    "source": "https://www.ferrari.com/en-EN/auto/f80",
+    "confidence": "published",
+    "notes": "Prepreg carbon chassis with asymmetrical 1+ cabin architecture",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4840,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 2060,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2180,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1138,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2665,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1701,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1660,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 100,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1120,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 1055,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1525,
+      "unit": "kg",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1420,
+      "unit": "kg",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 42.2,
+      "unit": "%",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 57.8,
+      "unit": "%",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.33,
+      "unit": "Cd",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.95,
+      "unit": "m²",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 1050,
+      "unit": "kg",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "notes": "1,050 kg total downforce at 250 km/h (460 kg front / 590 kg rear)",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Active front S-Duct with triplane flap system",
+      "Active high-downforce rear wing with continuous angle and height modulation",
+      "Active underbody rear diffuser tunnel with air-bleed slots"
+    ],
+    "dragReductionSystemDRS": true
+  },
+  "engine": {
+    "engineCode": "F163CF",
+    "architecture": "V6",
+    "bankAngleDeg": 120,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 2992,
+      "unit": "cc",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 88,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 82,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 9.5,
+      "unit": ":1",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "firingOrder": "1-6-3-4-5-2",
+    "valvetrain": "DOHC 24-valve direct injection with MGU-H e-turbos",
+    "lubrication": "Dry sump with multi-stage scavenge pumps",
+    "redlineRPM": {
+      "value": 9200,
+      "unit": "rpm",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 662,
+      "unit": "kW",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 900,
+      "unit": "hp",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 8750,
+      "unit": "rpm",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 850,
+      "unit": "Nm",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 5550,
+      "unit": "rpm",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": {
+    "motorCount": 3,
+    "motorType": "Dual front e-4WD axial flux motors (284 hp) + rear MGU-K motor (80 hp)",
+    "systemVoltageV": {
+      "value": 800,
+      "unit": "V",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "batteryGrossKWH": {
+      "value": 2.3,
+      "unit": "kWh",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "batteryNetKWH": {
+      "value": 2.1,
+      "unit": "kWh",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputPowerKW": {
+      "value": 883,
+      "unit": "kW",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputTorqueNM": {
+      "value": 1100,
+      "unit": "Nm",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "thermalManagement": "Formula 1 derived direct dielectric cell cooling loop"
+  },
+  "transmission": {
+    "type": "DCT",
+    "designation": "8-speed F1 dual-clutch transmission",
+    "speeds": 8,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.08
+      },
+      {
+        "gear": 2,
+        "ratio": 2.19
+      },
+      {
+        "gear": 3,
+        "ratio": 1.63
+      },
+      {
+        "gear": 4,
+        "ratio": 1.29
+      },
+      {
+        "gear": 5,
+        "ratio": 1.03
+      },
+      {
+        "gear": 6,
+        "ratio": 0.84
+      },
+      {
+        "gear": 7,
+        "ratio": 0.69
+      },
+      {
+        "gear": 8,
+        "ratio": 0.56
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.42,
+      "unit": ":1",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 2.76,
+      "unit": ":1",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "Electronic E-Diff with independent front axle torque distribution"
+  },
+  "chassis": {
+    "frontSuspension": "Active 48V motor-driven spool-valve pushrod double-wishbone",
+    "rearSuspension": "Active 48V motor-driven pushrod double-wishbone",
+    "damperType": "Multimatic 48V Active Spool Valve Suspension",
+    "antiRollBarFront": "Active electronic anti-roll actuator",
+    "antiRollBarRear": "Active electronic anti-roll actuator",
+    "steeringType": "Electric power steering with dynamic rear-wheel steering",
+    "steeringRatio": {
+      "value": 12.8,
+      "unit": ":1",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": true,
+    "brakesFront": {
+      "material": "CCM-R Plus Carbon-Ceramic",
+      "discDiameterMM": {
+        "value": 408,
+        "unit": "mm",
+        "source": "https://www.ferrari.com/en-EN/auto/f80",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 38,
+        "unit": "mm",
+        "source": "https://www.ferrari.com/en-EN/auto/f80",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6
+    },
+    "brakesRear": {
+      "material": "CCM-R Plus Carbon-Ceramic",
+      "discDiameterMM": {
+        "value": 390,
+        "unit": "mm",
+        "source": "https://www.ferrari.com/en-EN/auto/f80",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 34,
+        "unit": "mm",
+        "source": "https://www.ferrari.com/en-EN/auto/f80",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "20-inch Forged Carbon-Infused Wheels",
+    "wheelsRear": "21-inch Forged Carbon-Infused Wheels",
+    "tyresFront": "285/30 R20 Michelin Pilot Sport Cup 2 R",
+    "tyresRear": "345/30 R21 Michelin Pilot Sport Cup 2 R"
+  },
+  "performance": {
+    "topSpeedKMH": {
+      "value": 350,
+      "unit": "km/h",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to100KMH": {
+      "value": 2.15,
+      "unit": "s",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 5.75,
+      "unit": "s",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 28,
+      "unit": "m",
+      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-f80-asymmetric-monocoque",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Asymmetrical 1+ Carbon Monocoque Cell",
+      "side": "C",
+      "material": "High-Modulus Carbon Fiber Prepreg",
+      "massKG": {
+        "value": 98,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/f80",
+        "confidence": "derived",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ferrari Composite Department",
+      "explodeVector": [
+        0,
+        0.4,
+        0
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "mesh_10_10_f80_monocoque"
+    },
+    {
+      "id": "15-10-L-f80-butterfly-door-left",
+      "systemCode": "15",
+      "subCode": "10",
+      "name": "Forward-Tilting Butterfly Door",
+      "side": "L",
+      "material": "Carbon Fiber Prepreg",
+      "massKG": {
+        "value": 11.2,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/f80",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ferrari Scaglietti Atelier",
+      "explodeVector": [
+        -1,
+        0.8,
+        -0.2
+      ],
+      "explodeDistanceMM": 600,
+      "meshIdentifier": "mesh_15_10_door_l"
+    },
+    {
+      "id": "20-10-C-f80-120deg-twin-turbo-v6",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "3.0L 120° Twin-Turbo V6 Engine (F163CF)",
+      "side": "C",
+      "material": "Cast Aluminium & Titanium Rods",
+      "massKG": {
+        "value": 165,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/f80",
+        "confidence": "derived",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ferrari Motori Maranello",
+      "explodeVector": [
+        0,
+        -0.4,
+        0.6
+      ],
+      "explodeDistanceMM": 650,
+      "meshIdentifier": "mesh_20_10_v6_engine"
+    },
+    {
+      "id": "25-10-F-f80-front-e-4wd-motors",
+      "systemCode": "25",
+      "subCode": "10",
+      "name": "Dual Front Axial Flux Electric Motors (142 hp each)",
+      "side": "C",
+      "material": "Silicon Carbide Inverter & Copper",
+      "massKG": {
+        "value": 29.5,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/f80",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ferrari E-Powertrain",
+      "explodeVector": [
+        0,
+        -0.3,
+        -0.8
+      ],
+      "explodeDistanceMM": 500,
+      "meshIdentifier": "mesh_25_10_front_motors"
+    },
+    {
+      "id": "30-10-C-f80-8speed-f1-dual-clutch",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "8-Speed F1 Dual-Clutch Transmission with MGU-K",
+      "side": "C",
+      "material": "Magnesium Case & Hardened Steel",
+      "massKG": {
+        "value": 88,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/f80",
+        "confidence": "derived",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ferrari F1 Driveline",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.9
+      ],
+      "explodeDistanceMM": 550,
+      "meshIdentifier": "mesh_30_10_f1_dct"
+    },
+    {
+      "id": "40-10-FL-f80-48v-active-suspension-spool",
+      "systemCode": "40",
+      "subCode": "10",
+      "name": "Multimatic 48V Active Spool Valve Suspension Damper",
+      "side": "FL",
+      "material": "Aluminium Billet & Titanium",
+      "massKG": {
+        "value": 5.4,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/f80",
+        "confidence": "derived",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Multimatic DSSV",
+      "explodeVector": [
+        -0.8,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "mesh_40_10_damper_fl"
+    },
+    {
+      "id": "50-10-FL-f80-ccmr-plus-front-rotor",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "408mm CCM-R Plus Long-Fiber Carbon Ceramic Rotors",
+      "side": "FL",
+      "material": "CCM-R Plus Carbon Matrix",
+      "massKG": {
+        "value": 5.8,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/f80",
+        "confidence": "derived",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo",
+      "explodeVector": [
+        -1,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 550,
+      "meshIdentifier": "mesh_50_10_ccmr_rotor_fl"
+    },
+    {
+      "id": "65-10-C-f80-active-rear-wing-airbrake",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Active Dynamic Rear Wing with S-Duct Trailing Flap",
+      "side": "C",
+      "material": "Ultra-Thin Prepreg Carbon Fiber",
+      "massKG": {
+        "value": 11.5,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/f80",
+        "confidence": "derived",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ferrari Aerodynamics",
+      "explodeVector": [
+        0,
+        0.9,
+        0.5
+      ],
+      "explodeDistanceMM": 550,
+      "meshIdentifier": "mesh_65_10_active_wing"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

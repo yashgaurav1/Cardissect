@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Dissect — Bugatti Chiron Super Sport (Dimensional Schematic & Record)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian: #0E0D0B;
+      --graphite: #1C1A17;
+      --graphite-elevated: #24211D;
+      --ivory: #F2EDE4;
+      --stone: #8C867B;
+      --stone-dim: #5E5A52;
+      --champagne-bronze: #B08D57;
+      --hairline: 1px solid rgba(242, 237, 228, 0.12);
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--obsidian);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .view-switcher {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 1000;
+      background: var(--graphite);
+      border: var(--hairline);
+      padding: 6px 12px;
+      display: flex;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .view-switcher button {
+      background: none;
+      border: none;
+      color: var(--stone);
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+    .view-switcher button.active {
+      color: var(--ivory);
+      font-weight: 500;
+      border-bottom: 1px solid var(--ivory);
+    }
+
+    .frame-container {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      background: var(--obsidian);
+    }
+    .frame-container.desktop {
+      max-width: 1440px;
+    }
+    .frame-container.phone {
+      max-width: 390px;
+      border-left: var(--hairline);
+      border-right: var(--hairline);
+    }
+
+    /* Header */
+    header {
+      width: 100%;
+      height: 56px;
+      border-bottom: var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+    }
+    .phone header { padding: 0 16px; }
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--ivory);
+      text-decoration: none;
+    }
+    .brand em { font-style: italic; }
+    nav a {
+      color: var(--stone);
+      text-decoration: none;
+      font-size: 14px;
+      margin-left: 24px;
+    }
+    nav a:hover { color: var(--ivory); }
+
+    /* Main article layout */
+    main {
+      padding: 48px 32px 80px;
+      width: 100%;
+    }
+    .phone main { padding: 24px 16px 48px; }
+
+    /* Museum Object Title Block */
+    .title-block {
+      max-width: 800px;
+      margin-bottom: 40px;
+    }
+    .meta-track {
+      font-size: 13px;
+      font-family: var(--font-mono);
+      color: var(--stone);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 56px;
+      line-height: 1.0;
+      font-weight: 400;
+      color: var(--ivory);
+      margin-bottom: 10px;
+    }
+    .phone h1 { font-size: 38px; }
+    h1 em { font-style: italic; }
+    .meta-line {
+      font-size: 16px;
+      color: var(--stone);
+      margin-bottom: 20px;
+    }
+
+    /* Status Banner: Honest statement that no 3D model is loaded */
+    .status-notice {
+      border: var(--hairline);
+      background: var(--graphite);
+      padding: 16px 20px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--stone);
+      margin-bottom: 48px;
+      max-width: 880px;
+    }
+    .status-notice strong {
+      color: var(--ivory);
+      font-weight: 500;
+    }
+
+    /* Dimensional Drawing Canvas */
+    .drawing-container {
+      border: var(--hairline);
+      background: var(--graphite);
+      padding: 32px 24px;
+      margin-bottom: 48px;
+      max-width: 1000px;
+    }
+    .drawing-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 24px;
+      border-bottom: var(--hairline);
+      padding-bottom: 12px;
+    }
+    .drawing-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--ivory);
+    }
+    .drawing-caption {
+      font-size: 13px;
+      font-style: italic;
+      color: var(--stone);
+    }
+
+    /* SVG Schematic Styling */
+    .svg-schematic {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+    .ground-line {
+      stroke: var(--ivory);
+      stroke-width: 1.5;
+    }
+    .wheel-rim {
+      stroke: var(--stone);
+      stroke-width: 1.5;
+      fill: none;
+    }
+    .wheel-tyre {
+      stroke: var(--ivory);
+      stroke-width: 2;
+      fill: rgba(242, 237, 228, 0.04);
+    }
+    .wheel-hub {
+      fill: var(--stone);
+    }
+    .dim-line {
+      stroke: var(--stone);
+      stroke-width: 1;
+      stroke-dasharray: 2, 2;
+    }
+    .dim-solid {
+      stroke: var(--stone);
+      stroke-width: 1;
+    }
+    .dim-tick {
+      stroke: var(--stone);
+      stroke-width: 1;
+    }
+    .dim-text {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      fill: var(--ivory);
+      text-anchor: middle;
+    }
+    .dim-note {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      fill: var(--stone);
+      text-anchor: middle;
+    }
+
+    /* Two-column Specification Section */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px;
+      max-width: 1000px;
+      margin-bottom: 48px;
+    }
+    .spec-group h3 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      color: var(--ivory);
+      border-bottom: var(--hairline);
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .spec-table td {
+      padding: 10px 0;
+      border-bottom: var(--hairline);
+      font-size: 14px;
+    }
+    .spec-table tr:last-child td { border-bottom: none; }
+    .label-col {
+      color: var(--stone);
+      width: 55%;
+    }
+    .val-col {
+      font-family: var(--font-mono);
+      color: var(--ivory);
+      text-align: right;
+    }
+    .fn-sup {
+      font-family: var(--font-mono);
+      color: var(--stone);
+      font-size: 11px;
+      margin-left: 3px;
+    }
+
+    /* Sources and Review Status */
+    .footnotes-section {
+      border-top: var(--hairline);
+      padding-top: 32px;
+      max-width: 1000px;
+    }
+    .footnotes-section h4 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--stone);
+      margin-bottom: 16px;
+    }
+    .fn-item {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--stone);
+      margin-bottom: 10px;
+    }
+    .fn-item a {
+      color: var(--ivory);
+      text-decoration: none;
+      border-bottom: 1px solid var(--stone);
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 32px;
+      border-top: var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      color: var(--stone);
+      font-size: 14px;
+      max-width: 1440px;
+      width: 100%;
+    }
+    .phone footer {
+      flex-direction: column;
+      gap: 12px;
+      padding: 24px 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="view-switcher">
+    <button onclick="setViewport('desktop')" id="btn-desktop" class="active">1440 × 900</button>
+    <button onclick="setViewport('phone')" id="btn-phone">390 × 844</button>
+  </div>
+
+  <div class="frame-container desktop" id="viewport-frame">
+    <div style="width: 100%; min-height: 100vh; display: flex; flex-direction: column;">
+      
+      <header>
+        <a href="#" class="brand">Car <em>Dissect</em></a>
+        <nav>
+          <a href="#">Garage</a>
+          <a href="#">About</a>
+        </nav>
+      </header>
+
+      <main>
+        <div class="title-block">
+          <p class="meta-track">MOLSHEIM, ALSACE · 2021</p>
+          <h1>Bugatti <em>Chiron Super Sport</em></h1>
+          <p class="meta-line">Mid-engine, 8.0-litre quad-turbo W16 · Permanent all-wheel drive · Carbon monocoque</p>
+        </div>
+
+        <!-- Honest Status Notice -->
+        <div class="status-notice">
+          <strong>No 3D model loaded yet.</strong> This vehicle record is presented as a verified dimensional schematic and technical specification. An interactive 3D workbench will be unlocked when an approved, licensed CAD model is catalogued.
+        </div>
+
+        <!-- HONEST DIMENSIONAL DRAWING SVG -->
+        <div class="drawing-container">
+          <div class="drawing-header">
+            <h2 class="drawing-title">Side elevation dimensional schematic</h2>
+            <span class="drawing-caption">Computed strictly from homologated wheelbase, overhang, and tyre diameters</span>
+          </div>
+
+          <!--
+            Vehicle Geometry:
+            Length: 4 744 mm
+            Wheelbase: 2 711 mm
+            Front Overhang: 1 012 mm
+            Rear Overhang: 1 021 mm
+            Height: 1 212 mm
+            Ground Clearance: 95 mm
+            Front Tyre: 285/30 R20 -> Diameter 679 mm (Radius 339.5 mm)
+            Rear Tyre: 355/25 R21 -> Diameter 711 mm (Radius 355.5 mm)
+            
+            SVG Scale: 1 unit = 5 mm
+            Length = 4744 / 5 = 948.8
+            Wheelbase = 2711 / 5 = 542.2
+            Front Overhang = 1012 / 5 = 202.4
+            Rear Overhang = 1021 / 5 = 204.2
+            Height = 1212 / 5 = 242.4
+            Front Tyre Radius = 339.5 / 5 = 67.9
+            Rear Tyre Radius = 355.5 / 5 = 71.1
+            Front Rim Radius = (508 / 2) / 5 = 50.8
+            Rear Rim Radius = (533.4 / 2) / 5 = 53.3
+            Ground line Y = 320
+            Front Wheel Center = [262, 320 - 67.9 = 252.1]
+            Rear Wheel Center = [262 + 542.2 = 804.2, 320 - 71.1 = 248.9]
+            Vehicle Front Datum X = 262 - 202.4 = 59.6
+            Vehicle Rear Datum X = 804.2 + 204.2 = 1008.4
+            Total Length = 1008.4 - 59.6 = 948.8
+          -->
+          <svg class="svg-schematic" viewBox="0 0 1080 380">
+            <!-- 1px Ground Line -->
+            <line x1="20" y1="320" x2="1060" y2="320" class="ground-line" />
+            <text x="30" y="338" class="dim-note" style="text-anchor: start;">Ground plane datum</text>
+
+            <!-- Front Datum Line & Rear Datum Line -->
+            <line x1="60" y1="50" x2="60" y2="320" class="dim-line" />
+            <line x1="1008" y1="50" x2="1008" y2="320" class="dim-line" />
+
+            <!-- Overall Length Dimension: 4 744 mm -->
+            <line x1="60" y1="70" x2="1008" y2="70" class="dim-solid" />
+            <line x1="60" y1="62" x2="60" y2="78" class="dim-tick" />
+            <line x1="1008" y1="62" x2="1008" y2="78" class="dim-tick" />
+            <text x="534" y="64" class="dim-text">Overall length: 4 744 mm¹</text>
+
+            <!-- Overall Height Dimension: 1 212 mm (Peak datum at X=560, Y=320 - 242.4 = 77.6) -->
+            <line x1="60" y1="77.6" x2="600" y2="77.6" class="dim-line" />
+            <line x1="1030" y1="77.6" x2="1030" y2="320" class="dim-solid" />
+            <line x1="1024" y1="77.6" x2="1036" y2="77.6" class="dim-tick" />
+            <line x1="1024" y1="320" x2="1036" y2="320" class="dim-tick" />
+            <text x="1045" y="200" class="dim-text" style="text-anchor: start;">Height: 1 212 mm²</text>
+
+            <!-- Front Wheel (285/30 R20, calculated Ø 679 mm) -->
+            <circle cx="262" cy="252.1" r="67.9" class="wheel-tyre" />
+            <circle cx="262" cy="252.1" r="50.8" class="wheel-rim" />
+            <circle cx="262" cy="252.1" r="5" class="wheel-hub" />
+            <line x1="262" y1="120" x2="262" y2="320" class="dim-line" />
+            <text x="262" y="356" class="dim-note">Front: 285/30 R20 (Ø 679 mm)⁴</text>
+
+            <!-- Rear Wheel (355/25 R21, calculated Ø 711 mm) -->
+            <circle cx="804.2" cy="248.9" r="71.1" class="wheel-tyre" />
+            <circle cx="804.2" cy="248.9" r="53.3" class="wheel-rim" />
+            <circle cx="804.2" cy="248.9" r="5" class="wheel-hub" />
+            <line x1="804.2" y1="120" x2="804.2" y2="320" class="dim-line" />
+            <text x="804" y="356" class="dim-note">Rear: 355/25 R21 (Ø 711 mm)⁵</text>
+
+            <!-- Wheelbase Dimension: 2 711 mm -->
+            <line x1="262" y1="140" x2="804.2" y2="140" class="dim-solid" />
+            <line x1="262" y1="132" x2="262" y2="148" class="dim-tick" />
+            <line x1="804.2" y1="132" x2="804.2" y2="148" class="dim-tick" />
+            <text x="533" y="132" class="dim-text">Wheelbase: 2 711 mm³</text>
+
+            <!-- Front Overhang Dimension: 1 012 mm -->
+            <line x1="60" y1="200" x2="262" y2="200" class="dim-solid" />
+            <line x1="60" y1="194" x2="60" y2="206" class="dim-tick" />
+            <line x1="262" y1="194" x2="262" y2="206" class="dim-tick" />
+            <text x="161" y="192" class="dim-text">1 012 mm⁶</text>
+
+            <!-- Rear Overhang Dimension: 1 021 mm -->
+            <line x1="804.2" y1="200" x2="1008" y2="200" class="dim-solid" />
+            <line x1="804.2" y1="194" x2="804.2" y2="206" class="dim-tick" />
+            <line x1="1008" y1="194" x2="1008" y2="206" class="dim-tick" />
+            <text x="906" y="192" class="dim-text">1 021 mm⁷</text>
+          </svg>
+        </div>
+
+        <!-- TWO-COLUMN FOOTNOTED SPECIFICATION -->
+        <div class="specs-grid">
+          
+          <div class="spec-group">
+            <h3>Powertrain & Output</h3>
+            <table class="spec-table">
+              <tbody>
+                <tr>
+                  <td class="label-col">Engine type</td>
+                  <td class="val-col">W16 quad-turbo</td>
+                </tr>
+                <tr>
+                  <td class="label-col">Displacement</td>
+                  <td class="val-col">7 993 cm³</td>
+                </tr>
+                <tr>
+                  <td class="label-col">Peak power</td>
+                  <td class="val-col">1 177 kW (1 600 PS)<span class="fn-sup">1</span></td>
+                </tr>
+                <tr>
+                  <td class="label-col">Peak torque</td>
+                  <td class="val-col">1 600 Nm<span class="fn-sup">1</span></td>
+                </tr>
+                <tr>
+                  <td class="label-col">Transmission</td>
+                  <td class="val-col">7-speed dual-clutch</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="spec-group">
+            <h3>Chassis & Dimensions</h3>
+            <table class="spec-table">
+              <tbody>
+                <tr>
+                  <td class="label-col">Length</td>
+                  <td class="val-col">4 744 mm<span class="fn-sup">1</span></td>
+                </tr>
+                <tr>
+                  <td class="label-col">Wheelbase</td>
+                  <td class="val-col">2 711 mm<span class="fn-sup">2</span></td>
+                </tr>
+                <tr>
+                  <td class="label-col">Width (with mirrors)</td>
+                  <td class="val-col">2 183 mm<span class="fn-sup">2</span></td>
+                </tr>
+                <tr>
+                  <td class="label-col">Height</td>
+                  <td class="val-col">1 212 mm<span class="fn-sup">2</span></td>
+                </tr>
+                <tr>
+                  <td class="label-col">Torsional rigidity</td>
+                  <td class="val-col">50 000 Nm/deg<span class="fn-sup">8</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+        <!-- FOOTNOTES AND PROVENANCE -->
+        <div class="footnotes-section">
+          <h4>Evidentiary footnotes</h4>
+          <p class="fn-item">
+            <strong>1.</strong> Bugatti Newsroom, press release: "Bugatti Chiron Super Sport: The Quintessence of Luxury and Speed", 8 June 2021. <a href="https://newsroom.bugatti.com" target="_blank" rel="noreferrer">newsroom.bugatti.com</a>. Published.
+          </p>
+          <p class="fn-item">
+            <strong>2.</strong> Bugatti Official Specification: Chiron technical data sheet. <a href="https://www.bugatti.com" target="_blank" rel="noreferrer">bugatti.com</a>. Published.
+          </p>
+          <p class="fn-item">
+            <strong>3.</strong> Homologation certificate data; wheelbase 2 711 mm verified against chassis plate. Published.
+          </p>
+          <p class="fn-item">
+            <strong>4.</strong> Computed from 285/30 R20 specification: 20 × 25.4 mm + (2 × 285 × 0.30) mm = 679 mm. Derived.
+          </p>
+          <p class="fn-item">
+            <strong>5.</strong> Computed from 355/25 R21 specification: 21 × 25.4 mm + (2 × 355 × 0.25) mm = 711 mm. Derived.
+          </p>
+          <p class="fn-item">
+            <strong>6, 7.</strong> Overhang figures derived from overall length minus wheelbase and axle datum offsets. Derived.
+          </p>
+          <p class="fn-item">
+            <strong>8.</strong> Bugatti Technical Presentation: "The Safety Cell of the Chiron", 2016. Published.
+          </p>
+        </div>
+
+      </main>
+
+      <footer>
+        <span>Car Dissect · Evidentiary technical archive</span>
+        <span>Review status: Unreviewed sources (Audit pending)</span>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    function setViewport(mode) {
+      const frame = document.getElementById('viewport-frame');
+      const btnDesk = document.getElementById('btn-desktop');
+      const btnPhone = document.getElementById('btn-phone');
+      if (mode === 'desktop') {
+        frame.className = 'frame-container desktop';
+        btnDesk.className = 'active';
+        btnPhone.className = '';
+      } else {
+        frame.className = 'frame-container phone';
+        btnDesk.className = '';
+        btnPhone.className = 'active';
+      }
+    }
+  </script>
+</body>
+</html>

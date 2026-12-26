@@ -1,0 +1,215 @@
+URL: https://www.pagani.com/huayra-bc/
+DATE: 2026-12-26T04:55:00+05:30
+
+Huayra BC | Pagani
+array(24) {
+["ID"]=>
+int(2308)
+["id"]=>
+int(2308)
+["title"]=>
+string(12) "huayra_bc_1x"
+["filename"]=>
+string(18) "huayra_bc_1x-1.png"
+["filesize"]=>
+int(2669)
+["url"]=>
+string(61) "https://www.pagani.com/app/uploads/2016/11/huayra_bc_1x-1.png"
+["link"]=>
+string(48) "https://www.pagani.com/huayra-bc/huayra_bc_1x-2/"
+["alt"]=>
+string(0) ""
+["author"]=>
+string(1) "7"
+["description"]=>
+string(0) ""
+["caption"]=>
+string(0) ""
+["name"]=>
+string(14) "huayra_bc_1x-2"
+["status"]=>
+string(7) "inherit"
+["uploaded_to"]=>
+int(52)
+["date"]=>
+string(19) "2017-02-07 16:22:27"
+["modified"]=>
+string(19) "2017-02-07 16:22:27"
+["menu_order"]=>
+int(0)
+["mime_type"]=>
+string(9) "image/png"
+["type"]=>
+string(5) "image"
+["subtype"]=>
+string(3) "png"
+["icon"]=>
+string(62) "https://www.pagani.com/wp/wp-includes/images/media/default.png"
+["width"]=>
+int(144)
+["height"]=>
+int(60)
+["sizes"]=>
+array(18) {
+["thumbnail"]=>
+string(61) "https://www.pagani.com/app/uploads/2016/11/huayra_bc_1x-1.png"
+["thumbnail-width"]=>
+int(144)
+["thumbnail-height"]=>
+int(60)
+["medium"]=>
+string(61) "https://www.pagani.com/app/uploads/2016/11/huayra_bc_1x-1.png"
+["medium-width"]=>
+int(144)
+["medium-height"]=>
+int(60)
+["medium_large"]=>
+string(61) "https://www.pagani.com/app/uploads/2016/11/huayra_bc_1x-1.png"
+["medium_large-width"]=>
+int(144)
+["medium_large-height"]=>
+int(60)
+["large"]=>
+string(61) "https://www.pagani.com/app/uploads/2016/11/huayra_bc_1x-1.png"
+["large-width"]=>
+int(144)
+["large-height"]=>
+int(60)
+["1536x1536"]=>
+string(61) "https://www.pagani.com/app/uploads/2016/11/huayra_bc_1x-1.png"
+["1536x1536-width"]=>
+int(144)
+["1536x1536-height"]=>
+int(60)
+["2048x2048"]=>
+string(61) "https://www.pagani.com/app/uploads/2016/11/huayra_bc_1x-1.png"
+["2048x2048-width"]=>
+int(144)
+["2048x2048-height"]=>
+int(60)
+}
+}
+“I dedicate the Huayra BC to you,
+from my heart”.
+Horacio Pagani to Benny Caiola
+Description
+Scroll Down
+Huayra bc
+The name “BC” represents the initials of Benny Caiola, a person who has greatly inspired Horacio Pagani over the years. Benny was so impressed by the passion and technology of the cars Horacio was designing from the very beginning, he made history as the first customer to buy a Pagani Automobile.
+READ MORE
+Photogallery
+Huayra bc
+The name “BC” represents the initials of Benny Caiola, a person who has greatly inspired Horacio Pagani over the years. Benny was so impressed by the passion and technology of the cars Horacio was designing from the very beginning, he made history as the first customer to buy a Pagani Automobile.
+The Huayra BC is the most technologically advanced Huayra Coupé yet, introducing innovative technical solutions which will be applied in the Pagani cars of the future. This not just a “restyling” of the Huayra, but a product that includes innovative changes in every part of the vehicle. It’s a car that has a completely different personality to that of the Huayra Coupé.
+Conceived primarily as road going car that will give the maximum exhilaration and performance during track days and special events, the Huayra BC has been inspired by its “track focused” predecessors: the Pagani Zonda R and the Zonda Cinque.
+The Huayra BC is powered by a V12 Bi-Turbo engine developed by Mercedes AMG exclusively for Pagani. The engine unleashes more than 750 horsepower, and is approved CARB and EU6.
+The Huayra BC features a 7-speed AMT (Automated Manual Transmission) developed from scratch and represents a new benchmark in this transmission technology. The gearbox, developed and manufactured by Xtrac, features a new electro-hydraulic actuation system and new carbon fibre synchronizers, designed to increase the precision of gear engagement and further reduce gearshift times. The clutch control program has also been heavily revised, allowing greater accuracy, despite the increased torque of the engine.
+Videogallery
+Specifications
+Specifications
+Chassis
+Engine
+Power
+Torque
+Transmission
+Gearbox
+Brakes
+Wheels
+Tyres
+Suspensions
+Weight
+Discover the power, the speed, the acceleration and all the technical specifications that make this car a work of engineering signed Pagani Automobili. More details
+Pagani Carbo-titanium monocoque, front and rear frame in steel tubes CrMoVanadio
+Mercedes-Benz AMG V12 60° 36 valves; engine capacity 5980 cc
+CV/rpm 764/6200
+Nm/rpm 1000/4000
+Rear engine longitudinal central; rear-wheel Drive
+AMT next generation 7-speed (plus reverse) with electronic mechanical differential
+4 ventilated discs Brembo CCM, brake unit; ant. 380x34 mm 6 piston caliper monolithic; post. 380x34 mm 4 piston caliper monolithic
+Forged aluminum alloy APP monolithic; front 20 inch, 21 inch rear (road configuration);
+front 19 inch, 20 inch rear (kit track)
+Pirelli P Zero Corsa, Pirelli P Zero Trofeo R
+4-wheels independent double wishbone; upper rocker arm with coil spring and shock absorber adjustable Öhlins; anti-roll bar; HiForg arms forged, machined CNC; uprights forged and machined control
+1218 kg
+Chassis
+Engine
+Power
+Torque
+Transmission
+Gearbox
+Brakes
+Wheels
+Tyres
+Suspensions
+Weight
+Back to previous screen
+Partners
+partners
+Building an object as complex and full of state of the art solutions such as the Huayra not only takes brilliant minds, but real artists. We are proud to have technology leaders amongst our partners; redefining the limits, finding newsolutions, processes and technologies. More than partners, I would say they are members of our family, sharing with Pagani Automobili the fundamental values, dreams and the passion.
+© 2026 Pagani S.P.A. - rights reserved - P.IVA 02054560368 - credits
+Back
+Home
+History
+Hypercars
+Zonda
+Zonda C12
+Zonda S
+Zonda Roadster
+Zonda F
+Zonda Roadster F
+Zonda Cinque
+Zonda Cinque Roadster
+Zonda Tricolore
+Zonda R
+Zonda Revolución
+Huayra
+Huayra
+Huayra BC
+Huayra Roadster
+Huayra Roadster BC
+Huayra R
+Huayra R Evo Roadster
+Utopia
+Utopia
+Utopia Roadster
+Grandi Complicazioni
+Zonda HP Barchetta
+Imola
+Huayra Tricolore
+Huayra Codalunga
+IMOLA ROADSTER
+Huayra Codalunga Speedster
+Dealers
+Arte in Pista
+Pagani Officina
+Pagani Puro
+Pagani Rinascimento
+Pagani Unico
+Visit Us
+Pagani Museo e Atelier
+Museum tickets and Guided Tours
+Pagani VIP Experience
+Contact
+Job & Stage Opportunities
+Press Room
+Calendario Pagani
+Calendario Pagani 2021
+Calendario Pagani 2022
+Calendario Pagani 2023
+Calendario Pagani 2024
+Pagani Store
+Legal & Compliance
+Privacy Notice
+PRIVACY NOTICE FOR BUSINESS PARTNER
+Privacy Notice for Journalist
+Privacy Notice for Visitors
+ORGANISATION, MANAGEMENT AND CONTROL MODEL
+Code of Ethics of the Group
+Whistleblowing
+English
+Italiano
+Instagram
+Facebook
+X
+YouTube
+LinkedIn

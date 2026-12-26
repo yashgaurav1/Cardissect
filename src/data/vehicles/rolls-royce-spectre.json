@@ -1,0 +1,490 @@
+{
+  "id": "rolls-royce-spectre",
+  "slug": "spectre",
+  "make": "Rolls-Royce",
+  "model": "Spectre",
+  "generation": "Electric Coupe",
+  "productionStart": 2023,
+  "productionEnd": null,
+  "category": "electric",
+  "assemblyLocation": "Goodwood, West Sussex, England",
+  "layout": "F-AWD",
+  "structureType": "aluminum_spaceframe",
+  "torsionalRigidityNMPerDeg": {
+    "value": 50000,
+    "unit": "Nm/deg",
+    "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+    "confidence": "published",
+    "notes": "Architecture of Luxury all-aluminum spaceframe",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 5475,
+      "unit": "mm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 2080,
+      "unit": "mm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2144,
+      "unit": "mm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1573,
+      "unit": "mm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 3210,
+      "unit": "mm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1704,
+      "unit": "mm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1720,
+      "unit": "mm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 140,
+      "unit": "mm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1085,
+      "unit": "mm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 1180,
+      "unit": "mm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 2890,
+      "unit": "kg",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 2815,
+      "unit": "kg",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 48,
+      "unit": "%",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 52,
+      "unit": "%",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.25,
+      "unit": "Cd",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 2.76,
+      "unit": "m²",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 90,
+      "unit": "kg",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 200,
+      "unit": "km/h",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Illuminated Vane Active Air Flaps",
+      "Smooth Aerodynamic Underbody Floor"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": null,
+  "electricDrive": {
+    "motorCount": 2,
+    "motorType": "Separately Excited Synchronous Motors (SSM)",
+    "systemVoltageV": {
+      "value": 400,
+      "unit": "V",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "batteryGrossKWH": {
+      "value": 106,
+      "unit": "kWh",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "batteryNetKWH": {
+      "value": 102,
+      "unit": "kWh",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputPowerKW": {
+      "value": 430,
+      "unit": "kW",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputTorqueNM": {
+      "value": 900,
+      "unit": "Nm",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "thermalManagement": "Integrated heat pump with liquid chiller plates"
+  },
+  "transmission": {
+    "type": "DirectDrive",
+    "designation": "Single-Speed Fixed Reduction Transmissions Front & Rear",
+    "speeds": 1,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 8.92
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 8.92,
+      "unit": ":1",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 8.92,
+      "unit": ":1",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "Dual-motor electronic torque vectoring all-wheel drive"
+  },
+  "chassis": {
+    "frontSuspension": "Planar Suspension Double Wishbone with upper wishbone damper",
+    "rearSuspension": "Five-link axle with active four-wheel steering",
+    "damperType": "Continuous Damping Control with electronic anti-roll stabilization",
+    "antiRollBarFront": "48V Active Electromechanical Anti-Roll Bar with decoupling",
+    "antiRollBarRear": "48V Active Electromechanical Anti-Roll Bar",
+    "steeringType": "Electric power steering with up to 3.5° active rear-axle steering",
+    "steeringRatio": {
+      "value": 15.5,
+      "unit": ":1",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": true,
+    "brakesFront": {
+      "material": "Ventilated Cast Iron with Aluminum Hat and 6-piston calipers",
+      "discDiameterMM": {
+        "value": 420,
+        "unit": "mm",
+        "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 36,
+        "unit": "mm",
+        "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6
+    },
+    "brakesRear": {
+      "material": "Ventilated Cast Iron with Aluminum Hat and 4-piston calipers",
+      "discDiameterMM": {
+        "value": 398,
+        "unit": "mm",
+        "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 30,
+        "unit": "mm",
+        "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "23-inch Forged Billet Aluminum Aero Wheels",
+    "wheelsRear": "23-inch Forged Billet Aluminum Aero Wheels",
+    "tyresFront": "255/40 R23 Pirelli P Zero Noise Cancelling System",
+    "tyresRear": "295/35 R23 Pirelli P Zero Noise Cancelling System"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 4.5,
+      "unit": "s",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 14.8,
+      "unit": "s",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 34.5,
+      "unit": "m",
+      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-spectre-aluminum-spaceframe",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Architecture of Luxury Aluminum Spaceframe",
+      "side": "C",
+      "material": "Extruded Aluminum Sections & High-Integrity Castings",
+      "massKG": {
+        "value": 395,
+        "unit": "kg",
+        "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Rolls-Royce Motor Cars Goodwood",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_spaceframe"
+    },
+    {
+      "id": "15-10-C-spectre-pantheon-grille",
+      "systemCode": "15",
+      "subCode": "10",
+      "name": "Illuminated Polished Stainless Steel Pantheon Grille",
+      "side": "C",
+      "material": "Hand-Polished Stainless Steel with LED Illumination",
+      "massKG": {
+        "value": 14.5,
+        "unit": "kg",
+        "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Rolls-Royce Coachbuild",
+      "explodeVector": [
+        0,
+        0,
+        -0.8
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "mesh_15_10_grille"
+    },
+    {
+      "id": "25-10-C-spectre-structural-battery",
+      "systemCode": "25",
+      "subCode": "10",
+      "name": "102 kWh Usable Structural Liquid-Cooled Battery Pack",
+      "side": "C",
+      "material": "Structural Aluminum Casing & Lithium-Ion Cells",
+      "massKG": {
+        "value": 700,
+        "unit": "kg",
+        "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "BMW Group Battery Competence Centre",
+      "explodeVector": [
+        0,
+        -0.3,
+        0
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "mesh_25_10_battery"
+    },
+    {
+      "id": "25-20-RL-spectre-rear-motor",
+      "systemCode": "25",
+      "subCode": "20",
+      "name": "360 kW Rear Separately Excited Synchronous Motor",
+      "side": "C",
+      "material": "Copper Stator & Steel Housing",
+      "massKG": {
+        "value": 88,
+        "unit": "kg",
+        "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "BMW Group E-Drive",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.7
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_25_20_rear_motor"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

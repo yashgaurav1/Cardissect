@@ -1,0 +1,773 @@
+{
+  "id": "ferrari-laferrari",
+  "slug": "ferrari-laferrari",
+  "make": "Ferrari",
+  "model": "LaFerrari",
+  "generation": "F150 Project",
+  "productionStart": 2013,
+  "productionEnd": 2016,
+  "category": "hypercar",
+  "assemblyLocation": "Maranello, Emilia-Romagna, Italy",
+  "layout": "Mid-RWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 32000,
+    "unit": "Nm/deg",
+    "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+    "confidence": "published",
+    "notes": "Hand-laid F1-grade autoclave carbon monocoque with 4 different types of carbon fibers (T800, T1000, M46J, and Kevlar)",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4702,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1992,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2110,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1116,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2650,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1672,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1632,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 100,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1050,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 1002,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1585,
+      "unit": "kg",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1255,
+      "unit": "kg",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 41,
+      "unit": "%",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 59,
+      "unit": "%",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.33,
+      "unit": "Cd",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.95,
+      "unit": "m²",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 500,
+      "unit": "kg",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 300,
+      "unit": "km/h",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Active Front Diffuser Flaps",
+      "Underbody Guide Vanes",
+      "Active Rear Deployable Spoiler and Diffuser Flaps"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "Ferrari Tipo F140FE 65° Naturally Aspirated V12",
+    "architecture": "V12",
+    "bankAngleDeg": 65,
+    "aspiration": "Naturally Aspirated",
+    "displacementCC": {
+      "value": 6262,
+      "unit": "cc",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 94,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 75.2,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 13.5,
+      "unit": ":1",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "valvetrain": "DOHC 4 valves per cylinder with variable length intake tracts",
+    "firingOrder": "1-12-5-8-3-10-6-7-2-11-4-9",
+    "lubrication": "Dry sump with multi-rotor scavenge pump",
+    "redlineRPM": {
+      "value": 9250,
+      "unit": "rpm",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 588,
+      "unit": "kW",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 789,
+      "unit": "hp",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 9000,
+      "unit": "rpm",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 700,
+      "unit": "Nm",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 6750,
+      "unit": "rpm",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": {
+    "motorCount": 1,
+    "motorType": "Magneti Marelli Permanent Magnet Electric Motor (HY-KERS)",
+    "systemVoltageV": {
+      "value": 300,
+      "unit": "V",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "batteryGrossKWH": {
+      "value": 2.2,
+      "unit": "kWh",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "batteryNetKWH": {
+      "value": 1.9,
+      "unit": "kWh",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputPowerKW": {
+      "value": 708,
+      "unit": "kW",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputTorqueNM": {
+      "value": 900,
+      "unit": "Nm",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "thermalManagement": "Integrated floor battery tray with liquid cooling circuit"
+  },
+  "transmission": {
+    "type": "DCT",
+    "designation": "7-Speed Dual-Clutch F1 Transmission",
+    "speeds": 7,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.08
+      },
+      {
+        "gear": 2,
+        "ratio": 2.19
+      },
+      {
+        "gear": 3,
+        "ratio": 1.63
+      },
+      {
+        "gear": 4,
+        "ratio": 1.29
+      },
+      {
+        "gear": 5,
+        "ratio": 1.03
+      },
+      {
+        "gear": 6,
+        "ratio": 0.84
+      },
+      {
+        "gear": 7,
+        "ratio": 0.69
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 4.14,
+      "unit": ":1",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 2.85,
+      "unit": ":1",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "E-Diff 3 electronic third-generation differential"
+  },
+  "chassis": {
+    "frontSuspension": "Double wishbones with multi-link geometry",
+    "rearSuspension": "Multi-link rear suspension",
+    "damperType": "SCM-E Frs magnetorheological dampers with twin solenoids",
+    "antiRollBarFront": "Tubular anti-roll bar",
+    "antiRollBarRear": "Tubular anti-roll bar",
+    "steeringType": "Electric power-assisted rack and pinion",
+    "steeringRatio": {
+      "value": 11.5,
+      "unit": ":1",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "discDiameterMM": {
+        "value": 398,
+        "unit": "mm",
+        "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 36,
+        "unit": "mm",
+        "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6,
+      "material": "Brembo carbon-ceramic matrix with lightweight monobloc calipers"
+    },
+    "brakesRear": {
+      "discDiameterMM": {
+        "value": 380,
+        "unit": "mm",
+        "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 34,
+        "unit": "mm",
+        "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4,
+      "material": "Brembo carbon-ceramic matrix with lightweight monobloc calipers"
+    },
+    "wheelsFront": "19 x 9.5J forged aluminium alloy",
+    "wheelsRear": "20 x 13.0J forged aluminium alloy",
+    "tyresFront": "Pirelli P Zero Corsa 265/30 R19",
+    "tyresRear": "Pirelli P Zero Corsa 345/30 R20"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 2.6,
+      "unit": "s",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 6.9,
+      "unit": "s",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 350,
+      "unit": "km/h",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 30.5,
+      "unit": "m",
+      "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-laferrari-monocoque",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Hand-Laid 4-Weave Carbon Fiber Monocoque",
+      "side": "C",
+      "material": "T800, T1000 & M46J Carbon Fiber with Kevlar Undertray",
+      "massKG": {
+        "value": 90,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Scuderia Ferrari F1 Composite Division",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "geo_laferrari_tub",
+      "notes": "Produced alongside F1 chassis in Maranello autoclaves with integrated seat cushions"
+    },
+    {
+      "id": "15-10-C-laferrari-doors",
+      "systemCode": "15",
+      "subCode": "10",
+      "name": "Upward-Swinging Butterfly Aerodynamic Doors",
+      "side": "C",
+      "material": "Pre-preg Carbon Composite",
+      "massKG": {
+        "value": 15,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ferrari",
+      "explodeVector": [
+        0.6,
+        0.4,
+        0
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "geo_laferrari_doors",
+      "notes": "Forward-hinged butterfly doors cut into the roof for optimal entry into fixed seating"
+    },
+    {
+      "id": "20-10-C-laferrari-v12-engine",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "6.3L Naturally Aspirated 65° V12 Engine (Tipo F140FE)",
+      "side": "C",
+      "material": "Cast Aluminium-Silicon Crankcase with DLC-Coated Cams",
+      "massKG": {
+        "value": 225,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ferrari Maranello",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.6
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "geo_laferrari_v12",
+      "notes": "Produces 800 hp at 9,000 RPM with continuous acoustic induction tracts"
+    },
+    {
+      "id": "25-10-C-laferrari-hykers-motor",
+      "systemCode": "25",
+      "subCode": "10",
+      "name": "Magneti Marelli 120 kW HY-KERS Electric Motor & Battery Pack",
+      "side": "C",
+      "material": "Permanent Magnet Synchronous Motor & Lithium Cells",
+      "massKG": {
+        "value": 60,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Magneti Marelli / Ferrari",
+      "explodeVector": [
+        0,
+        -0.1,
+        0.9
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "geo_laferrari_hykers",
+      "notes": "Provides instant torque fill low down, allowing V12 tuning focused purely on high RPM"
+    },
+    {
+      "id": "30-10-C-laferrari-f1-dct",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "7-Speed F1 Dual-Clutch Transmission & E-Diff 3",
+      "side": "C",
+      "material": "High-Strength Aluminium Casing & Multi-Plate Wet Clutches",
+      "massKG": {
+        "value": 85,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Getrag / Ferrari",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.95
+      ],
+      "explodeDistanceMM": 500,
+      "meshIdentifier": "geo_laferrari_gearbox",
+      "notes": "Direct coupling of HY-KERS electric motor to secondary gearbox shaft"
+    },
+    {
+      "id": "40-10-C-laferrari-suspension",
+      "systemCode": "40",
+      "subCode": "10",
+      "name": "SCM-E Frs Magnetorheological Suspension",
+      "side": "C",
+      "material": "Forged Aluminium Wishbones & Twin-Solenoid Dampers",
+      "massKG": {
+        "value": 34,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "BWI Group / Ferrari",
+      "explodeVector": [
+        -0.6,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "geo_laferrari_suspension",
+      "notes": "Magnetorheological fluid adjusting damping curves within milliseconds"
+    },
+    {
+      "id": "50-10-C-laferrari-brembo-rotors",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "398mm Brembo Carbon-Ceramic Matrix Brakes",
+      "side": "C",
+      "material": "Carbon-Ceramic Discs & Monobloc Aluminium Calipers",
+      "massKG": {
+        "value": 36,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo S.p.A.",
+      "explodeVector": [
+        0.6,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "geo_laferrari_brakes",
+      "notes": "Integrated regen braking with aerodynamic cooling channels"
+    },
+    {
+      "id": "55-10-C-laferrari-wheels",
+      "systemCode": "55",
+      "subCode": "10",
+      "name": "Forged Aluminium Center-Lock Rims & P Zero Corsa Tyres",
+      "side": "C",
+      "material": "Forged Aluminium Alloy",
+      "massKG": {
+        "value": 38,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Apptech / Pirelli",
+      "explodeVector": [
+        0.8,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 550,
+      "meshIdentifier": "geo_laferrari_wheels",
+      "notes": "Ten-spoke lightweight design with Pirelli bespoke compounds"
+    },
+    {
+      "id": "65-10-C-laferrari-active-diffuser",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Active Aerodynamics Suite (Front Flaps & Rear Deployable Wing)",
+      "side": "C",
+      "material": "Carbon Fiber & Electro-Hydraulic Actuators",
+      "massKG": {
+        "value": 16,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ferrari",
+      "explodeVector": [
+        0,
+        0.4,
+        0.6
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "geo_laferrari_aero",
+      "notes": "Rear spoiler and underfloor guide vanes deploy automatically according to vehicle dynamics algorithms"
+    },
+    {
+      "id": "80-10-C-laferrari-cockpit",
+      "systemCode": "80",
+      "subCode": "10",
+      "name": "Fixed Carbon Seat Shells with Adjustable Pedal Box",
+      "side": "C",
+      "material": "Alcantara, Leather & Autoclave Carbon Tub Integration",
+      "massKG": {
+        "value": 14,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/laferrari",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ferrari",
+      "explodeVector": [
+        0,
+        0.3,
+        0
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "geo_laferrari_cockpit",
+      "notes": "Seats are molded directly into the monocoque; steering wheel and pedals adjust to driver"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

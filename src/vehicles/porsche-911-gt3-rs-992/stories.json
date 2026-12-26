@@ -1,0 +1,348 @@
+[
+  {
+    "partId": "60-10-C-central-racing-radiator",
+    "title": "Centre radiator",
+    "hotspot": "Centre radiator",
+    "what": "Cools the engine. One large radiator sits angled in the nose, fed by the front air intake.",
+    "why": "Earlier GT3 RS cars used three radiators. Moving to one central unit, where other 911s carry luggage, frees the sides of the nose for active aerodynamic elements.",
+    "detail": {
+      "text": "Layout taken directly from the 911 RSR and 911 GT3 R race cars.",
+      "quote": "The basis for a significant performance boost is the concept of a central radiator – an idea that was first used in the Le Mans class-winning 911 RSR and subsequently in the 911 GT3 R.",
+      "evidence": "published",
+      "footnoteId": "porsche-release-2022",
+      "source": {
+        "label": "Porsche Newsroom, world premiere release, 17 Aug 2022",
+        "url": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html"
+      }
+    },
+    "geometry": "illustration",
+    "anchor": [0, 0.48, -1.9],
+    "level": 1
+  },
+  {
+    "partId": "20-10-C-boxer6-crankcase",
+    "title": "Flat-six crankcase",
+    "hotspot": "Engine",
+    "what": "Horizontally opposed aluminum crankcase housing the six cylinders and forged crankshaft.",
+    "why": "Rigid two-piece split-case design withstands combustion pressures up to 9,000 rpm while channeling oil to the dry-sump scavenge system.",
+    "detail": {
+      "text": "Forms the rigid structural block for the 386 kW (525 PS) 4.0-litre naturally aspirated flat-six.",
+      "quote": "The increase in power to 386 kW (525 PS) is achieved primarily via new camshafts with modified cam profiles.",
+      "evidence": "published",
+      "footnoteId": "porsche-release-2022",
+      "source": {
+        "label": "Porsche Newsroom, world premiere release, 17 Aug 2022",
+        "url": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html"
+      }
+    },
+    "geometry": "illustration",
+    "anchor": [0, 0.62, 1.78],
+    "level": 1
+  },
+  {
+    "partId": "20-20-C-crankshaft-flat6",
+    "title": "Flat-six crankshaft",
+    "hotspot": "Crankshaft",
+    "what": "Forged steel crankshaft with individual crank pins for each connecting rod, firing every 120 degrees.",
+    "why": "Horizontally opposed cylinders balance primary and secondary inertial forces without balance shafts.",
+    "detail": null,
+    "geometry": "illustration",
+    "anchor": [0, 0.52, 1.78],
+    "level": 1
+  },
+  {
+    "partId": "20-20-FL-connecting-rod-ti",
+    "title": "Titanium connecting rods",
+    "hotspot": "Connecting rods",
+    "what": "Forged titanium rods connect the pistons to the crankshaft.",
+    "why": "Reducing reciprocating mass lowers inertial loads at high engine speeds.",
+    "detail": null,
+    "geometry": "illustration",
+    "anchor": [-0.18, 0.52, 1.72],
+    "level": 1
+  },
+  {
+    "partId": "20-25-C-piston-assembly-forged",
+    "title": "Forged pistons",
+    "hotspot": "Pistons",
+    "what": "Forged aluminum pistons reciprocate in plasma-coated cylinder bores.",
+    "why": "High combustion pressures require maximum thermal conductivity and structural stiffness.",
+    "detail": null,
+    "geometry": "illustration",
+    "anchor": [0.35, 0.52, 1.78],
+    "level": 1
+  },
+  {
+    "partId": "20-30-C-cylinder-heads-dohc",
+    "title": "Cylinder heads and valvetrain",
+    "hotspot": "Cylinder heads",
+    "what": "Four valves per cylinder actuated by rigid finger followers with hydraulic backlash compensation.",
+    "why": "Rigid valvetrain ensures precise valve timing at high engine speeds without valve float.",
+    "detail": {
+      "text": "Single-throttle intake system and rigid valve drive derived from motorsport.",
+      "quote": "The single-throttle intake system and the rigid valve drive are derived from motorsport.",
+      "evidence": "published",
+      "footnoteId": "porsche-release-2022",
+      "source": {
+        "label": "Porsche Newsroom, world premiere release, 17 Aug 2022",
+        "url": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html"
+      }
+    },
+    "geometry": "illustration",
+    "anchor": [0.42, 0.52, 1.78],
+    "level": 1
+  },
+  {
+    "partId": "20-40-C-carbon-intake-plenum",
+    "title": "Carbon intake plenum",
+    "hotspot": "Intake plenum",
+    "what": "Carbon-fibre composite intake plenum feeding individual throttle bodies.",
+    "why": "Reduces engine mass up high and smooths acoustic intake pulses.",
+    "detail": {
+      "text": "Camshafts with modified cam profiles deliver increased engine output.",
+      "quote": "The increase in power to 386 kW (525 PS) is achieved primarily via new camshafts with modified cam profiles.",
+      "evidence": "published",
+      "footnoteId": "porsche-release-2022",
+      "source": {
+        "label": "Porsche Newsroom, world premiere release, 17 Aug 2022",
+        "url": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html"
+      }
+    },
+    "geometry": "illustration",
+    "anchor": [0, 0.82, 1.78],
+    "level": 1
+  },
+  {
+    "partId": "30-10-C-pdk-transmission-7speed",
+    "title": "Seven-speed PDK gearbox",
+    "hotspot": "Gearbox",
+    "what": "A dual-clutch transmission that pre-selects gears, shifting in milliseconds without power interruption.",
+    "why": "Shorter overall gear ratios than the 911 GT3 deliver faster in-gear acceleration on circuit.",
+    "detail": {
+      "text": "Top speed of 296 km/h is reached in seventh gear.",
+      "quote": "The 911 GT3 RS accelerates from zero to 100 km/h in 3.2 seconds and reaches a top speed of 296 km/h in seventh gear.",
+      "evidence": "published",
+      "footnoteId": "porsche-release-2022",
+      "source": {
+        "label": "Porsche Newsroom, world premiere release, 17 Aug 2022",
+        "url": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html"
+      }
+    },
+    "geometry": "illustration",
+    "anchor": [0, 0.5, 1.2],
+    "level": 1
+  },
+  {
+    "partId": "30-20-C-ptv-differential-lock",
+    "title": "Rear differential lock (PTV Plus)",
+    "hotspot": "Differential",
+    "what": "Porsche Torque Vectoring Plus electronic differential lock with fully variable torque distribution.",
+    "why": "Stabilises high-speed corner entry while driving out of tight apexes under power.",
+    "detail": {
+      "text": "The rear differential lock can be adjusted via rotary controls on the steering wheel.",
+      "quote": "The rear differential can also be adjusted via rotary controls on the steering wheel.",
+      "evidence": "published",
+      "footnoteId": "porsche-release-2022",
+      "source": {
+        "label": "Porsche Newsroom, world premiere release, 17 Aug 2022",
+        "url": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html"
+      }
+    },
+    "geometry": "illustration",
+    "anchor": [0, 0.45, 1.45],
+    "level": 1
+  },
+  {
+    "partId": "35-10-C-titanium-exhaust-system",
+    "title": "Titanium sport exhaust",
+    "hotspot": "Exhaust",
+    "what": "Titanium exhaust system with dual central tailpipes.",
+    "why": "Saves critical unsprung mass behind the rear axle while handling sustained exhaust gas temperatures.",
+    "detail": null,
+    "geometry": "illustration",
+    "anchor": [0, 0.35, 2.15],
+    "level": 1
+  },
+  {
+    "partId": "40-10-FL-aero-double-wishbone-lower",
+    "title": "Front double-wishbone suspension",
+    "hotspot": "Front suspension",
+    "what": "Teardrop-profile aluminum links locate the front wheels and control dynamic camber.",
+    "why": "The links are aerodynamically profiled to channel airflow into the underbody and wheel wells.",
+    "detail": {
+      "text": "The teardrop link profiles increase downforce on the front axle by around 40 kg at top speed.",
+      "quote": "These aerodynamically efficient links increase downforce on the front axle by around 40 kg at top speed and are otherwise only used in high-end motorsport applications.",
+      "evidence": "published",
+      "footnoteId": "porsche-release-2022",
+      "source": {
+        "label": "Porsche Newsroom, world premiere release, 17 Aug 2022",
+        "url": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html"
+      }
+    },
+    "geometry": "illustration",
+    "anchor": [-0.75, 0.42, -1.47],
+    "level": 1
+  },
+  {
+    "partId": "40-10-FR-aero-double-wishbone-lower",
+    "title": "Right front suspension wishbones",
+    "hotspot": "Front right suspension",
+    "what": "Upper and lower control arms with ball-joint mounts.",
+    "why": "Eliminates rubber bushing compliance for immediate steering response and stability.",
+    "detail": {
+      "text": "Front track is 29 millimetres wider than the standard 911 GT3.",
+      "quote": "Because of the wider track (29 millimetres wider than the 911 GT3), the double-wishbone front axle links are also correspondingly longer.",
+      "evidence": "published",
+      "footnoteId": "porsche-release-2022",
+      "source": {
+        "label": "Porsche Newsroom, world premiere release, 17 Aug 2022",
+        "url": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html"
+      }
+    },
+    "geometry": "illustration",
+    "anchor": [0.75, 0.42, -1.47],
+    "level": 1
+  },
+  {
+    "partId": "40-20-C-rear-multilink-suspension",
+    "title": "Rear multi-link suspension & steering",
+    "hotspot": "Rear suspension",
+    "what": "Five-link rear suspension with integrated active rear-axle steering.",
+    "why": "Steers rear wheels in opposite direction at low speeds for agility, and in same direction at high speeds for stability.",
+    "detail": {
+      "text": "The multi-link rear axle has been adjusted, with modified spring rates.",
+      "quote": "The multi-link rear axle has also been adjusted, with modified spring rates.",
+      "evidence": "published",
+      "footnoteId": "porsche-release-2022",
+      "source": {
+        "label": "Porsche Newsroom, world premiere release, 17 Aug 2022",
+        "url": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html"
+      }
+    },
+    "geometry": "illustration",
+    "anchor": [0, 0.52, 1.47],
+    "level": 1
+  },
+  {
+    "partId": "45-10-C-steering-rack",
+    "title": "Electromechanical steering rack",
+    "hotspot": "Steering rack",
+    "what": "Variable-ratio steering rack with speed-sensitive power assistance.",
+    "why": "Provides precise road feedback while integrating with active chassis dynamics.",
+    "detail": null,
+    "geometry": "illustration",
+    "anchor": [0, 0.4, -1.35],
+    "level": 1
+  },
+  {
+    "partId": "50-10-FL-rotor-pccb",
+    "title": "Front ceramic composite brake",
+    "hotspot": "Front brake",
+    "what": "A 410 mm carbon ceramic disc clamped by a six-piston monobloc caliper.",
+    "why": "Against the 911 GT3, piston diameter grows from 30 to 32 mm and disc thickness from 34 to 36 mm, for more braking capacity on track.",
+    "detail": {
+      "text": "Optional ceramic composite brake discs measure 410 mm front, 390 mm rear.",
+      "quote": "The optionally available Porsche Ceramic Composite Brake (PCCB) has 410-mm discs on the front axle and 390-mm discs on the rear axle.",
+      "evidence": "published",
+      "footnoteId": "porsche-release-2022",
+      "source": {
+        "label": "Porsche Newsroom, world premiere release, 17 Aug 2022",
+        "url": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html"
+      }
+    },
+    "geometry": "stand-in",
+    "anchor": [-1.0, 0.62, -1.47],
+    "level": 0
+  },
+  {
+    "partId": "50-10-FR-rotor-pccb",
+    "title": "Front right ceramic brake",
+    "hotspot": "Front right brake",
+    "what": "Carbon-silicon-carbide composite disc with directional internal cooling.",
+    "why": "High thermal capacity prevents disc warping under heavy circuit braking.",
+    "detail": null,
+    "geometry": "stand-in",
+    "anchor": [1.0, 0.62, -1.47],
+    "level": 0
+  },
+  {
+    "partId": "50-10-RL-rotor-pccb",
+    "title": "Rear ceramic composite brake",
+    "hotspot": "Rear brake",
+    "what": "390 mm carbon ceramic disc with a four-piston monobloc caliper.",
+    "why": "Provides rear brake torque matching the dynamic weight transfer of the rear-engine layout.",
+    "detail": {
+      "text": "Optional PCCB rear disc: 390 mm.",
+      "quote": "The optionally available Porsche Ceramic Composite Brake (PCCB) has 410-mm discs on the front axle and 390-mm discs on the rear axle.",
+      "evidence": "published",
+      "footnoteId": "porsche-release-2022",
+      "source": {
+        "label": "Porsche Newsroom, world premiere release, 17 Aug 2022",
+        "url": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html"
+      }
+    },
+    "geometry": "stand-in",
+    "anchor": [-1.0, 0.62, 1.47],
+    "level": 0
+  },
+  {
+    "partId": "50-10-RR-rotor-pccb",
+    "title": "Rear right ceramic brake",
+    "hotspot": "Rear right brake",
+    "what": "Directionally cooled rear rotor and caliper assembly.",
+    "why": "Maintains optimal brake balance during hard deceleration.",
+    "detail": {
+      "text": "Aluminium monobloc fixed-calliper brakes.",
+      "quote": "Aluminium monobloc fixed-calliper brakes with six pistons each and brake discs with a diameter of 408 mm are used on the front axle.",
+      "evidence": "published",
+      "footnoteId": "porsche-release-2022",
+      "source": {
+        "label": "Porsche Newsroom, world premiere release, 17 Aug 2022",
+        "url": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html"
+      }
+    },
+    "geometry": "stand-in",
+    "anchor": [1.0, 0.62, 1.47],
+    "level": 0
+  },
+  {
+    "partId": "65-30-C-rear-wing-drs-assembly",
+    "title": "Swan-neck rear wing with DRS",
+    "hotspot": "Rear wing",
+    "what": "A fixed main element and a hydraulically adjustable upper element, mounted from above on swan-neck supports.",
+    "why": "It is the first production Porsche with a drag reduction system, and the wing’s upper edge sits above the roof line.",
+    "detail": {
+      "text": "Total downforce: 860 kg at 285 km/h.",
+      "quote": "At 285 km/h, total downforce is 860 kg.",
+      "evidence": "published",
+      "footnoteId": "porsche-release-2022",
+      "source": {
+        "label": "Porsche Newsroom, world premiere release, 17 Aug 2022",
+        "url": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html"
+      }
+    },
+    "geometry": "none",
+    "anchor": null,
+    "level": 0
+  },
+  {
+    "partId": "10-10-C-aluminum-hybrid-spaceframe",
+    "title": "Aluminum-steel hybrid bodyshell",
+    "hotspot": "Chassis structure",
+    "what": "Load-bearing chassis tub fabricated from aluminum extrusions, sheet stampings, and high-strength steels.",
+    "why": "Forms a rigid structural cage that anchors the suspension pickups without excess weight.",
+    "detail": {
+      "text": "The doors, front wings, roof and front lid are made from CFRP.",
+      "quote": "The doors, front wings, roof and front lid, for example, are made from CFRP.",
+      "evidence": "published",
+      "footnoteId": "porsche-release-2022",
+      "source": {
+        "label": "Porsche Newsroom, world premiere release, 17 Aug 2022",
+        "url": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html"
+      }
+    },
+    "geometry": "illustration",
+    "anchor": [0, 0.65, 0],
+    "level": 1
+  }
+]

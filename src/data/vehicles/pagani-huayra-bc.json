@@ -1,0 +1,681 @@
+{
+  "id": "pagani-huayra-bc",
+  "slug": "huayra-bc",
+  "make": "Pagani",
+  "model": "Huayra BC",
+  "generation": "Benny Caiola Edition",
+  "productionStart": 2016,
+  "productionEnd": 2019,
+  "category": "hypercar",
+  "assemblyLocation": "San Cesario sul Panaro, Modena, Italy",
+  "layout": "Mid-RWD",
+  "structureType": "carbon_titanium_tub",
+  "torsionalRigidityNMPerDeg": {
+    "value": 52000,
+    "unit": "Nm/deg",
+    "source": "https://www.pagani.com/huayra-bc/",
+    "confidence": "published",
+    "notes": "Pagani Carbo-Triax HP52 and Carbon-Titanium monocoque with tubular front and rear subframes",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4605,
+      "unit": "mm",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 2036,
+      "unit": "mm",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2120,
+      "unit": "mm",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1169,
+      "unit": "mm",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2795,
+      "unit": "mm",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1654,
+      "unit": "mm",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1660,
+      "unit": "mm",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 100,
+      "unit": "mm",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 985,
+      "unit": "mm",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 825,
+      "unit": "mm",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1290,
+      "unit": "kg",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1218,
+      "unit": "kg",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "notes": "132 kg lighter than standard Huayra due to Carbo-Triax HP52 composite",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "1218 kg"
+    },
+    "weightDistributionFront": {
+      "value": 46,
+      "unit": "%",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 54,
+      "unit": "%",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.35,
+      "unit": "Cd",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 2.05,
+      "unit": "m²",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 500,
+      "unit": "kg",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "notes": "At 250 km/h via 4 dynamic aero flaps and fixed carbon aerofoil",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Two active independent dynamic front bonnet flaps",
+      "Two active independent dynamic rear aerofoil flaps",
+      "Airbrake high-speed pitch compensation"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "Mercedes-AMG M158",
+    "architecture": "V12",
+    "bankAngleDeg": 60,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 5980,
+      "unit": "cc",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "engine capacity 5980 cc"
+    },
+    "boreMM": {
+      "value": 82.6,
+      "unit": "mm",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 93,
+      "unit": "mm",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 9,
+      "unit": ":1",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "valvetrain": "SOHC per cylinder bank, 3 valves per cylinder (36 valves total)",
+    "firingOrder": "1-12-5-8-3-10-6-7-2-11-4-9",
+    "lubrication": "Dry sump with multi-stage scavenge pumps and de-aerating tank",
+    "redlineRPM": {
+      "value": 6500,
+      "unit": "rpm",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 802,
+      "unit": "hp",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 590,
+      "unit": "kW",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 6200,
+      "unit": "rpm",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "CV/rpm 764/6200"
+    },
+    "peakTorqueNM": {
+      "value": 1100,
+      "unit": "Nm",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 4000,
+      "unit": "rpm",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Nm/rpm 1000/4000"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "Manual",
+    "designation": "Xtrac 7-speed transverse automated manual gearbox with carbon synchronizers",
+    "speeds": 7,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.15
+      },
+      {
+        "gear": 2,
+        "ratio": 2.18
+      },
+      {
+        "gear": 3,
+        "ratio": 1.57
+      },
+      {
+        "gear": 4,
+        "ratio": 1.21
+      },
+      {
+        "gear": 5,
+        "ratio": 0.97
+      },
+      {
+        "gear": 6,
+        "ratio": 0.81
+      },
+      {
+        "gear": 7,
+        "ratio": 0.69
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.42,
+      "unit": ":1",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 3.15,
+      "unit": ":1",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "Mechanical limited-slip differential with electro-hydraulic electronic lock"
+  },
+  "chassis": {
+    "frontSuspension": "Independent double wishbone in forged Avional aluminum with pushrod coil springs and adjustable Öhlins dampers",
+    "rearSuspension": "Independent double wishbone in Avional aluminum with pushrod coil springs and adjustable Öhlins dampers",
+    "damperType": "Öhlins bespoke adjustable racing dampers with high/low speed compression and rebound",
+    "antiRollBarFront": "Adjustable tubular anti-roll bar",
+    "antiRollBarRear": "Adjustable tubular anti-roll bar",
+    "steeringType": "Hydraulic power-assisted rack and pinion",
+    "steeringRatio": {
+      "value": 13.8,
+      "unit": ":1",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "material": "Brembo Carbon-Ceramic Matrix (CCM)",
+      "discDiameterMM": {
+        "value": 398,
+        "unit": "mm",
+        "source": "https://www.pagani.com/huayra-bc/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 36,
+        "unit": "mm",
+        "source": "https://www.pagani.com/huayra-bc/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6
+    },
+    "brakesRear": {
+      "material": "Brembo Carbon-Ceramic Matrix (CCM)",
+      "discDiameterMM": {
+        "value": 380,
+        "unit": "mm",
+        "source": "https://www.pagani.com/huayra-bc/",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2026-12-26",
+        "figureFound": true,
+        "quote": "post. 380x34 mm 4 piston caliper monolithic"
+      },
+      "discThicknessMM": {
+        "value": 34,
+        "unit": "mm",
+        "source": "https://www.pagani.com/huayra-bc/",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2026-12-26",
+        "figureFound": true,
+        "quote": "post. 380x34 mm 4 piston caliper monolithic"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "9.0J x 20 forged APP aluminum alloy",
+    "wheelsRear": "12.5J x 21 forged APP aluminum alloy",
+    "tyresFront": "255/30 ZR20 Pirelli P Zero Corsa",
+    "tyresRear": "355/25 ZR21 Pirelli P Zero Corsa"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 2.8,
+      "unit": "s",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 7.8,
+      "unit": "s",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 370,
+      "unit": "km/h",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 30.2,
+      "unit": "m",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": {
+      "value": 431,
+      "unit": "s",
+      "source": "https://www.pagani.com/huayra-bc/",
+      "confidence": "estimated",
+      "notes": "Estimated 7:11.0 Nordschleife development baseline",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-carbotriax-monocoque",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Carbo-Triax HP52 & Carbon-Titanium Central Tub",
+      "side": "C",
+      "material": "Carbon-Triaxial HP52 & Woven Titanium Weft",
+      "massKG": {
+        "value": 98,
+        "unit": "kg",
+        "source": "https://www.pagani.com/huayra-bc/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Pagani Automobili Modena",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_carbotriax_tub"
+    },
+    {
+      "id": "15-10-FL-subframe-front",
+      "systemCode": "15",
+      "subCode": "10",
+      "name": "Front CrMo Steel Tubular Spaceframe Cradle",
+      "side": "FL",
+      "material": "Seamless 25CrMo4 Chrome-Molybdenum Steel",
+      "massKG": {
+        "value": 26,
+        "unit": "kg",
+        "source": "https://www.pagani.com/huayra-bc/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Pagani Automobili Modena",
+      "explodeVector": [
+        0,
+        -0.1,
+        -0.6
+      ],
+      "explodeDistanceMM": 320,
+      "meshIdentifier": "mesh_15_10_front_subframe"
+    },
+    {
+      "id": "20-10-C-m158-twin-turbo-v12",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "6.0L 60° Twin-Turbo M158 AMG V12 Engine Block",
+      "side": "C",
+      "material": "Die-Cast Aluminum-Silicon Alloy",
+      "massKG": {
+        "value": 268,
+        "unit": "kg",
+        "source": "https://www.pagani.com/huayra-bc/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Mercedes-AMG Affalterbach",
+      "explodeVector": [
+        0,
+        -0.3,
+        0.4
+      ],
+      "explodeDistanceMM": 380,
+      "meshIdentifier": "mesh_20_10_m158_v12"
+    },
+    {
+      "id": "35-10-C-inconel-quad-exhaust",
+      "systemCode": "35",
+      "subCode": "10",
+      "name": "Quad-Barrel Titanium & Inconel Hydroformed Exhaust System",
+      "side": "C",
+      "material": "Grade 5 Titanium & Hydroformed Inconel",
+      "massKG": {
+        "value": 2.9,
+        "unit": "kg",
+        "source": "https://www.pagani.com/huayra-bc/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "MHG Fahrzeugtechnik",
+      "explodeVector": [
+        0,
+        0.2,
+        0.9
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "mesh_35_10_quad_exhaust"
+    },
+    {
+      "id": "30-10-C-xtrac-7speed-gearbox",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "Xtrac 7-Speed Transverse Automated Manual Gearbox",
+      "side": "C",
+      "material": "Magnesium Casing & Carbon Synchronizers",
+      "massKG": {
+        "value": 81,
+        "unit": "kg",
+        "source": "https://www.pagani.com/huayra-bc/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Xtrac Ltd.",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.7
+      ],
+      "explodeDistanceMM": 340,
+      "meshIdentifier": "mesh_30_10_xtrac_gearbox"
+    },
+    {
+      "id": "40-10-FL-avional-wishbones-fl",
+      "systemCode": "40",
+      "subCode": "10",
+      "name": "Front Left Aeronautic Avional Double Wishbones & Pushrod",
+      "side": "FL",
+      "material": "Forged Avional 2014 Aluminum Alloy",
+      "massKG": {
+        "value": 6,
+        "unit": "kg",
+        "source": "https://www.pagani.com/huayra-bc/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Pagani Automobili Modena",
+      "explodeVector": [
+        -0.6,
+        0,
+        -0.3
+      ],
+      "explodeDistanceMM": 280,
+      "meshIdentifier": "mesh_40_10_wishbone_fl"
+    },
+    {
+      "id": "50-10-FL-brembo-ccm-front",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "Brembo 398mm CCM Carbon Ceramic Disc & Monobloc Caliper",
+      "side": "FL",
+      "material": "Carbon-Ceramic Matrix & Billet Aluminum",
+      "massKG": {
+        "value": 13,
+        "unit": "kg",
+        "source": "https://www.pagani.com/huayra-bc/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo S.p.A.",
+      "explodeVector": [
+        -0.7,
+        0,
+        -0.3
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "mesh_50_10_brembo_front"
+    },
+    {
+      "id": "65-10-C-active-flaps-and-wing",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Quad Dynamic Aerodynamic Flaps & Fixed Carbon Rear Aerofoil",
+      "side": "C",
+      "material": "Autoclaved Pre-Preg Carbon Fiber with High-Torque Servos",
+      "massKG": {
+        "value": 15.7,
+        "unit": "kg",
+        "source": "https://www.pagani.com/huayra-bc/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Pagani Automobili Modena",
+      "explodeVector": [
+        0,
+        0.4,
+        0.8
+      ],
+      "explodeDistanceMM": 360,
+      "meshIdentifier": "mesh_65_10_active_flaps"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

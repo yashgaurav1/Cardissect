@@ -1,0 +1,721 @@
+{
+  "id": "bentley-flying-spur-speed",
+  "slug": "flying-spur-speed",
+  "make": "Bentley",
+  "model": "Flying Spur Speed",
+  "generation": "Generation IV (Ultra Performance Hybrid)",
+  "productionStart": 2024,
+  "productionEnd": null,
+  "category": "ultra-luxury",
+  "assemblyLocation": "Crewe, Cheshire, England, United Kingdom",
+  "layout": "F-AWD",
+  "structureType": "aluminum_spaceframe",
+  "torsionalRigidityNMPerDeg": {
+    "value": 36000,
+    "unit": "Nm/deg",
+    "source": "https://www.bentleymedia.com/en/models/flying-spur",
+    "confidence": "published",
+    "notes": "Superformed aluminum exterior panels bonded to high-strength steel and cast aluminum sub-assemblies",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 5316,
+      "unit": "mm",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1978,
+      "unit": "mm",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2220,
+      "unit": "mm",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1483,
+      "unit": "mm",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 3194,
+      "unit": "mm",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1668,
+      "unit": "mm",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1664,
+      "unit": "mm",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 135,
+      "unit": "mm",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 902,
+      "unit": "mm",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 1220,
+      "unit": "mm",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 2646,
+      "unit": "kg",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "notes": "Ultra Performance Hybrid powertrain with 25.9 kWh gross battery installed low behind rear axle",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 2540,
+      "unit": "kg",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 48.3,
+      "unit": "%",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "notes": "Rearward battery placement creates an optimal 48.3:51.7 weight distribution",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 51.7,
+      "unit": "%",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.285,
+      "unit": "Cd",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 2.58,
+      "unit": "m2",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 35,
+      "unit": "kg",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Electronically controlled radiator grille active vanes",
+      "Underbody composite aerodynamic floor strakes",
+      "Speed-variable adaptive three-chamber air suspension ride height lowering"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "VW EA825 High Output",
+    "architecture": "V8",
+    "bankAngleDeg": 90,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 3996,
+      "unit": "cc",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 86,
+      "unit": "mm",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 86,
+      "unit": "mm",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 10.1,
+      "unit": ":1",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "firingOrder": "1-5-4-8-6-3-7-2",
+    "valvetrain": "DOHC 32V with variable camshaft timing and direct cylinder fuel injection at 350 bar",
+    "lubrication": "Wet sump with multi-chamber suction and dedicated oil-to-water heat exchanger",
+    "redlineRPM": {
+      "value": 6800,
+      "unit": "RPM",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 441,
+      "unit": "kW",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 600,
+      "unit": "hp",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 6000,
+      "unit": "RPM",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 800,
+      "unit": "Nm",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 2000,
+      "unit": "RPM",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "770Nm at just under 2000 rpm"
+    }
+  },
+  "electricDrive": {
+    "motorCount": 1,
+    "motorType": "Transmission-Integrated Permanent Magnet Synchronous Motor (PMSM)",
+    "systemVoltageV": {
+      "value": 400,
+      "unit": "V",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "batteryGrossKWH": {
+      "value": 25.9,
+      "unit": "kWh",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "batteryNetKWH": {
+      "value": 21.8,
+      "unit": "kWh",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputPowerKW": {
+      "value": 575,
+      "unit": "kW",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputTorqueNM": {
+      "value": 1000,
+      "unit": "Nm",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "thermalManagement": "Dedicated liquid coolant loop with high-capacity refrigerant chiller and thermal pre-conditioning"
+  },
+  "transmission": {
+    "type": "DCT",
+    "designation": "8-Speed Dual-Clutch Transmission (PDK-derived) with integrated electric motor housing",
+    "speeds": 8,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 5.01
+      },
+      {
+        "gear": 2,
+        "ratio": 2.99
+      },
+      {
+        "gear": 3,
+        "ratio": 2.02
+      },
+      {
+        "gear": 4,
+        "ratio": 1.43
+      },
+      {
+        "gear": 5,
+        "ratio": 1
+      },
+      {
+        "gear": 6,
+        "ratio": 0.77
+      },
+      {
+        "gear": 7,
+        "ratio": 0.61
+      },
+      {
+        "gear": 8,
+        "ratio": 0.48
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.13,
+      "unit": ":1",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 3.99,
+      "unit": ":1",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "Active electro-hydraulic center differential with electronic rear limited-slip differential (eLSD) and brake-based torque vectoring"
+  },
+  "chassis": {
+    "frontSuspension": "Double wishbone with aluminum links, virtual steering axis and active twin-chamber air springs",
+    "rearSuspension": "Multi-link rear axle with twin-chamber air springs, electronic all-wheel steering and 48V active anti-roll bars",
+    "damperType": "Continuous Damping Control (CDC) twin-valve adaptive dampers with independent compression and rebound regulation",
+    "antiRollBarFront": "Bentley Dynamic Ride 48V electromechanical active roll control",
+    "antiRollBarRear": "Bentley Dynamic Ride 48V electromechanical active roll control",
+    "steeringType": "Speed-sensitive electromechanical power steering with Active All-Wheel Steering",
+    "steeringRatio": {
+      "value": 14.1,
+      "unit": ":1",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": true,
+    "brakesFront": {
+      "material": "Cast Iron Ventilated & Grooved Discs with Aluminum Bells",
+      "discDiameterMM": {
+        "value": 420,
+        "unit": "mm",
+        "source": "https://www.bentleymedia.com/en/models/flying-spur",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2026-12-26",
+        "figureFound": true,
+        "quote": "420 mm front discs"
+      },
+      "discThicknessMM": {
+        "value": 40,
+        "unit": "mm",
+        "source": "https://www.bentleymedia.com/en/models/flying-spur",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 10
+    },
+    "brakesRear": {
+      "material": "Cast Iron Ventilated Discs with Aluminum Bells",
+      "discDiameterMM": {
+        "value": 380,
+        "unit": "mm",
+        "source": "https://www.bentleymedia.com/en/models/flying-spur",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 30,
+        "unit": "mm",
+        "source": "https://www.bentleymedia.com/en/models/flying-spur",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "9.5J x 22 ten-spoke Speed alloy wheels in dark tint",
+    "wheelsRear": "10.5J x 22 ten-spoke Speed alloy wheels in dark tint",
+    "tyresFront": "Pirelli P Zero (PZ4) 275/35 ZR22 (104Y) XL B-seal",
+    "tyresRear": "Pirelli P Zero (PZ4) 315/30 ZR22 (107Y) XL B-seal"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 3.5,
+      "unit": "s",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 11,
+      "unit": "s",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 320,
+      "unit": "km/h",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 34.2,
+      "unit": "m",
+      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-chassis-spaceframe",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Superformed Aluminum & High-Strength Steel Hybrid Architecture",
+      "side": "C",
+      "material": "Superformed 5000-series Aluminum & Ultra-High-Strength Steel",
+      "massKG": {
+        "value": 410,
+        "unit": "kg",
+        "source": "https://www.bentleymedia.com/en/models/flying-spur",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bentley Motors Ltd",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_chassis"
+    },
+    {
+      "id": "20-10-C-v8-twin-turbo-engine",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "4.0L 90° Twin-Turbocharged V8 ICE (600 PS / 800 Nm)",
+      "side": "C",
+      "material": "Cast Aluminum Block & Heads with Dual Twin-Scroll Turbos",
+      "massKG": {
+        "value": 222,
+        "unit": "kg",
+        "source": "https://www.bentleymedia.com/en/models/flying-spur",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bentley Motors / Audi AG",
+      "explodeVector": [
+        0,
+        0.4,
+        -0.6
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "mesh_20_10_v8_twin_turbo"
+    },
+    {
+      "id": "25-10-C-transmission-motor",
+      "systemCode": "25",
+      "subCode": "10",
+      "name": "Transmission-Integrated Permanent Magnet Synchronous Motor (190 PS / 450 Nm)",
+      "side": "C",
+      "material": "Rare Earth Neodymium Magnets & High-Conductivity Copper Windings",
+      "massKG": {
+        "value": 48,
+        "unit": "kg",
+        "source": "https://www.bentleymedia.com/en/models/flying-spur",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bentley Motors / ZF",
+      "explodeVector": [
+        0,
+        0.1,
+        0.1
+      ],
+      "explodeDistanceMM": 280,
+      "meshIdentifier": "mesh_25_10_electric_motor"
+    },
+    {
+      "id": "25-10-C-high-voltage-battery",
+      "systemCode": "25",
+      "subCode": "10",
+      "name": "25.9 kWh Lithium-Ion High-Voltage Battery Pack & Chiller Housing",
+      "side": "C",
+      "material": "Cast Aluminum Protective Casing & NCM Pouch Cells",
+      "massKG": {
+        "value": 178,
+        "unit": "kg",
+        "source": "https://www.bentleymedia.com/en/models/flying-spur",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bentley Motors Ltd",
+      "explodeVector": [
+        0,
+        -0.3,
+        0.6
+      ],
+      "explodeDistanceMM": 380,
+      "meshIdentifier": "mesh_25_10_hv_battery"
+    },
+    {
+      "id": "30-10-C-pdk-8speed-transmission",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "8-Speed Dual-Clutch Transmission with Active Torque Distribution",
+      "side": "C",
+      "material": "Die-Cast Aluminum & High-Strength Alloy Steel Gears",
+      "massKG": {
+        "value": 115,
+        "unit": "kg",
+        "source": "https://www.bentleymedia.com/en/models/flying-spur",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "ZF Friedrichshafen AG",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.3
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_30_10_transmission"
+    },
+    {
+      "id": "40-10-FL-twin-chamber-air-spring",
+      "systemCode": "40",
+      "subCode": "10",
+      "name": "Twin-Chamber Air Spring & Twin-Valve Continuous Damping Control Assembly",
+      "side": "FL",
+      "material": "Multi-Ply Elastomer Bellows & Forged Aluminum Control Arms",
+      "massKG": {
+        "value": 16.5,
+        "unit": "kg",
+        "source": "https://www.bentleymedia.com/en/models/flying-spur",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bentley Motors Ltd",
+      "explodeVector": [
+        -0.6,
+        0.2,
+        -0.4
+      ],
+      "explodeDistanceMM": 310,
+      "meshIdentifier": "mesh_40_10_air_suspension"
+    },
+    {
+      "id": "50-10-FL-10piston-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "420mm Ventilated Iron Brake Rotor & 10-Piston Monobloc Front Caliper",
+      "side": "FL",
+      "material": "Grey Cast Iron Disc & Forged Aluminum Caliper",
+      "massKG": {
+        "value": 19.8,
+        "unit": "kg",
+        "source": "https://www.bentleymedia.com/en/models/flying-spur",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Akebono Brake Industry / Bentley",
+      "explodeVector": [
+        -0.8,
+        0,
+        -0.3
+      ],
+      "explodeDistanceMM": 360,
+      "meshIdentifier": "mesh_50_10_brakes_front"
+    },
+    {
+      "id": "80-10-C-acoustic-cabin-assembly",
+      "systemCode": "80",
+      "subCode": "10",
+      "name": "Acoustically Laminated Glazing & Hand-Trimmed Sustainable Leather Cockpit",
+      "side": "C",
+      "material": "Laminated Acoustic Glass, Fine Dinamica & Open-Pore Dark Tint Fiddleback Eucalyptus",
+      "massKG": {
+        "value": 85,
+        "unit": "kg",
+        "source": "https://www.bentleymedia.com/en/models/flying-spur",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bentley Motors Ltd",
+      "explodeVector": [
+        0,
+        0.5,
+        0.1
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "mesh_80_10_interior"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

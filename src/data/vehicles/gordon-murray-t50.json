@@ -1,0 +1,731 @@
+{
+  "id": "gordon-murray-t50",
+  "slug": "gordon-murray-t50",
+  "make": "Gordon Murray Automotive",
+  "model": "T.50",
+  "generation": "Edition 1",
+  "productionStart": 2023,
+  "productionEnd": null,
+  "category": "hypercar",
+  "assemblyLocation": "Dunsfold, Surrey, United Kingdom",
+  "layout": "Mid-RWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 41500,
+    "unit": "Nm/deg",
+    "source": "https://gordonmurrayautomotive.com/automotive/t50",
+    "confidence": "published",
+    "notes": "Full carbon fiber composite monocoque tub and body panels weighing less than 150 kg combined",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-20",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4352,
+      "unit": "mm",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1850,
+      "unit": "mm",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 1960,
+      "unit": "mm",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1164,
+      "unit": "mm",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2700,
+      "unit": "mm",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1586,
+      "unit": "mm",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1525,
+      "unit": "mm",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 110,
+      "unit": "mm",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 890,
+      "unit": "mm",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 762,
+      "unit": "mm",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 986,
+      "unit": "kg",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 957,
+      "unit": "kg",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 43,
+      "unit": "%",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 57,
+      "unit": "%",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.32,
+      "unit": "Cd",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.85,
+      "unit": "m²",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 220,
+      "unit": "kg",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "400mm Ground-Effect Rear Aerodynamic Fan (Up to 7,000 RPM)",
+      "Twin Active Dynamic Rear Spoilers",
+      "Underbody Boundary Layer Extraction Ducts"
+    ],
+    "dragReductionSystemDRS": true
+  },
+  "engine": {
+    "engineCode": "Cosworth GMA 3.9L Naturally Aspirated 65° V12",
+    "architecture": "V12",
+    "bankAngleDeg": 65,
+    "aspiration": "Naturally Aspirated",
+    "displacementCC": {
+      "value": 3994,
+      "unit": "cc",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Capacity 3,994 cc"
+    },
+    "boreMM": {
+      "value": 81.5,
+      "unit": "mm",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Bore 81.5 mm"
+    },
+    "strokeMM": {
+      "value": 63.8,
+      "unit": "mm",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Stroke 63.8 mm"
+    },
+    "compressionRatio": {
+      "value": 14,
+      "unit": ":1",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Compression Ratio 14:1"
+    },
+    "valvetrain": "Gear-driven DOHC with 4 titanium valves per cylinder and finger-follower actuation",
+    "firingOrder": "1-12-5-8-3-10-6-7-2-11-4-9",
+    "lubrication": "Dry sump lubrication with 5 internal scavenge and pressure pumps",
+    "redlineRPM": {
+      "value": 12100,
+      "unit": "rpm",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "With a redline of 12,100 rpm"
+    },
+    "peakPowerKW": {
+      "value": 488,
+      "unit": "kW",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 654,
+      "unit": "hp",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 11500,
+      "unit": "rpm",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "produces 663 PS at 11,500 rpm"
+    },
+    "peakTorqueNM": {
+      "value": 467,
+      "unit": "Nm",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "467 Nm of torque, optimised at 9,000 rpm"
+    },
+    "peakTorqueRPM": {
+      "value": 9000,
+      "unit": "rpm",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "467 Nm of torque, optimised at 9,000 rpm"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "Manual",
+    "designation": "Xtrac 6-Speed Transverse Lightweight Manual Transmission",
+    "speeds": 6,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 2.83
+      },
+      {
+        "gear": 2,
+        "ratio": 2.05
+      },
+      {
+        "gear": 3,
+        "ratio": 1.58
+      },
+      {
+        "gear": 4,
+        "ratio": 1.27
+      },
+      {
+        "gear": 5,
+        "ratio": 1.03
+      },
+      {
+        "gear": 6,
+        "ratio": 0.83
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.75,
+      "unit": ":1",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 3,
+      "unit": ":1",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "differential": "Mechanical multi-plate limited slip differential"
+  },
+  "chassis": {
+    "frontSuspension": "Forged aluminum double wishbones with coil springs over monotube dampers",
+    "rearSuspension": "Forged aluminum double wishbones with coil springs over monotube dampers",
+    "damperType": "Inboard passive aluminum monotube dampers",
+    "antiRollBarFront": "Tubular steel anti-roll bar",
+    "antiRollBarRear": "Tubular steel anti-roll bar",
+    "steeringType": "Unassisted precision rack and pinion with low-speed electric parking assist",
+    "steeringRatio": {
+      "value": 13.5,
+      "unit": ":1",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "discDiameterMM": {
+        "value": 370,
+        "unit": "mm",
+        "source": "https://gordonmurrayautomotive.com/automotive/t50",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2026-12-26",
+        "figureFound": true,
+        "quote": "disc diameters of 370 mm front and 340 mm rear"
+      },
+      "discThicknessMM": {
+        "value": 34,
+        "unit": "mm",
+        "source": "https://gordonmurrayautomotive.com/automotive/t50",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6,
+      "material": "Brembo Carbon Ceramic Material (CCM) discs with 6-piston monobloc calipers"
+    },
+    "brakesRear": {
+      "discDiameterMM": {
+        "value": 340,
+        "unit": "mm",
+        "source": "https://gordonmurrayautomotive.com/automotive/t50",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2026-12-26",
+        "figureFound": true,
+        "quote": "disc diameters of 370 mm front and 340 mm rear"
+      },
+      "discThicknessMM": {
+        "value": 34,
+        "unit": "mm",
+        "source": "https://gordonmurrayautomotive.com/automotive/t50",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4,
+      "material": "Brembo Carbon Ceramic Material (CCM) discs with 4-piston monobloc calipers"
+    },
+    "wheelsFront": "19 x 8.5J center-lock forged aluminum alloy wheels",
+    "wheelsRear": "20 x 11.0J center-lock forged aluminum alloy wheels",
+    "tyresFront": "Michelin Pilot Sport 4S 235/35 R19",
+    "tyresRear": "Michelin Pilot Sport 4S 295/30 R20"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 2.8,
+      "unit": "s",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 7.8,
+      "unit": "s",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 365,
+      "unit": "km/h",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 30.2,
+      "unit": "m",
+      "source": "https://gordonmurrayautomotive.com/automotive/t50",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-t50-central-carbon-tub",
+      "systemCode": "10",
+      "subCode": "10",
+      "side": "C",
+      "name": "Full Carbon-Fiber Three-Seater Monocoque Tub",
+      "material": "High-Modulus Carbon Fiber Composite",
+      "massKG": {
+        "value": 107,
+        "unit": "kg",
+        "source": "https://gordonmurrayautomotive.com/automotive/t50",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Gordon Murray Design / Formaplex",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "geo_t50_tub",
+      "notes": "Ultralight central driving position tub with passenger pods flaking the driver on each side."
+    },
+    {
+      "id": "15-10-C-t50-carbon-dihedral-doors",
+      "systemCode": "15",
+      "subCode": "10",
+      "side": "C",
+      "name": "Twin Dihedral Gullwing Doors & Engine Covers",
+      "material": "Carbon Fiber Pre-Preg",
+      "massKG": {
+        "value": 38,
+        "unit": "kg",
+        "source": "https://gordonmurrayautomotive.com/automotive/t50",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Gordon Murray Automotive",
+      "explodeVector": [
+        0,
+        400,
+        0
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "geo_t50_doors",
+      "notes": "Dihedral opening doors granting simultaneous access to cockpit and rear engine bay."
+    },
+    {
+      "id": "20-10-C-cosworth-gma-v12-engine",
+      "systemCode": "20",
+      "subCode": "10",
+      "side": "C",
+      "name": "Cosworth GMA 3.9L Naturally Aspirated 65° V12",
+      "material": "Cast Aluminum-Silicon Alloy with Titanium Connecting Rods",
+      "massKG": {
+        "value": 178,
+        "unit": "kg",
+        "source": "https://gordonmurrayautomotive.com/automotive/t50",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2026-12-26",
+        "figureFound": true,
+        "quote": "ENGINE WEIGHT 178 KG"
+      },
+      "supplierOEM": "Cosworth Ltd.",
+      "explodeVector": [
+        0,
+        -200,
+        250
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "geo_t50_engine",
+      "notes": "World's highest-revving naturally aspirated road car engine, hitting 12,100 RPM."
+    },
+    {
+      "id": "30-10-C-xtrac-6speed-manual-gearbox",
+      "systemCode": "30",
+      "subCode": "10",
+      "side": "C",
+      "name": "Xtrac 6-Speed Transverse Lightweight Manual Gearbox",
+      "material": "Cast Aluminum Casing & Hardened Steel Gears",
+      "massKG": {
+        "value": 80.5,
+        "unit": "kg",
+        "source": "https://gordonmurrayautomotive.com/automotive/t50",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Xtrac Ltd.",
+      "explodeVector": [
+        0,
+        -180,
+        450
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "geo_t50_gearbox",
+      "notes": "Bespoke lightweight H-pattern 6-speed manual transaxle delivering tactile mechanical feedback."
+    },
+    {
+      "id": "35-10-C-t50-titanium-inconel-exhaust",
+      "systemCode": "35",
+      "subCode": "10",
+      "side": "C",
+      "name": "Lightweight Inconel and Titanium Exhaust System",
+      "material": "Inconel 625 & Titanium Alloy",
+      "massKG": {
+        "value": 16.5,
+        "unit": "kg",
+        "source": "https://gordonmurrayautomotive.com/automotive/t50",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Gordon Murray Automotive",
+      "explodeVector": [
+        0,
+        0,
+        400
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "geo_t50_exhaust",
+      "notes": "Acoustically tuned straight-through exhaust exiting surrounding the rear fan duct."
+    },
+    {
+      "id": "40-10-FL-forged-aluminum-wishbones",
+      "systemCode": "40",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left Forged Aluminum Double Wishbones",
+      "material": "Forged Aluminum Alloy 6000",
+      "massKG": {
+        "value": 14,
+        "unit": "kg",
+        "source": "https://gordonmurrayautomotive.com/automotive/t50",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Gordon Murray Automotive",
+      "explodeVector": [
+        -300,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "geo_t50_suspension_fl",
+      "notes": "Classic pure mechanical suspension with zero electric actuators for purest steering purity."
+    },
+    {
+      "id": "50-10-FL-brembo-ccm-brakes-370mm",
+      "systemCode": "50",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left 370mm CCM Rotor & 6-Piston Caliper",
+      "material": "Carbon Ceramic Material & Monobloc Aluminum",
+      "massKG": {
+        "value": 12,
+        "unit": "kg",
+        "source": "https://gordonmurrayautomotive.com/automotive/t50",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo S.p.A.",
+      "explodeVector": [
+        -420,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "geo_t50_brake_fl",
+      "notes": "370mm ventilated carbon-ceramic brake disc providing high stopping power at minimal weight."
+    },
+    {
+      "id": "55-10-FL-center-lock-forged-wheels",
+      "systemCode": "55",
+      "subCode": "10",
+      "side": "FL",
+      "name": "19\" Forged Aluminum Wheel & Michelin Pilot Sport 4S",
+      "material": "Forged Aluminum Alloy & Synthetic Rubber Compound",
+      "massKG": {
+        "value": 17.5,
+        "unit": "kg",
+        "source": "https://gordonmurrayautomotive.com/automotive/t50",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "BBS Japan / Michelin",
+      "explodeVector": [
+        -520,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 520,
+      "meshIdentifier": "geo_t50_wheel_fl",
+      "notes": "Center-lock forged alloy wheels optimized for low unsprung mass."
+    },
+    {
+      "id": "65-10-C-400mm-ground-effect-aero-fan",
+      "systemCode": "65",
+      "subCode": "10",
+      "side": "C",
+      "name": "400mm Ground-Effect Aerodynamic Fan & 48V Motor",
+      "material": "Carbon-Composite Impeller Blades & Cast Aluminum Casing",
+      "massKG": {
+        "value": 8.5,
+        "unit": "kg",
+        "source": "https://gordonmurrayautomotive.com/automotive/t50",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Gordon Murray Automotive",
+      "explodeVector": [
+        0,
+        100,
+        500
+      ],
+      "explodeDistanceMM": 500,
+      "meshIdentifier": "geo_t50_fan",
+      "notes": "Rear-mounted 400mm fan generating active boundary layer suction to dramatically increase downforce or reduce drag."
+    },
+    {
+      "id": "80-10-C-analog-central-cockpit",
+      "systemCode": "80",
+      "subCode": "10",
+      "side": "C",
+      "name": "Central Driving Position Analogue Cockpit & Titanium Pedals",
+      "material": "Carbon Fiber Shell, Titanium & Billet Aluminum",
+      "massKG": {
+        "value": 28,
+        "unit": "kg",
+        "source": "https://gordonmurrayautomotive.com/automotive/t50",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Gordon Murray Automotive",
+      "explodeVector": [
+        0,
+        150,
+        -50
+      ],
+      "explodeDistanceMM": 150,
+      "meshIdentifier": "geo_t50_cockpit",
+      "notes": "Central driver seat with analog floodlit tachometer and tactile billet aluminum switches."
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

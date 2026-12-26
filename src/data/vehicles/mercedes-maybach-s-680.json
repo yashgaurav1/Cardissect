@@ -1,0 +1,615 @@
+{
+  "id": "mercedes-maybach-s-680",
+  "slug": "maybach-s-680",
+  "make": "Mercedes-Maybach",
+  "model": "S 680",
+  "generation": "Z223 4MATIC",
+  "productionStart": 2021,
+  "productionEnd": null,
+  "category": "ultra-luxury",
+  "assemblyLocation": "Sindelfingen, Baden-Württemberg, Germany",
+  "layout": "F-AWD",
+  "structureType": "steel_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 40500,
+    "unit": "Nm/deg",
+    "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+    "confidence": "estimated",
+    "notes": "Aluminum Hybrid Safety Cell with Boron Steel Passenger Cage",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-12-26",
+    "figureFound": "unchecked",
+    "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 5469,
+      "unit": "mm",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "widthMM": {
+      "value": 1921,
+      "unit": "mm",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2109,
+      "unit": "mm",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "heightMM": {
+      "value": 1510,
+      "unit": "mm",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "wheelbaseMM": {
+      "value": 3396,
+      "unit": "mm",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "trackFrontMM": {
+      "value": 1655,
+      "unit": "mm",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "trackRearMM": {
+      "value": 1683,
+      "unit": "mm",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "groundClearanceMM": {
+      "value": 130,
+      "unit": "mm",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "overhangFrontMM": {
+      "value": 968,
+      "unit": "mm",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "overhangRearMM": {
+      "value": 1105,
+      "unit": "mm",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 2350,
+      "unit": "kg",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "dryWeightKG": {
+      "value": 2275,
+      "unit": "kg",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "weightDistributionFront": {
+      "value": 52,
+      "unit": "%",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "weightDistributionRear": {
+      "value": 48,
+      "unit": "%",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.26,
+      "unit": "Cd",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "frontalAreaM2": {
+      "value": 2.5,
+      "unit": "m²",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "downforceMaxKG": {
+      "value": 60,
+      "unit": "kg",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "downforceSpeedKMH": {
+      "value": 200,
+      "unit": "km/h",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "activeElements": [
+      "Active Radiator Louvers",
+      "Flush Automated Door Handles"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "M279 Biturbo V12",
+    "architecture": "V12",
+    "bankAngleDeg": 60,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 5980,
+      "unit": "cc",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "boreMM": {
+      "value": 82.6,
+      "unit": "mm",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "strokeMM": {
+      "value": 93,
+      "unit": "mm",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "compressionRatio": {
+      "value": 9,
+      "unit": ":1",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "firingOrder": "1-12-5-8-3-10-6-7-2-11-4-9",
+    "valvetrain": "3-valves per cylinder SOHC with dual-spark ignition",
+    "lubrication": "Wet sump with high-output multi-flow pump",
+    "redlineRPM": {
+      "value": 6250,
+      "unit": "rpm",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "peakPowerKW": {
+      "value": 450,
+      "unit": "kW",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "peakPowerHP": {
+      "value": 603,
+      "unit": "hp",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "peakPowerRPM": {
+      "value": 5500,
+      "unit": "rpm",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "peakTorqueNM": {
+      "value": 900,
+      "unit": "Nm",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "peakTorqueRPM": {
+      "value": 2000,
+      "unit": "rpm",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "TorqueConverterAuto",
+    "designation": "9G-TRONIC 9-Speed Automatic Transmission with 4MATIC AWD",
+    "speeds": 9,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 5.35
+      },
+      {
+        "gear": 2,
+        "ratio": 3.24
+      },
+      {
+        "gear": 3,
+        "ratio": 2.25
+      },
+      {
+        "gear": 4,
+        "ratio": 1.64
+      },
+      {
+        "gear": 5,
+        "ratio": 1.21
+      },
+      {
+        "gear": 6,
+        "ratio": 1
+      },
+      {
+        "gear": 7,
+        "ratio": 0.86
+      },
+      {
+        "gear": 8,
+        "ratio": 0.72
+      },
+      {
+        "gear": 9,
+        "ratio": 0.6
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 2.65,
+      "unit": ":1",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "reverseRatio": {
+      "value": 4.8,
+      "unit": ":1",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "differential": "4MATIC permanent all-wheel drive with 31/69 front/rear torque distribution"
+  },
+  "chassis": {
+    "frontSuspension": "Four-link aluminum front axle with independent steering knuckles",
+    "rearSuspension": "Multi-link aluminum rear axle with active rear-wheel steering",
+    "damperType": "E-ACTIVE BODY CONTROL 48V electrohydraulic fully active suspension",
+    "antiRollBarFront": "Active suspension integrated hydraulic roll stabilization",
+    "antiRollBarRear": "Active suspension integrated hydraulic roll stabilization",
+    "steeringType": "Direct-Steer electromechanical power rack with active rear steering",
+    "steeringRatio": {
+      "value": 15,
+      "unit": ":1",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "rearAxleSteering": true,
+    "brakesFront": {
+      "material": "Internally Vented and Perforated Cast Iron Discs with 6-piston calipers",
+      "discDiameterMM": {
+        "value": 400,
+        "unit": "mm",
+        "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+      },
+      "discThicknessMM": {
+        "value": 36,
+        "unit": "mm",
+        "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+      },
+      "caliperPistons": 6
+    },
+    "brakesRear": {
+      "material": "Internally Vented Cast Iron Discs with 1-piston floating calipers",
+      "discDiameterMM": {
+        "value": 378,
+        "unit": "mm",
+        "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+      },
+      "discThicknessMM": {
+        "value": 28,
+        "unit": "mm",
+        "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+      },
+      "caliperPistons": 1
+    },
+    "wheelsFront": "21-inch Maybach Signature Forged 5-Hole Monoblock Wheels",
+    "wheelsRear": "21-inch Maybach Signature Forged 5-Hole Monoblock Wheels",
+    "tyresFront": "255/35 R21 Continental SportContact 6 with ContiSilent",
+    "tyresRear": "285/30 R21 Continental SportContact 6 with ContiSilent"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 4.5,
+      "unit": "s",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "acceleration0to200KMH": {
+      "value": 15.2,
+      "unit": "s",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "topSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "braking100to0M": {
+      "value": 34,
+      "unit": "m",
+      "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-maybach-extended-body",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Extended Wheelbase Aluminum Hybrid Passenger Cell",
+      "side": "C",
+      "material": "High-Strength Steel & Die-Cast Aluminum Shock Towers",
+      "massKG": {
+        "value": 380,
+        "unit": "kg",
+        "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+      },
+      "supplierOEM": "Mercedes-Benz Factory 56",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_body"
+    },
+    {
+      "id": "15-10-C-maybach-pinstripe-grille",
+      "systemCode": "15",
+      "subCode": "10",
+      "name": "Maybach Pinstripe Chrome Radiator Grille",
+      "side": "C",
+      "material": "Die-Cast Chrome Plated Zinc Alloy",
+      "massKG": {
+        "value": 8.5,
+        "unit": "kg",
+        "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+      },
+      "supplierOEM": "Mercedes-Maybach Coachwork",
+      "explodeVector": [
+        0,
+        0,
+        -0.8
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "mesh_15_10_grille"
+    },
+    {
+      "id": "20-10-C-m279-v12-block",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "6.0L M279 Biturbo 60° V12 Engine Block",
+      "side": "C",
+      "material": "Aluminum-Silicon Alloy Block & Forged Crankshaft",
+      "massKG": {
+        "value": 285,
+        "unit": "kg",
+        "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+      },
+      "supplierOEM": "Mercedes-AMG Engine Production",
+      "explodeVector": [
+        0,
+        -0.4,
+        -0.6
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "mesh_20_10_v12_block"
+    },
+    {
+      "id": "30-10-C-9g-tronic-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "9G-TRONIC 9-Speed Automatic Transaxle with Transfer Case",
+      "side": "C",
+      "material": "Magnesium Case & Multi-Stage Planetary Gearsets",
+      "massKG": {
+        "value": 115,
+        "unit": "kg",
+        "source": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/mercedes-maybach-s-class/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "previousSource": "https://www.mercedes-benz.com/en/vehicles/mercedes-maybach/s-class/"
+      },
+      "supplierOEM": "Mercedes-Benz Powertrain",
+      "explodeVector": [
+        0,
+        -0.3,
+        -0.1
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_30_10_9g_box"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

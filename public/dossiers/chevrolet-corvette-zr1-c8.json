@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "chevrolet-corvette-zr1-c8",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Chevrolet",
+    "model": "Corvette ZR1",
+    "generation": "C8 Generation",
+    "productionStart": 2025,
+    "productionEnd": null,
+    "category": "supercar",
+    "layout": "Mid-RWD",
+    "structureType": "aluminum_spaceframe",
+    "assemblyLocation": "Bowling Green Assembly, Kentucky, United States",
+    "torsionalRigidityNMPerDeg": 32000
+  },
+  "exterior": {
+    "lengthMM": 4722,
+    "widthMM": 2025,
+    "heightMM": 1234,
+    "wheelbaseMM": 2722,
+    "trackFrontMM": 1685,
+    "trackRearMM": 1678,
+    "overhangFrontMM": 1085,
+    "groundClearanceMM": 110,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 10
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "V8",
+      "bankAngleDeg": 90,
+      "aspiration": "Twin-Turbo",
+      "turboCount": 2,
+      "displacementCC": 5464,
+      "boreMM": 104.25,
+      "strokeMM": 80,
+      "firingOrder": "1-4-3-7-8-6-5-2",
+      "valvetrain": "DOHC 32-valve flat-plane crankshaft with mechanical finger followers and dual port/direct fuel injection",
+      "redlineRPM": 8000,
+      "peakPowerKW": 793,
+      "peakPowerHP": 1064,
+      "maxTorqueNM": 1123
+    },
+    "performance": {
+      "acceleration0to100KMH": 2.5,
+      "acceleration0to200KMH": 6.7,
+      "topSpeedKMH": 375
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "DCT",
+      "designation": "Tremec TR-9080 8-Speed Dual-Clutch Transaxle",
+      "speeds": 8,
+      "finalDriveRatio": 3.555,
+      "differential": "Electronic limited slip differential (eLSD) with active torque distribution",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Double wishbones with forged aluminum upper and lower control arms",
+      "rearSuspension": "Double wishbones with forged aluminum upper and lower control arms",
+      "pushrodInboardMentioned": false,
+      "damperType": "MagneRide 4.0 magnetorheological adaptive dampers",
+      "steeringType": "Speed-sensitive electric power-assisted rack and pinion (2.37 turns lock-to-lock)",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Carbon Ceramic Material (CCM) with 6-piston monobloc calipers",
+        "discDiameterMM": 400,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "Carbon Ceramic Material (CCM) with 4-piston monobloc calipers",
+        "discDiameterMM": 390,
+        "caliperPistons": 4
+      },
+      "tyresFront": "Michelin Pilot Sport Cup 2R 275/30 ZR20",
+      "tyresRear": "Michelin Pilot Sport Cup 2R 345/25 ZR21",
+      "wheelsFront": "20 x 10.0J forged aluminum wheels",
+      "wheelsRear": "21 x 13.0J forged aluminum wheels"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 263,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 0,
+    "derived": 0,
+    "estimated": 50,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "media.chevrolet.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4722 mm, WB=2722 mm, W=2025 mm, H=1234 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to Michelin Pilot Sport Cup 2R 275/30 ZR20 / Michelin Pilot Sport Cup 2R 345/25 ZR21."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: aluminum_spaceframe. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V8 5464 cc, Twin-Turbo."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "DCT · Tremec TR-9080 8-Speed Dual-Clutch Transaxle."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Double wishbones with forged aluminum upper and lower control arms front / Double wishbones with forged aluminum upper and lower control arms rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 400 mm / Rear 390 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Dual nose radiators + twin side-pod charge-air intercoolers behind door intakes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "263 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "partial",
+      "note": "0 published, 0 derived, 50 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 3,
+    "partial": 11,
+    "gap": 1
+  }
+}

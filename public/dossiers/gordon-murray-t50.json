@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "gordon-murray-t50",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Gordon Murray Automotive",
+    "model": "T.50",
+    "generation": "Edition 1",
+    "productionStart": 2023,
+    "productionEnd": null,
+    "category": "hypercar",
+    "layout": "Mid-RWD",
+    "structureType": "carbon_monocoque",
+    "assemblyLocation": "Dunsfold, Surrey, United Kingdom",
+    "torsionalRigidityNMPerDeg": 41500
+  },
+  "exterior": {
+    "lengthMM": 4352,
+    "widthMM": 1850,
+    "heightMM": 1164,
+    "wheelbaseMM": 2700,
+    "trackFrontMM": 1586,
+    "trackRearMM": 1525,
+    "overhangFrontMM": 890,
+    "groundClearanceMM": 110,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 10
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "V12",
+      "bankAngleDeg": 65,
+      "aspiration": "Naturally Aspirated",
+      "turboCount": 0,
+      "displacementCC": 3994,
+      "boreMM": 81.5,
+      "strokeMM": 63.8,
+      "firingOrder": "1-12-5-8-3-10-6-7-2-11-4-9",
+      "valvetrain": "Gear-driven DOHC with 4 titanium valves per cylinder and finger-follower actuation",
+      "redlineRPM": 12100,
+      "peakPowerKW": 488,
+      "peakPowerHP": 654,
+      "maxTorqueNM": 467
+    },
+    "performance": {
+      "acceleration0to100KMH": 2.8,
+      "acceleration0to200KMH": 7.8,
+      "topSpeedKMH": 365
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "Manual",
+      "designation": "Xtrac 6-Speed Transverse Lightweight Manual Transmission",
+      "speeds": 6,
+      "finalDriveRatio": 3.75,
+      "differential": "Mechanical multi-plate limited slip differential",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Forged aluminum double wishbones with coil springs over monotube dampers",
+      "rearSuspension": "Forged aluminum double wishbones with coil springs over monotube dampers",
+      "pushrodInboardMentioned": false,
+      "damperType": "Inboard passive aluminum monotube dampers",
+      "steeringType": "Unassisted precision rack and pinion with low-speed electric parking assist",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Brembo Carbon Ceramic Material (CCM) discs with 6-piston monobloc calipers",
+        "discDiameterMM": 370,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "Brembo Carbon Ceramic Material (CCM) discs with 4-piston monobloc calipers",
+        "discDiameterMM": 340,
+        "caliperPistons": 4
+      },
+      "tyresFront": "Michelin Pilot Sport 4S 235/35 R19",
+      "tyresRear": "Michelin Pilot Sport 4S 295/30 R20",
+      "wheelsFront": "19 x 8.5J center-lock forged aluminum alloy wheels",
+      "wheelsRear": "20 x 11.0J center-lock forged aluminum alloy wheels"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 256,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 43,
+    "derived": 3,
+    "estimated": 4,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "gordonmurrayautomotive.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4352 mm, WB=2700 mm, W=1850 mm, H=1164 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to Michelin Pilot Sport 4S 235/35 R19 / Michelin Pilot Sport 4S 295/30 R20."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V12 3994 cc, Naturally Aspirated."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "Manual · Xtrac 6-Speed Transverse Lightweight Manual Transmission."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Forged aluminum double wishbones with coil springs over monotube dampers front / Forged aluminum double wishbones with coil springs over monotube dampers rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 370 mm / Rear 340 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Layout-appropriate nose radiator(s), cooling fan(s), and tunnel pipes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (centre-drive aware)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "256 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "pass",
+      "note": "43 published, 3 derived, 4 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 4,
+    "partial": 10,
+    "gap": 1
+  }
+}

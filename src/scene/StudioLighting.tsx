@@ -1,0 +1,178 @@
+'use client';
+
+import React, { useEffect, useMemo } from 'react';
+import { useThree } from '@react-three/fiber';
+import { Environment, Lightformer } from '@react-three/drei';
+import * as THREE from 'three';
+import { isLightStudio, useUIStore, type StudioBackdrop } from '../stores/uiStore';
+import { useVehicleStore } from '../stores/vehicleStore';
+
+const SHADOW_W = 5.2;
+const SHADOW_D = 7.8;
+
+const ENV_CONFIG: Record<StudioBackdrop, {
+  exposure: number;
+  ambient: number;
+  key: number;
+  fill: number;
+  rim: number;
+  bounce: number;
+  keyColor: string;
+  fillColor: string;
+  rimColor: string;
+  topStrip: number;
+  sideStrip: number;
+  ringColor: string;
+  ringOpacity: number;
+  shadowBoost: number;
+}> = {
+  white: {
+    exposure: 1.02, ambient: 0.42, key: 1.65, fill: 0.72, rim: 1.7, bounce: 0.28,
+    keyColor: '#fffaf2', fillColor: '#e4ecf5', rimColor: '#f8f4ee',
+    topStrip: 3.1, sideStrip: 1.9, ringColor: '#d8d3c9', ringOpacity: 0.32, shadowBoost: 1.0,
+  },
+  neutral: {
+    exposure: 1.06, ambient: 0.36, key: 1.75, fill: 0.68, rim: 1.95, bounce: 0.24,
+    keyColor: '#fff8ee', fillColor: '#dde6f0', rimColor: '#f4ebe0',
+    topStrip: 3.4, sideStrip: 2.1, ringColor: '#b5b0a6', ringOpacity: 0.38, shadowBoost: 1.18,
+  },
+  dark: {
+    exposure: 1.12, ambient: 0.28, key: 1.55, fill: 0.52, rim: 2.25, bounce: 0.16,
+    keyColor: '#fff5e6', fillColor: '#d0dcea', rimColor: '#f2dec0',
+    topStrip: 2.8, sideStrip: 1.7, ringColor: '#3a352e', ringOpacity: 0.52, shadowBoost: 1.0,
+  },
+  dramatic: {
+    exposure: 1.08, ambient: 0.18, key: 1.45, fill: 0.34, rim: 2.85, bounce: 0.1,
+    keyColor: '#fff0d8', fillColor: '#bfd2eb', rimColor: '#f5d9b0',
+    topStrip: 2.4, sideStrip: 1.35, ringColor: '#574e41', ringOpacity: 0.48, shadowBoost: 1.12,
+  },
+};
+
+function readMM(x: unknown, fallback: number): number {
+  if (typeof x === 'number' && Number.isFinite(x)) return x / 1000;
+  if (x && typeof x === 'object' && 'value' in (x as Record<string, unknown>)) {
+    const v = (x as { value?: unknown }).value;
+    if (typeof v === 'number' && Number.isFinite(v)) return v / 1000;
+  }
+  return fallback;
+}
+
+/** Crisp procedural studio floor contact shadow: underbody AO + 4 exact tyre contact patches. */
+function buildContactShadowTexture(length: number, width: number, wb: number, tF: number, tR: number, isLight: boolean, boost: number): THREE.CanvasTexture {
+  const cw = 512;
+  const ch = 768;
+  const canvas = document.createElement('canvas');
+  canvas.width = cw;
+  canvas.height = ch;
+  const ctx = canvas.getContext('2d')!;
+  ctx.clearRect(0, 0, cw, ch);
+
+  const px = (x: number) => (0.5 + x / SHADOW_W) * cw;
+  const py = (z: number) => (0.5 + z / SHADOW_D) * ch;
+  const rgb = isLight ? '20,18,15' : '0,0,0';
+
+  const drawEllipse = (cx: number, cz: number, rx: number, rz: number, alpha: number) => {
+    const a = Math.min(0.9, alpha * boost);
+    ctx.save();
+    ctx.translate(px(cx), py(cz));
+    ctx.scale((rx / SHADOW_W) * cw, (rz / SHADOW_D) * ch);
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    g.addColorStop(0, `rgba(${rgb},${a})`);
+    g.addColorStop(0.42, `rgba(${rgb},${a * 0.6})`);
+    g.addColorStop(0.76, `rgba(${rgb},${a * 0.16})`);
+    g.addColorStop(1, `rgba(${rgb},0)`);
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(0, 0, 1, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  };
+
+  drawEllipse(0, 0, width * 0.72, length * 0.58, isLight ? 0.24 : 0.44);
+  drawEllipse(0, 0, width * 0.5, length * 0.46, isLight ? 0.36 : 0.54);
+  const patchAlpha = isLight ? 0.64 : 0.74;
+  for (const sx of [-1, 1]) {
+    drawEllipse(sx * (tF / 2), -wb / 2, 0.28, 0.44, patchAlpha);
+    drawEllipse(sx * (tR / 2), wb / 2, 0.3, 0.46, patchAlpha);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+interface StudioLightingProps {
+  showReflectiveFloor?: boolean;
+}
+
+export function StudioLighting({ showReflectiveFloor = false }: StudioLightingProps) {
+  const studioBackdrop = useUIStore((s) => s.studioBackdrop);
+  const level = useVehicleStore((s) => s.dissectionLevel);
+  const vehicle = useVehicleStore((s) => s.vehicleData);
+  const isLight = isLightStudio(studioBackdrop);
+  const cfg = ENV_CONFIG[studioBackdrop];
+  const { invalidate, gl } = useThree();
+
+  useEffect(() => {
+    gl.toneMappingExposure = cfg.exposure;
+    invalidate();
+  }, [cfg.exposure, gl, invalidate, studioBackdrop]);
+
+  const dims = (vehicle as any)?.dimensions;
+  const isHeroStandIn = vehicle?.id === 'porsche-911-gt3-rs-992';
+  const length = isHeroStandIn ? 4.95 : readMM(dims?.lengthMM, 4.57);
+  const width = isHeroStandIn ? 2.22 : readMM(dims?.widthMM, 1.9);
+  const wb = isHeroStandIn ? 2.94 : readMM(dims?.wheelbaseMM, 2.46);
+  const tF = isHeroStandIn ? 2.05 : readMM(dims?.trackFrontMM, width * 0.82);
+  const tR = isHeroStandIn ? 2.07 : readMM(dims?.trackRearMM, width * 0.82);
+  const ringRadius = Math.max(2.95, length * 0.66);
+
+  const shadowTex = useMemo(
+    () => (typeof document !== 'undefined' ? buildContactShadowTexture(length, width, wb, tF, tR, isLight, cfg.shadowBoost) : null),
+    [length, width, wb, tF, tR, isLight, cfg.shadowBoost]
+  );
+  useEffect(() => () => shadowTex?.dispose(), [shadowTex]);
+
+  return (
+    <>
+      <ambientLight intensity={cfg.ambient} color="#faf4ea" />
+      <directionalLight position={[6, 8, 5]} intensity={cfg.key} color={cfg.keyColor} />
+      <directionalLight position={[-6, 4, 3]} intensity={cfg.fill} color={cfg.fillColor} />
+      <directionalLight position={[0, 3.4, -7.2]} intensity={cfg.rim} color={cfg.rimColor} />
+      <directionalLight position={[0, -2, 0]} intensity={cfg.bounce} color="#ffffff" />
+
+      {/* Grounded Studio Floor Contact Shadow & Architectural Turntable Ring */}
+      {level < 2 && shadowTex && (
+        <mesh position={[0, -0.001, 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={-1} raycast={() => null}>
+          <planeGeometry args={[SHADOW_W, SHADOW_D]} />
+          <meshBasicMaterial map={shadowTex} transparent depthWrite={false} toneMapped={false} />
+        </mesh>
+      )}
+      {level < 2 && (
+        <mesh position={[0, -0.002, 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={-2} raycast={() => null}>
+          <ringGeometry args={[ringRadius, ringRadius + 0.018, 96]} />
+          <meshBasicMaterial color={cfg.ringColor} transparent opacity={cfg.ringOpacity} depthWrite={false} toneMapped={false} />
+        </mesh>
+      )}
+      {showReflectiveFloor && null}
+
+      {/* Procedural automotive softbox rig + negative-fill horizon blades — zero remote HDR downloads */}
+      <Environment key={studioBackdrop} resolution={512} frames={1}>
+        {/* Twin longitudinal overhead studio blade softboxes (car-configurator signature highlight) */}
+        <Lightformer form="rect" intensity={cfg.topStrip} color="#ffffff" position={[-1.4, 5.8, 0]} scale={[1.2, 14, 1]} target={[0, 0.3, 0]} />
+        <Lightformer form="rect" intensity={cfg.topStrip * 0.92} color="#fffaf4" position={[1.4, 5.8, 0]} scale={[1.2, 14, 1]} target={[0, 0.3, 0]} />
+        {/* Crisp upper flank light strips */}
+        <Lightformer form="rect" intensity={cfg.sideStrip} color="#fff6ed" position={[-6.2, 2.35, 0.8]} scale={[1.6, 13, 1]} rotation-y={Math.PI / 2} />
+        <Lightformer form="rect" intensity={cfg.sideStrip * 0.82} color="#eaf2ff" position={[6.2, 2.35, -0.8]} scale={[1.6, 13, 1]} rotation-y={-Math.PI / 2} />
+        {/* Negative-fill dark horizon strips: create razor-sharp liquid reflection bands across fenders & doors */}
+        <Lightformer form="rect" intensity={0} color="#000000" position={[-6.2, 0.82, 0]} scale={[1.2, 14, 1]} rotation-y={Math.PI / 2} />
+        <Lightformer form="rect" intensity={0} color="#000000" position={[6.2, 0.82, 0]} scale={[1.2, 14, 1]} rotation-y={-Math.PI / 2} />
+        {/* Rear silhouette halo kicker */}
+        <Lightformer form="ring" intensity={cfg.rim * 0.88} color={cfg.rimColor} position={[0, 2.1, -7.5]} scale={[9.5, 3.6, 1]} target={[0, 0.5, 0]} />
+        {/* Low front specular fill for splitter, grille vanes & wheel rims */}
+        <Lightformer form="rect" intensity={studioBackdrop === 'dramatic' ? 0.6 : 1.05} color="#ffffff" position={[0, 0.65, 6.4]} scale={[6.5, 1.4, 1]} target={[0, 0.5, 0]} />
+      </Environment>
+    </>
+  );
+}

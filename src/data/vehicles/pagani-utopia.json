@@ -1,0 +1,563 @@
+{
+  "id": "pagani-utopia",
+  "slug": "utopia",
+  "make": "Pagani",
+  "model": "Utopia",
+  "generation": "C10",
+  "productionStart": 2023,
+  "productionEnd": null,
+  "category": "hypercar",
+  "assemblyLocation": "San Cesario sul Panaro, Modena, Italy",
+  "layout": "Mid-RWD",
+  "structureType": "carbon_titanium_tub",
+  "torsionalRigidityNMPerDeg": {
+    "value": 52000,
+    "unit": "Nm/deg",
+    "source": "https://www.pagani.com/utopia/",
+    "confidence": "estimated",
+    "notes": "Carbo-Titanium HP62 G2 and Carbo-Triax HP62 monocoque",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4635,
+      "unit": "mm",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 2060,
+      "unit": "mm",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2230,
+      "unit": "mm",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1165,
+      "unit": "mm",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2795,
+      "unit": "mm",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1700,
+      "unit": "mm",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1680,
+      "unit": "mm",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 110,
+      "unit": "mm",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1020,
+      "unit": "mm",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 820,
+      "unit": "mm",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1380,
+      "unit": "kg",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1280,
+      "unit": "kg",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 43,
+      "unit": "%",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 57,
+      "unit": "%",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.31,
+      "unit": "Cd",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 2.05,
+      "unit": "m²",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 450,
+      "unit": "kg",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 280,
+      "unit": "km/h",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Twin Active Rear Flaps",
+      "Internal Aero Channels"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "M158 Twin-Turbo V12",
+    "architecture": "V12",
+    "bankAngleDeg": 60,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 5980,
+      "unit": "cc",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 82.6,
+      "unit": "mm",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 93,
+      "unit": "mm",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 9,
+      "unit": ":1",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "firingOrder": "1-12-5-8-3-10-6-7-2-11-4-9",
+    "valvetrain": "3-valves per cylinder SOHC with dual-spark ignition",
+    "lubrication": "Dry sump with multi-stage scavenge pumps",
+    "redlineRPM": {
+      "value": 6700,
+      "unit": "rpm",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 635,
+      "unit": "kW",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 864,
+      "unit": "hp",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 6000,
+      "unit": "rpm",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 1100,
+      "unit": "Nm",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 2800,
+      "unit": "rpm",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "Manual",
+    "designation": "Xtrac 7-speed Transverse Manual / AMT",
+    "speeds": 7,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.82
+      },
+      {
+        "gear": 2,
+        "ratio": 2.5
+      },
+      {
+        "gear": 3,
+        "ratio": 1.78
+      },
+      {
+        "gear": 4,
+        "ratio": 1.37
+      },
+      {
+        "gear": 5,
+        "ratio": 1.1
+      },
+      {
+        "gear": 6,
+        "ratio": 0.9
+      },
+      {
+        "gear": 7,
+        "ratio": 0.74
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.25,
+      "unit": ":1",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 2.95,
+      "unit": ":1",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "Mechanical electromechanical torque-sensing limited slip differential"
+  },
+  "chassis": {
+    "frontSuspension": "Forged Aerospace Avional Double Wishbones with pushrod helical springs",
+    "rearSuspension": "Forged Aerospace Avional Double Wishbones with pushrod helical springs",
+    "damperType": "Active electronically controlled semi-active dampers",
+    "antiRollBarFront": "Tubular alloy anti-roll bar",
+    "antiRollBarRear": "Tubular alloy anti-roll bar",
+    "steeringType": "Hydraulic power-assisted rack and pinion",
+    "steeringRatio": {
+      "value": 13.5,
+      "unit": ":1",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "material": "Brembo 4-piece Carbon-Ceramic Matrix (CCM)",
+      "discDiameterMM": {
+        "value": 410,
+        "unit": "mm",
+        "source": "https://www.pagani.com/utopia/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 38,
+        "unit": "mm",
+        "source": "https://www.pagani.com/utopia/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6
+    },
+    "brakesRear": {
+      "material": "Brembo 4-piece Carbon-Ceramic Matrix (CCM)",
+      "discDiameterMM": {
+        "value": 390,
+        "unit": "mm",
+        "source": "https://www.pagani.com/utopia/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 34,
+        "unit": "mm",
+        "source": "https://www.pagani.com/utopia/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "21-inch Monolithic Forged Aluminum APP Aerodynamic Turbine Rims",
+    "wheelsRear": "22-inch Monolithic Forged Aluminum APP Aerodynamic Turbine Rims",
+    "tyresFront": "265/35 R21 Pirelli P Zero Corsa",
+    "tyresRear": "325/30 R22 Pirelli P Zero Corsa"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 3.1,
+      "unit": "s",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 8.5,
+      "unit": "s",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 354,
+      "unit": "km/h",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 31,
+      "unit": "m",
+      "source": "https://www.pagani.com/utopia/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-utopia-carbotitanium-tub",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Carbo-Titanium HP62 Central Monocoque Tub",
+      "side": "C",
+      "material": "Carbo-Titanium Composite & CrMo Subframes",
+      "massKG": {
+        "value": 98,
+        "unit": "kg",
+        "source": "https://www.pagani.com/utopia/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Pagani Automobili",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_tub"
+    },
+    {
+      "id": "20-10-C-amg-v12-engine",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "6.0L Mercedes-AMG Twin-Turbo V12 Unit",
+      "side": "C",
+      "material": "Forged Aluminum & Titanium Internals",
+      "massKG": {
+        "value": 262,
+        "unit": "kg",
+        "source": "https://www.pagani.com/utopia/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Mercedes-AMG for Pagani",
+      "explodeVector": [
+        0,
+        -0.3,
+        0.6
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "mesh_20_10_v12_block"
+    },
+    {
+      "id": "30-10-C-xtrac-gated-manual",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "Xtrac 7-Speed Transverse Gated Manual Transmission",
+      "side": "C",
+      "material": "Cast Aluminum & Triple-Plate Clutch",
+      "massKG": {
+        "value": 110,
+        "unit": "kg",
+        "source": "https://www.pagani.com/utopia/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Xtrac / Pagani",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.8
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_30_10_manual_box"
+    },
+    {
+      "id": "35-10-C-quad-titanium-exhaust",
+      "systemCode": "35",
+      "subCode": "10",
+      "name": "Signature Quad-Outlet Ceramic-Coated Titanium Exhaust",
+      "side": "C",
+      "material": "Titanium with Ceramic Thermal Coating",
+      "massKG": {
+        "value": 6,
+        "unit": "kg",
+        "source": "https://www.pagani.com/utopia/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "MHG Fahrzeugtechnik / Pagani",
+      "explodeVector": [
+        0,
+        0.2,
+        0.9
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "mesh_35_10_exhaust"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

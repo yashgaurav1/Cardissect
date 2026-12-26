@@ -1,0 +1,211 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "mclaren-artura",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "McLaren",
+    "model": "Artura",
+    "generation": "Artura Coupé",
+    "productionStart": 2022,
+    "productionEnd": null,
+    "category": "supercar",
+    "layout": "Mid-RWD",
+    "structureType": "carbon_monocoque",
+    "assemblyLocation": "Woking, Surrey, England",
+    "torsionalRigidityNMPerDeg": 38000
+  },
+  "exterior": {
+    "lengthMM": 4539,
+    "widthMM": 1913,
+    "heightMM": 1193,
+    "wheelbaseMM": 2640,
+    "trackFrontMM": 1650,
+    "trackRearMM": 1613,
+    "overhangFrontMM": 1010,
+    "groundClearanceMM": 110,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 10
+  },
+  "mechanical": {
+    "powertrainType": "hybrid",
+    "engine": {
+      "architecture": "V6",
+      "bankAngleDeg": 120,
+      "aspiration": "Twin-Turbo",
+      "turboCount": 2,
+      "displacementCC": 2993,
+      "boreMM": 84,
+      "strokeMM": 90,
+      "firingOrder": "1-6-3-2-5-4",
+      "valvetrain": "DOHC 4 valves per cylinder (24 valves total) with wide 120-degree hot-inside-V turbo layout",
+      "redlineRPM": 8500,
+      "peakPowerKW": 445,
+      "peakPowerHP": 597,
+      "maxTorqueNM": 585
+    },
+    "performance": {
+      "acceleration0to100KMH": 3,
+      "acceleration0to200KMH": 8.3,
+      "topSpeedKMH": 330
+    },
+    "electricDrive": {
+      "motorCount": 1,
+      "motorType": "Axial-flux electric motor integrated within transmission bell housing",
+      "systemVoltageV": 350,
+      "batteryGrossKWH": 7.4,
+      "batteryNetKWH": 7,
+      "totalPowerKW": null,
+      "totalTorqueNM": null
+    },
+    "transmission": {
+      "type": "DCT",
+      "designation": "McLaren 8-Speed Seamless Shift Gearbox (SSG) with E-Reverse",
+      "speeds": 8,
+      "finalDriveRatio": 4.1,
+      "differential": "First-ever McLaren Electronic Differential (E-Diff) integrated within the transmission casing",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Double wishbones, Proactive Damping Control (PDC), aluminum uprights",
+      "rearSuspension": "Upper wishbone with multi-link lower arms, Proactive Damping Control",
+      "pushrodInboardMentioned": false,
+      "damperType": "Tenneco continuously variable twin-valve active dampers",
+      "steeringType": "Hydraulically power-assisted rack and pinion for uncorrupted road feel",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Carbon-Ceramic ventilated discs with 6-piston monobloc aluminum calipers",
+        "discDiameterMM": 390,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "Carbon-Ceramic ventilated discs with 4-piston monobloc calipers and electronic parking brake",
+        "discDiameterMM": 380,
+        "caliperPistons": 4
+      },
+      "tyresFront": "Pirelli P Zero Corsa (with Cyber Tyre sensor chip) 235/35 ZR19",
+      "tyresRear": "Pirelli P Zero Corsa (with Cyber Tyre sensor chip) 295/35 ZR20",
+      "wheelsFront": "19 x 8.5J 10-spoke super-lightweight forged alloy wheels",
+      "wheelsRear": "20 x 11.0J 10-spoke super-lightweight forged alloy wheels"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 272,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 0,
+    "derived": 0,
+    "estimated": 55,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "cars.mclaren.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4539 mm, WB=2640 mm, W=1913 mm, H=1193 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to Pirelli P Zero Corsa (with Cyber Tyre sensor chip) 235/35 ZR19 / Pirelli P Zero Corsa (with Cyber Tyre sensor chip) 295/35 ZR20."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V6 2993 cc, Twin-Turbo + 1 hybrid motor(s)."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "DCT · McLaren 8-Speed Seamless Shift Gearbox (SSG) with E-Reverse."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Double wishbones, Proactive Damping Control (PDC), aluminum uprights front / Upper wishbone with multi-link lower arms, Proactive Damping Control rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 390 mm / Rear 380 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Dual nose radiators + twin side-pod charge-air intercoolers behind door intakes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (no-wing, no-splitter, diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (centre-drive aware)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "272 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "partial",
+      "note": "0 published, 0 derived, 55 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 3,
+    "partial": 11,
+    "gap": 1
+  }
+}

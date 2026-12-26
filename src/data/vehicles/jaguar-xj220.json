@@ -1,0 +1,747 @@
+{
+  "id": "jaguar-xj220",
+  "slug": "jaguar-xj220",
+  "make": "Jaguar",
+  "model": "XJ220",
+  "generation": "XJ220 Road Car",
+  "productionStart": 1992,
+  "productionEnd": 1994,
+  "category": "icon",
+  "assemblyLocation": "Bloxham, Oxfordshire, England",
+  "layout": "Mid-RWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 12500,
+    "unit": "Nm/deg",
+    "source": "https://www.jaguar.com/",
+    "confidence": "estimated",
+    "notes": "Bonded aluminum honeycomb monocoque tub engineered jointly with TWR (Tom Walkinshaw Racing).; Source is a bare domain or homepage, not specific document evidence",
+    "sourceStatus": "not-evidence",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4930,
+      "unit": "mm",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 2009,
+      "unit": "mm",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2220,
+      "unit": "mm",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1150,
+      "unit": "mm",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2640,
+      "unit": "mm",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1650,
+      "unit": "mm",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1588,
+      "unit": "mm",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 105,
+      "unit": "mm",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1090,
+      "unit": "mm",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 1200,
+      "unit": "mm",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1470,
+      "unit": "kg",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1372,
+      "unit": "kg",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 41,
+      "unit": "%",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 59,
+      "unit": "%",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.36,
+      "unit": "Cd",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.95,
+      "unit": "m²",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 140,
+      "unit": "kg",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 300,
+      "unit": "km/h",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Underbody Ground-Effect Aerodynamic Venturi Tunnels",
+      "Integrated Rear Aerofoil Spoiler",
+      "Electrically Operated Concealed Pop-Up Headlamps"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "Jaguar Sport 3.5L Twin-Turbocharged 90-Degree JRV-6",
+    "architecture": "V6",
+    "bankAngleDeg": 90,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 3498,
+      "unit": "cc",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 94,
+      "unit": "mm",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 84,
+      "unit": "mm",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 8.3,
+      "unit": ":1",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "valvetrain": "DOHC 4 valves per cylinder (24 valves total) derived from Group B Austin Metro 6R4",
+    "firingOrder": "1-6-3-2-5-4",
+    "lubrication": "Dry sump lubrication with multi-stage scavenge pumps and external radiator",
+    "redlineRPM": {
+      "value": 7200,
+      "unit": "rpm",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 404,
+      "unit": "kW",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 542,
+      "unit": "hp",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 7000,
+      "unit": "rpm",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 644,
+      "unit": "Nm",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 4500,
+      "unit": "rpm",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "Manual",
+    "designation": "FF Developments Transverse 5-Speed Manual Transaxle",
+    "speeds": 5,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3
+      },
+      {
+        "gear": 2,
+        "ratio": 1.95
+      },
+      {
+        "gear": 3,
+        "ratio": 1.42
+      },
+      {
+        "gear": 4,
+        "ratio": 1.09
+      },
+      {
+        "gear": 5,
+        "ratio": 0.85
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.36,
+      "unit": ":1",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 3.15,
+      "unit": ":1",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "differential": "Viscous coupling limited-slip differential"
+  },
+  "chassis": {
+    "frontSuspension": "Double wishbones, Bilstein gas-pressurized dampers, coaxial coil springs, anti-roll bar",
+    "rearSuspension": "Double wishbones, dual coilover dampers per side, anti-roll bar",
+    "damperType": "Bilstein competition gas dampers with hydraulic height adjustment",
+    "antiRollBarFront": "Tubular steel anti-roll bar",
+    "antiRollBarRear": "Tubular steel anti-roll bar",
+    "steeringType": "Unassisted rack and pinion (2.5 turns lock-to-lock)",
+    "steeringRatio": {
+      "value": 15.2,
+      "unit": ":1",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "discDiameterMM": {
+        "value": 330,
+        "unit": "mm",
+        "source": "https://www.jaguar.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://www.jaguar.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4,
+      "material": "Cross-drilled ventilated cast iron rotors with AP Racing 4-piston aluminum calipers"
+    },
+    "brakesRear": {
+      "discDiameterMM": {
+        "value": 300,
+        "unit": "mm",
+        "source": "https://www.jaguar.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 28,
+        "unit": "mm",
+        "source": "https://www.jaguar.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4,
+      "material": "Cross-drilled ventilated cast iron rotors with AP Racing 4-piston aluminum calipers"
+    },
+    "wheelsFront": "17 x 9.0J Speedline 5-spoke modular alloy wheels",
+    "wheelsRear": "18 x 11.0J Speedline 5-spoke modular alloy wheels",
+    "tyresFront": "Bridgestone Expedia S-01 255/45 ZR17",
+    "tyresRear": "Bridgestone Expedia S-01 345/35 ZR18"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 3.8,
+      "unit": "s",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 12,
+      "unit": "s",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 349.4,
+      "unit": "km/h",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "notes": "Verified at Nardo Ring test track with Martin Brundle driving; 217.1 mph world production speed record in 1992.; Source is a bare domain or homepage, not specific document evidence",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 36.5,
+      "unit": "m",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": {
+      "value": 466,
+      "unit": "s",
+      "source": "https://www.jaguar.com/",
+      "confidence": "estimated",
+      "notes": "7:46.36 Nurburgring lap set by John Nielsen in 1992, standing as production car record for over eight years.; Source is a bare domain or homepage, not specific document evidence",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-aluminum-honeycomb-monocoque",
+      "systemCode": "10",
+      "subCode": "10",
+      "side": "C",
+      "name": "Bonded Aluminum Honeycomb Monocoque Chassis Tub",
+      "material": "Aviation-Grade Bonded Aluminum Honeycomb & Extruded Bulkheads",
+      "massKG": {
+        "value": 135,
+        "unit": "kg",
+        "source": "https://www.jaguar.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Alcan / TWR (Tom Walkinshaw Racing)",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "geo_xj220_chassis",
+      "notes": "TWR Group C racing engineering architecture bonded with structural adhesives."
+    },
+    {
+      "id": "15-10-C-aluminum-longtail-coachwork",
+      "systemCode": "15",
+      "subCode": "10",
+      "side": "C",
+      "name": "Hand-Wheeled Aluminum Longtail Coachwork & Aerodynamic Louvres",
+      "material": "Hand-Formed Aluminum Alloy",
+      "massKG": {
+        "value": 68,
+        "unit": "kg",
+        "source": "https://www.jaguar.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Abbey Panels Coventry",
+      "explodeVector": [
+        0,
+        240,
+        0
+      ],
+      "explodeDistanceMM": 260,
+      "meshIdentifier": "geo_xj220_body",
+      "notes": "Sculpted aerodynamic profile by Keith Helfet measuring nearly five meters in length."
+    },
+    {
+      "id": "20-10-C-jrv-6-twin-turbo-engine",
+      "systemCode": "20",
+      "subCode": "10",
+      "side": "C",
+      "name": "Jaguar Sport 3.5L Twin-Turbocharged 90-Degree JRV-6 Engine",
+      "material": "Aluminum Alloy Block & Heads, Cosworth Forged Pistons, Garrett Turbos",
+      "massKG": {
+        "value": 195,
+        "unit": "kg",
+        "source": "https://www.jaguar.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Jaguar Sport / TWR",
+      "explodeVector": [
+        0,
+        -140,
+        220
+      ],
+      "explodeDistanceMM": 320,
+      "meshIdentifier": "geo_xj220_engine_v6",
+      "notes": "Twin Garrett T3 turbochargers delivering 542 hp and 644 Nm of torque."
+    },
+    {
+      "id": "30-10-C-ffd-transverse-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "side": "C",
+      "name": "FF Developments Transverse 5-Speed Manual Transaxle",
+      "material": "Cast Magnesium Casing, Straight-Cut Gearsets",
+      "massKG": {
+        "value": 65,
+        "unit": "kg",
+        "source": "https://www.jaguar.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "FF Developments (Ricardo)",
+      "explodeVector": [
+        0,
+        -90,
+        420
+      ],
+      "explodeDistanceMM": 430,
+      "meshIdentifier": "geo_xj220_transaxle",
+      "notes": "Synchromesh 5-speed with AP twin-plate sintered-bronze clutch."
+    },
+    {
+      "id": "40-10-FL-double-wishbone-suspension",
+      "systemCode": "40",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left Unequal-Length Double Wishbone Corner",
+      "material": "Steel Tubular Wishbones, Bilstein Gas Damper",
+      "massKG": {
+        "value": 16,
+        "unit": "kg",
+        "source": "https://www.jaguar.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bilstein / TWR",
+      "explodeVector": [
+        -370,
+        0,
+        -180
+      ],
+      "explodeDistanceMM": 370,
+      "meshIdentifier": "geo_xj220_susp_fl",
+      "notes": "Race-bred Group C inboard geometry with adjustable ride height struts."
+    },
+    {
+      "id": "50-10-FL-ap-racing-ventilated-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left 330mm Cross-Drilled Rotor & AP Racing 4-Piston Caliper",
+      "material": "Cast Iron Ventilated Rotor with Forged Aluminum AP Caliper",
+      "massKG": {
+        "value": 13,
+        "unit": "kg",
+        "source": "https://www.jaguar.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "AP Racing UK",
+      "explodeVector": [
+        -440,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 440,
+      "meshIdentifier": "geo_xj220_brake_fl",
+      "notes": "Unassisted non-ABS performance setup designed for high-speed track capability."
+    },
+    {
+      "id": "55-10-FL-speedline-5spoke-wheels",
+      "systemCode": "55",
+      "subCode": "10",
+      "side": "FL",
+      "name": "17\" Speedline 5-Spoke Modular Cast Alloy Road Wheel",
+      "material": "Cast Aluminum Alloy Centers & Spun Rims",
+      "massKG": {
+        "value": 15,
+        "unit": "kg",
+        "source": "https://www.jaguar.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Speedline Italy",
+      "explodeVector": [
+        -540,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 540,
+      "meshIdentifier": "geo_xj220_wheel_fl",
+      "notes": "Staggered 17-inch front / 18-inch rear wheel setup."
+    },
+    {
+      "id": "65-10-C-aerodynamic-underbody-venturi",
+      "systemCode": "65",
+      "subCode": "10",
+      "side": "C",
+      "name": "Aerodynamic Venturi Ground-Effect Underbody & Integrated Spoiler",
+      "material": "Aluminum Honeycomb & Composite Diffuser Tunnels",
+      "massKG": {
+        "value": 14.5,
+        "unit": "kg",
+        "source": "https://www.jaguar.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "TWR Aerodynamics",
+      "explodeVector": [
+        0,
+        160,
+        420
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "geo_xj220_aero",
+      "notes": "Creates strong negative pressure underneath the vehicle to guarantee stability above 340 km/h."
+    },
+    {
+      "id": "80-10-C-connolly-leather-cockpit",
+      "systemCode": "80",
+      "subCode": "10",
+      "side": "C",
+      "name": "Grand Touring Cockpit with Connolly Leather & Door-Mounted Boost Gauges",
+      "material": "Hand-Crafted Connolly Leather, Wilton Carpets & Aluminum Trim",
+      "massKG": {
+        "value": 34,
+        "unit": "kg",
+        "source": "https://www.jaguar.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Connolly Leather / Jaguar",
+      "explodeVector": [
+        0,
+        110,
+        -70
+      ],
+      "explodeDistanceMM": 150,
+      "meshIdentifier": "geo_xj220_cockpit",
+      "notes": "Unique secondary instrument gauges mounted directly into the driver's interior door card."
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

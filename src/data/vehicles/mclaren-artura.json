@@ -1,0 +1,831 @@
+{
+  "id": "mclaren-artura",
+  "slug": "mclaren-artura",
+  "make": "McLaren",
+  "model": "Artura",
+  "generation": "Artura Coupé",
+  "productionStart": 2022,
+  "productionEnd": null,
+  "category": "supercar",
+  "assemblyLocation": "Woking, Surrey, England",
+  "layout": "Mid-RWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 38000,
+    "unit": "Nm/deg",
+    "source": "https://cars.mclaren.com/",
+    "confidence": "estimated",
+    "notes": "McLaren Carbon Lightweight Architecture (MCLA) manufactured at the McLaren Composites Technology Centre (MCTC) Sheffield.; Source is a bare domain or homepage, not specific document evidence",
+    "sourceStatus": "not-evidence",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4539,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1913,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2080,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1193,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2640,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1650,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1613,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 110,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1010,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 889,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1498,
+      "unit": "kg",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "notes": "Lightest hybrid supercar in its class; dry weight of 1,395 kg.; Source is a bare domain or homepage, not specific document evidence",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1395,
+      "unit": "kg",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 42,
+      "unit": "%",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 58,
+      "unit": "%",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.32,
+      "unit": "Cd",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.9,
+      "unit": "m²",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 180,
+      "unit": "kg",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Rear Engine Chimney Cooling Exhaust Channel",
+      "Integrated Underbody Diffuser Tunnels",
+      "Front Fender Louvred Pressure-Release Vents"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "McLaren M630 3.0L 120-Degree Twin-Turbocharged V6",
+    "architecture": "V6",
+    "bankAngleDeg": 120,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 2993,
+      "unit": "cc",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 84,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 90,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 10.2,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "valvetrain": "DOHC 4 valves per cylinder (24 valves total) with wide 120-degree hot-inside-V turbo layout",
+    "firingOrder": "1-6-3-2-5-4",
+    "lubrication": "Dry sump with four internal scavenge pumps and integrated oil reservoir",
+    "redlineRPM": {
+      "value": 8500,
+      "unit": "rpm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 445,
+      "unit": "kW",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 597,
+      "unit": "hp",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "notes": "ICE engine produces 605 PS (597 hp / 445 kW). Combined hybrid output reaches 700 PS (690 hp / 515 kW).; Source is a bare domain or homepage, not specific document evidence",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 7500,
+      "unit": "rpm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 585,
+      "unit": "Nm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "notes": "Combined hybrid system torque reaches 720 Nm from 2,250 rpm.; Source is a bare domain or homepage, not specific document evidence",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 5500,
+      "unit": "rpm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": {
+    "motorCount": 1,
+    "motorType": "Axial-flux electric motor integrated within transmission bell housing",
+    "systemVoltageV": {
+      "value": 350,
+      "unit": "V",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "batteryGrossKWH": {
+      "value": 7.4,
+      "unit": "kWh",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "batteryNetKWH": {
+      "value": 7,
+      "unit": "kWh",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputPowerKW": {
+      "value": 515,
+      "unit": "kW",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputTorqueNM": {
+      "value": 720,
+      "unit": "Nm",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "thermalManagement": "Dielectric refrigerant fluid loop cooled directly by vehicle air-conditioning chiller"
+  },
+  "transmission": {
+    "type": "DCT",
+    "designation": "McLaren 8-Speed Seamless Shift Gearbox (SSG) with E-Reverse",
+    "speeds": 8,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.25
+      },
+      {
+        "gear": 2,
+        "ratio": 2.22
+      },
+      {
+        "gear": 3,
+        "ratio": 1.65
+      },
+      {
+        "gear": 4,
+        "ratio": 1.31
+      },
+      {
+        "gear": 5,
+        "ratio": 1.05
+      },
+      {
+        "gear": 6,
+        "ratio": 0.86
+      },
+      {
+        "gear": 7,
+        "ratio": 0.71
+      },
+      {
+        "gear": 8,
+        "ratio": 0.56
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 4.1,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 3,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "differential": "First-ever McLaren Electronic Differential (E-Diff) integrated within the transmission casing"
+  },
+  "chassis": {
+    "frontSuspension": "Double wishbones, Proactive Damping Control (PDC), aluminum uprights",
+    "rearSuspension": "Upper wishbone with multi-link lower arms, Proactive Damping Control",
+    "damperType": "Tenneco continuously variable twin-valve active dampers",
+    "antiRollBarFront": "Tubular steel anti-roll bar",
+    "antiRollBarRear": "Tubular steel anti-roll bar",
+    "steeringType": "Hydraulically power-assisted rack and pinion for uncorrupted road feel",
+    "steeringRatio": {
+      "value": 14.2,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "discDiameterMM": {
+        "value": 390,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 34,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6,
+      "material": "Carbon-Ceramic ventilated discs with 6-piston monobloc aluminum calipers"
+    },
+    "brakesRear": {
+      "discDiameterMM": {
+        "value": 380,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 34,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4,
+      "material": "Carbon-Ceramic ventilated discs with 4-piston monobloc calipers and electronic parking brake"
+    },
+    "wheelsFront": "19 x 8.5J 10-spoke super-lightweight forged alloy wheels",
+    "wheelsRear": "20 x 11.0J 10-spoke super-lightweight forged alloy wheels",
+    "tyresFront": "Pirelli P Zero Corsa (with Cyber Tyre sensor chip) 235/35 ZR19",
+    "tyresRear": "Pirelli P Zero Corsa (with Cyber Tyre sensor chip) 295/35 ZR20"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 3,
+      "unit": "s",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 8.3,
+      "unit": "s",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 330,
+      "unit": "km/h",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 31,
+      "unit": "m",
+      "source": "https://cars.mclaren.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-mcla-carbon-monocoque-tub",
+      "systemCode": "10",
+      "subCode": "10",
+      "side": "C",
+      "name": "McLaren Carbon Lightweight Architecture (MCLA) Monocoque",
+      "material": "High-Modulus Carbon-Fibre & Resin Transfer Molding (RTM)",
+      "massKG": {
+        "value": 82,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Composites Technology Centre (MCTC)",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "geo_artura_monocoque",
+      "notes": "Weighs only 82 kg while incorporating battery safety cell and crash load paths."
+    },
+    {
+      "id": "15-10-L-dihedral-door-assembly",
+      "systemCode": "15",
+      "subCode": "10",
+      "side": "L",
+      "name": "Superformed Aluminum Dihedral Door with Soft-Close Actuator",
+      "material": "Superformed Aluminum Alloy Sheet & Toughened Glazing",
+      "massKG": {
+        "value": 9.2,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Automotive",
+      "explodeVector": [
+        -320,
+        240,
+        -80
+      ],
+      "explodeDistanceMM": 340,
+      "meshIdentifier": "geo_artura_door_l",
+      "notes": "Opens closer to the body with smaller footprint for tight garage egress."
+    },
+    {
+      "id": "20-10-C-m630-120deg-wide-v6-engine",
+      "systemCode": "20",
+      "subCode": "10",
+      "side": "C",
+      "name": "McLaren M630 3.0L 120-Degree Twin-Turbocharged V6 Engine",
+      "material": "3D-Printed Core Sand Castings, Aluminum Alloy Block, Monoscroll Turbos",
+      "massKG": {
+        "value": 160,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Automotive / Ricardo",
+      "explodeVector": [
+        0,
+        -150,
+        190
+      ],
+      "explodeDistanceMM": 320,
+      "meshIdentifier": "geo_artura_engine_v6",
+      "notes": "Weighs 50 kg less than McLaren's previous 3.8L V8 with turbos nestled inside the 120-degree bank."
+    },
+    {
+      "id": "25-10-C-axial-flux-motor-battery-pack",
+      "systemCode": "25",
+      "subCode": "10",
+      "side": "C",
+      "name": "Axial-Flux Electric Motor & 7.4 kWh Refrigerant-Cooled Battery Pack",
+      "material": "Axial-Flux Stator/Rotor Assembly & Lithium-Ion Cells",
+      "massKG": {
+        "value": 88,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Automotive",
+      "explodeVector": [
+        0,
+        -50,
+        40
+      ],
+      "explodeDistanceMM": 160,
+      "meshIdentifier": "geo_artura_hybrid_pack",
+      "notes": "Axial-flux motor weighs just 15.5 kg, producing 95 PS and instantaneous torque infill."
+    },
+    {
+      "id": "30-10-C-8spd-ssg-ediff-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "side": "C",
+      "name": "8-Speed Seamless Shift Gearbox (SSG) with Integrated E-Diff",
+      "material": "Cast Aluminum Housing, Electronically Actuated Differential",
+      "massKG": {
+        "value": 74,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Graziano Trasmissioni / McLaren",
+      "explodeVector": [
+        0,
+        -100,
+        380
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "geo_artura_transaxle",
+      "notes": "Eliminated traditional mechanical reverse gear; reverse is entirely driven by electric motor rotation."
+    },
+    {
+      "id": "40-10-FL-proactive-damping-suspension",
+      "systemCode": "40",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left Aluminum Double Wishbone & Proactive Damping Strut",
+      "material": "Forged Aluminum Wishbones, Tenneco Dual-Valve Damper",
+      "massKG": {
+        "value": 13.5,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Tenneco / McLaren",
+      "explodeVector": [
+        -360,
+        0,
+        -160
+      ],
+      "explodeDistanceMM": 360,
+      "meshIdentifier": "geo_artura_susp_fl",
+      "notes": "Optimal multi-link rear suspension splits upper and lower control links to stiffen toe compliance under braking."
+    },
+    {
+      "id": "50-10-FL-carbon-ceramic-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left 390mm Carbon-Ceramic Rotor & 6-Piston Caliper",
+      "material": "Carbon-Ceramic Silicon Carbide & Monobloc Aluminum Caliper",
+      "massKG": {
+        "value": 10.2,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo / Akebono",
+      "explodeVector": [
+        -430,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 430,
+      "meshIdentifier": "geo_artura_brake_fl",
+      "notes": "Braking feel preserved through pure hydraulic booster assistance."
+    },
+    {
+      "id": "55-10-FL-cyber-tyre-forged-wheels",
+      "systemCode": "55",
+      "subCode": "10",
+      "side": "FL",
+      "name": "19\" 10-Spoke Super-Lightweight Forged Wheel with Pirelli Cyber Tyre",
+      "material": "Forged Aluminum Alloy & Bluetooth Sensor Capsule",
+      "massKG": {
+        "value": 13.2,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Pirelli / McLaren",
+      "explodeVector": [
+        -530,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 530,
+      "meshIdentifier": "geo_artura_wheel_fl",
+      "notes": "World's first implementation of Pirelli Cyber Tyre technology transmitting real-time tyre carcass temperature and pressure."
+    },
+    {
+      "id": "65-10-C-chimney-exhaust-diffuser",
+      "systemCode": "65",
+      "subCode": "10",
+      "side": "C",
+      "name": "Rear Deck Central Chimney Heat Extractor & Underfloor Diffuser",
+      "material": "Hydroformed Stainless Steel & Carbon Fibre Composite",
+      "massKG": {
+        "value": 8,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Automotive",
+      "explodeVector": [
+        0,
+        160,
+        410
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "geo_artura_chimney",
+      "notes": "Extracts radiant hot valley exhaust heat straight through the central rear decklid chimney."
+    },
+    {
+      "id": "80-10-C-steering-column-binnacle-cockpit",
+      "systemCode": "80",
+      "subCode": "10",
+      "side": "C",
+      "name": "Steering-Column Mounted Digital Instrument Binnacle with Dynamic Rockers",
+      "material": "Alcantara, ClubSport Lightweight Shell Seats & MIS II Infotainment",
+      "massKG": {
+        "value": 24,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Automotive",
+      "explodeVector": [
+        0,
+        100,
+        -60
+      ],
+      "explodeDistanceMM": 150,
+      "meshIdentifier": "geo_artura_cockpit",
+      "notes": "Instrument binnacle moves together with the steering wheel, featuring Powertrain and Handling rocker switches at finger reach."
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

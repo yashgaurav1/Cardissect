@@ -1,0 +1,211 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "bentley-flying-spur-speed",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Bentley",
+    "model": "Flying Spur Speed",
+    "generation": "Generation IV (Ultra Performance Hybrid)",
+    "productionStart": 2024,
+    "productionEnd": null,
+    "category": "ultra-luxury",
+    "layout": "F-AWD",
+    "structureType": "aluminum_spaceframe",
+    "assemblyLocation": "Crewe, Cheshire, England, United Kingdom",
+    "torsionalRigidityNMPerDeg": 36000
+  },
+  "exterior": {
+    "lengthMM": 5316,
+    "widthMM": 1978,
+    "heightMM": 1483,
+    "wheelbaseMM": 3194,
+    "trackFrontMM": 1668,
+    "trackRearMM": 1664,
+    "overhangFrontMM": 902,
+    "groundClearanceMM": 135,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 8
+  },
+  "mechanical": {
+    "powertrainType": "hybrid",
+    "engine": {
+      "architecture": "V8",
+      "bankAngleDeg": 90,
+      "aspiration": "Twin-Turbo",
+      "turboCount": 2,
+      "displacementCC": 3996,
+      "boreMM": 86,
+      "strokeMM": 86,
+      "firingOrder": "1-5-4-8-6-3-7-2",
+      "valvetrain": "DOHC 32V with variable camshaft timing and direct cylinder fuel injection at 350 bar",
+      "redlineRPM": 6800,
+      "peakPowerKW": 441,
+      "peakPowerHP": 600,
+      "maxTorqueNM": 800
+    },
+    "performance": {
+      "acceleration0to100KMH": 3.5,
+      "acceleration0to200KMH": 11,
+      "topSpeedKMH": 320
+    },
+    "electricDrive": {
+      "motorCount": 1,
+      "motorType": "Transmission-Integrated Permanent Magnet Synchronous Motor (PMSM)",
+      "systemVoltageV": 400,
+      "batteryGrossKWH": 25.9,
+      "batteryNetKWH": 21.8,
+      "totalPowerKW": null,
+      "totalTorqueNM": null
+    },
+    "transmission": {
+      "type": "DCT",
+      "designation": "8-Speed Dual-Clutch Transmission (PDK-derived) with integrated electric motor housing",
+      "speeds": 8,
+      "finalDriveRatio": 3.13,
+      "differential": "Active electro-hydraulic center differential with electronic rear limited-slip differential (eLSD) and brake-based torque vectoring",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Double wishbone with aluminum links, virtual steering axis and active twin-chamber air springs",
+      "rearSuspension": "Multi-link rear axle with twin-chamber air springs, electronic all-wheel steering and 48V active anti-roll bars",
+      "pushrodInboardMentioned": false,
+      "damperType": "Continuous Damping Control (CDC) twin-valve adaptive dampers with independent compression and rebound regulation",
+      "steeringType": "Speed-sensitive electromechanical power steering with Active All-Wheel Steering",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Cast Iron Ventilated & Grooved Discs with Aluminum Bells",
+        "discDiameterMM": 420,
+        "caliperPistons": 10
+      },
+      "brakesRear": {
+        "material": "Cast Iron Ventilated Discs with Aluminum Bells",
+        "discDiameterMM": 380,
+        "caliperPistons": 4
+      },
+      "tyresFront": "Pirelli P Zero (PZ4) 275/35 ZR22 (104Y) XL B-seal",
+      "tyresRear": "Pirelli P Zero (PZ4) 315/30 ZR22 (107Y) XL B-seal",
+      "wheelsFront": "9.5J x 22 ten-spoke Speed alloy wheels in dark tint",
+      "wheelsRear": "10.5J x 22 ten-spoke Speed alloy wheels in dark tint"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 252,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 48,
+    "derived": 2,
+    "estimated": 3,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "bentleymedia.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=5316 mm, WB=3194 mm, W=1978 mm, H=1483 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to Pirelli P Zero (PZ4) 275/35 ZR22 (104Y) XL B-seal / Pirelli P Zero (PZ4) 315/30 ZR22 (107Y) XL B-seal."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: aluminum_spaceframe. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V8 3996 cc, Twin-Turbo + 1 hybrid motor(s)."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "DCT · 8-Speed Dual-Clutch Transmission (PDK-derived) with integrated electric motor housing."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Double wishbone with aluminum links, virtual steering axis and active twin-chamber air springs front / Multi-link rear axle with twin-chamber air springs, electronic all-wheel steering and 48V active anti-roll bars rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 420 mm / Rear 380 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Layout-appropriate nose radiator(s), cooling fan(s), and tunnel pipes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (no-wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "252 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "pass",
+      "note": "48 published, 2 derived, 3 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 4,
+    "partial": 10,
+    "gap": 1
+  }
+}

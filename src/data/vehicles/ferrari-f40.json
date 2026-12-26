@@ -1,0 +1,738 @@
+{
+  "id": "ferrari-f40",
+  "slug": "ferrari-f40",
+  "make": "Ferrari",
+  "model": "F40",
+  "generation": "Tipo F120",
+  "productionStart": 1987,
+  "productionEnd": 1992,
+  "category": "icon",
+  "assemblyLocation": "Maranello, Modena, Italy",
+  "layout": "Mid-RWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 11000,
+    "unit": "Nm/deg",
+    "source": "https://www.ferrari.com/",
+    "confidence": "estimated",
+    "notes": "Tubular steel spaceframe bonded with carbon-fibre, Kevlar, and Nomex structural composite panels.; Source is a bare domain or homepage, not specific document evidence",
+    "sourceStatus": "not-evidence",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4358,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1970,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2010,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1124,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2450,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1594,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1606,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 105,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1010,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 898,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1254,
+      "unit": "kg",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1100,
+      "unit": "kg",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 43,
+      "unit": "%",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 57,
+      "unit": "%",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.34,
+      "unit": "Cd",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.83,
+      "unit": "m²",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 180,
+      "unit": "kg",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 300,
+      "unit": "km/h",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Signature High-Mounted Full-Width Rear Aerofoil with Vertical Stabilizing Endplates",
+      "Dual NACA Bonnet Air Ducts",
+      "Rear Quarter Intercooler Cooling NACA Scoops"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "Ferrari Tipo F120A 2.9L Twin-Turbocharged 90-Degree V8",
+    "architecture": "V8",
+    "bankAngleDeg": 90,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 2936,
+      "unit": "cc",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 82,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 69.5,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 7.7,
+      "unit": ":1",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "valvetrain": "DOHC 4 valves per cylinder (32 valves total), belt-driven camshafts",
+    "firingOrder": "1-8-3-6-4-5-2-7",
+    "lubrication": "Dry sump with dual scavenge pumps and external front-mounted oil cooler",
+    "redlineRPM": {
+      "value": 7750,
+      "unit": "rpm",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 352,
+      "unit": "kW",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 471,
+      "unit": "hp",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 7000,
+      "unit": "rpm",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 577,
+      "unit": "Nm",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 4000,
+      "unit": "rpm",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "Manual",
+    "designation": "Ferrari 5-Speed Manual Longitudinal Transaxle",
+    "speeds": 5,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 2.77
+      },
+      {
+        "gear": 2,
+        "ratio": 1.77
+      },
+      {
+        "gear": 3,
+        "ratio": 1.24
+      },
+      {
+        "gear": 4,
+        "ratio": 0.96
+      },
+      {
+        "gear": 5,
+        "ratio": 0.77
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 2.9,
+      "unit": ":1",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 3,
+      "unit": ":1",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "differential": "ZF plate-type mechanical limited-slip differential (40% lockup)"
+  },
+  "chassis": {
+    "frontSuspension": "Independent unequal-length double wishbones, coaxial coil springs, Koni adjustable hydraulic dampers",
+    "rearSuspension": "Independent unequal-length double wishbones, coaxial coil springs, Koni adjustable dampers",
+    "damperType": "Koni adjustable hydraulic dampers with cockpit ride height lift",
+    "antiRollBarFront": "Tubular steel anti-roll bar",
+    "antiRollBarRear": "Tubular steel anti-roll bar",
+    "steeringType": "Unassisted rack and pinion (3.0 turns lock-to-lock)",
+    "steeringRatio": {
+      "value": 16,
+      "unit": ":1",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "discDiameterMM": {
+        "value": 330,
+        "unit": "mm",
+        "source": "https://www.ferrari.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://www.ferrari.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4,
+      "material": "Cast Iron Cross-Drilled Brembo with 4-Piston Caliper"
+    },
+    "brakesRear": {
+      "discDiameterMM": {
+        "value": 330,
+        "unit": "mm",
+        "source": "https://www.ferrari.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://www.ferrari.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4,
+      "material": "Cast Iron Cross-Drilled Brembo with 4-Piston Caliper"
+    },
+    "wheelsFront": "17 x 8.0J Speedline 3-piece modular alloy with center-lock nuts",
+    "wheelsRear": "17 x 13.0J Speedline 3-piece modular alloy with center-lock nuts",
+    "tyresFront": "Pirelli P Zero Asimmetrico 245/40 ZR17",
+    "tyresRear": "Pirelli P Zero Asimmetrico 335/35 ZR17"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 4.1,
+      "unit": "s",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 11,
+      "unit": "s",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 324,
+      "unit": "km/h",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "notes": "First officially certified production automobile to break the 200 mph (321.8 km/h) barrier.; Source is a bare domain or homepage, not specific document evidence",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 37.5,
+      "unit": "m",
+      "source": "https://www.ferrari.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-tubular-spaceframe-composite-tub",
+      "systemCode": "10",
+      "subCode": "10",
+      "side": "C",
+      "name": "Tubular Steel Spaceframe & Carbon-Kevlar Bonded Monocoque",
+      "material": "Chromoly Steel Tubing & Pre-preg Carbon-Kevlar Composite",
+      "massKG": {
+        "value": 120,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ferrari Maranello / Pininfarina",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "geo_f40_chassis",
+      "notes": "Features exposed structural carbon weave visible throughout cockpit."
+    },
+    {
+      "id": "15-10-C-rear-clamshell-lexan-louvres",
+      "systemCode": "15",
+      "subCode": "10",
+      "side": "C",
+      "name": "One-Piece Carbon-Kevlar Rear Clamshell & Vented Lexan Engine Screen",
+      "material": "Carbon-Kevlar Composite & Slotted Lexan Polycarbonate",
+      "massKG": {
+        "value": 28,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Pininfarina",
+      "explodeVector": [
+        0,
+        280,
+        250
+      ],
+      "explodeDistanceMM": 380,
+      "meshIdentifier": "geo_f40_rear_hood",
+      "notes": "Slotted Lexan louvres allow massive convective heat extraction from twin IHI turbos."
+    },
+    {
+      "id": "20-10-C-tipo-f120a-twin-turbo-v8",
+      "systemCode": "20",
+      "subCode": "10",
+      "side": "C",
+      "name": "Tipo F120A 2.9L Twin-Turbocharged 90-Degree V8 Engine",
+      "material": "Silumin Aluminum Alloy, Forged Steel Crank, Mahle Nikasil Liners",
+      "massKG": {
+        "value": 218,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ferrari Maranello (Nicola Materazzi)",
+      "explodeVector": [
+        0,
+        -150,
+        200
+      ],
+      "explodeDistanceMM": 320,
+      "meshIdentifier": "geo_f40_engine_v8",
+      "notes": "1.1 bar boost pressure delivering intense explosive power delivery."
+    },
+    {
+      "id": "30-10-C-rear-overhung-5spd-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "side": "C",
+      "name": "Rear Longitudinal 5-Speed Manual Transaxle & Twin-Plate Clutch",
+      "material": "Magnesium Cast Casing, Hardened Steel Gearsets",
+      "massKG": {
+        "value": 68,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ferrari Maranello",
+      "explodeVector": [
+        0,
+        -100,
+        380
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "geo_f40_transaxle",
+      "notes": "Traditional gated manual shifter linkage with classic exposed chrome gate."
+    },
+    {
+      "id": "40-10-FL-double-wishbone-koni-suspension",
+      "systemCode": "40",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left Tubular Double Wishbone Corner with Adjustable Koni Damper",
+      "material": "Chromoly Steel Tubular Arms, Koni Coaxial Damper",
+      "massKG": {
+        "value": 15,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Koni / Ferrari",
+      "explodeVector": [
+        -360,
+        0,
+        -160
+      ],
+      "explodeDistanceMM": 360,
+      "meshIdentifier": "geo_f40_susp_fl",
+      "notes": "Race-derived suspension geometry with rose-joint ball joints throughout."
+    },
+    {
+      "id": "50-10-FL-cross-drilled-brembo-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left 330mm Cross-Drilled Rotor & 4-Piston Caliper",
+      "material": "Cast Iron Rotor with Brembo Aluminum 4-Piston Caliper",
+      "massKG": {
+        "value": 12.5,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo",
+      "explodeVector": [
+        -440,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 440,
+      "meshIdentifier": "geo_f40_brake_fl",
+      "notes": "Unassisted non-servo braking delivering direct racecar pedal pressure."
+    },
+    {
+      "id": "55-10-FL-speedline-modular-wheels",
+      "systemCode": "55",
+      "subCode": "10",
+      "side": "FL",
+      "name": "17\" 5-Spoke Speedline 3-Piece Modular Center-Lock Wheel",
+      "material": "Forged Aluminum Centers & Spun Aluminum Barrels",
+      "massKG": {
+        "value": 14.2,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Speedline Italy",
+      "explodeVector": [
+        -540,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 540,
+      "meshIdentifier": "geo_f40_wheel_fl",
+      "notes": "Iconic star-pattern forged wheel with center-locking hexagonal nut."
+    },
+    {
+      "id": "65-10-C-iconic-high-fixed-wing",
+      "systemCode": "65",
+      "subCode": "10",
+      "side": "C",
+      "name": "Full-Width High-Mounted Fixed Rear Aerofoil with Endplates",
+      "material": "Carbon-Kevlar Composite",
+      "massKG": {
+        "value": 9.5,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Pininfarina / Ferrari",
+      "explodeVector": [
+        0,
+        200,
+        420
+      ],
+      "explodeDistanceMM": 440,
+      "meshIdentifier": "geo_f40_wing",
+      "notes": "One of the most recognizable aerodynamic wings in automotive history, creating 180 kg of rear downforce."
+    },
+    {
+      "id": "80-10-C-spartan-carbon-cockpit",
+      "systemCode": "80",
+      "subCode": "10",
+      "side": "C",
+      "name": "Minimalist Spartan Cockpit with Red Nomex Racing Bucket Seats",
+      "material": "Bare Carbon Weave, Red Nomex Cloth, Green Staging Adhesive",
+      "massKG": {
+        "value": 19,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ferrari Maranello",
+      "explodeVector": [
+        0,
+        100,
+        -70
+      ],
+      "explodeDistanceMM": 150,
+      "meshIdentifier": "geo_f40_cockpit",
+      "notes": "Devoid of carpets, sound deadening, audio system, or interior door handles; uses pull cables."
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

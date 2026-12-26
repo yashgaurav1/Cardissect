@@ -1,0 +1,750 @@
+{
+  "id": "maserati-mc20",
+  "slug": "maserati-mc20",
+  "make": "Maserati",
+  "model": "MC20",
+  "generation": "MC20 Coupé",
+  "productionStart": 2021,
+  "productionEnd": null,
+  "category": "supercar",
+  "assemblyLocation": "Modena, Emilia-Romagna, Italy",
+  "layout": "Mid-RWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 31000,
+    "unit": "Nm/deg",
+    "source": "https://www.maserati.com/",
+    "confidence": "estimated",
+    "notes": "Full carbon-fibre monocoque bathtub engineered in partnership with Dallara.; Source is a bare domain or homepage, not specific document evidence",
+    "sourceStatus": "not-evidence",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4669,
+      "unit": "mm",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1965,
+      "unit": "mm",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2178,
+      "unit": "mm",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1224,
+      "unit": "mm",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2700,
+      "unit": "mm",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1680,
+      "unit": "mm",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1649,
+      "unit": "mm",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 110,
+      "unit": "mm",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1080,
+      "unit": "mm",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 889,
+      "unit": "mm",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1475,
+      "unit": "kg",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "notes": "1,475 kg DIN curb weight; 1,500 kg EU wet weight.; Source is a bare domain or homepage, not specific document evidence",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1400,
+      "unit": "kg",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 41,
+      "unit": "%",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 59,
+      "unit": "%",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.38,
+      "unit": "Cd",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.95,
+      "unit": "m²",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 100,
+      "unit": "kg",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "notes": "Generates over 100 kg of clean aerodynamic downforce at 240 km/h without protruding rear wings.; Source is a bare domain or homepage, not specific document evidence",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 240,
+      "unit": "km/h",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Rear Engine Bay Polycarbonate Louvres Sculpted as Maserati Trident",
+      "Floor-Integrated Venturi Diffuser Channels",
+      "Side Sills Generating Ground-Effect Sealing"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "Maserati Nettuno 3.0L 90-Degree Twin-Turbo V6",
+    "architecture": "V6",
+    "bankAngleDeg": 90,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 2992,
+      "unit": "cc",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 88,
+      "unit": "mm",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 82,
+      "unit": "mm",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 11,
+      "unit": ":1",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "valvetrain": "DOHC 4 valves per cylinder (24 valves total) with Maserati Twin Combustion (MTC) pre-chamber twin spark ignition",
+    "firingOrder": "1-6-3-2-5-4",
+    "lubrication": "Dry sump lubrication with 4 scavenge pumps and integrated oil tank",
+    "redlineRPM": {
+      "value": 8000,
+      "unit": "rpm",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 463,
+      "unit": "kW",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 621,
+      "unit": "hp",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "notes": "Produces 630 CV (621 hp / 463 kW) with a specific output of 210 CV/litre.; Source is a bare domain or homepage, not specific document evidence",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 7500,
+      "unit": "rpm",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 730,
+      "unit": "Nm",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 3000,
+      "unit": "rpm",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "notes": "Full 730 Nm plateau across 3,000 to 5,500 rpm.; Source is a bare domain or homepage, not specific document evidence",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "DCT",
+    "designation": "Tremec 8-Speed Dual-Clutch Oil-Bath Transaxle",
+    "speeds": 8,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.08
+      },
+      {
+        "gear": 2,
+        "ratio": 2.19
+      },
+      {
+        "gear": 3,
+        "ratio": 1.63
+      },
+      {
+        "gear": 4,
+        "ratio": 1.3
+      },
+      {
+        "gear": 5,
+        "ratio": 1.03
+      },
+      {
+        "gear": 6,
+        "ratio": 0.84
+      },
+      {
+        "gear": 7,
+        "ratio": 0.69
+      },
+      {
+        "gear": 8,
+        "ratio": 0.54
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 4.1,
+      "unit": ":1",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 3.2,
+      "unit": ":1",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "differential": "Mechanical self-locking limited-slip differential (optional electronic E-LSD)"
+  },
+  "chassis": {
+    "frontSuspension": "Double wishbones with virtual steering axis, active adaptive dampers",
+    "rearSuspension": "Double wishbones with virtual steering axis, active adaptive dampers",
+    "damperType": "Bilstein electronic continuously variable active dampers",
+    "antiRollBarFront": "Tubular steel anti-roll bar",
+    "antiRollBarRear": "Tubular steel anti-roll bar",
+    "steeringType": "Hydraulically power-assisted rack and pinion for pure tactical road feedback",
+    "steeringRatio": {
+      "value": 14.5,
+      "unit": ":1",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "discDiameterMM": {
+        "value": 380,
+        "unit": "mm",
+        "source": "https://www.maserati.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 34,
+        "unit": "mm",
+        "source": "https://www.maserati.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6,
+      "material": "Brembo Carbon-Ceramic ventilated discs with 6-piston monobloc calipers"
+    },
+    "brakesRear": {
+      "discDiameterMM": {
+        "value": 350,
+        "unit": "mm",
+        "source": "https://www.maserati.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://www.maserati.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4,
+      "material": "Brembo Carbon-Ceramic ventilated discs with 4-piston calipers"
+    },
+    "wheelsFront": "20 x 8.5J Forged Birdcage alloy wheels",
+    "wheelsRear": "20 x 11.0J Forged Birdcage alloy wheels",
+    "tyresFront": "Bridgestone Potenza Sport 245/35 ZR20",
+    "tyresRear": "Bridgestone Potenza Sport 305/30 ZR20"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 2.9,
+      "unit": "s",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 8.8,
+      "unit": "s",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 325,
+      "unit": "km/h",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 33,
+      "unit": "m",
+      "source": "https://www.maserati.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-dallara-carbon-monocoque",
+      "systemCode": "10",
+      "subCode": "10",
+      "side": "C",
+      "name": "Dallara Carbon-Fibre Monocoque Safety Tub",
+      "material": "Pre-preg Carbon Fibre Composite with Aluminum Suspension Mounting Frames",
+      "massKG": {
+        "value": 102,
+        "unit": "kg",
+        "source": "https://www.maserati.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Dallara Automobili / Maserati",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "geo_mc20_monocoque",
+      "notes": "Engineered jointly with Dallara racecar engineers; forms the core for Coupé, Cielo, and Folgore."
+    },
+    {
+      "id": "15-10-L-butterfly-door-assembly",
+      "systemCode": "15",
+      "subCode": "10",
+      "side": "L",
+      "name": "Left Articulating Butterfly Door with Integrated Sills",
+      "material": "Carbon Fibre Composite Shell & Aluminum Subframe",
+      "massKG": {
+        "value": 8.5,
+        "unit": "kg",
+        "source": "https://www.maserati.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Maserati Modena",
+      "explodeVector": [
+        -300,
+        260,
+        -60
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "geo_mc20_door_l",
+      "notes": "Pivots forward and upward, opening cutouts into the roof to ease entry over high structural sills."
+    },
+    {
+      "id": "20-10-C-nettuno-prechamber-v6-engine",
+      "systemCode": "20",
+      "subCode": "10",
+      "side": "C",
+      "name": "Maserati Nettuno 3.0L 90-Degree Twin-Turbo V6 Engine Assembly",
+      "material": "Cast Aluminum Alloy, Titanium Rods, Pre-Chamber Combustion Heads",
+      "massKG": {
+        "value": 178,
+        "unit": "kg",
+        "source": "https://www.maserati.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Maserati Engine Lab Modena",
+      "explodeVector": [
+        0,
+        -150,
+        190
+      ],
+      "explodeDistanceMM": 320,
+      "meshIdentifier": "geo_mc20_engine_v6",
+      "notes": "Maserati Twin Combustion (MTC) uses a secondary pre-chamber with twin spark plugs to ignite fuel with F1 efficiency."
+    },
+    {
+      "id": "30-10-C-tremec-8spd-dual-clutch-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "side": "C",
+      "name": "Tremec 8-Speed Dual-Clutch Rear Transaxle with Mechanical LSD",
+      "material": "Die-Cast Aluminum Housing, Hardened Steel Helical Gears",
+      "massKG": {
+        "value": 79,
+        "unit": "kg",
+        "source": "https://www.maserati.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Tremec / Magna",
+      "explodeVector": [
+        0,
+        -90,
+        390
+      ],
+      "explodeDistanceMM": 410,
+      "meshIdentifier": "geo_mc20_transaxle",
+      "notes": "Six dynamic driving gears plus two high-efficiency overdrive ratios."
+    },
+    {
+      "id": "40-10-FL-virtual-steering-axis-suspension",
+      "systemCode": "40",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left Virtual Steering Axis Double Wishbone Assembly",
+      "material": "Forged Aluminum Wishbones, Bilstein Active Damper",
+      "massKG": {
+        "value": 14,
+        "unit": "kg",
+        "source": "https://www.maserati.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bilstein / Maserati",
+      "explodeVector": [
+        -360,
+        0,
+        -160
+      ],
+      "explodeDistanceMM": 360,
+      "meshIdentifier": "geo_mc20_susp_fl",
+      "notes": "Semi-virtual steering layout keeps the tire contact patch constant across full suspension stroke."
+    },
+    {
+      "id": "50-10-FL-brembo-carbon-ceramic-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left 380mm Carbon-Ceramic Rotor & Brembo 6-Piston Caliper",
+      "material": "Carbon-Ceramic Matrix Rotor with Monobloc Aluminum Caliper",
+      "massKG": {
+        "value": 10.8,
+        "unit": "kg",
+        "source": "https://www.maserati.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo",
+      "explodeVector": [
+        -430,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 430,
+      "meshIdentifier": "geo_mc20_brake_fl",
+      "notes": "Provides exceptional thermal dissipation under repeated track deceleration."
+    },
+    {
+      "id": "55-10-FL-birdcage-forged-wheels",
+      "systemCode": "55",
+      "subCode": "10",
+      "side": "FL",
+      "name": "20\" Forged Alloy Wheel Inspired by Maserati Birdcage Heritage",
+      "material": "Forged Aluminum Alloy",
+      "massKG": {
+        "value": 13.6,
+        "unit": "kg",
+        "source": "https://www.maserati.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Maserati Modena",
+      "explodeVector": [
+        -530,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 530,
+      "meshIdentifier": "geo_mc20_wheel_fl",
+      "notes": "Geometric spoke pattern paying tribute to the historic Tipo 61 Birdcage chassis structure."
+    },
+    {
+      "id": "65-10-C-trident-sculpted-rear-screen",
+      "systemCode": "65",
+      "subCode": "10",
+      "side": "C",
+      "name": "Trident-Sculpted Polycarbonate Engine Cover Louvres & Carbon Diffuser",
+      "material": "Lightweight Lexan Polycarbonate & Pre-preg Carbon Diffuser",
+      "massKG": {
+        "value": 7.8,
+        "unit": "kg",
+        "source": "https://www.maserati.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Centro Stile Maserati",
+      "explodeVector": [
+        0,
+        180,
+        390
+      ],
+      "explodeDistanceMM": 410,
+      "meshIdentifier": "geo_mc20_louvres",
+      "notes": "Engine cover louvres form the shape of the iconic Maserati Neptune Trident when viewed from above."
+    },
+    {
+      "id": "80-10-C-carbon-tunnel-cockpit",
+      "systemCode": "80",
+      "subCode": "10",
+      "side": "C",
+      "name": "Carbon-Fibre Central Tunnel Console with Rotary Drive Mode Selector",
+      "material": "Matte Carbon Fibre, Blue Sabelt Racing Seats & Alcantara",
+      "massKG": {
+        "value": 23,
+        "unit": "kg",
+        "source": "https://www.maserati.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Sabelt / Maserati",
+      "explodeVector": [
+        0,
+        100,
+        -50
+      ],
+      "explodeDistanceMM": 150,
+      "meshIdentifier": "geo_mc20_cockpit",
+      "notes": "Minimalist center console featuring luxury watch-inspired mechanical rotary drive-mode dial."
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

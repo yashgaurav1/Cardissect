@@ -1,0 +1,216 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "porsche-911-gt3-rs-992",
+  "classification": "Stand-in + Procedural",
+  "assetSource": "Stand-in shell (CarConcept (stand-in geometry, not a Porsche), CC BY 4.0) + 9 bespoke procedural system GLBs (298 indexed nodes)",
+  "identity": {
+    "make": "Porsche",
+    "model": "911 GT3 RS",
+    "generation": "992.1",
+    "productionStart": 2022,
+    "productionEnd": null,
+    "category": "supercar",
+    "layout": "Rear-RWD",
+    "structureType": "aluminum_spaceframe",
+    "assemblyLocation": "Stuttgart-Zuffenhausen, Germany",
+    "torsionalRigidityNMPerDeg": 40000
+  },
+  "exterior": {
+    "lengthMM": 4572,
+    "widthMM": 1900,
+    "heightMM": 1322,
+    "wheelbaseMM": 2457,
+    "trackFrontMM": 1630,
+    "trackRearMM": 1582,
+    "overhangFrontMM": 1058,
+    "groundClearanceMM": 100,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 36
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "Flat-6",
+      "bankAngleDeg": 180,
+      "aspiration": "Naturally Aspirated",
+      "turboCount": 0,
+      "displacementCC": 3996,
+      "boreMM": 102,
+      "strokeMM": 81.5,
+      "firingOrder": "1-6-2-4-3-5",
+      "valvetrain": "DOHC 4 valves per cylinder with rigid rocker arms, individual throttle bodies (ITBs)",
+      "redlineRPM": 9000,
+      "peakPowerKW": 386,
+      "peakPowerHP": 518,
+      "maxTorqueNM": 465
+    },
+    "performance": {
+      "acceleration0to100KMH": 3.2,
+      "acceleration0to200KMH": 10.6,
+      "topSpeedKMH": 296
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "DCT",
+      "designation": "Porsche Doppelkupplung (PDK)",
+      "speeds": 7,
+      "finalDriveRatio": 4.19,
+      "differential": "Electronically regulated rear differential lock with fully variable torque distribution (Porsche Torque Vectoring Plus / PTV Plus)",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Double-wishbone front axle with aerodynamically profiled teardrop-section wishbones (40 kg downforce at top speed), ball joints on all pivot points",
+      "rearSuspension": "Multi-link rear axle with helper springs and integrated rear-axle steering",
+      "pushrodInboardMentioned": false,
+      "damperType": "PASM electronic 4-valve dampers with independent rebound and compression adjustment from cockpit dials",
+      "steeringType": "Electromechanical power steering with variable steering ratio and speed-sensitive assist",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Porsche Ceramic Composite Brake (PCCB) ventilated cross-drilled carbon-ceramic discs",
+        "discDiameterMM": 410,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "Porsche Ceramic Composite Brake (PCCB) ventilated cross-drilled carbon-ceramic discs",
+        "discDiameterMM": 390,
+        "caliperPistons": 4
+      },
+      "tyresFront": "275/35 ZR 20 Michelin Pilot Sport Cup 2 R",
+      "tyresRear": "335/30 ZR 21 Michelin Pilot Sport Cup 2 R",
+      "wheelsFront": "9.5J x 20-inch forged lightweight magnesium (Weissach Package) with center-lock nut",
+      "wheelsRear": "12.0J x 21-inch forged lightweight magnesium (Weissach Package) with center-lock nut"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 298,
+    "usesSharedFleetShell": false,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [
+      "20",
+      "30",
+      "35",
+      "40",
+      "45",
+      "50",
+      "55",
+      "60",
+      "70"
+    ],
+    "limitations": [
+      "Exterior body uses CarConcept CC-BY-4.0 stand-in GLB",
+      "Internal engine kinematics are illustrative (not OEM CAD tolerances)"
+    ]
+  },
+  "provenance": {
+    "published": 13,
+    "derived": 12,
+    "estimated": 52,
+    "deadLinks": 2,
+    "nullFields": 1,
+    "sourceHosts": [
+      "auto-motor-und-sport.de",
+      "caranddriver.com",
+      "newsroom.porsche.com",
+      "press.porsche.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Uses Khronos CarConcept stand-in shell, not licensed Porsche 992 GT3 RS CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4572 mm, WB=2457 mm, W=1900 mm, H=1322 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "pass",
+      "note": "55.glb forged center-lock wheels, 10 spokes, 5 drive pins, grounded tyre contact patches."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "pass",
+      "note": "Tuned studio clearcoat, Fresnel ghost shell, carbon weave, and friction-tinted PCCB rotors."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: aluminum_spaceframe. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "pass",
+      "note": "Flat-6 3996 cc, Naturally Aspirated."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "pass",
+      "note": "DCT · Porsche Doppelkupplung (PDK)."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "pass",
+      "note": "40.glb symmetrical double-wishbone/multi-link geometry with active steering & compression overrides."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "pass",
+      "note": "50.glb PCCB rotors tucked inboard behind spokes with braided hoses & brake-application pitch."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "pass",
+      "note": "60.glb angled central nose radiator, auxiliary oil coolers cleared of front tyres, cooling fans, tunnel pipes."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "pass",
+      "note": "Swan-neck rear wing grounded to rear cross-brace, front splitter, 4 carbon diffuser strakes."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural seats/roll-cage/console with stand-in shell cabin."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "298 indexed GLB parts with multi-axis assembly explosion, isolation, hide/show, and exact return."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "partial",
+      "note": "13 published, 12 derived, 52 estimated, 2 dead source links, 1 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 11,
+    "partial": 3,
+    "gap": 1
+  }
+}

@@ -1,0 +1,563 @@
+{
+  "id": "mclaren-750s",
+  "slug": "750s",
+  "make": "McLaren",
+  "model": "750S",
+  "generation": "Coupe",
+  "productionStart": 2023,
+  "productionEnd": null,
+  "category": "supercar",
+  "assemblyLocation": "Woking, Surrey, England",
+  "layout": "Mid-RWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 45000,
+    "unit": "Nm/deg",
+    "source": "https://cars.mclaren.com/en/750s",
+    "confidence": "estimated",
+    "notes": "Carbon Fiber Monocage II-S Central Monocoque",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-20",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4569,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1930,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2161,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1196,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2670,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1674,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1629,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 107,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1056,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 843,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1389,
+      "unit": "kg",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1277,
+      "unit": "kg",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 42,
+      "unit": "%",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 58,
+      "unit": "%",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.32,
+      "unit": "Cd",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.98,
+      "unit": "m²",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 380,
+      "unit": "kg",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Active Airbrake Extended Rear Wing",
+      "Underfloor Aerodynamic Diffusers"
+    ],
+    "dragReductionSystemDRS": true
+  },
+  "engine": {
+    "engineCode": "M840T",
+    "architecture": "V8",
+    "bankAngleDeg": 90,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 3994,
+      "unit": "cc",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 93,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 73.5,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 8.7,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "firingOrder": "1-8-2-7-4-5-3-6",
+    "valvetrain": "32-valve DOHC variable valve timing",
+    "lubrication": "Dry sump with twin scavenge pumps",
+    "redlineRPM": {
+      "value": 8500,
+      "unit": "rpm",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 552,
+      "unit": "kW",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 740,
+      "unit": "hp",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 7500,
+      "unit": "rpm",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 800,
+      "unit": "Nm",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 5500,
+      "unit": "rpm",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "DCT",
+    "designation": "7-speed Seamless Shift Gearbox (SSG)",
+    "speeds": 7,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.98
+      },
+      {
+        "gear": 2,
+        "ratio": 2.61
+      },
+      {
+        "gear": 3,
+        "ratio": 1.9
+      },
+      {
+        "gear": 4,
+        "ratio": 1.48
+      },
+      {
+        "gear": 5,
+        "ratio": 1.16
+      },
+      {
+        "gear": 6,
+        "ratio": 0.91
+      },
+      {
+        "gear": 7,
+        "ratio": 0.69
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.31,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 2.8,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "differential": "Open differential with active brake steer torque vectoring"
+  },
+  "chassis": {
+    "frontSuspension": "Independent Aluminum Double Wishbone with PCC III interconnected dampers",
+    "rearSuspension": "Independent Aluminum Double Wishbone with PCC III interconnected dampers",
+    "damperType": "Proactive Chassis Control III (PCC III) hydraulically cross-linked dampers",
+    "antiRollBarFront": "Hydraulically cross-linked suspension (no mechanical anti-roll bars)",
+    "antiRollBarRear": "Hydraulically cross-linked suspension (no mechanical anti-roll bars)",
+    "steeringType": "Electro-hydraulic rack and pinion with fast 14.1:1 steering ratio",
+    "steeringRatio": {
+      "value": 14.1,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "material": "Carbon-Ceramic Matrix (CCM) with 6-piston monobloc calipers",
+      "discDiameterMM": {
+        "value": 390,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/en/750s",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 36,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/en/750s",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6
+    },
+    "brakesRear": {
+      "material": "Carbon-Ceramic Matrix (CCM) with 4-piston calipers",
+      "discDiameterMM": {
+        "value": 380,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/en/750s",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 34,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/en/750s",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "19-inch Ultra-Lightweight 10-Spoke Forged Alloy",
+    "wheelsRear": "20-inch Ultra-Lightweight 10-Spoke Forged Alloy",
+    "tyresFront": "245/35 R19 Pirelli P Zero Corsa",
+    "tyresRear": "305/30 R20 Pirelli P Zero Corsa"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 2.8,
+      "unit": "s",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 7.2,
+      "unit": "s",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 332,
+      "unit": "km/h",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 30,
+      "unit": "m",
+      "source": "https://cars.mclaren.com/en/750s",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-750s-monocage-iis",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Carbon Fiber Monocage II-S Passenger Tub",
+      "side": "C",
+      "material": "Autoclaved Carbon Fiber Composite",
+      "massKG": {
+        "value": 102,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/750s",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Composites Technology Centre",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_monocage"
+    },
+    {
+      "id": "20-10-C-m840t-v8-engine",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "4.0L Twin-Turbo M840T V8 Engine Block",
+      "side": "C",
+      "material": "Aluminum Alloy & Forged Internals",
+      "massKG": {
+        "value": 199,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/750s",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ricardo / McLaren",
+      "explodeVector": [
+        0,
+        -0.3,
+        0.5
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "mesh_20_10_v8_block"
+    },
+    {
+      "id": "30-10-C-7speed-ssg-gearbox",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "7-Speed Seamless Shift Dual-Clutch Transaxle",
+      "side": "C",
+      "material": "Cast Aluminum & Hardened Steel",
+      "massKG": {
+        "value": 120,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/750s",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Dana Graziano / McLaren",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.8
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_30_10_ssg"
+    },
+    {
+      "id": "65-10-C-airbrake-rear-wing",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Extended Surface Active Aerodynamic Airbrake Wing",
+      "side": "C",
+      "material": "Carbon Fiber with Hydraulic Struts",
+      "massKG": {
+        "value": 6.8,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/750s",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Automotive",
+      "explodeVector": [
+        0,
+        0.5,
+        0.3
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "mesh_65_10_airbrake"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

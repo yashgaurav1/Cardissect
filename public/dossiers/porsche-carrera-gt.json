@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "porsche-carrera-gt",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Porsche",
+    "model": "Carrera GT",
+    "generation": "Type 980",
+    "productionStart": 2003,
+    "productionEnd": 2007,
+    "category": "hypercar",
+    "layout": "Mid-RWD",
+    "structureType": "carbon_monocoque",
+    "assemblyLocation": "Leipzig, Saxony, Germany",
+    "torsionalRigidityNMPerDeg": 26000
+  },
+  "exterior": {
+    "lengthMM": 4613,
+    "widthMM": 1921,
+    "heightMM": 1166,
+    "wheelbaseMM": 2729,
+    "trackFrontMM": 1612,
+    "trackRearMM": 1587,
+    "overhangFrontMM": 1024,
+    "groundClearanceMM": 86,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 9
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "V10",
+      "bankAngleDeg": 68,
+      "aspiration": "Naturally Aspirated",
+      "turboCount": 0,
+      "displacementCC": 5733,
+      "boreMM": 98,
+      "strokeMM": 76,
+      "firingOrder": "1-6-5-10-2-7-3-8-4-9",
+      "valvetrain": "DOHC 4 valves per cylinder (40 valves total) with VarioCam continuous intake timing",
+      "redlineRPM": 8400,
+      "peakPowerKW": 450,
+      "peakPowerHP": 603,
+      "maxTorqueNM": 590
+    },
+    "performance": {
+      "acceleration0to100KMH": 3.9,
+      "acceleration0to200KMH": 9.9,
+      "topSpeedKMH": 330
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "Manual",
+      "designation": "Porsche Transverse 6-Speed Manual Transaxle",
+      "speeds": 6,
+      "finalDriveRatio": 3.44,
+      "differential": "Multi-disc limited-slip differential (28% drive / 40% overrun lockup)",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Double wishbones with inboard pushrod actuation, horizontal Sachs dampers",
+      "rearSuspension": "Double wishbones with inboard pushrod actuation, horizontal Sachs dampers",
+      "pushrodInboardMentioned": true,
+      "damperType": "Inboard pushrod-actuated Sachs motorsport coil-over dampers",
+      "steeringType": "Hydraulically power-assisted rack and pinion (2.6 turns lock-to-lock)",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Porsche Ceramic Composite Brake (PCCB) with 6-Piston Monobloc Caliper",
+        "discDiameterMM": 380,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "Porsche Ceramic Composite Brake (PCCB) with 6-Piston Monobloc Caliper",
+        "discDiameterMM": 380,
+        "caliperPistons": 6
+      },
+      "tyresFront": "Michelin Pilot Super Sport 265/35 ZR19",
+      "tyresRear": "Michelin Pilot Super Sport 335/30 ZR20",
+      "wheelsFront": "19 x 9.5J BBS 5-spoke forged magnesium with color-coded center locks",
+      "wheelsRear": "20 x 12.5J BBS 5-spoke forged magnesium with color-coded center locks"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 256,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD",
+      "Record documents pushrod/inboard suspension; rendered geometry uses illustrative wishbone/coilover proxy"
+    ]
+  },
+  "provenance": {
+    "published": 0,
+    "derived": 0,
+    "estimated": 50,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "press.porsche.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4613 mm, WB=2729 mm, W=1921 mm, H=1166 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to Michelin Pilot Super Sport 265/35 ZR19 / Michelin Pilot Super Sport 335/30 ZR20."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V10 5733 cc, Naturally Aspirated."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "Manual · Porsche Transverse 6-Speed Manual Transaxle."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Double wishbones with inboard pushrod actuation, horizontal Sachs dampers front / Double wishbones with inboard pushrod actuation, horizontal Sachs dampers rear (record names pushrod/inboard layout; rendered with illustrative wishbone+coilover proxy)."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 380 mm / Rear 380 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Layout-appropriate nose radiator(s), cooling fan(s), and tunnel pipes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "256 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "partial",
+      "note": "0 published, 0 derived, 50 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 3,
+    "partial": 11,
+    "gap": 1
+  }
+}

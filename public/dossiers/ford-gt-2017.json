@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "ford-gt-2017",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Ford",
+    "model": "GT",
+    "generation": "Second Generation EcoBoost",
+    "productionStart": 2017,
+    "productionEnd": 2022,
+    "category": "supercar",
+    "layout": "Mid-RWD",
+    "structureType": "carbon_monocoque",
+    "assemblyLocation": "Multimatic, Markham, Ontario, Canada",
+    "torsionalRigidityNMPerDeg": 37500
+  },
+  "exterior": {
+    "lengthMM": 4779,
+    "widthMM": 2003,
+    "heightMM": 1109,
+    "wheelbaseMM": 2710,
+    "trackFrontMM": 1694,
+    "trackRearMM": 1664,
+    "overhangFrontMM": 1115,
+    "groundClearanceMM": 120,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 10
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "V6",
+      "bankAngleDeg": 60,
+      "aspiration": "Twin-Turbo",
+      "turboCount": 2,
+      "displacementCC": 3496,
+      "boreMM": 92.5,
+      "strokeMM": 86.7,
+      "firingOrder": "1-4-2-5-3-6",
+      "valvetrain": "DOHC 24-valve with roller finger followers and dual independent variable camshaft timing (Ti-VCT)",
+      "redlineRPM": 7000,
+      "peakPowerKW": 492,
+      "peakPowerHP": 660,
+      "maxTorqueNM": 746
+    },
+    "performance": {
+      "acceleration0to100KMH": 3,
+      "acceleration0to200KMH": 9.2,
+      "topSpeedKMH": 348
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "DCT",
+      "designation": "Getrag 7DCL750 7-Speed Dual-Clutch Transaxle",
+      "speeds": 7,
+      "finalDriveRatio": 3.667,
+      "differential": "Mechanical limited slip differential",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Pushrod-actuated unequal-length double wishbones with torsion bars and spool-valve dampers",
+      "rearSuspension": "Pushrod-actuated unequal-length double wishbones with torsion bars and spool-valve dampers",
+      "pushrodInboardMentioned": true,
+      "damperType": "Multimatic Dynamic Suspensions Spool Valve (DSSV) dampers with dual spring rates",
+      "steeringType": "Hydraulically power-assisted rack and pinion (2.5 turns lock-to-lock)",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Brembo carbon-ceramic matrix discs with 6-piston fixed monobloc calipers",
+        "discDiameterMM": 394,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "Brembo carbon-ceramic matrix discs with 4-piston fixed monobloc calipers",
+        "discDiameterMM": 360,
+        "caliperPistons": 4
+      },
+      "tyresFront": "Michelin Pilot Sport Cup 2 245/35 R20",
+      "tyresRear": "Michelin Pilot Sport Cup 2 325/30 R20",
+      "wheelsFront": "20 x 8.5J forged aluminum 10-spoke alloy wheels",
+      "wheelsRear": "20 x 11.5J forged aluminum 10-spoke alloy wheels"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 251,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD",
+      "Record documents pushrod/inboard suspension; rendered geometry uses illustrative wishbone/coilover proxy"
+    ]
+  },
+  "provenance": {
+    "published": 0,
+    "derived": 0,
+    "estimated": 50,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "media.ford.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4779 mm, WB=2710 mm, W=2003 mm, H=1109 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to Michelin Pilot Sport Cup 2 245/35 R20 / Michelin Pilot Sport Cup 2 325/30 R20."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V6 3496 cc, Twin-Turbo."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "DCT · Getrag 7DCL750 7-Speed Dual-Clutch Transaxle."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Pushrod-actuated unequal-length double wishbones with torsion bars and spool-valve dampers front / Pushrod-actuated unequal-length double wishbones with torsion bars and spool-valve dampers rear (record names pushrod/inboard layout; rendered with illustrative wishbone+coilover proxy)."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 394 mm / Rear 360 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Dual nose radiators + twin side-pod charge-air intercoolers behind door intakes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (centre-drive aware)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "251 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "partial",
+      "note": "0 published, 0 derived, 50 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 3,
+    "partial": 11,
+    "gap": 1
+  }
+}

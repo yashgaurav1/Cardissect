@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "ferrari-purosangue",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Ferrari",
+    "model": "Purosangue",
+    "generation": "Tipo F175",
+    "productionStart": 2023,
+    "productionEnd": null,
+    "category": "supercar",
+    "layout": "F-Mid-AWD",
+    "structureType": "aluminum_spaceframe",
+    "assemblyLocation": "Maranello, Emilia-Romagna, Italy",
+    "torsionalRigidityNMPerDeg": 37500
+  },
+  "exterior": {
+    "lengthMM": 4973,
+    "widthMM": 2028,
+    "heightMM": 1589,
+    "wheelbaseMM": 3018,
+    "trackFrontMM": 1737,
+    "trackRearMM": 1720,
+    "overhangFrontMM": 985,
+    "groundClearanceMM": 185,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 8
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "V12",
+      "bankAngleDeg": 65,
+      "aspiration": "Naturally Aspirated",
+      "turboCount": 0,
+      "displacementCC": 6496,
+      "boreMM": 94,
+      "strokeMM": 78,
+      "firingOrder": "1-12-5-8-3-10-6-7-2-11-4-9",
+      "valvetrain": "DOHC per bank, 4 valves per cylinder with variable valve timing and DLC coated finger followers",
+      "redlineRPM": 8250,
+      "peakPowerKW": 533,
+      "peakPowerHP": 725,
+      "maxTorqueNM": 716
+    },
+    "performance": {
+      "acceleration0to100KMH": 3.3,
+      "acceleration0to200KMH": 10.6,
+      "topSpeedKMH": 312
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "DCT",
+      "designation": "8-speed F1 dual-clutch rear transaxle + 4RM-S evo front power transfer unit",
+      "speeds": 8,
+      "finalDriveRatio": 3.93,
+      "differential": "Electronic E-Diff with independent 4-wheel steering (4WS) and torque vectoring",
+      "rearTransaxlePlacement": true
+    },
+    "chassis": {
+      "frontSuspension": "Independent double wishbone aluminum axle with Multimatic True Active Spool Valve (TASV) 48V electric motor actuators",
+      "rearSuspension": "Independent multi-link aluminum axle with Multimatic TASV 48V electric motor actuators and independent rear-wheel steering",
+      "pushrodInboardMentioned": false,
+      "damperType": "Multimatic True Active Spool Valve (TASV) 48V electro-mechanical motor actuators",
+      "steeringType": "Electromechanical power steering with independent 4-wheel steering",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Brembo Carbon-Ceramic Matrix (CCM)",
+        "discDiameterMM": 398,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "Brembo Carbon-Ceramic Matrix (CCM)",
+        "discDiameterMM": 380,
+        "caliperPistons": 4
+      },
+      "tyresFront": "255/35 R22 Michelin Pilot Sport 4S",
+      "tyresRear": "315/30 R23 Michelin Pilot Sport 4S",
+      "wheelsFront": "9.0J x 22 forged alloy",
+      "wheelsRear": "11.0J x 23 forged alloy"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 256,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 43,
+    "derived": 2,
+    "estimated": 4,
+    "deadLinks": 49,
+    "nullFields": 1,
+    "sourceHosts": [
+      "ferrari.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4973 mm, WB=3018 mm, W=2028 mm, H=1589 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to 255/35 R22 Michelin Pilot Sport 4S / 315/30 R23 Michelin Pilot Sport 4S."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: aluminum_spaceframe. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V12 6496 cc, Naturally Aspirated."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "pass",
+      "note": "DCT · 8-speed F1 dual-clutch rear transaxle + 4RM-S evo front power transfer unit (rear transaxle + rigid torque tube)."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Independent double wishbone aluminum axle with Multimatic True Active Spool Valve (TASV) 48V electric motor actuators front / Independent multi-link aluminum axle with Multimatic TASV 48V electric motor actuators and independent rear-wheel steering rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 398 mm / Rear 380 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Layout-appropriate nose radiator(s), cooling fan(s), and tunnel pipes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (no-wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "256 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "partial",
+      "note": "43 published, 2 derived, 4 estimated, 49 dead source links, 1 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 4,
+    "partial": 10,
+    "gap": 1
+  }
+}

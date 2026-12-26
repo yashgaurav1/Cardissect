@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "koenigsegg-jesko",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Koenigsegg",
+    "model": "Jesko",
+    "generation": "Absolut / Attack",
+    "productionStart": 2021,
+    "productionEnd": null,
+    "category": "hypercar",
+    "layout": "Mid-RWD",
+    "structureType": "carbon_monocoque",
+    "assemblyLocation": "Ängelholm, Skåne, Sweden",
+    "torsionalRigidityNMPerDeg": 65000
+  },
+  "exterior": {
+    "lengthMM": 4610,
+    "widthMM": 2030,
+    "heightMM": 1210,
+    "wheelbaseMM": 2700,
+    "trackFrontMM": 1757,
+    "trackRearMM": 1692,
+    "overhangFrontMM": 955,
+    "groundClearanceMM": 90,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 4
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "V8",
+      "bankAngleDeg": 90,
+      "aspiration": "Twin-Turbo",
+      "turboCount": 2,
+      "displacementCC": 5065,
+      "boreMM": 92,
+      "strokeMM": 95.25,
+      "firingOrder": "1-8-3-6-4-5-2-7",
+      "valvetrain": "DOHC 4 valves per cylinder with flat-plane 180 deg crankshaft",
+      "redlineRPM": 8500,
+      "peakPowerKW": 1193,
+      "peakPowerHP": 1600,
+      "maxTorqueNM": 1500
+    },
+    "performance": {
+      "acceleration0to100KMH": 2.5,
+      "acceleration0to200KMH": 5.2,
+      "topSpeedKMH": 500
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "DCT",
+      "designation": "Koenigsegg Light Speed Transmission (LST) 9-Speed Multi-Clutch",
+      "speeds": 9,
+      "finalDriveRatio": 3.15,
+      "differential": "Electronic differential with Koenigsegg traction control algorithms",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Double wishbone with Triplex horizontal third damper",
+      "rearSuspension": "Double wishbone with Triplex third damper and active rear-wheel steering",
+      "pushrodInboardMentioned": false,
+      "damperType": "Öhlins electronically adjustable dampers",
+      "steeringType": "Rack and pinion power-assisted steering",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Koenigsegg carbon-ceramic discs with 6-piston monobloc calipers",
+        "discDiameterMM": 410,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "Koenigsegg carbon-ceramic discs with 4-piston calipers",
+        "discDiameterMM": 395,
+        "caliperPistons": 4
+      },
+      "tyresFront": "265/35 R20 Michelin Pilot Sport Cup 2",
+      "tyresRear": "325/30 R21 Michelin Pilot Sport Cup 2",
+      "wheelsFront": "20-inch hollow-core Aircore carbon fiber wheels",
+      "wheelsRear": "21-inch hollow-core Aircore carbon fiber wheels"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 255,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 37,
+    "derived": 2,
+    "estimated": 5,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "koenigsegg.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4610 mm, WB=2700 mm, W=2030 mm, H=1210 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to 265/35 R20 Michelin Pilot Sport Cup 2 / 325/30 R21 Michelin Pilot Sport Cup 2."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V8 5065 cc, Twin-Turbo."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "DCT · Koenigsegg Light Speed Transmission (LST) 9-Speed Multi-Clutch."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Double wishbone with Triplex horizontal third damper front / Double wishbone with Triplex third damper and active rear-wheel steering rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 410 mm / Rear 395 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Dual nose radiators + twin side-pod charge-air intercoolers behind door intakes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "255 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "pass",
+      "note": "37 published, 2 derived, 5 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 4,
+    "partial": 10,
+    "gap": 1
+  }
+}

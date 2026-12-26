@@ -1,0 +1,578 @@
+{
+  "id": "koenigsegg-jesko",
+  "slug": "jesko",
+  "make": "Koenigsegg",
+  "model": "Jesko",
+  "generation": "Absolut / Attack",
+  "productionStart": 2021,
+  "productionEnd": null,
+  "category": "hypercar",
+  "assemblyLocation": "Ängelholm, Skåne, Sweden",
+  "layout": "Mid-RWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 65000,
+    "unit": "Nm/deg",
+    "source": "https://www.koenigsegg.com/model/jesko-attack",
+    "confidence": "published",
+    "notes": "Formula 1-grade carbon fiber monocoque with honeycomb sandwich",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-20",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4610,
+      "unit": "mm",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 2030,
+      "unit": "mm",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2160,
+      "unit": "mm",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1210,
+      "unit": "mm",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2700,
+      "unit": "mm",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1757,
+      "unit": "mm",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1692,
+      "unit": "mm",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 90,
+      "unit": "mm",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 955,
+      "unit": "mm",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 955,
+      "unit": "mm",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1420,
+      "unit": "kg",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1320,
+      "unit": "kg",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 44,
+      "unit": "%",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 56,
+      "unit": "%",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.28,
+      "unit": "Cd",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "notes": "Jesko Absolut low-drag configuration",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.88,
+      "unit": "m²",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 1400,
+      "unit": "kg",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Advanced aerodynamics offer up to 1400 kg of downforce"
+    },
+    "downforceSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Active top-mounted dual-element rear wing",
+      "Active front underbody air flaps"
+    ],
+    "dragReductionSystemDRS": true
+  },
+  "engine": {
+    "engineCode": "Jesko 5.0L V8 TT",
+    "architecture": "V8",
+    "bankAngleDeg": 90,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 5065,
+      "unit": "cc",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 92,
+      "unit": "mm",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 95.25,
+      "unit": "mm",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 8.6,
+      "unit": ":1",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "8.6:1 Compression"
+    },
+    "firingOrder": "1-8-3-6-4-5-2-7",
+    "valvetrain": "DOHC 4 valves per cylinder with flat-plane 180 deg crankshaft",
+    "lubrication": "Dry sump with multi-stage scavenge",
+    "redlineRPM": {
+      "value": 8500,
+      "unit": "rpm",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 1193,
+      "unit": "kW",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 1600,
+      "unit": "hp",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "notes": "1600 hp on E85 biofuel; 1280 hp on 95 RON gasoline",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "producing 1280 hp on standard gasoline and 1600 hp on E85 biofuel"
+    },
+    "peakPowerRPM": {
+      "value": 7800,
+      "unit": "rpm",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 1500,
+      "unit": "Nm",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 5100,
+      "unit": "rpm",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "DCT",
+    "designation": "Koenigsegg Light Speed Transmission (LST) 9-Speed Multi-Clutch",
+    "speeds": 9,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 4.12
+      },
+      {
+        "gear": 2,
+        "ratio": 2.85
+      },
+      {
+        "gear": 3,
+        "ratio": 2.12
+      },
+      {
+        "gear": 4,
+        "ratio": 1.62
+      },
+      {
+        "gear": 5,
+        "ratio": 1.28
+      },
+      {
+        "gear": 6,
+        "ratio": 1.05
+      },
+      {
+        "gear": 7,
+        "ratio": 0.88
+      },
+      {
+        "gear": 8,
+        "ratio": 0.75
+      },
+      {
+        "gear": 9,
+        "ratio": 0.64
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.15,
+      "unit": ":1",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 3.25,
+      "unit": ":1",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "differential": "Electronic differential with Koenigsegg traction control algorithms"
+  },
+  "chassis": {
+    "frontSuspension": "Double wishbone with Triplex horizontal third damper",
+    "rearSuspension": "Double wishbone with Triplex third damper and active rear-wheel steering",
+    "damperType": "Öhlins electronically adjustable dampers",
+    "antiRollBarFront": "Tubular carbon-composite anti-roll bar",
+    "antiRollBarRear": "Tubular carbon-composite anti-roll bar",
+    "steeringType": "Rack and pinion power-assisted steering",
+    "steeringRatio": {
+      "value": 13.8,
+      "unit": ":1",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": true,
+    "brakesFront": {
+      "material": "Koenigsegg carbon-ceramic discs with 6-piston monobloc calipers",
+      "discDiameterMM": {
+        "value": 410,
+        "unit": "mm",
+        "source": "https://www.koenigsegg.com/model/jesko-attack",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 38,
+        "unit": "mm",
+        "source": "https://www.koenigsegg.com/model/jesko-attack",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6
+    },
+    "brakesRear": {
+      "material": "Koenigsegg carbon-ceramic discs with 4-piston calipers",
+      "discDiameterMM": {
+        "value": 395,
+        "unit": "mm",
+        "source": "https://www.koenigsegg.com/model/jesko-attack",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://www.koenigsegg.com/model/jesko-attack",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "20-inch hollow-core Aircore carbon fiber wheels",
+    "wheelsRear": "21-inch hollow-core Aircore carbon fiber wheels",
+    "tyresFront": "265/35 R20 Michelin Pilot Sport Cup 2",
+    "tyresRear": "325/30 R21 Michelin Pilot Sport Cup 2"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 2.5,
+      "unit": "s",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 5.2,
+      "unit": "s",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 500,
+      "unit": "km/h",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "published",
+      "notes": "Theoretical top speed exceeds 500 km/h in Absolut trim",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 30.2,
+      "unit": "m",
+      "source": "https://www.koenigsegg.com/model/jesko-attack",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-20",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-jesko-carbon-monocoque",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Formula-1 Spec Carbon Monocoque Tub",
+      "side": "C",
+      "material": "Prepreg Carbon Fiber with Aluminum Honeycomb Core",
+      "massKG": {
+        "value": 92,
+        "unit": "kg",
+        "source": "https://www.koenigsegg.com/model/jesko-attack",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Koenigsegg Ängelholm",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_tub"
+    },
+    {
+      "id": "20-10-C-flatplane-50-v8",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "5.0L Twin-Turbo Flat-Plane V8 Engine with Air Injection",
+      "side": "C",
+      "material": "Die-Cast Aluminum Block with 12.5kg Flat-Plane Steel Crankshaft",
+      "massKG": {
+        "value": 189,
+        "unit": "kg",
+        "source": "https://www.koenigsegg.com/model/jesko-attack",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Koenigsegg Advanced Manufacturing",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.7
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "mesh_20_10_v8_block"
+    },
+    {
+      "id": "30-10-C-light-speed-transmission",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "9-Speed Light Speed Transmission (7 Clutches, 90kg total)",
+      "side": "C",
+      "material": "Billet Aluminum Casing with Multi-Clutch Wet Packs",
+      "massKG": {
+        "value": 90,
+        "unit": "kg",
+        "source": "https://www.koenigsegg.com/model/jesko-attack",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2026-12-26",
+        "figureFound": true,
+        "quote": "Compact Just 90 kg The Light Speed Transmission (LST)"
+      },
+      "supplierOEM": "Koenigsegg Ängelholm",
+      "explodeVector": [
+        0,
+        -0.2,
+        -0.3
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_30_10_lst"
+    },
+    {
+      "id": "65-10-C-top-mount-active-wing",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Top-Mounted Dual-Element Boomerang Active Rear Wing",
+      "side": "C",
+      "material": "Ultra-Lightweight Prepreg Carbon Fiber",
+      "massKG": {
+        "value": 11.8,
+        "unit": "kg",
+        "source": "https://www.koenigsegg.com/model/jesko-attack",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-20",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Koenigsegg Ängelholm",
+      "explodeVector": [
+        0,
+        0.8,
+        0.4
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "mesh_65_10_wing"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

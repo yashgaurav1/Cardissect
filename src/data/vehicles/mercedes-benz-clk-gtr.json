@@ -1,0 +1,633 @@
+{
+  "id": "mercedes-benz-clk-gtr",
+  "slug": "clk-gtr",
+  "make": "Mercedes-Benz",
+  "model": "CLK GTR Strassenversion",
+  "generation": "W297 Homologation",
+  "productionStart": 1998,
+  "productionEnd": 1999,
+  "category": "icon",
+  "assemblyLocation": "Affalterbach, Baden-Württemberg, Germany",
+  "layout": "Mid-RWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 18000,
+    "unit": "Nm/deg",
+    "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+    "confidence": "published",
+    "notes": "Autoclaved carbon-fibre monocoque with aluminum honeycomb sandwich structure and integrated steel roll cage",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4855,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1950,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2020,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1164,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2670,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1580,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1540,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 85,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1080,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 1105,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1440,
+      "unit": "kg",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "notes": "Road version homologation specification with leather upholstery, air conditioning and dual front airbags",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1380,
+      "unit": "kg",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 44,
+      "unit": "%",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 56,
+      "unit": "%",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.38,
+      "unit": "Cd",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.84,
+      "unit": "m2",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 390,
+      "unit": "kg",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "notes": "Generated by prominent fixed carbon-fibre competition rear wing, deep front air dam and underbody diffuser",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "Mercedes-AMG M120 E69",
+    "architecture": "V12",
+    "bankAngleDeg": 60,
+    "aspiration": "Naturally Aspirated",
+    "displacementCC": {
+      "value": 6898,
+      "unit": "cc",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 89,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 92.4,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 10.5,
+      "unit": ":1",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "firingOrder": "1-12-5-8-3-10-6-7-2-11-4-9",
+    "valvetrain": "DOHC 48V (4 valves per cylinder) with titanium connecting rods and individual intake trumpets",
+    "lubrication": "Dry sump with four scavenge pumps and remote oil cooling radiators",
+    "redlineRPM": {
+      "value": 7200,
+      "unit": "RPM",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 450,
+      "unit": "kW",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 612,
+      "unit": "hp",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 6800,
+      "unit": "RPM",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 770,
+      "unit": "Nm",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 5250,
+      "unit": "RPM",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "Sequential",
+    "designation": "H.W.A. 6-Speed Transverse Sequential Manual Transaxle with Steering Paddle Actuation",
+    "speeds": 6,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.08
+      },
+      {
+        "gear": 2,
+        "ratio": 2.15
+      },
+      {
+        "gear": 3,
+        "ratio": 1.63
+      },
+      {
+        "gear": 4,
+        "ratio": 1.3
+      },
+      {
+        "gear": 5,
+        "ratio": 1.08
+      },
+      {
+        "gear": 6,
+        "ratio": 0.9
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.14,
+      "unit": ":1",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 2.85,
+      "unit": ":1",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "Multi-disc limited-slip differential with 45% locking factor on drive / 60% on overrun"
+  },
+  "chassis": {
+    "frontSuspension": "Double wishbones with pushrod-actuated coilover springs, Bilstein gas dampers and anti-roll bar",
+    "rearSuspension": "Double wishbones with pushrod-actuated coilover springs, Bilstein dampers and anti-squat geometry",
+    "damperType": "Bilstein competition gas-pressurized telescopic dampers with adjustable valving",
+    "antiRollBarFront": "Tubular steel torsion bar with rose-jointed drop links",
+    "antiRollBarRear": "Tubular steel torsion bar with rose-jointed drop links",
+    "steeringType": "Speed-sensitive rack-and-pinion power steering",
+    "steeringRatio": {
+      "value": 14.5,
+      "unit": ":1",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "material": "Brembo Carbon-Composite Ventilated Discs",
+      "discDiameterMM": {
+        "value": 380,
+        "unit": "mm",
+        "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 34,
+        "unit": "mm",
+        "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6
+    },
+    "brakesRear": {
+      "material": "Brembo Carbon-Composite Ventilated Discs",
+      "discDiameterMM": {
+        "value": 355,
+        "unit": "mm",
+        "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "10.5J x 18 forged BBS center-lock lightweight alloy",
+    "wheelsRear": "12.5J x 18 forged BBS center-lock lightweight alloy",
+    "tyresFront": "Bridgestone Expedia S-01 295/35 ZR18",
+    "tyresRear": "Bridgestone Expedia S-01 345/35 ZR18"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 3.8,
+      "unit": "s",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 9.8,
+      "unit": "s",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 344,
+      "unit": "km/h",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 32.5,
+      "unit": "m",
+      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-carbon-monocoque",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Carbon-Fibre Monocoque Tub with Aluminum Honeycomb Reinforcement",
+      "side": "C",
+      "material": "Autoclaved Pre-Preg Carbon Composite with Integrated Steel Cage",
+      "massKG": {
+        "value": 128,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "H.W.A. GmbH Affalterbach",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_chassis"
+    },
+    {
+      "id": "20-10-C-amg-m120-e69-v12",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "6.9L 60° Naturally Aspirated Mercedes-AMG M120 V12 Engine (612 hp)",
+      "side": "C",
+      "material": "Alusil Cast Aluminum Crankcase & Forged Titanium Connecting Rods",
+      "massKG": {
+        "value": 255,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Mercedes-AMG GmbH Affalterbach",
+      "explodeVector": [
+        0,
+        0.4,
+        0.3
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "mesh_20_10_m120_v12"
+    },
+    {
+      "id": "30-10-C-hwa-sequential-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "H.W.A. 6-Speed Transverse Sequential Manual Transaxle",
+      "side": "C",
+      "material": "Cast Magnesium Alloy Casing & Hardened Dog-Ring Spur Gears",
+      "massKG": {
+        "value": 64,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "H.W.A. GmbH",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.5
+      ],
+      "explodeDistanceMM": 360,
+      "meshIdentifier": "mesh_30_10_sequential_transaxle"
+    },
+    {
+      "id": "40-10-FL-pushrod-suspension",
+      "systemCode": "40",
+      "subCode": "10",
+      "name": "Double Wishbones with Pushrod-Operated Bilstein Inboard Dampers",
+      "side": "FL",
+      "material": "Forged Aluminum Wishbones & CNC Machined Aluminum Hub Carrier",
+      "massKG": {
+        "value": 11.8,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "H.W.A. GmbH / Bilstein",
+      "explodeVector": [
+        -0.6,
+        0.2,
+        -0.4
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "mesh_40_10_suspension"
+    },
+    {
+      "id": "50-10-FL-brembo-carbon-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "Brembo 380mm Carbon-Composite Brake Disc & 6-Piston Caliper",
+      "side": "FL",
+      "material": "Carbon-Silicon Carbide Composite & Forged Monobloc Aluminum",
+      "massKG": {
+        "value": 10.5,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo S.p.A.",
+      "explodeVector": [
+        -0.8,
+        0,
+        -0.3
+      ],
+      "explodeDistanceMM": 340,
+      "meshIdentifier": "mesh_50_10_brakes_front"
+    },
+    {
+      "id": "60-10-C-carbon-composite-bodywork",
+      "systemCode": "60",
+      "subCode": "10",
+      "name": "Full Autoclaved Carbon-Fibre Aerodynamic Outer Body Shell",
+      "side": "C",
+      "material": "Pre-Preg Carbon Fibre with Nomex Core",
+      "massKG": {
+        "value": 48,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "H.W.A. GmbH Affalterbach",
+      "explodeVector": [
+        0,
+        0.5,
+        0
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "mesh_60_10_carbon_body"
+    },
+    {
+      "id": "65-10-C-gt-competition-rear-wing",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Full-Width High-Downforce Carbon-Fibre Rear Aerofoil with Endplates",
+      "side": "C",
+      "material": "High-Modulus Carbon Composite with Billet Aluminum Uprights",
+      "massKG": {
+        "value": 7.2,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "H.W.A. GmbH",
+      "explodeVector": [
+        0,
+        0.5,
+        0.7
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "mesh_65_10_rear_wing"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

@@ -1,0 +1,615 @@
+{
+  "id": "porsche-911-gt3-rs-4-0-997",
+  "slug": "911-gt3-rs-4-0",
+  "make": "Porsche",
+  "model": "911 GT3 RS 4.0",
+  "generation": "Type 997.2",
+  "productionStart": 2011,
+  "productionEnd": 2011,
+  "category": "supercar",
+  "assemblyLocation": "Stuttgart-Zuffenhausen, Germany",
+  "layout": "Rear-RWD",
+  "structureType": "steel_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 32000,
+    "unit": "Nm/deg",
+    "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+    "confidence": "estimated",
+    "notes": "Lightweight body with carbon-fiber front wings and bonnet",
+    "sourceStatus": "dead",
+    "checkedAt": "2026-12-26",
+    "figureFound": "unchecked",
+    "auditStatus": "temporarily_unavailable"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4460,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "widthMM": {
+      "value": 1852,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "widthWithMirrorsMM": {
+      "value": 1955,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "estimated",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "heightMM": {
+      "value": 1280,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "wheelbaseMM": {
+      "value": 2355,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "trackFrontMM": {
+      "value": 1497,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "trackRearMM": {
+      "value": 1524,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "groundClearanceMM": {
+      "value": 95,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "estimated",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "overhangFrontMM": {
+      "value": 1130,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "derived",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "overhangRearMM": {
+      "value": 975,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "derived",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1360,
+      "unit": "kg",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "dryWeightKG": {
+      "value": 1290,
+      "unit": "kg",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "weightDistributionFront": {
+      "value": 38,
+      "unit": "%",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "weightDistributionRear": {
+      "value": 62,
+      "unit": "%",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.34,
+      "unit": "Cd",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "frontalAreaM2": {
+      "value": 2.04,
+      "unit": "m²",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "derived",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "downforceMaxKG": {
+      "value": 190,
+      "unit": "kg",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "notes": "190 kg downforce at 300 km/h (1900 N total downforce)",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "downforceSpeedKMH": {
+      "value": 300,
+      "unit": "km/h",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "activeElements": [
+      "Front bumper carbon-fiber lateral dive planes (flics, first production series application)",
+      "Fixed high-mounted rear aerofoil with aluminum uprights and gurney flap"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "Mezger 4.0L Flat-6",
+    "architecture": "Flat-6",
+    "bankAngleDeg": 180,
+    "aspiration": "Naturally Aspirated",
+    "displacementCC": {
+      "value": 3996,
+      "unit": "cc",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "boreMM": {
+      "value": 102.7,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "strokeMM": {
+      "value": 80.4,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "compressionRatio": {
+      "value": 12.6,
+      "unit": ":1",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "valvetrain": "DOHC 4 valves per cylinder with VarioCam variable valve timing",
+    "firingOrder": "1-6-2-4-3-5",
+    "lubrication": "Dry sump lubrication with external engine oil tank and 7 scavenge pumps",
+    "redlineRPM": {
+      "value": 8500,
+      "unit": "rpm",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "peakPowerHP": {
+      "value": 500,
+      "unit": "hp",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "notes": "125 PS/L naturally aspirated specific output (peak of the Hans Mezger engine dynasty)",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "peakPowerKW": {
+      "value": 368,
+      "unit": "kW",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "peakPowerRPM": {
+      "value": 8250,
+      "unit": "rpm",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "peakTorqueNM": {
+      "value": 460,
+      "unit": "Nm",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "peakTorqueRPM": {
+      "value": 5750,
+      "unit": "rpm",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "Manual",
+    "designation": "6-Speed GT Sports Manual Transaxle with Single-Mass Flywheel",
+    "speeds": 6,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.82
+      },
+      {
+        "gear": 2,
+        "ratio": 2.26
+      },
+      {
+        "gear": 3,
+        "ratio": 1.64
+      },
+      {
+        "gear": 4,
+        "ratio": 1.29
+      },
+      {
+        "gear": 5,
+        "ratio": 1.06
+      },
+      {
+        "gear": 6,
+        "ratio": 0.92
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.89,
+      "unit": ":1",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "reverseRatio": {
+      "value": 2.86,
+      "unit": ":1",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "estimated",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "differential": "Mechanical asymmetric limited slip differential (28% lock on accel, 40% on overrun)"
+  },
+  "chassis": {
+    "frontSuspension": "McPherson strut with lightweight springs and uniball spherical joints",
+    "rearSuspension": "Multi-link LSA rear axle with uniball spherical joints",
+    "damperType": "Porsche Active Suspension Management (PASM) with specific track tuning",
+    "antiRollBarFront": "Tubular adjustable anti-roll bar",
+    "antiRollBarRear": "Tubular adjustable anti-roll bar",
+    "steeringType": "Hydraulic power-assisted rack and pinion steering with variable ratio",
+    "steeringRatio": {
+      "value": 16.9,
+      "unit": ":1",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "material": "Porsche Ceramic Composite Brake (PCCB) ventilated and cross-drilled",
+      "discDiameterMM": {
+        "value": 380,
+        "unit": "mm",
+        "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "temporarily_unavailable"
+      },
+      "discThicknessMM": {
+        "value": 34,
+        "unit": "mm",
+        "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "temporarily_unavailable"
+      },
+      "caliperPistons": 6
+    },
+    "brakesRear": {
+      "material": "Porsche Ceramic Composite Brake (PCCB) ventilated and cross-drilled",
+      "discDiameterMM": {
+        "value": 350,
+        "unit": "mm",
+        "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "temporarily_unavailable"
+      },
+      "discThicknessMM": {
+        "value": 28,
+        "unit": "mm",
+        "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "temporarily_unavailable"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "19 x 9.0J Forged GT3 central-locking wheels",
+    "wheelsRear": "19 x 12.0J Forged GT3 central-locking wheels",
+    "tyresFront": "Michelin Pilot Sport Cup 245/35 ZR19",
+    "tyresRear": "Michelin Pilot Sport Cup 325/30 ZR19"
+  },
+  "performance": {
+    "topSpeedKMH": {
+      "value": 310,
+      "unit": "km/h",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "acceleration0to100KMH": {
+      "value": 3.9,
+      "unit": "s",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "acceleration0to200KMH": {
+      "value": 11.9,
+      "unit": "s",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "braking100to0M": {
+      "value": 31.8,
+      "unit": "m",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    },
+    "nurburgringLapTimeSec": {
+      "value": 438,
+      "unit": "s",
+      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "confidence": "published",
+      "notes": "7:18 Nurburgring Nordschleife lap time",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    }
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-unibody-shell",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Lightweight High-Strength Steel & Carbon Unibody",
+      "side": "C",
+      "material": "Steel Structure with Carbon-Fiber Wings and Bonnet",
+      "massKG": {
+        "value": 240,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+        "confidence": "estimated",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "temporarily_unavailable"
+      },
+      "supplierOEM": "Porsche AG Zuffenhausen",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_997_unibody"
+    },
+    {
+      "id": "20-10-C-mezger-40l-engine",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "4.0L Hans Mezger Naturally Aspirated Flat-6 Engine Block",
+      "side": "C",
+      "material": "Crankcase in Lightweight Aluminum with Titanium Conrods",
+      "massKG": {
+        "value": 185,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "temporarily_unavailable"
+      },
+      "supplierOEM": "Porsche Motorsport Weissach",
+      "explodeVector": [
+        0,
+        -0.3,
+        0.5
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "mesh_20_10_mezger_flat6"
+    },
+    {
+      "id": "30-10-C-manual-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "6-Speed Manual Transaxle with Single-Mass Flywheel",
+      "side": "C",
+      "material": "Cast Aluminum Casing & Steel Gearsets",
+      "massKG": {
+        "value": 85,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+        "confidence": "estimated",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "temporarily_unavailable"
+      },
+      "supplierOEM": "Getrag / Porsche",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.2
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "mesh_30_10_manual_transaxle"
+    },
+    {
+      "id": "65-10-C-dive-planes-rear-wing",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Carbon Bumper Dive Planes & Fixed High-Downforce Rear Wing",
+      "side": "C",
+      "material": "Carbon Fiber with Cast Aluminum Uprights",
+      "massKG": {
+        "value": 7.2,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-12-26",
+        "figureFound": "unchecked",
+        "auditStatus": "temporarily_unavailable"
+      },
+      "supplierOEM": "Porsche Motorsport",
+      "explodeVector": [
+        0,
+        0.4,
+        0.3
+      ],
+      "explodeDistanceMM": 280,
+      "meshIdentifier": "mesh_65_10_aero_wing"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

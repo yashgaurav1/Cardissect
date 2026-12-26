@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "rolls-royce-phantom-viii",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Rolls-Royce",
+    "model": "Phantom VIII",
+    "generation": "Series II (Standard Wheelbase)",
+    "productionStart": 2017,
+    "productionEnd": null,
+    "category": "ultra-luxury",
+    "layout": "FR",
+    "structureType": "aluminum_spaceframe",
+    "assemblyLocation": "Goodwood, West Sussex, England",
+    "torsionalRigidityNMPerDeg": 42000
+  },
+  "exterior": {
+    "lengthMM": 5762,
+    "widthMM": 2018,
+    "heightMM": 1646,
+    "wheelbaseMM": 3552,
+    "trackFrontMM": 1687,
+    "trackRearMM": 1670,
+    "overhangFrontMM": 890,
+    "groundClearanceMM": 140,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 6
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "V12",
+      "bankAngleDeg": 60,
+      "aspiration": "Twin-Turbo",
+      "turboCount": 2,
+      "displacementCC": 6749,
+      "boreMM": 89,
+      "strokeMM": 90,
+      "firingOrder": "1-7-5-11-3-9-6-12-2-8-4-10",
+      "valvetrain": "DOHC 4 valves per cylinder with variable valve timing (Double VANOS)",
+      "redlineRPM": 5500,
+      "peakPowerKW": 420,
+      "peakPowerHP": 563,
+      "maxTorqueNM": 900
+    },
+    "performance": {
+      "acceleration0to100KMH": 5.3,
+      "acceleration0to200KMH": 18.5,
+      "topSpeedKMH": 250
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "TorqueConverterAuto",
+      "designation": "ZF 8HP90 8-Speed Satellite-Aided Automatic Transmission",
+      "speeds": 8,
+      "finalDriveRatio": 2.81,
+      "differential": "Open rear differential with brake-based traction intervention and GPS satellite gear pre-selection",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Double wishbone front axle with self-levelling high-volume air springs and active roll stabilisation",
+      "rearSuspension": "5-link rear axle with active rear-wheel steering (up to 3.0 deg)",
+      "pushrodInboardMentioned": false,
+      "damperType": "Flagbearer stereo-camera proactive electronically controlled continuous dampers",
+      "steeringType": "Speed-sensitive electromechanical power steering with rear-wheel steering",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Internally ventilated lightweight cast-iron composite discs with aluminum hats",
+        "discDiameterMM": 410,
+        "caliperPistons": 4
+      },
+      "brakesRear": {
+        "material": "Internally ventilated cast-iron composite discs",
+        "discDiameterMM": 398,
+        "caliperPistons": 2
+      },
+      "tyresFront": "255/45 R22 Continental ContiSportContact with Silent-Seal foam cavity",
+      "tyresRear": "285/40 R22 Continental ContiSportContact with Silent-Seal foam cavity",
+      "wheelsFront": "22-inch forged alloy wheels with self-righting center caps",
+      "wheelsRear": "22-inch forged alloy wheels with self-righting center caps"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 260,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 33,
+    "derived": 5,
+    "estimated": 8,
+    "deadLinks": 8,
+    "nullFields": 0,
+    "sourceHosts": [
+      "bmwgroup.com",
+      "caranddriver.com",
+      "rolls-roycemotorcars.com",
+      "zf.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=5762 mm, WB=3552 mm, W=2018 mm, H=1646 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to 255/45 R22 Continental ContiSportContact with Silent-Seal foam cavity / 285/40 R22 Continental ContiSportContact with Silent-Seal foam cavity."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: aluminum_spaceframe. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V12 6749 cc, Twin-Turbo."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "TorqueConverterAuto · ZF 8HP90 8-Speed Satellite-Aided Automatic Transmission."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Double wishbone front axle with self-levelling high-volume air springs and active roll stabilisation front / 5-link rear axle with active rear-wheel steering (up to 3.0 deg) rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 410 mm / Rear 398 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Layout-appropriate nose radiator(s), cooling fan(s), and tunnel pipes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (no-wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "260 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "partial",
+      "note": "33 published, 5 derived, 8 estimated, 8 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 3,
+    "partial": 11,
+    "gap": 1
+  }
+}

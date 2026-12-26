@@ -1,0 +1,575 @@
+{
+  "id": "ferrari-458-speciale",
+  "slug": "458-speciale",
+  "make": "Ferrari",
+  "model": "458 Speciale",
+  "generation": "Tipo F142 VS",
+  "productionStart": 2013,
+  "productionEnd": 2015,
+  "category": "supercar",
+  "assemblyLocation": "Maranello, Emilia-Romagna, Italy",
+  "layout": "Mid-RWD",
+  "structureType": "aluminum_spaceframe",
+  "torsionalRigidityNMPerDeg": {
+    "value": 35000,
+    "unit": "Nm/deg",
+    "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+    "confidence": "estimated",
+    "notes": "Modular extruded and die-cast aluminum chassis structure",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4571,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1951,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2045,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1203,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2650,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1679,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1632,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 105,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1098,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 823,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1395,
+      "unit": "kg",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1290,
+      "unit": "kg",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 42,
+      "unit": "%",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 58,
+      "unit": "%",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.35,
+      "unit": "Cd",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 2.16,
+      "unit": "m²",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 210,
+      "unit": "kg",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "notes": "Cl index of 0.53; 210 kg downforce at 200 km/h",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 200,
+      "unit": "km/h",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Front bumper dynamic vertical active aerodynamic turning flaps (open at 170 km/h)",
+      "Front underfloor horizontal flap venting front radiator air",
+      "Rear diffuser active flaps that drop to reduce drag"
+    ],
+    "dragReductionSystemDRS": true
+  },
+  "engine": {
+    "engineCode": "Tipo F136FL",
+    "architecture": "V8",
+    "bankAngleDeg": 90,
+    "aspiration": "Naturally Aspirated",
+    "displacementCC": {
+      "value": 4497,
+      "unit": "cc",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 94,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 81,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 14,
+      "unit": ":1",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "valvetrain": "DOHC 4 valves per cylinder with variable valve timing on intake and exhaust",
+    "firingOrder": "1-8-3-6-4-5-2-7",
+    "lubrication": "Dry sump with multi-stage scavenge pumps and de-aerating tank",
+    "redlineRPM": {
+      "value": 9000,
+      "unit": "rpm",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 605,
+      "unit": "hp",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "notes": "135 PS/L specific output (world record for road-legal naturally aspirated V8)",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 445,
+      "unit": "kW",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 9000,
+      "unit": "rpm",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 540,
+      "unit": "Nm",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 6000,
+      "unit": "rpm",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "DCT",
+    "designation": "7-Speed Dual-Clutch F1 Transaxle",
+    "speeds": 7,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.08
+      },
+      {
+        "gear": 2,
+        "ratio": 2.19
+      },
+      {
+        "gear": 3,
+        "ratio": 1.63
+      },
+      {
+        "gear": 4,
+        "ratio": 1.29
+      },
+      {
+        "gear": 5,
+        "ratio": 1.03
+      },
+      {
+        "gear": 6,
+        "ratio": 0.84
+      },
+      {
+        "gear": 7,
+        "ratio": 0.69
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 4.44,
+      "unit": ":1",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 2.68,
+      "unit": ":1",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "E-Diff3 electronic limited slip differential integrated with F1-Trac"
+  },
+  "chassis": {
+    "frontSuspension": "Independent double wishbone with SCM-E magnetorheological dampers",
+    "rearSuspension": "Multi-link rear suspension with SCM-E magnetorheological dampers",
+    "damperType": "MagneRide SCM-E twin-solenoid active damping system",
+    "antiRollBarFront": "Tubular steel anti-roll bar",
+    "antiRollBarRear": "Tubular steel anti-roll bar",
+    "steeringType": "Hydraulic rack and pinion with Side Slip Control (SSC) algorithm integration",
+    "steeringRatio": {
+      "value": 11.9,
+      "unit": ":1",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "material": "Brembo Extreme Design Carbon-Ceramic (CCM3)",
+      "discDiameterMM": {
+        "value": 398,
+        "unit": "mm",
+        "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 38,
+        "unit": "mm",
+        "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6
+    },
+    "brakesRear": {
+      "material": "Brembo Extreme Design Carbon-Ceramic (CCM3)",
+      "discDiameterMM": {
+        "value": 360,
+        "unit": "mm",
+        "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "20 x 9.0J Forged alloy wheels",
+    "wheelsRear": "20 x 11.0J Forged alloy wheels",
+    "tyresFront": "Michelin Pilot Sport Cup 2 245/35 ZR20",
+    "tyresRear": "Michelin Pilot Sport Cup 2 305/30 ZR20"
+  },
+  "performance": {
+    "topSpeedKMH": {
+      "value": 325,
+      "unit": "km/h",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to100KMH": {
+      "value": 3,
+      "unit": "s",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 9.1,
+      "unit": "s",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 31,
+      "unit": "m",
+      "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": {
+      "value": 449,
+      "unit": "s",
+      "source": "https://fastestlaps.com/models/ferrari-458-speciale",
+      "confidence": "published",
+      "notes": "Sport Auto 7:29.37 Nordschleife lap time",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-aluminum-spaceframe",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Modular Extruded Aluminum Alloy Spaceframe Chassis",
+      "side": "C",
+      "material": "High-Strength Aluminum Alloys (Alcoa)",
+      "massKG": {
+        "value": 145,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Scaglietti / Alcoa",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_spaceframe"
+    },
+    {
+      "id": "20-10-C-tipo-f136fl-v8",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "4.5L Flat-Plane Crank F136FL V8 Engine Block",
+      "side": "C",
+      "material": "Aluminum-Silicon Alloy & Forged Titanium Conrods",
+      "massKG": {
+        "value": 178,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ferrari S.p.A. Maranello",
+      "explodeVector": [
+        0,
+        -0.3,
+        0.4
+      ],
+      "explodeDistanceMM": 380,
+      "meshIdentifier": "mesh_20_10_v8_f136fl"
+    },
+    {
+      "id": "30-10-C-f1-dual-clutch",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "7-Speed F1 Dual-Clutch Transaxle with E-Diff3",
+      "side": "C",
+      "material": "Die-Cast Aluminum & Case-Hardened Steel",
+      "massKG": {
+        "value": 115,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Getrag / Ferrari",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.7
+      ],
+      "explodeDistanceMM": 320,
+      "meshIdentifier": "mesh_30_10_transaxle"
+    },
+    {
+      "id": "65-10-C-active-aero-flaps",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Dynamic Active Aerodynamic Bumper & Diffuser Flaps",
+      "side": "C",
+      "material": "Carbon Fiber & Precision Actuators",
+      "massKG": {
+        "value": 4.5,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ferrari Aerodynamics",
+      "explodeVector": [
+        0,
+        0.4,
+        0.2
+      ],
+      "explodeDistanceMM": 250,
+      "meshIdentifier": "mesh_65_10_active_flaps"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "aston-martin-one-77",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Aston Martin",
+    "model": "One-77",
+    "generation": "One-77",
+    "productionStart": 2009,
+    "productionEnd": 2012,
+    "category": "hypercar",
+    "layout": "F-Mid-RWD",
+    "structureType": "carbon_monocoque",
+    "assemblyLocation": "Gaydon, Warwickshire, England",
+    "torsionalRigidityNMPerDeg": 30000
+  },
+  "exterior": {
+    "lengthMM": 4601,
+    "widthMM": 1999,
+    "heightMM": 1222,
+    "wheelbaseMM": 2791,
+    "trackFrontMM": 1706,
+    "trackRearMM": 1627,
+    "overhangFrontMM": 960,
+    "groundClearanceMM": 100,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 9
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "V12",
+      "bankAngleDeg": 65,
+      "aspiration": "Naturally Aspirated",
+      "turboCount": 0,
+      "displacementCC": 7312,
+      "boreMM": 94,
+      "strokeMM": 87.8,
+      "firingOrder": "1-7-5-11-3-9-6-12-2-8-4-10",
+      "valvetrain": "Quad-cam 4 valves per cylinder (48 valves total) with CNC-ported combustion chambers and titanium intake valves",
+      "redlineRPM": 8000,
+      "peakPowerKW": 559,
+      "peakPowerHP": 750,
+      "maxTorqueNM": 750
+    },
+    "performance": {
+      "acceleration0to100KMH": 3.5,
+      "acceleration0to200KMH": 10.2,
+      "topSpeedKMH": 354
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "Sequential",
+      "designation": "Graziano 6-Speed Automated Manual Rear Transaxle",
+      "speeds": 6,
+      "finalDriveRatio": 3.73,
+      "differential": "Mechanical limited-slip differential with carbon torque tube link",
+      "rearTransaxlePlacement": true
+    },
+    "chassis": {
+      "frontSuspension": "Independent double wishbones, pushrod-actuated inboard Multimatic DSSV dampers, anti-roll bar",
+      "rearSuspension": "Independent double wishbones, pushrod-actuated inboard Multimatic DSSV dampers, anti-roll bar",
+      "pushrodInboardMentioned": true,
+      "damperType": "Multimatic Dynamic Suspensions Spool Valve (DSSV) dampers with electrohydraulic ride height control",
+      "steeringType": "Hydraulically power-assisted rack and pinion (2.7 turns lock-to-lock)",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Carbon Ceramic Matrix (CCM) with Brembo 6-piston monobloc calipers",
+        "discDiameterMM": 398,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "Carbon Ceramic Matrix (CCM) with Brembo 4-piston monobloc calipers",
+        "discDiameterMM": 360,
+        "caliperPistons": 4
+      },
+      "tyresFront": "Pirelli P Zero Corsa 255/35 ZR20",
+      "tyresRear": "Pirelli P Zero Corsa 335/30 ZR20",
+      "wheelsFront": "20 x 9.5J 10-spoke forged aluminum alloy wheels",
+      "wheelsRear": "20 x 12.0J 10-spoke forged aluminum alloy wheels"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 257,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD",
+      "Record documents pushrod/inboard suspension; rendered geometry uses illustrative wishbone/coilover proxy"
+    ]
+  },
+  "provenance": {
+    "published": 0,
+    "derived": 0,
+    "estimated": 49,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "astonmartin.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4601 mm, WB=2791 mm, W=1999 mm, H=1222 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to Pirelli P Zero Corsa 255/35 ZR20 / Pirelli P Zero Corsa 335/30 ZR20."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V12 7312 cc, Naturally Aspirated."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "pass",
+      "note": "Sequential · Graziano 6-Speed Automated Manual Rear Transaxle (rear transaxle + rigid torque tube)."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Independent double wishbones, pushrod-actuated inboard Multimatic DSSV dampers, anti-roll bar front / Independent double wishbones, pushrod-actuated inboard Multimatic DSSV dampers, anti-roll bar rear (record names pushrod/inboard layout; rendered with illustrative wishbone+coilover proxy)."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 398 mm / Rear 360 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Layout-appropriate nose radiator(s), cooling fan(s), and tunnel pipes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (wing, no-splitter, diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "257 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "partial",
+      "note": "0 published, 0 derived, 49 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 4,
+    "partial": 10,
+    "gap": 1
+  }
+}

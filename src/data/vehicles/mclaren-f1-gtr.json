@@ -1,0 +1,660 @@
+{
+  "id": "mclaren-f1-gtr",
+  "slug": "f1-gtr",
+  "make": "McLaren",
+  "model": "F1 GTR",
+  "generation": "1995 Le Mans Winner (Chassis #01R)",
+  "productionStart": 1995,
+  "productionEnd": 1997,
+  "category": "icon",
+  "assemblyLocation": "Woking, Surrey, England, United Kingdom",
+  "layout": "Mid-RWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 14500,
+    "unit": "Nm/deg",
+    "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+    "confidence": "published",
+    "notes": "Full carbon-fibre composite monocoque tub with aluminum honeycomb core; 100 kg lighter than road car with stripped cockpit and roll cage",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4288,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1820,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 1920,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1140,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2718,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1568,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1472,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 70,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 810,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 760,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1050,
+      "unit": "kg",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "notes": "Exact Le Mans scrutineering weight achieved by stripping all sound insulation, passenger seats and convenience systems",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 940,
+      "unit": "kg",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 42,
+      "unit": "%",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 58,
+      "unit": "%",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.36,
+      "unit": "Cd",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.79,
+      "unit": "m2",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 380,
+      "unit": "kg",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "notes": "Generated by the prominent fixed carbon-fibre rear wing, front bumper dive planes and enlarged rear diffuser",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "BMW Motorsport S70/2 GTR Spec",
+    "architecture": "V12",
+    "bankAngleDeg": 60,
+    "aspiration": "Naturally Aspirated",
+    "displacementCC": {
+      "value": 6064,
+      "unit": "cc",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 86,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 87,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 11,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "firingOrder": "1-7-5-11-3-9-6-12-2-8-4-10",
+    "valvetrain": "DOHC 48V with continuous variable inlet valve timing (VANOS) and dual 33.8 mm FIA air restrictors",
+    "lubrication": "Dry sump with four scavenge pumps, magnesium oil pan and pure gold foil heat reflective bay insulation",
+    "redlineRPM": {
+      "value": 7500,
+      "unit": "RPM",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "notes": "Restricted by FIA air restrictor regulations for GT1 endurance racing",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 447,
+      "unit": "kW",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 600,
+      "unit": "hp",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 7500,
+      "unit": "RPM",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 651,
+      "unit": "Nm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 5600,
+      "unit": "RPM",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "Manual",
+    "designation": "Xtrac 6-Speed Transverse Manual Transaxle with straight-cut dog-ring gears",
+    "speeds": 6,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.23
+      },
+      {
+        "gear": 2,
+        "ratio": 2.19
+      },
+      {
+        "gear": 3,
+        "ratio": 1.71
+      },
+      {
+        "gear": 4,
+        "ratio": 1.39
+      },
+      {
+        "gear": 5,
+        "ratio": 1.16
+      },
+      {
+        "gear": 6,
+        "ratio": 0.93
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 2.97,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 2.85,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "Multi-plate mechanical limited-slip differential with Salisbury-type ramps"
+  },
+  "chassis": {
+    "frontSuspension": "Double wishbones with ground-plane shear kinematics, pushrods and Bilstein gas dampers",
+    "rearSuspension": "Double wishbones with inclined dampers, pushrods and rigid spherical rose-joint spherical bearings",
+    "damperType": "Bilstein competition 2-way adjustable gas-pressurized telescopic dampers",
+    "antiRollBarFront": "Cockpit-adjustable blade-type tubular anti-roll bar",
+    "antiRollBarRear": "Cockpit-adjustable blade-type tubular anti-roll bar",
+    "steeringType": "Direct unassisted rack-and-pinion steering",
+    "steeringRatio": {
+      "value": 14,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "material": "Carbone Industrie Carbon-Carbon Discs",
+      "discDiameterMM": {
+        "value": 380,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 35,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4
+    },
+    "brakesRear": {
+      "material": "Carbone Industrie Carbon-Carbon Discs",
+      "discDiameterMM": {
+        "value": 355,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "10.85J x 18 forged magnesium 5-spoke OZ Racing wheels with center-lock nut",
+    "wheelsRear": "13.0J x 18 forged magnesium 5-spoke OZ Racing wheels with center-lock nut",
+    "tyresFront": "Michelin Radial Racing Slick 27/65-18",
+    "tyresRear": "Michelin Radial Racing Slick 30/70-18"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 3,
+      "unit": "s",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 8.5,
+      "unit": "s",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 362,
+      "unit": "km/h",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 28.5,
+      "unit": "m",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "confidence": "published",
+      "notes": "High-temperature carbon-carbon disc braking performance",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-carbon-monocoque",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Carbon-Fibre Monocoque Tub & Structural Steel Roll Cage",
+      "side": "C",
+      "material": "Autoclaved Carbon Composite with Aluminum Honeycomb Core",
+      "massKG": {
+        "value": 98,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Cars Ltd.",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_chassis"
+    },
+    {
+      "id": "20-10-C-bmw-s70-2-v12",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "6.1L 60° Naturally Aspirated BMW S70/2 V12 Competition Engine (600 hp)",
+      "side": "C",
+      "material": "Alusil Cast Aluminum Block & Gold Foil Thermal Bay Lining",
+      "massKG": {
+        "value": 260,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "BMW Motorsport GmbH",
+      "explodeVector": [
+        0,
+        0.4,
+        0.3
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "mesh_20_10_bmw_v12"
+    },
+    {
+      "id": "30-10-C-xtrac-6speed-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "Xtrac 6-Speed Transverse Manual Transaxle with Straight-Cut Dog-Ring Gears",
+      "side": "C",
+      "material": "Cast Magnesium Alloy Casing & Hardened Nickel-Chromoly Gears",
+      "massKG": {
+        "value": 52,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Xtrac Ltd.",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.5
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_30_10_xtrac_transaxle"
+    },
+    {
+      "id": "40-10-FL-double-wishbone-suspension",
+      "systemCode": "40",
+      "subCode": "10",
+      "name": "Double Wishbones with Rigid Rose-Joint Bearings & Bilstein Inboard Dampers",
+      "side": "FL",
+      "material": "Forged Aluminum Wishbones & Magnesium Hub Carrier",
+      "massKG": {
+        "value": 9.4,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Cars / Bilstein",
+      "explodeVector": [
+        -0.6,
+        0.2,
+        -0.4
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "mesh_40_10_suspension"
+    },
+    {
+      "id": "50-10-FL-carbon-carbon-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "380mm Carbone Industrie Carbon-Carbon Brake Disc & 4-Piston Caliper",
+      "side": "FL",
+      "material": "Carbon-Carbon Composite Disc & Monobloc Aluminum Caliper",
+      "massKG": {
+        "value": 6.8,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Carbone Industrie / Brembo",
+      "explodeVector": [
+        -0.8,
+        0,
+        -0.3
+      ],
+      "explodeDistanceMM": 340,
+      "meshIdentifier": "mesh_50_10_carbon_brakes_front"
+    },
+    {
+      "id": "55-10-C-central-racing-cockpit",
+      "systemCode": "55",
+      "subCode": "10",
+      "name": "Single Central Carbon Racing Bucket Seat & Quick-Release Steering Wheel",
+      "side": "C",
+      "material": "Carbon-Kevlar Seat Shell & 5-Point Sabelt Harness",
+      "massKG": {
+        "value": 14,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Cars Ltd.",
+      "explodeVector": [
+        0,
+        0.3,
+        0
+      ],
+      "explodeDistanceMM": 280,
+      "meshIdentifier": "mesh_55_10_central_seat"
+    },
+    {
+      "id": "60-10-C-roof-induction-snorkel",
+      "systemCode": "60",
+      "subCode": "10",
+      "name": "Roof-Mounted Carbon-Fibre Dynamic Engine Air Induction Snorkel",
+      "side": "C",
+      "material": "Pre-Preg Carbon Fibre Autoclaved Composite",
+      "massKG": {
+        "value": 3.2,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Cars Ltd.",
+      "explodeVector": [
+        0,
+        0.6,
+        -0.1
+      ],
+      "explodeDistanceMM": 380,
+      "meshIdentifier": "mesh_60_10_roof_snorkel"
+    },
+    {
+      "id": "65-10-C-fixed-rear-wing",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "High-Downforce Full Carbon-Fibre Competition Rear Wing with Endplates",
+      "side": "C",
+      "material": "Dry Twill Carbon Fibre with CNC Billet Aluminum Pylons",
+      "massKG": {
+        "value": 7.5,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Cars Ltd.",
+      "explodeVector": [
+        0,
+        0.5,
+        0.7
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "mesh_65_10_rear_wing"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

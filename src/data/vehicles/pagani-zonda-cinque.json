@@ -1,0 +1,805 @@
+{
+  "id": "pagani-zonda-cinque",
+  "slug": "pagani-zonda-cinque",
+  "make": "Pagani",
+  "model": "Zonda Cinque",
+  "generation": "Cinque Coupé",
+  "productionStart": 2009,
+  "productionEnd": 2010,
+  "category": "hypercar",
+  "assemblyLocation": "San Cesario sul Panaro, Modena, Italy",
+  "layout": "Mid-RWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 31000,
+    "unit": "Nm/deg",
+    "source": "https://www.pagani.com/",
+    "confidence": "estimated",
+    "notes": "World's first Carbo-Titanium (carbon weave interwoven with titanium threads) central monocoque tub.; Source is a bare domain or homepage, not specific document evidence",
+    "sourceStatus": "not-evidence",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4435,
+      "unit": "mm",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 2055,
+      "unit": "mm",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2180,
+      "unit": "mm",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1151,
+      "unit": "mm",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2730,
+      "unit": "mm",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1670,
+      "unit": "mm",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1650,
+      "unit": "mm",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 90,
+      "unit": "mm",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 920,
+      "unit": "mm",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 785,
+      "unit": "mm",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1280,
+      "unit": "kg",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1210,
+      "unit": "kg",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 47,
+      "unit": "%",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 53,
+      "unit": "%",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.38,
+      "unit": "Cd",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.94,
+      "unit": "m²",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 750,
+      "unit": "kg",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 300,
+      "unit": "km/h",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Roof-Mounted Ram-Air Carbon Snorkel Feeding AMG V12",
+      "Twin Front Carbon Canards / Dive Planes",
+      "Full-Width High-Downforce Rear Wing with Longitudinal Fin"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "Mercedes-AMG 7.3L 60-Degree Naturally Aspirated M120 V12",
+    "architecture": "V12",
+    "bankAngleDeg": 60,
+    "aspiration": "Naturally Aspirated",
+    "displacementCC": {
+      "value": 7291,
+      "unit": "cc",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 91.5,
+      "unit": "mm",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 92.4,
+      "unit": "mm",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 11.5,
+      "unit": ":1",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "valvetrain": "DOHC 4 valves per cylinder (48 valves total) with titanium connecting rods and ceramic-coated Inconel exhaust",
+    "firingOrder": "1-12-5-8-3-10-6-7-2-11-4-9",
+    "lubrication": "Dry sump lubrication with multi-stage scavenge pumps and external oil cooling circuit",
+    "redlineRPM": {
+      "value": 7000,
+      "unit": "rpm",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 499,
+      "unit": "kW",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 669,
+      "unit": "hp",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 6150,
+      "unit": "rpm",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 780,
+      "unit": "Nm",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 4000,
+      "unit": "rpm",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "Sequential",
+    "designation": "Cima 6-Speed Automated Sequential Robotized Transaxle",
+    "speeds": 6,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.08
+      },
+      {
+        "gear": 2,
+        "ratio": 2.06
+      },
+      {
+        "gear": 3,
+        "ratio": 1.52
+      },
+      {
+        "gear": 4,
+        "ratio": 1.21
+      },
+      {
+        "gear": 5,
+        "ratio": 1
+      },
+      {
+        "gear": 6,
+        "ratio": 0.82
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.25,
+      "unit": ":1",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 2.8,
+      "unit": ":1",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "differential": "Mechanical limited-slip differential with multi-plate friction discs"
+  },
+  "chassis": {
+    "frontSuspension": "Double A-arms, titanium coil springs, Öhlins adjustable dampers, anti-roll bar",
+    "rearSuspension": "Double A-arms, titanium coil springs, Öhlins adjustable dampers, anti-roll bar",
+    "damperType": "Öhlins bespoke 4-way adjustable dampers with magnesium uprights",
+    "antiRollBarFront": "Tubular steel anti-roll bar",
+    "antiRollBarRear": "Tubular steel anti-roll bar",
+    "steeringType": "Hydraulically power-assisted rack and pinion (2.4 turns lock-to-lock)",
+    "steeringRatio": {
+      "value": 14.8,
+      "unit": ":1",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "discDiameterMM": {
+        "value": 380,
+        "unit": "mm",
+        "source": "https://www.pagani.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 34,
+        "unit": "mm",
+        "source": "https://www.pagani.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6,
+      "material": "Brembo Carbon-Ceramic (CCM) ventilated discs with 6-piston monobloc calipers"
+    },
+    "brakesRear": {
+      "discDiameterMM": {
+        "value": 380,
+        "unit": "mm",
+        "source": "https://www.pagani.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 34,
+        "unit": "mm",
+        "source": "https://www.pagani.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4,
+      "material": "Brembo Carbon-Ceramic (CCM) ventilated discs with 4-piston monobloc calipers"
+    },
+    "wheelsFront": "19 x 9.0J APP Monolithic forged aluminum/magnesium alloy wheels",
+    "wheelsRear": "20 x 12.5J APP Monolithic forged aluminum/magnesium alloy wheels",
+    "tyresFront": "Pirelli P Zero Rosso 255/35 ZR19",
+    "tyresRear": "Pirelli P Zero Rosso 335/30 ZR20"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 3.4,
+      "unit": "s",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 9.6,
+      "unit": "s",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 350,
+      "unit": "km/h",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 31,
+      "unit": "m",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": {
+      "value": 467,
+      "unit": "s",
+      "source": "https://www.pagani.com/",
+      "confidence": "estimated",
+      "notes": "Marc Basseng recorded a 7:47 lap in road-legal specification.; Source is a bare domain or homepage, not specific document evidence",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-carbo-titanium-monocoque",
+      "systemCode": "10",
+      "subCode": "10",
+      "side": "C",
+      "name": "Patented Carbo-Titanium Central Monocoque Safety Cell",
+      "material": "Pre-preg Carbon Fibre Interwoven with Titanium Filaments",
+      "massKG": {
+        "value": 98,
+        "unit": "kg",
+        "source": "https://www.pagani.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Pagani Automobili Modena",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "geo_cinque_monocoque",
+      "notes": "Carbo-Titanium material developed by Horacio Pagani to prevent catastrophic shattering under severe impact."
+    },
+    {
+      "id": "15-10-C-cinque-pearl-coachwork",
+      "systemCode": "15",
+      "subCode": "10",
+      "side": "C",
+      "name": "Bespoke Pearl White Bodywork with Central Naked Carbon-Titanium Stripe",
+      "material": "High-Modulus Carbon-Fibre Composite",
+      "massKG": {
+        "value": 52,
+        "unit": "kg",
+        "source": "https://www.pagani.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Pagani Automobili",
+      "explodeVector": [
+        0,
+        240,
+        0
+      ],
+      "explodeDistanceMM": 260,
+      "meshIdentifier": "geo_cinque_body",
+      "notes": "Limited to five customer chassis worldwide with iconic red-accented naked carbon livery."
+    },
+    {
+      "id": "20-10-C-amg-7-3l-m120-v12-engine",
+      "systemCode": "20",
+      "subCode": "10",
+      "side": "C",
+      "name": "Mercedes-AMG 7.3L Naturally Aspirated 60-Degree M120 V12 Engine",
+      "material": "Cast Aluminum Alloy Block, Forged Pistons, Titanium Connecting Rods",
+      "massKG": {
+        "value": 225,
+        "unit": "kg",
+        "source": "https://www.pagani.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Mercedes-AMG Affalterbach (Michael Kübler)",
+      "explodeVector": [
+        0,
+        -160,
+        220
+      ],
+      "explodeDistanceMM": 340,
+      "meshIdentifier": "geo_cinque_engine_v12",
+      "notes": "Handcrafted at AMG Affalterbach; generates pure operatic acoustic resonance."
+    },
+    {
+      "id": "20-20-C-roof-ram-air-snorkel",
+      "systemCode": "20",
+      "subCode": "20",
+      "side": "C",
+      "name": "Overhead Carbon-Fibre Ram-Air Induction Snorkel",
+      "material": "Autoclaved Pre-preg Carbon Fibre",
+      "massKG": {
+        "value": 3.2,
+        "unit": "kg",
+        "source": "https://www.pagani.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Pagani Automobili",
+      "explodeVector": [
+        0,
+        200,
+        100
+      ],
+      "explodeDistanceMM": 220,
+      "meshIdentifier": "geo_cinque_snorkel",
+      "notes": "Forces cold, pressurized air straight into the 7.3L intake plenum at high speeds."
+    },
+    {
+      "id": "30-10-C-cima-6spd-sequential-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "side": "C",
+      "name": "Cima 6-Speed Automated Sequential Robotized Transaxle",
+      "material": "Magnesium Casing, Straight-Cut Dog Rings, Multi-Plate Clutch",
+      "massKG": {
+        "value": 58,
+        "unit": "kg",
+        "source": "https://www.pagani.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Cima / Automac Engineering",
+      "explodeVector": [
+        0,
+        -100,
+        390
+      ],
+      "explodeDistanceMM": 410,
+      "meshIdentifier": "geo_cinque_transaxle",
+      "notes": "Sub-100 millisecond sequential shifts actuated via steering-column carbon paddles."
+    },
+    {
+      "id": "35-10-C-quad-central-exhaust-ceramic",
+      "systemCode": "35",
+      "subCode": "10",
+      "side": "C",
+      "name": "Signature Quad Central Inconel Exhaust with Ceramic Coating",
+      "material": "Hydroformed Inconel 625 with Ceramic Thermal Barrier",
+      "massKG": {
+        "value": 11,
+        "unit": "kg",
+        "source": "https://www.pagani.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "MHG Fahrzeugtechnik Germany",
+      "explodeVector": [
+        0,
+        50,
+        440
+      ],
+      "explodeDistanceMM": 440,
+      "meshIdentifier": "geo_cinque_exhaust",
+      "notes": "Pagani's trademark four-barrel circular cluster delivering legendary high-pitch acoustic timbre."
+    },
+    {
+      "id": "40-10-FL-ohlins-titanium-suspension",
+      "systemCode": "40",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left Avional Double Wishbone Corner with Öhlins Damper",
+      "material": "Avional Aluminum Alloy, Titanium Spring, Magnesium Upright",
+      "massKG": {
+        "value": 12.8,
+        "unit": "kg",
+        "source": "https://www.pagani.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Öhlins Racing Sweden",
+      "explodeVector": [
+        -360,
+        0,
+        -160
+      ],
+      "explodeDistanceMM": 360,
+      "meshIdentifier": "geo_cinque_susp_fl",
+      "notes": "Motorsport-grade 4-way adjustable dampers with titanium coil springs."
+    },
+    {
+      "id": "50-10-FL-brembo-ccm-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left 380mm Carbon-Ceramic CCM Rotor & 6-Piston Caliper",
+      "material": "Carbon-Ceramic Silicon Carbide & Monobloc Aluminum Caliper",
+      "massKG": {
+        "value": 10,
+        "unit": "kg",
+        "source": "https://www.pagani.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo",
+      "explodeVector": [
+        -430,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 430,
+      "meshIdentifier": "geo_cinque_brake_fl",
+      "notes": "Decelerates from 100 to 0 km/h in only 31.0 meters (2.1 seconds)."
+    },
+    {
+      "id": "55-10-FL-app-monolithic-wheels",
+      "systemCode": "55",
+      "subCode": "10",
+      "side": "FL",
+      "name": "19\" APP Monolithic Forged Aluminum/Magnesium Center-Lock Wheel",
+      "material": "Forged Aluminum-Magnesium Alloy",
+      "massKG": {
+        "value": 13,
+        "unit": "kg",
+        "source": "https://www.pagani.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "APP Tech Italy",
+      "explodeVector": [
+        -530,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 530,
+      "meshIdentifier": "geo_cinque_wheel_fl",
+      "notes": "Finished in matte black with red outer rim pinstripe."
+    },
+    {
+      "id": "65-10-C-high-downforce-wing-diffuser",
+      "systemCode": "65",
+      "subCode": "10",
+      "side": "C",
+      "name": "Full-Width High-Downforce Carbon Wing with Central Stabilizing Spine",
+      "material": "Pre-preg Carbon Fibre Composite",
+      "massKG": {
+        "value": 8.5,
+        "unit": "kg",
+        "source": "https://www.pagani.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Pagani Automobili",
+      "explodeVector": [
+        0,
+        200,
+        420
+      ],
+      "explodeDistanceMM": 430,
+      "meshIdentifier": "geo_cinque_wing",
+      "notes": "Generates an enormous 750 kg of downforce at 300 km/h."
+    },
+    {
+      "id": "80-10-C-carbo-titanium-atelier-cockpit",
+      "systemCode": "80",
+      "subCode": "10",
+      "side": "C",
+      "name": "Atelier Racing Cockpit with Carbo-Titanium Bucket Seats & 4-Point Harness",
+      "material": "Bare Carbo-Titanium Weave, Black Alcantara & Red Contrast Stitching",
+      "massKG": {
+        "value": 21,
+        "unit": "kg",
+        "source": "https://www.pagani.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Pagani Automobili / Toora",
+      "explodeVector": [
+        0,
+        110,
+        -60
+      ],
+      "explodeDistanceMM": 160,
+      "meshIdentifier": "geo_cinque_cockpit",
+      "notes": "Minimalist racing seats weighing just 9.5 kg each, crafted from pure Carbo-Titanium."
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

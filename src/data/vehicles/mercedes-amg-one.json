@@ -1,0 +1,837 @@
+{
+  "id": "mercedes-amg-one",
+  "slug": "mercedes-amg-one",
+  "make": "Mercedes-AMG",
+  "model": "ONE",
+  "generation": "W298",
+  "productionStart": 2022,
+  "productionEnd": null,
+  "category": "hypercar",
+  "assemblyLocation": "Coventry & Affalterbach, United Kingdom & Germany",
+  "layout": "Mid-AWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 45000,
+    "unit": "Nm/deg",
+    "source": "https://media.mercedes-benz.com/",
+    "confidence": "estimated",
+    "notes": "Full carbon fiber monocoque passenger cell with structural load-bearing engine/transmission assembly; Source is a bare domain or homepage, not specific document evidence",
+    "sourceStatus": "not-evidence",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4756,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 2014,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2150,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1261,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2720,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1721,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1669,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 90,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "notes": "53 mm in Track and Strat 2 qualifying mode; Source is a bare domain or homepage, not specific document evidence",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1090,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 946,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1695,
+      "unit": "kg",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1590,
+      "unit": "kg",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 47,
+      "unit": "%",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 53,
+      "unit": "%",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.36,
+      "unit": "Cd",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.95,
+      "unit": "m²",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 700,
+      "unit": "kg",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 300,
+      "unit": "km/h",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Active Front Wheel Arch Louvres (Gills)",
+      "Hydraulic Extendable 2-Stage Rear Aerofoil Wing",
+      "Hydraulic Drag Reduction System (DRS) Flap",
+      "Active Front Underbody Diffuser Flaps"
+    ],
+    "dragReductionSystemDRS": true
+  },
+  "engine": {
+    "engineCode": "Mercedes-AMG High Performance Powertrains 1.6L PU106B E-Turbo V6",
+    "architecture": "V6",
+    "bankAngleDeg": 90,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 1599,
+      "unit": "cc",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 80,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 53,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 10.5,
+      "unit": ":1",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "valvetrain": "Gear-driven DOHC with pneumatic valve springs and mechanical bucket tappets",
+    "firingOrder": "1-2-3-4-5-6",
+    "lubrication": "Dry sump lubrication with 4 scavenge pumps and integrated oil tank",
+    "redlineRPM": {
+      "value": 11000,
+      "unit": "rpm",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 422,
+      "unit": "kW",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 574,
+      "unit": "hp",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 9000,
+      "unit": "rpm",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 550,
+      "unit": "Nm",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 6500,
+      "unit": "rpm",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": {
+    "motorCount": 4,
+    "motorType": "Formula 1 Derived MGU-K, MGU-H, and Twin Front Axle MGU-FL/FR",
+    "systemVoltageV": {
+      "value": 800,
+      "unit": "V",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "batteryGrossKWH": {
+      "value": 8.4,
+      "unit": "kWh",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "batteryNetKWH": {
+      "value": 7.8,
+      "unit": "kWh",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputPowerKW": {
+      "value": 782,
+      "unit": "kW",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputTorqueNM": {
+      "value": 1250,
+      "unit": "Nm",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "thermalManagement": "Direct oil-immersion cooling across individual cylindrical cell arrangement"
+  },
+  "transmission": {
+    "type": "Sequential",
+    "designation": "Xtrac 7-Speed Automated Manual Transmission (AMT) with 4-plate carbon clutch",
+    "speeds": 7,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.14
+      },
+      {
+        "gear": 2,
+        "ratio": 2.22
+      },
+      {
+        "gear": 3,
+        "ratio": 1.68
+      },
+      {
+        "gear": 4,
+        "ratio": 1.32
+      },
+      {
+        "gear": 5,
+        "ratio": 1.06
+      },
+      {
+        "gear": 6,
+        "ratio": 0.88
+      },
+      {
+        "gear": 7,
+        "ratio": 0.74
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.65,
+      "unit": ":1",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 2.85,
+      "unit": ":1",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "differential": "Torque-vectoring front e-axle and mechanical multi-plate rear locking differential"
+  },
+  "chassis": {
+    "frontSuspension": "Pushrod 5-link aluminum suspension with transversal adjustable coilover struts",
+    "rearSuspension": "Pushrod 5-link aluminum suspension with transversal adjustable coilover struts",
+    "damperType": "Adaptive pushrod dampers with active ride-height hydraulic leveling",
+    "antiRollBarFront": "Transverse pushrod heave-spring and interconnected anti-roll system",
+    "antiRollBarRear": "Transverse pushrod heave-spring and interconnected anti-roll system",
+    "steeringType": "Speed-sensitive electro-hydraulic rack and pinion",
+    "steeringRatio": {
+      "value": 12.8,
+      "unit": ":1",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "discDiameterMM": {
+        "value": 398,
+        "unit": "mm",
+        "source": "https://media.mercedes-benz.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 38,
+        "unit": "mm",
+        "source": "https://media.mercedes-benz.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6,
+      "material": "AMG Carbon Ceramic Composite with 6-piston monobloc calipers"
+    },
+    "brakesRear": {
+      "discDiameterMM": {
+        "value": 380,
+        "unit": "mm",
+        "source": "https://media.mercedes-benz.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 34,
+        "unit": "mm",
+        "source": "https://media.mercedes-benz.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4,
+      "material": "AMG Carbon Ceramic Composite with 4-piston monobloc calipers"
+    },
+    "wheelsFront": "19 x 10.0J center-lock forged magnesium 9-spoke wheels with carbon aero rings",
+    "wheelsRear": "20 x 12.0J center-lock forged magnesium 9-spoke wheels with carbon aero rings",
+    "tyresFront": "Michelin Pilot Sport Cup 2R MO1 285/35 ZR19",
+    "tyresRear": "Michelin Pilot Sport Cup 2R MO1 335/30 ZR20"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 2.9,
+      "unit": "s",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 7,
+      "unit": "s",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 352,
+      "unit": "km/h",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 29.5,
+      "unit": "m",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": {
+      "value": 389.09,
+      "unit": "s",
+      "source": "https://media.mercedes-benz.com/",
+      "confidence": "estimated",
+      "notes": "6:29.090 set by Maro Engel on 20.832km Nürburgring Nordschleife; Source is a bare domain or homepage, not specific document evidence",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-amg-one-carbon-tub",
+      "systemCode": "10",
+      "subCode": "10",
+      "side": "C",
+      "name": "High-Modulus Carbon-Fiber Monocoque Tub",
+      "material": "Autoclaved Pre-Preg Carbon Fiber Composite",
+      "massKG": {
+        "value": 110,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Mercedes-AMG Petronas F1 Team",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "geo_amg_one_tub",
+      "notes": "Full structural monocoque with integrated seats and crash absorption structures."
+    },
+    {
+      "id": "15-10-C-amg-one-carbon-bodywork",
+      "systemCode": "15",
+      "subCode": "10",
+      "side": "C",
+      "name": "Carbon Composite Body Panels with Dorsal Fin",
+      "material": "Carbon Fiber Reinforced Polymer",
+      "massKG": {
+        "value": 75,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Mercedes-AMG",
+      "explodeVector": [
+        0,
+        400,
+        0
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "geo_amg_one_bodywork",
+      "notes": "Includes F1 roof scoop intake, vertical shark fin, and front fender active louver louvres."
+    },
+    {
+      "id": "20-10-C-pu106b-f1-v6-engine",
+      "systemCode": "20",
+      "subCode": "10",
+      "side": "C",
+      "name": "1.6L Turbocharged 90° V6 ICE (PU106B)",
+      "material": "High-Tensile Aluminum Alloy & Steel Crankshaft",
+      "massKG": {
+        "value": 145,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Mercedes-AMG High Performance Powertrains Brixworth",
+      "explodeVector": [
+        0,
+        -200,
+        300
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "geo_amg_one_engine",
+      "notes": "Direct Formula 1 derived internal combustion engine with pneumatic valve springs revving to 11,000 RPM."
+    },
+    {
+      "id": "25-10-C-800v-f1-liquid-battery",
+      "systemCode": "25",
+      "subCode": "10",
+      "side": "C",
+      "name": "800V Direct Liquid-Cooled 8.4 kWh Battery Pack",
+      "material": "Lithium-Ion Cylindrical Cells in Carbon Casing",
+      "massKG": {
+        "value": 98,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Mercedes-AMG HPP Brixworth",
+      "explodeVector": [
+        0,
+        -150,
+        0
+      ],
+      "explodeDistanceMM": 150,
+      "meshIdentifier": "geo_amg_one_battery",
+      "notes": "High-power density battery pack with individual liquid cooling circuits for rapid energy recovery."
+    },
+    {
+      "id": "30-10-C-xtrac-7speed-amt-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "side": "C",
+      "name": "Xtrac 7-Speed Automated Manual Transmission",
+      "material": "Magnesium Case & High-Strength Case-Hardened Gears",
+      "massKG": {
+        "value": 72,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Xtrac Ltd.",
+      "explodeVector": [
+        0,
+        -180,
+        500
+      ],
+      "explodeDistanceMM": 500,
+      "meshIdentifier": "geo_amg_one_transaxle",
+      "notes": "Transverse structural gearbox locking rear suspension links directly into the casing."
+    },
+    {
+      "id": "40-10-FL-pushrod-transverse-suspension",
+      "systemCode": "40",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left Pushrod Inboard Spring/Damper Unit",
+      "material": "Forged Aluminum Arms & Multimatic Spool Dampers",
+      "massKG": {
+        "value": 18,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Multimatic / AMG",
+      "explodeVector": [
+        -350,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "geo_amg_one_suspension_fl",
+      "notes": "Inboard pushrod suspension preventing dive and squat during violent braking and acceleration."
+    },
+    {
+      "id": "50-10-FL-carbon-ceramic-brakes-398mm",
+      "systemCode": "50",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left 398mm Carbon Ceramic Disc & 6-Piston Caliper",
+      "material": "Carbon Fiber Reinforced Ceramic & Monobloc Aluminum",
+      "massKG": {
+        "value": 15,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo / AMG",
+      "explodeVector": [
+        -450,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "geo_amg_one_brake_fl",
+      "notes": "Ventilated 398mm carbon-ceramic disc with internal cooling vanes."
+    },
+    {
+      "id": "55-10-FL-magnesium-wheels-cup2r",
+      "systemCode": "55",
+      "subCode": "10",
+      "side": "FL",
+      "name": "19\" Forged Magnesium Wheel & Michelin Cup 2R MO1",
+      "material": "Forged Magnesium Alloy & Synthetic Rubber Compound",
+      "massKG": {
+        "value": 20,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "App Tech / Michelin",
+      "explodeVector": [
+        -550,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 550,
+      "meshIdentifier": "geo_amg_one_wheel_fl",
+      "notes": "Center-lock 9-spoke forged magnesium wheel with aerodynamic carbon fiber cover blades."
+    },
+    {
+      "id": "65-10-C-active-rear-wing-drs-system",
+      "systemCode": "65",
+      "subCode": "10",
+      "side": "C",
+      "name": "Active Two-Stage Hydraulic Rear Aerofoil with DRS",
+      "material": "Carbon Fiber Reinforced Polymer & Titanium Actuators",
+      "massKG": {
+        "value": 14,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Mercedes-AMG",
+      "explodeVector": [
+        0,
+        250,
+        450
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "geo_amg_one_rear_wing",
+      "notes": "Extends upward and tilts flaps for high downforce or flattens for Drag Reduction System (DRS) top speed."
+    },
+    {
+      "id": "70-10-C-f1-steering-wheel-twin-displays",
+      "systemCode": "70",
+      "subCode": "10",
+      "side": "C",
+      "name": "Formula 1 Style Multifunction Steering Wheel & Displays",
+      "material": "Carbon Fiber, Billet Aluminum & Color TFT Panels",
+      "massKG": {
+        "value": 6.5,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Mercedes-AMG",
+      "explodeVector": [
+        0,
+        150,
+        -150
+      ],
+      "explodeDistanceMM": 150,
+      "meshIdentifier": "geo_amg_one_cockpit_display",
+      "notes": "Rectangular F1 steering wheel with shift lights and twin 10-inch high-resolution displays."
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

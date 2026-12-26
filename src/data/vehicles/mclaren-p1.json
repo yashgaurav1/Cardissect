@@ -1,0 +1,782 @@
+{
+  "id": "mclaren-p1",
+  "slug": "mclaren-p1",
+  "make": "McLaren",
+  "model": "P1",
+  "generation": "Ultimate Series",
+  "productionStart": 2013,
+  "productionEnd": 2015,
+  "category": "hypercar",
+  "assemblyLocation": "Woking, Surrey, England",
+  "layout": "Mid-RWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 35000,
+    "unit": "Nm/deg",
+    "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+    "confidence": "published",
+    "notes": "McLaren MonoCage carbon-fiber monocoque incorporating the roof, snorkel, and battery housing",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4588,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1946,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2144,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1188,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2670,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1658,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1604,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 120,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1018,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 900,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1490,
+      "unit": "kg",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1395,
+      "unit": "kg",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 43,
+      "unit": "%",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 57,
+      "unit": "%",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.34,
+      "unit": "Cd",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.9,
+      "unit": "m²",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 600,
+      "unit": "kg",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 257,
+      "unit": "km/h",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Hydraulically Deployable Rear Wing (300mm Extension)",
+      "Active Airbrake (29° Pitch)",
+      "Active Underbody Front Flaps"
+    ],
+    "dragReductionSystemDRS": true
+  },
+  "engine": {
+    "engineCode": "McLaren M838TQ 90° Twin-Turbo V8",
+    "architecture": "V8",
+    "bankAngleDeg": 90,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 3799,
+      "unit": "cc",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 93,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 69.9,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 8.7,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "valvetrain": "DOHC 4 valves per cylinder with continuous dual variable valve timing",
+    "firingOrder": "1-8-3-6-4-5-2-7",
+    "lubrication": "Dry sump with aluminium scavenge system",
+    "redlineRPM": {
+      "value": 8500,
+      "unit": "rpm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 542,
+      "unit": "kW",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 727,
+      "unit": "hp",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 7500,
+      "unit": "rpm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 720,
+      "unit": "Nm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 4000,
+      "unit": "rpm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": {
+    "motorCount": 1,
+    "motorType": "McLaren Applied Technologies Permanent Magnet Motor (IPAS)",
+    "systemVoltageV": {
+      "value": 400,
+      "unit": "V",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "batteryGrossKWH": {
+      "value": 4.7,
+      "unit": "kWh",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "batteryNetKWH": {
+      "value": 4.2,
+      "unit": "kWh",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputPowerKW": {
+      "value": 674,
+      "unit": "kW",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputTorqueNM": {
+      "value": 900,
+      "unit": "Nm",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "thermalManagement": "Liquid-cooled battery pack housed inside the MonoCage structure"
+  },
+  "transmission": {
+    "type": "DCT",
+    "designation": "7-Speed Dual-Clutch Seamless Shift Gearbox (SSG)",
+    "speeds": 7,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.98
+      },
+      {
+        "gear": 2,
+        "ratio": 2.61
+      },
+      {
+        "gear": 3,
+        "ratio": 1.9
+      },
+      {
+        "gear": 4,
+        "ratio": 1.48
+      },
+      {
+        "gear": 5,
+        "ratio": 1.16
+      },
+      {
+        "gear": 6,
+        "ratio": 0.91
+      },
+      {
+        "gear": 7,
+        "ratio": 0.69
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.31,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 2.8,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "Open differential with F1-derived Brake Steer torque vectoring"
+  },
+  "chassis": {
+    "frontSuspension": "Double wishbones with RaceActive Chassis Control (RCC)",
+    "rearSuspension": "Double wishbones with RaceActive Chassis Control (RCC)",
+    "damperType": "Hydropneumatic interconnected active heave and roll dampers",
+    "antiRollBarFront": "Hydraulic heave spring system replacing mechanical anti-roll bars",
+    "antiRollBarRear": "Hydraulic heave spring system replacing mechanical anti-roll bars",
+    "steeringType": "Electro-hydraulic rack and pinion with pure mechanical feedback",
+    "steeringRatio": {
+      "value": 15,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "discDiameterMM": {
+        "value": 390,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 34,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6,
+      "material": "Akebono layered silicon-carbide carbon ceramic matrix (SiC)"
+    },
+    "brakesRear": {
+      "discDiameterMM": {
+        "value": 380,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 34,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4,
+      "material": "Akebono layered silicon-carbide carbon ceramic matrix (SiC)"
+    },
+    "wheelsFront": "19 x 9.0J forged aluminium alloy",
+    "wheelsRear": "20 x 11.5J forged aluminium alloy",
+    "tyresFront": "Pirelli P Zero Corsa 245/35 ZR19",
+    "tyresRear": "Pirelli P Zero Corsa 315/30 ZR20"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 2.8,
+      "unit": "s",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 6.8,
+      "unit": "s",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 350,
+      "unit": "km/h",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 30.2,
+      "unit": "m",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": {
+      "value": 403,
+      "unit": "s",
+      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "confidence": "estimated",
+      "notes": "Verified sub-7-minute Nordschleife development lap time",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-p1-monocage",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Carbon Fiber MonoCage Structure",
+      "side": "C",
+      "material": "T300 & T800 High-Modulus Carbon Fiber",
+      "massKG": {
+        "value": 90,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Composite Technology Centre",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "geo_p1_monocage",
+      "notes": "One-piece passenger cell including the A-pillars, roof, snorkel intake, and battery tray"
+    },
+    {
+      "id": "15-10-C-p1-dihedral-doors",
+      "systemCode": "15",
+      "subCode": "10",
+      "name": "Dihedral Aerodynamic Doors with Air Ducts",
+      "side": "C",
+      "material": "Pre-preg Carbon Composite",
+      "massKG": {
+        "value": 14.2,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren",
+      "explodeVector": [
+        0.6,
+        0.4,
+        0
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "geo_p1_doors",
+      "notes": "Deep concave door channels channeling clean laminar airflow directly into the radiators"
+    },
+    {
+      "id": "20-10-C-p1-v8-twin-turbo",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "3.8L Twin-Turbo Flat-Plane V8 Engine (M838TQ)",
+      "side": "C",
+      "material": "Aluminium Alloy Block & Cylinder Heads with Dry Sump",
+      "massKG": {
+        "value": 199,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ricardo / McLaren",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.5
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "geo_p1_v8_engine",
+      "notes": "Heavily upgraded engine casting to integrate the electric motor drive pinion"
+    },
+    {
+      "id": "25-10-C-p1-ipas-electric-motor",
+      "systemCode": "25",
+      "subCode": "10",
+      "name": "McLaren IPAS Electric Motor & 4.7 kWh Battery Pack",
+      "side": "C",
+      "material": "Permanent Magnet Synchronous Machine & Cylindrical Cells",
+      "massKG": {
+        "value": 96,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Applied Technologies",
+      "explodeVector": [
+        0,
+        -0.1,
+        0.8
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "geo_p1_ipas_motor",
+      "notes": "Provides instant torque fill (Instant Power Assist System) and enables 10 km pure EV range"
+    },
+    {
+      "id": "30-10-C-p1-ssg-gearbox",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "7-Speed Dual-Clutch Seamless Shift Gearbox (SSG)",
+      "side": "C",
+      "material": "High-Strength Aluminium Casing & Multi-Plate Wet Clutches",
+      "massKG": {
+        "value": 82,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Graziano / McLaren",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.9
+      ],
+      "explodeDistanceMM": 500,
+      "meshIdentifier": "geo_p1_gearbox",
+      "notes": "Uses electric motor back-torque to match engine speeds during rapid upshifts"
+    },
+    {
+      "id": "40-10-C-p1-rcc-suspension",
+      "systemCode": "40",
+      "subCode": "10",
+      "name": "RaceActive Chassis Control (RCC) Hydropneumatic Suspension",
+      "side": "C",
+      "material": "Forged Aluminium Wishbones & High-Pressure Hydraulic Rams",
+      "massKG": {
+        "value": 36,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Tenneco / McLaren",
+      "explodeVector": [
+        -0.6,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "geo_p1_suspension",
+      "notes": "In Race mode, lowers the car by 50 mm and stiffens spring rates by 300%"
+    },
+    {
+      "id": "50-10-C-p1-akebono-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "390mm Akebono Layered Silicon-Carbide Carbon Ceramic Brakes",
+      "side": "C",
+      "material": "SiC Carbon-Ceramic Matrix & Akebono Monobloc Calipers",
+      "massKG": {
+        "value": 31,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Akebono Brake Industry",
+      "explodeVector": [
+        0.6,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "geo_p1_brakes",
+      "notes": "Mirrored finish silicon-carbide friction surface developed from Formula 1 materials"
+    },
+    {
+      "id": "55-10-C-p1-forged-wheels",
+      "systemCode": "55",
+      "subCode": "10",
+      "name": "Lightweight Forged Aluminium Wheels & P Zero Corsa Tyres",
+      "side": "C",
+      "material": "High-Strength Forged Aluminium Alloy",
+      "massKG": {
+        "value": 37,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Enkei / Pirelli",
+      "explodeVector": [
+        0.8,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 550,
+      "meshIdentifier": "geo_p1_wheels",
+      "notes": "10-spoke military-grade forged aluminium wheels with titanium lug nuts"
+    },
+    {
+      "id": "65-10-C-p1-active-rear-wing",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Active Hydraulic Rear Aerofoil Wing & Airbrake (DRS)",
+      "side": "C",
+      "material": "Carbon Fiber with Twin High-Pressure Hydraulic Piston Actuators",
+      "massKG": {
+        "value": 15,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren",
+      "explodeVector": [
+        0,
+        0.4,
+        0.6
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "geo_p1_active_wing",
+      "notes": "Extends up to 300 mm rearward and adjusts pitch angle between 0° (DRS) and 29° (Airbrake)"
+    },
+    {
+      "id": "80-10-C-p1-carbon-cockpit",
+      "systemCode": "80",
+      "subCode": "10",
+      "name": "Stripped Carbon-Fiber Cockpit & Digital Instrument Cluster",
+      "side": "C",
+      "material": "Raw Satin Carbon Fiber, Ultralight Glass & Alcantara",
+      "massKG": {
+        "value": 19.5,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren",
+      "explodeVector": [
+        0,
+        0.3,
+        0
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "geo_p1_cockpit",
+      "notes": "Thin-shell carbon racing seats (10.5 kg each) without clear lacquer to save 1.5 kg"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

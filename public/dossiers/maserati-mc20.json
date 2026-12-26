@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "maserati-mc20",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Maserati",
+    "model": "MC20",
+    "generation": "MC20 Coupé",
+    "productionStart": 2021,
+    "productionEnd": null,
+    "category": "supercar",
+    "layout": "Mid-RWD",
+    "structureType": "carbon_monocoque",
+    "assemblyLocation": "Modena, Emilia-Romagna, Italy",
+    "torsionalRigidityNMPerDeg": 31000
+  },
+  "exterior": {
+    "lengthMM": 4669,
+    "widthMM": 1965,
+    "heightMM": 1224,
+    "wheelbaseMM": 2700,
+    "trackFrontMM": 1680,
+    "trackRearMM": 1649,
+    "overhangFrontMM": 1080,
+    "groundClearanceMM": 110,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 9
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "V6",
+      "bankAngleDeg": 90,
+      "aspiration": "Twin-Turbo",
+      "turboCount": 2,
+      "displacementCC": 2992,
+      "boreMM": 88,
+      "strokeMM": 82,
+      "firingOrder": "1-6-3-2-5-4",
+      "valvetrain": "DOHC 4 valves per cylinder (24 valves total) with Maserati Twin Combustion (MTC) pre-chamber twin spark ignition",
+      "redlineRPM": 8000,
+      "peakPowerKW": 463,
+      "peakPowerHP": 621,
+      "maxTorqueNM": 730
+    },
+    "performance": {
+      "acceleration0to100KMH": 2.9,
+      "acceleration0to200KMH": 8.8,
+      "topSpeedKMH": 325
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "DCT",
+      "designation": "Tremec 8-Speed Dual-Clutch Oil-Bath Transaxle",
+      "speeds": 8,
+      "finalDriveRatio": 4.1,
+      "differential": "Mechanical self-locking limited-slip differential (optional electronic E-LSD)",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Double wishbones with virtual steering axis, active adaptive dampers",
+      "rearSuspension": "Double wishbones with virtual steering axis, active adaptive dampers",
+      "pushrodInboardMentioned": false,
+      "damperType": "Bilstein electronic continuously variable active dampers",
+      "steeringType": "Hydraulically power-assisted rack and pinion for pure tactical road feedback",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Brembo Carbon-Ceramic ventilated discs with 6-piston monobloc calipers",
+        "discDiameterMM": 380,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "Brembo Carbon-Ceramic ventilated discs with 4-piston calipers",
+        "discDiameterMM": 350,
+        "caliperPistons": 4
+      },
+      "tyresFront": "Bridgestone Potenza Sport 245/35 ZR20",
+      "tyresRear": "Bridgestone Potenza Sport 305/30 ZR20",
+      "wheelsFront": "20 x 8.5J Forged Birdcage alloy wheels",
+      "wheelsRear": "20 x 11.0J Forged Birdcage alloy wheels"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 244,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 0,
+    "derived": 0,
+    "estimated": 49,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "maserati.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4669 mm, WB=2700 mm, W=1965 mm, H=1224 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to Bridgestone Potenza Sport 245/35 ZR20 / Bridgestone Potenza Sport 305/30 ZR20."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V6 2992 cc, Twin-Turbo."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "DCT · Tremec 8-Speed Dual-Clutch Oil-Bath Transaxle."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Double wishbones with virtual steering axis, active adaptive dampers front / Double wishbones with virtual steering axis, active adaptive dampers rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 380 mm / Rear 350 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Dual nose radiators + twin side-pod charge-air intercoolers behind door intakes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (no-wing, no-splitter, diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (centre-drive aware)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "244 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "partial",
+      "note": "0 published, 0 derived, 49 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 3,
+    "partial": 11,
+    "gap": 1
+  }
+}

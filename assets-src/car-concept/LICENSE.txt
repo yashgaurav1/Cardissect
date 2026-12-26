@@ -1,0 +1,5 @@
+CarConcept 3D Model
+Author: DGG (Darmstadt Graphics Group) for Khronos Group
+Source: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+Attribution: "CarConcept" by DGG / Khronos Group, licensed under CC BY 4.0.

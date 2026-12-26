@@ -1,0 +1,197 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "porsche-taycan-turbo-gt",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Porsche",
+    "model": "Taycan Turbo GT",
+    "generation": "Weissach Package",
+    "productionStart": 2024,
+    "productionEnd": null,
+    "category": "electric",
+    "layout": "Rear-AWD",
+    "structureType": "aluminum_spaceframe",
+    "assemblyLocation": "Zuffenhausen, Stuttgart, Germany",
+    "torsionalRigidityNMPerDeg": 42000
+  },
+  "exterior": {
+    "lengthMM": 4968,
+    "widthMM": 1966,
+    "heightMM": 1378,
+    "wheelbaseMM": 2900,
+    "trackFrontMM": 1702,
+    "trackRearMM": 1667,
+    "overhangFrontMM": 952,
+    "groundClearanceMM": 126,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 8
+  },
+  "mechanical": {
+    "powertrainType": "electric",
+    "engine": null,
+    "performance": {
+      "acceleration0to100KMH": 2.2,
+      "acceleration0to200KMH": 6.4,
+      "topSpeedKMH": 305
+    },
+    "electricDrive": {
+      "motorCount": 2,
+      "motorType": "Dual Permanent Magnet Synchronous Motors (PMSM) with hairpin winding and rear 900A Silicon Carbide (SiC) pulse inverter",
+      "systemVoltageV": 800,
+      "batteryGrossKWH": 105,
+      "batteryNetKWH": 97,
+      "totalPowerKW": null,
+      "totalTorqueNM": null
+    },
+    "transmission": {
+      "type": "DirectDrive",
+      "designation": "Single-speed front axle gearbox + Porsche two-speed rear axle transmission",
+      "speeds": 2,
+      "finalDriveRatio": 8.05,
+      "differential": "Electronically controlled rear differential lock (Porsche Torque Vectoring Plus)",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Double wishbone aluminum axle with Porsche Active Ride 48V active hydraulic actuators",
+      "rearSuspension": "Multi-link aluminum axle with Porsche Active Ride and rear-axle steering",
+      "pushrodInboardMentioned": false,
+      "damperType": "Porsche Active Ride electro-hydraulic 48V active damper pump units",
+      "steeringType": "Electromechanical speed-sensitive power steering with rear-axle steering",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Porsche Ceramic Composite Brake (PCCB) with lightweight aluminum hat",
+        "discDiameterMM": 420,
+        "caliperPistons": 10
+      },
+      "brakesRear": {
+        "material": "Porsche Ceramic Composite Brake (PCCB)",
+        "discDiameterMM": 410,
+        "caliperPistons": 4
+      },
+      "tyresFront": "265/35 ZR21 Pirelli P Zero Trofeo RS",
+      "tyresRear": "305/30 ZR21 Pirelli P Zero Trofeo RS",
+      "wheelsFront": "9.5J x 21 ET54 forged lightweight alloy",
+      "wheelsRear": "11.5J x 21 ET60 forged lightweight alloy"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 187,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 36,
+    "derived": 6,
+    "estimated": 2,
+    "deadLinks": 44,
+    "nullFields": 0,
+    "sourceHosts": [
+      "newsroom.porsche.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4968 mm, WB=2900 mm, W=1966 mm, H=1378 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to 265/35 ZR21 Pirelli P Zero Trofeo RS / 305/30 ZR21 Pirelli P Zero Trofeo RS."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: aluminum_spaceframe. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Electric drive & battery architecture",
+      "status": "partial",
+      "note": "2 motor(s), 105 kWh gross, 800 V structural floor pack."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "pass",
+      "note": "DirectDrive · Single-speed front axle gearbox + Porsche two-speed rear axle transmission."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Double wishbone aluminum axle with Porsche Active Ride 48V active hydraulic actuators front / Multi-link aluminum axle with Porsche Active Ride and rear-axle steering rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 420 mm / Rear 410 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Front radiators + battery chiller + underfloor cooling busbars (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (no-wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "187 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "partial",
+      "note": "36 published, 6 derived, 2 estimated, 44 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 4,
+    "partial": 10,
+    "gap": 1
+  }
+}

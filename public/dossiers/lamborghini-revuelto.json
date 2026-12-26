@@ -1,0 +1,212 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "lamborghini-revuelto",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Lamborghini",
+    "model": "Revuelto",
+    "generation": "LB744",
+    "productionStart": 2023,
+    "productionEnd": null,
+    "category": "hypercar",
+    "layout": "Mid-AWD",
+    "structureType": "carbon_monocoque",
+    "assemblyLocation": "Sant'Agata Bolognese, Italy",
+    "torsionalRigidityNMPerDeg": 61000
+  },
+  "exterior": {
+    "lengthMM": 4947,
+    "widthMM": 2033,
+    "heightMM": 1160,
+    "wheelbaseMM": 2779,
+    "trackFrontMM": 1720,
+    "trackRearMM": 1701,
+    "overhangFrontMM": 1105,
+    "groundClearanceMM": 115,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 6
+  },
+  "mechanical": {
+    "powertrainType": "hybrid",
+    "engine": {
+      "architecture": "V12",
+      "bankAngleDeg": 60,
+      "aspiration": "Naturally Aspirated",
+      "turboCount": 0,
+      "displacementCC": 6498,
+      "boreMM": 95,
+      "strokeMM": 76.4,
+      "firingOrder": "1-12-4-9-2-11-6-7-3-10-5-8",
+      "valvetrain": "DOHC 48-valve variable valve timing",
+      "redlineRPM": 9500,
+      "peakPowerKW": 607,
+      "peakPowerHP": 814,
+      "maxTorqueNM": 725
+    },
+    "performance": {
+      "acceleration0to100KMH": 2.5,
+      "acceleration0to200KMH": 7,
+      "topSpeedKMH": 350
+    },
+    "electricDrive": {
+      "motorCount": 3,
+      "motorType": "Axial Flux Permanent Magnet Synchronous Motors",
+      "systemVoltageV": 450,
+      "batteryGrossKWH": 3.8,
+      "batteryNetKWH": 3.5,
+      "totalPowerKW": null,
+      "totalTorqueNM": null
+    },
+    "transmission": {
+      "type": "DCT",
+      "designation": "Transverse 8-speed Dual Clutch Transmission",
+      "speeds": 8,
+      "finalDriveRatio": 3.91,
+      "differential": "Electronic torque vectoring front e-axle and mechanical rear LSD",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Forged Aluminum Double Wishbone with pushrod coilover dampers",
+      "rearSuspension": "Forged Aluminum Multi-Link with active rear-wheel steering",
+      "pushrodInboardMentioned": true,
+      "damperType": "MagneRide III Active Magnetorheological Dampers",
+      "steeringType": "Electric power steering with dynamic rear axle steering",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Carbon-Ceramic Matrix Plus (CCB Plus) with 10-piston calipers",
+        "discDiameterMM": 410,
+        "caliperPistons": 10
+      },
+      "brakesRear": {
+        "material": "Carbon-Ceramic Matrix Plus (CCB Plus) with 4-piston calipers",
+        "discDiameterMM": 390,
+        "caliperPistons": 4
+      },
+      "tyresFront": "265/35 ZR20 Bridgestone Potenza Sport",
+      "tyresRear": "345/30 ZR21 Bridgestone Potenza Sport",
+      "wheelsFront": "20-inch Forged Alloy Monoblock Wheels",
+      "wheelsRear": "21-inch Forged Alloy Monoblock Wheels"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 287,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD",
+      "Record documents pushrod/inboard suspension; rendered geometry uses illustrative wishbone/coilover proxy"
+    ]
+  },
+  "provenance": {
+    "published": 40,
+    "derived": 3,
+    "estimated": 8,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "lamborghini.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4947 mm, WB=2779 mm, W=2033 mm, H=1160 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to 265/35 ZR20 Bridgestone Potenza Sport / 345/30 ZR21 Bridgestone Potenza Sport."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V12 6498 cc, Naturally Aspirated + 3 hybrid motor(s)."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "DCT · Transverse 8-speed Dual Clutch Transmission."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Forged Aluminum Double Wishbone with pushrod coilover dampers front / Forged Aluminum Multi-Link with active rear-wheel steering rear (record names pushrod/inboard layout; rendered with illustrative wishbone+coilover proxy)."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 410 mm / Rear 390 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Layout-appropriate nose radiator(s), cooling fan(s), and tunnel pipes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (centre-drive aware)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "287 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "pass",
+      "note": "40 published, 3 derived, 8 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 4,
+    "partial": 10,
+    "gap": 1
+  }
+}

@@ -1,0 +1,963 @@
+{
+  "id": "lexus-lfa",
+  "slug": "lexus-lfa",
+  "make": "Lexus",
+  "model": "LFA",
+  "generation": "LFA10",
+  "productionStart": 2010,
+  "productionEnd": 2012,
+  "category": "icon",
+  "assemblyLocation": "Motomachi Plant, Toyota City, Aichi Prefecture, Japan",
+  "layout": "F-Mid-RWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 39000,
+    "unit": "Nm/deg",
+    "source": "https://global.toyota/en/newsroom/lexus/",
+    "confidence": "published",
+    "notes": "65% Carbon Fiber Reinforced Polymer (CFRP) central cell with 35% aluminum front/rear subframes",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4505,
+      "unit": "mm",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1895,
+      "unit": "mm",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2015,
+      "unit": "mm",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1220,
+      "unit": "mm",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2605,
+      "unit": "mm",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1580,
+      "unit": "mm",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1570,
+      "unit": "mm",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 115,
+      "unit": "mm",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1045,
+      "unit": "mm",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 855,
+      "unit": "mm",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1480,
+      "unit": "kg",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1380,
+      "unit": "kg",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 48,
+      "unit": "%",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 52,
+      "unit": "%",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.31,
+      "unit": "Cd",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 2.05,
+      "unit": "m²",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 175,
+      "unit": "kg",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 300,
+      "unit": "km/h",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Speed-Sensitive Retractable Active Rear Aerofoil",
+      "Integrated Rear Gurney Flap",
+      "Dual Rear Radiator Flank Scoops"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "Yamaha-Toyota 1LR-GUE 72° Naturally Aspirated V10",
+    "architecture": "V10",
+    "bankAngleDeg": 72,
+    "aspiration": "Naturally Aspirated",
+    "displacementCC": {
+      "value": 4805,
+      "unit": "cc",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 88,
+      "unit": "mm",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 79,
+      "unit": "mm",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 12,
+      "unit": ":1",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "valvetrain": "DOHC 40-valve, titanium valves and rocker arms, Dual VVT-i (Variable Valve Timing-intelligent)",
+    "firingOrder": "1-10-9-4-3-6-5-8-7-2",
+    "lubrication": "Dry sump with magnesium alloy oil pan and 7 scavenge pumps",
+    "redlineRPM": {
+      "value": 9000,
+      "unit": "rpm",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 412,
+      "unit": "kW",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 552,
+      "unit": "hp",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 8700,
+      "unit": "rpm",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 480,
+      "unit": "Nm",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 6800,
+      "unit": "rpm",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "Sequential",
+    "designation": "Aisin 6-Speed Automated Sequential Gearbox (ASG) Transaxle",
+    "speeds": 6,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.231
+      },
+      {
+        "gear": 2,
+        "ratio": 2.188
+      },
+      {
+        "gear": 3,
+        "ratio": 1.609
+      },
+      {
+        "gear": 4,
+        "ratio": 1.233
+      },
+      {
+        "gear": 5,
+        "ratio": 0.97
+      },
+      {
+        "gear": 6,
+        "ratio": 0.795
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.417,
+      "unit": ":1",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 3.769,
+      "unit": ":1",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "Torsen torque-sensing mechanical limited slip differential"
+  },
+  "chassis": {
+    "frontSuspension": "Double wishbones with aluminum alloy arms and hollow anti-roll bar",
+    "rearSuspension": "Multi-link with aluminum alloy control arms and hollow anti-roll bar",
+    "damperType": "KYB monotube gas-pressurized dampers with remote fluid reservoirs",
+    "antiRollBarFront": "Hollow tubular steel anti-roll bar",
+    "antiRollBarRear": "Hollow tubular steel anti-roll bar",
+    "steeringType": "Speed-sensitive electric power-assisted rack and pinion (2.35 turns lock-to-lock)",
+    "steeringRatio": {
+      "value": 14.3,
+      "unit": ":1",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "discDiameterMM": {
+        "value": 390,
+        "unit": "mm",
+        "source": "https://global.toyota/en/newsroom/lexus/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 34,
+        "unit": "mm",
+        "source": "https://global.toyota/en/newsroom/lexus/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6,
+      "material": "Brembo Carbon Ceramic Material (CCM) discs with 6-piston aluminum monobloc calipers"
+    },
+    "brakesRear": {
+      "discDiameterMM": {
+        "value": 360,
+        "unit": "mm",
+        "source": "https://global.toyota/en/newsroom/lexus/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 28,
+        "unit": "mm",
+        "source": "https://global.toyota/en/newsroom/lexus/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4,
+      "material": "Brembo Carbon Ceramic Material (CCM) discs with 4-piston aluminum monobloc calipers"
+    },
+    "wheelsFront": "BBS 20 x 9.5J forged 10-spoke lightweight aluminum alloy",
+    "wheelsRear": "BBS 20 x 11.5J forged 10-spoke lightweight aluminum alloy",
+    "tyresFront": "Bridgestone Potenza S001 265/35 ZR20 (95Y)",
+    "tyresRear": "Bridgestone Potenza S001 305/30 ZR20 (99Y)"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 3.7,
+      "unit": "s",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 11.4,
+      "unit": "s",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 325,
+      "unit": "km/h",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 31.5,
+      "unit": "m",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": {
+      "value": 434.6,
+      "unit": "s",
+      "source": "https://global.toyota/en/newsroom/lexus/",
+      "confidence": "published",
+      "notes": "7 minutes 14.64 seconds set by Akira Iida in LFA Nürburgring Package",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-lfa-cfrp-monocoque",
+      "systemCode": "10",
+      "subCode": "10",
+      "side": "C",
+      "name": "Central CFRP Passenger Cell Monocoque",
+      "material": "Carbon Fiber Reinforced Polymer (Toray Carbon)",
+      "massKG": {
+        "value": 145,
+        "unit": "kg",
+        "source": "https://global.toyota/en/newsroom/lexus/",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Toyota Motomachi LFA Works",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "geo_lfa_monocoque",
+      "notes": "65% carbon fiber structural passenger cell manufactured in-house using automated circular loom and resin transfer molding."
+    },
+    {
+      "id": "10-10-C-lfa-front-aluminum-subframe",
+      "systemCode": "10",
+      "subCode": "10",
+      "side": "C",
+      "name": "Front Extruded Aluminum Subframe",
+      "material": "Cast and Extruded Aluminum Alloy 6000",
+      "massKG": {
+        "value": 38,
+        "unit": "kg",
+        "source": "https://global.toyota/en/newsroom/lexus/",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Toyota Motor Corporation",
+      "explodeVector": [
+        0,
+        0,
+        -400
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "geo_lfa_front_subframe",
+      "notes": "Rigid aluminum cradle carrying the front double wishbones, steering rack, and 1LR-GUE V10 engine."
+    },
+    {
+      "id": "10-10-C-lfa-rear-aluminum-subframe",
+      "systemCode": "10",
+      "subCode": "10",
+      "side": "C",
+      "name": "Rear Extruded Aluminum Transaxle Subframe",
+      "material": "Cast and Extruded Aluminum Alloy 6000",
+      "massKG": {
+        "value": 42,
+        "unit": "kg",
+        "source": "https://global.toyota/en/newsroom/lexus/",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Toyota Motor Corporation",
+      "explodeVector": [
+        0,
+        0,
+        400
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "geo_lfa_rear_subframe",
+      "notes": "Rear aluminum subframe housing the Aisin 6-speed automated sequential transaxle and multi-link suspension."
+    },
+    {
+      "id": "15-10-C-lfa-cfrp-body-panels",
+      "systemCode": "15",
+      "subCode": "10",
+      "side": "C",
+      "name": "CFRP Outer Body Panels & Bonnet",
+      "material": "Carbon Fiber Reinforced Polymer & Sheet Molding Compound (SMC)",
+      "massKG": {
+        "value": 68,
+        "unit": "kg",
+        "source": "https://global.toyota/en/newsroom/lexus/",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Toyota Motomachi LFA Works",
+      "explodeVector": [
+        0,
+        350,
+        0
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "geo_lfa_body_panels",
+      "notes": "Lightweight body panels including the central bonnet scoop, front fenders, and aerodynamic roof channels."
+    },
+    {
+      "id": "20-10-C-1lr-gue-engine-block",
+      "systemCode": "20",
+      "subCode": "10",
+      "side": "C",
+      "name": "1LR-GUE 72° V10 Engine Block & Heads",
+      "material": "Cast Aluminum-Silicon Alloy (A-356)",
+      "massKG": {
+        "value": 165,
+        "unit": "kg",
+        "source": "https://global.toyota/en/newsroom/lexus/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Yamaha Motor / Lexus",
+      "explodeVector": [
+        0,
+        -250,
+        -200
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "geo_lfa_engine_block",
+      "notes": "Naturally aspirated 4.8-liter 72-degree V10 developed jointly with Yamaha Motor Co., weighing less than a conventional V6."
+    },
+    {
+      "id": "20-10-C-titanium-valves-reciprocating",
+      "systemCode": "20",
+      "subCode": "10",
+      "side": "C",
+      "name": "Titanium Connecting Rods, Valves & Forged Pistons",
+      "material": "Titanium Ti-6Al-4V & Forged Aluminum",
+      "massKG": {
+        "value": 24,
+        "unit": "kg",
+        "source": "https://global.toyota/en/newsroom/lexus/",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Yamaha Motor Co.",
+      "explodeVector": [
+        0,
+        150,
+        0
+      ],
+      "explodeDistanceMM": 150,
+      "meshIdentifier": "geo_lfa_valvetrain",
+      "notes": "Ultra-lightweight valvetrain allowing the engine to rev freely from idle to 9,000 RPM in 0.6 seconds."
+    },
+    {
+      "id": "30-10-C-torque-tube-carbon-driveshaft",
+      "systemCode": "30",
+      "subCode": "10",
+      "side": "C",
+      "name": "Rigid Torque Tube with CFRP Propeller Shaft",
+      "material": "Aluminum Outer Tube & Carbon Fiber Composite Propeller Shaft",
+      "massKG": {
+        "value": 26,
+        "unit": "kg",
+        "source": "https://global.toyota/en/newsroom/lexus/",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Toyota Motor Corporation",
+      "explodeVector": [
+        0,
+        -150,
+        0
+      ],
+      "explodeDistanceMM": 150,
+      "meshIdentifier": "geo_lfa_torque_tube",
+      "notes": "Rigid torque tube linking engine to rear transaxle, housing a balanced carbon fiber composite driveshaft spinning at crankshaft speed."
+    },
+    {
+      "id": "30-10-C-aisin-asg-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "side": "C",
+      "name": "Aisin 6-Speed ASG Automated Transaxle",
+      "material": "High-Strength Cast Aluminum & Case-Hardened Steel Gearsets",
+      "massKG": {
+        "value": 85,
+        "unit": "kg",
+        "source": "https://global.toyota/en/newsroom/lexus/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Aisin Seiki",
+      "explodeVector": [
+        0,
+        -200,
+        300
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "geo_lfa_transaxle",
+      "notes": "Rear-mounted electro-hydraulically actuated single-clutch sequential transaxle with shift speeds down to 200 ms."
+    },
+    {
+      "id": "35-10-C-triple-titanium-exhaust",
+      "systemCode": "35",
+      "subCode": "10",
+      "side": "C",
+      "name": "Acoustically Tuned Triple Central Titanium Exhaust",
+      "material": "Pure Titanium (Ti-Grade 2)",
+      "massKG": {
+        "value": 18.5,
+        "unit": "kg",
+        "source": "https://global.toyota/en/newsroom/lexus/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Yamaha Fine Technologies",
+      "explodeVector": [
+        0,
+        0,
+        450
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "geo_lfa_exhaust",
+      "notes": "Iconic inverted triangular triple-pipe titanium exhaust system acoustic-tuned by Yamaha musical instrument division."
+    },
+    {
+      "id": "40-10-FL-front-double-wishbone-suspension",
+      "systemCode": "40",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left Forged Aluminum Double Wishbones",
+      "material": "Forged Aluminum Alloy",
+      "massKG": {
+        "value": 16,
+        "unit": "kg",
+        "source": "https://global.toyota/en/newsroom/lexus/",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "KYB Corporation",
+      "explodeVector": [
+        -300,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "geo_lfa_suspension_fl",
+      "notes": "Unequal-length forged aluminum double wishbone suspension with KYB remote reservoir dampers."
+    },
+    {
+      "id": "40-10-RL-rear-multilink-suspension",
+      "systemCode": "40",
+      "subCode": "10",
+      "side": "RL",
+      "name": "Rear-Left Multi-Link Aluminum Suspension",
+      "material": "Forged Aluminum Alloy",
+      "massKG": {
+        "value": 18,
+        "unit": "kg",
+        "source": "https://global.toyota/en/newsroom/lexus/",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "KYB Corporation",
+      "explodeVector": [
+        -300,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "geo_lfa_suspension_rl",
+      "notes": "Multi-link rear geometry mounted directly to rear aluminum subframe for precise toe and camber control."
+    },
+    {
+      "id": "45-10-C-electric-power-steering",
+      "systemCode": "45",
+      "subCode": "10",
+      "side": "C",
+      "name": "Direct Column-Assist Electric Power Steering Rack",
+      "material": "Cast Aluminum Housing & High-Tensile Steel Rack",
+      "massKG": {
+        "value": 15,
+        "unit": "kg",
+        "source": "https://global.toyota/en/newsroom/lexus/",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "JTEKT Corporation",
+      "explodeVector": [
+        0,
+        -100,
+        -300
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "geo_lfa_steering_rack",
+      "notes": "Quick-ratio 14.3:1 EPS system delivering high tactile feedback through a flat-bottom carbon fiber steering wheel."
+    },
+    {
+      "id": "50-10-FL-brembo-ccm-front-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Brembo 390mm CCM Front Rotors & 6-Piston Calipers",
+      "material": "Carbon Ceramic Material & Monobloc Aluminum Calipers",
+      "massKG": {
+        "value": 14,
+        "unit": "kg",
+        "source": "https://global.toyota/en/newsroom/lexus/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo S.p.A.",
+      "explodeVector": [
+        -450,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "geo_lfa_brakes_fl",
+      "notes": "390 mm carbon ceramic brake discs with monobloc 6-piston fixed aluminum calipers."
+    },
+    {
+      "id": "50-10-RL-brembo-ccm-rear-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "side": "RL",
+      "name": "Brembo 360mm CCM Rear Rotors & 4-Piston Calipers",
+      "material": "Carbon Ceramic Material & Monobloc Aluminum Calipers",
+      "massKG": {
+        "value": 11,
+        "unit": "kg",
+        "source": "https://global.toyota/en/newsroom/lexus/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo S.p.A.",
+      "explodeVector": [
+        -450,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "geo_lfa_brakes_rl",
+      "notes": "360 mm carbon ceramic brake discs with monobloc 4-piston fixed aluminum calipers."
+    },
+    {
+      "id": "55-10-FL-bbs-forged-wheels-potenza",
+      "systemCode": "55",
+      "subCode": "10",
+      "side": "FL",
+      "name": "BBS 20\" Forged Wheels & Bridgestone Potenza S001",
+      "material": "Forged Aluminum Alloy & Synthetic Rubber Compound",
+      "massKG": {
+        "value": 23,
+        "unit": "kg",
+        "source": "https://global.toyota/en/newsroom/lexus/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "BBS Japan / Bridgestone",
+      "explodeVector": [
+        -550,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 550,
+      "meshIdentifier": "geo_lfa_wheel_fl",
+      "notes": "20x9.5J BBS forged lightweight aluminum wheels wrapped in 265/35 ZR20 high-performance tyres."
+    },
+    {
+      "id": "60-10-C-dual-rear-mounted-radiators",
+      "systemCode": "60",
+      "subCode": "10",
+      "side": "C",
+      "name": "Dual Rear-Fender Mounted Aluminum Radiators",
+      "material": "Brazed Aluminum Tube and Fin",
+      "massKG": {
+        "value": 16,
+        "unit": "kg",
+        "source": "https://global.toyota/en/newsroom/lexus/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Denso Corporation",
+      "explodeVector": [
+        0,
+        0,
+        350
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "geo_lfa_radiators",
+      "notes": "Dual cooling radiators mounted aft of the rear wheels, fed by rear flank scoops to optimize 48:52 front-to-rear weight balance."
+    },
+    {
+      "id": "65-10-C-active-rear-wing-actuator",
+      "systemCode": "65",
+      "subCode": "10",
+      "side": "C",
+      "name": "Active Speed-Sensitive Carbon Rear Wing Mechanism",
+      "material": "CFRP Aerofoil & Electric Motor Screw Jack Actuators",
+      "massKG": {
+        "value": 9.5,
+        "unit": "kg",
+        "source": "https://global.toyota/en/newsroom/lexus/",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Toyota Motomachi LFA Works",
+      "explodeVector": [
+        0,
+        200,
+        300
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "geo_lfa_rear_wing",
+      "notes": "Speed-activated rear aerofoil raising at 80 km/h with an integrated Gurney flap for high-speed rear axle stability."
+    },
+    {
+      "id": "70-10-C-tft-digital-tachometer-ecu",
+      "systemCode": "70",
+      "subCode": "10",
+      "side": "C",
+      "name": "High-Speed Dynamic TFT LCD Instrument Cluster & Denso ECU",
+      "material": "Silicon Microelectronics & Glass Thin-Film Transistor Display",
+      "massKG": {
+        "value": 8,
+        "unit": "kg",
+        "source": "https://global.toyota/en/newsroom/lexus/",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Denso / Lexus",
+      "explodeVector": [
+        0,
+        100,
+        -100
+      ],
+      "explodeDistanceMM": 150,
+      "meshIdentifier": "geo_lfa_tft_cluster",
+      "notes": "World's first high-speed digital motorized physical ring TFT instrument cluster, engineered because analog needles could not track the 1LR-GUE rev speed."
+    },
+    {
+      "id": "80-10-C-alcantara-carbon-cockpit",
+      "systemCode": "80",
+      "subCode": "10",
+      "side": "C",
+      "name": "Alcantara, Anodized Titanium & Carbon Fiber Cockpit",
+      "material": "Carbon Fiber Composite, Alcantara & Brushed Billet Aluminum",
+      "massKG": {
+        "value": 45,
+        "unit": "kg",
+        "source": "https://global.toyota/en/newsroom/lexus/",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Toyota Motomachi LFA Works",
+      "explodeVector": [
+        0,
+        150,
+        0
+      ],
+      "explodeDistanceMM": 150,
+      "meshIdentifier": "geo_lfa_cockpit",
+      "notes": "Driver-focused cockpit featuring deep-bolstered lightweight seats, Remote Touch controller, and sound pipes routing V10 intake resonance directly into the cabin."
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

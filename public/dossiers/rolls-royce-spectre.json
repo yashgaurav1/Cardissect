@@ -1,0 +1,197 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "rolls-royce-spectre",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Rolls-Royce",
+    "model": "Spectre",
+    "generation": "Electric Coupe",
+    "productionStart": 2023,
+    "productionEnd": null,
+    "category": "electric",
+    "layout": "F-AWD",
+    "structureType": "aluminum_spaceframe",
+    "assemblyLocation": "Goodwood, West Sussex, England",
+    "torsionalRigidityNMPerDeg": 50000
+  },
+  "exterior": {
+    "lengthMM": 5475,
+    "widthMM": 2080,
+    "heightMM": 1573,
+    "wheelbaseMM": 3210,
+    "trackFrontMM": 1704,
+    "trackRearMM": 1720,
+    "overhangFrontMM": 1085,
+    "groundClearanceMM": 140,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 4
+  },
+  "mechanical": {
+    "powertrainType": "electric",
+    "engine": null,
+    "performance": {
+      "acceleration0to100KMH": 4.5,
+      "acceleration0to200KMH": 14.8,
+      "topSpeedKMH": 250
+    },
+    "electricDrive": {
+      "motorCount": 2,
+      "motorType": "Separately Excited Synchronous Motors (SSM)",
+      "systemVoltageV": 400,
+      "batteryGrossKWH": 106,
+      "batteryNetKWH": 102,
+      "totalPowerKW": null,
+      "totalTorqueNM": null
+    },
+    "transmission": {
+      "type": "DirectDrive",
+      "designation": "Single-Speed Fixed Reduction Transmissions Front & Rear",
+      "speeds": 1,
+      "finalDriveRatio": 8.92,
+      "differential": "Dual-motor electronic torque vectoring all-wheel drive",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Planar Suspension Double Wishbone with upper wishbone damper",
+      "rearSuspension": "Five-link axle with active four-wheel steering",
+      "pushrodInboardMentioned": false,
+      "damperType": "Continuous Damping Control with electronic anti-roll stabilization",
+      "steeringType": "Electric power steering with up to 3.5° active rear-axle steering",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Ventilated Cast Iron with Aluminum Hat and 6-piston calipers",
+        "discDiameterMM": 420,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "Ventilated Cast Iron with Aluminum Hat and 4-piston calipers",
+        "discDiameterMM": 398,
+        "caliperPistons": 4
+      },
+      "tyresFront": "255/40 R23 Pirelli P Zero Noise Cancelling System",
+      "tyresRear": "295/35 R23 Pirelli P Zero Noise Cancelling System",
+      "wheelsFront": "23-inch Forged Billet Aluminum Aero Wheels",
+      "wheelsRear": "23-inch Forged Billet Aluminum Aero Wheels"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 187,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 19,
+    "derived": 3,
+    "estimated": 17,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "rolls-roycemotorcars.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=5475 mm, WB=3210 mm, W=2080 mm, H=1573 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to 255/40 R23 Pirelli P Zero Noise Cancelling System / 295/35 R23 Pirelli P Zero Noise Cancelling System."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: aluminum_spaceframe. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Electric drive & battery architecture",
+      "status": "partial",
+      "note": "2 motor(s), 106 kWh gross, 400 V structural floor pack."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "pass",
+      "note": "DirectDrive · Single-Speed Fixed Reduction Transmissions Front & Rear."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Planar Suspension Double Wishbone with upper wishbone damper front / Five-link axle with active four-wheel steering rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 420 mm / Rear 398 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Front radiators + battery chiller + underfloor cooling busbars (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (no-wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "187 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "pass",
+      "note": "19 published, 3 derived, 17 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 5,
+    "partial": 9,
+    "gap": 1
+  }
+}

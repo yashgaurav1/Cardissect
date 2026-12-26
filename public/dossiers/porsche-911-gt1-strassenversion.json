@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "porsche-911-gt1-strassenversion",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Porsche",
+    "model": "911 GT1 Strassenversion",
+    "generation": "Type 996 GT1 Homologation",
+    "productionStart": 1997,
+    "productionEnd": 1998,
+    "category": "icon",
+    "layout": "Mid-RWD",
+    "structureType": "carbon_monocoque",
+    "assemblyLocation": "Weissach, Baden-Württemberg, Germany",
+    "torsionalRigidityNMPerDeg": 16000
+  },
+  "exterior": {
+    "lengthMM": 4710,
+    "widthMM": 1950,
+    "heightMM": 1140,
+    "wheelbaseMM": 2500,
+    "trackFrontMM": 1502,
+    "trackRearMM": 1588,
+    "overhangFrontMM": 1100,
+    "groundClearanceMM": 100,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 8
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "Flat-6",
+      "bankAngleDeg": 180,
+      "aspiration": "Twin-Turbo",
+      "turboCount": 2,
+      "displacementCC": 3164,
+      "boreMM": 95,
+      "strokeMM": 74.4,
+      "firingOrder": "1-6-2-4-3-5",
+      "valvetrain": "DOHC 24V (4 valves per cylinder) with dual water-cooled KKK turbochargers and air-to-air charge coolers",
+      "redlineRPM": 7500,
+      "peakPowerKW": 400,
+      "peakPowerHP": 544,
+      "maxTorqueNM": 600
+    },
+    "performance": {
+      "acceleration0to100KMH": 3.7,
+      "acceleration0to200KMH": 10.5,
+      "topSpeedKMH": 310
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "Manual",
+      "designation": "Porsche G96/80 6-Speed Manual Transaxle",
+      "speeds": 6,
+      "finalDriveRatio": 3.44,
+      "differential": "Asymmetric multi-plate mechanical limited-slip differential (40% acceleration / 60% deceleration)",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Double wishbone with pushrod-actuated coil springs and Bilstein gas-pressurized dampers",
+      "rearSuspension": "Double wishbone with pushrod-actuated coil springs, Bilstein dampers and anti-squat geometry",
+      "pushrodInboardMentioned": true,
+      "damperType": "Bilstein competition gas-pressurized coilover dampers with remote reservoirs",
+      "steeringType": "Speed-sensitive rack-and-pinion power steering",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Brembo Cross-Drilled Ventilated Cast Iron Discs",
+        "discDiameterMM": 380,
+        "caliperPistons": 8
+      },
+      "brakesRear": {
+        "material": "Brembo Cross-Drilled Ventilated Cast Iron Discs",
+        "discDiameterMM": 380,
+        "caliperPistons": 4
+      },
+      "tyresFront": "Pirelli P Zero Corsa 295/35 ZR18",
+      "tyresRear": "Pirelli P Zero Corsa 335/30 ZR18",
+      "wheelsFront": "11.5J x 18 forged BBS magnesium center-lock alloy wheels",
+      "wheelsRear": "13.0J x 18 forged BBS magnesium center-lock alloy wheels"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 245,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD",
+      "Record documents pushrod/inboard suspension; rendered geometry uses illustrative wishbone/coilover proxy"
+    ]
+  },
+  "provenance": {
+    "published": 44,
+    "derived": 2,
+    "estimated": 2,
+    "deadLinks": 48,
+    "nullFields": 0,
+    "sourceHosts": [
+      "presskit.porsche.de"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4710 mm, WB=2500 mm, W=1950 mm, H=1140 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to Pirelli P Zero Corsa 295/35 ZR18 / Pirelli P Zero Corsa 335/30 ZR18."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "Flat-6 3164 cc, Twin-Turbo."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "Manual · Porsche G96/80 6-Speed Manual Transaxle."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Double wishbone with pushrod-actuated coil springs and Bilstein gas-pressurized dampers front / Double wishbone with pushrod-actuated coil springs, Bilstein dampers and anti-squat geometry rear (record names pushrod/inboard layout; rendered with illustrative wishbone+coilover proxy)."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 380 mm / Rear 380 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Dual nose radiators + twin side-pod charge-air intercoolers behind door intakes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (no-wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "245 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "partial",
+      "note": "44 published, 2 derived, 2 estimated, 48 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 3,
+    "partial": 11,
+    "gap": 1
+  }
+}

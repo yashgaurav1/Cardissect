@@ -1,0 +1,777 @@
+{
+  "id": "chevrolet-corvette-zr1-c8",
+  "slug": "chevrolet-corvette-zr1-c8",
+  "make": "Chevrolet",
+  "model": "Corvette ZR1",
+  "generation": "C8 Generation",
+  "productionStart": 2025,
+  "productionEnd": null,
+  "category": "supercar",
+  "assemblyLocation": "Bowling Green Assembly, Kentucky, United States",
+  "layout": "Mid-RWD",
+  "structureType": "aluminum_spaceframe",
+  "torsionalRigidityNMPerDeg": {
+    "value": 32000,
+    "unit": "Nm/deg",
+    "source": "https://media.chevrolet.com/",
+    "confidence": "estimated",
+    "notes": "High-pressure die-cast and extruded aluminum backbone chassis with carbon fiber floor tunnel and roof; Source is a bare domain or homepage, not specific document evidence",
+    "sourceStatus": "not-evidence",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4722,
+      "unit": "mm",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 2025,
+      "unit": "mm",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2135,
+      "unit": "mm",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1234,
+      "unit": "mm",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2722,
+      "unit": "mm",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1685,
+      "unit": "mm",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1678,
+      "unit": "mm",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 110,
+      "unit": "mm",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1085,
+      "unit": "mm",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 915,
+      "unit": "mm",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1665,
+      "unit": "kg",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1570,
+      "unit": "kg",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 40,
+      "unit": "%",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 60,
+      "unit": "%",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.38,
+      "unit": "Cd",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 2.1,
+      "unit": "m²",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 544,
+      "unit": "kg",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 346,
+      "unit": "km/h",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Flow-Through Front Hood Radiator Extractor",
+      "ZTK Carbon Fiber High Stanchion Rear Aerofoil Wing",
+      "Dual Side Air-Induction Snorkel Scoops"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "Chevrolet 5.5L Twin-Turbocharged Flat-Plane DOHC LT7 V8",
+    "architecture": "V8",
+    "bankAngleDeg": 90,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 5464,
+      "unit": "cc",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 104.25,
+      "unit": "mm",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 80,
+      "unit": "mm",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 9.8,
+      "unit": ":1",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "valvetrain": "DOHC 32-valve flat-plane crankshaft with mechanical finger followers and dual port/direct fuel injection",
+    "firingOrder": "1-4-3-7-8-6-5-2",
+    "lubrication": "Dry sump lubrication with 7-stage scavenge system and integrated oil cooler",
+    "redlineRPM": {
+      "value": 8000,
+      "unit": "rpm",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 793,
+      "unit": "kW",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 1064,
+      "unit": "hp",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 7000,
+      "unit": "rpm",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 1123,
+      "unit": "Nm",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 6000,
+      "unit": "rpm",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "DCT",
+    "designation": "Tremec TR-9080 8-Speed Dual-Clutch Transaxle",
+    "speeds": 8,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 2.905
+      },
+      {
+        "gear": 2,
+        "ratio": 1.759
+      },
+      {
+        "gear": 3,
+        "ratio": 1.22
+      },
+      {
+        "gear": 4,
+        "ratio": 0.878
+      },
+      {
+        "gear": 5,
+        "ratio": 0.653
+      },
+      {
+        "gear": 6,
+        "ratio": 0.508
+      },
+      {
+        "gear": 7,
+        "ratio": 0.397
+      },
+      {
+        "gear": 8,
+        "ratio": 0.329
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.555,
+      "unit": ":1",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 2.632,
+      "unit": ":1",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "differential": "Electronic limited slip differential (eLSD) with active torque distribution"
+  },
+  "chassis": {
+    "frontSuspension": "Double wishbones with forged aluminum upper and lower control arms",
+    "rearSuspension": "Double wishbones with forged aluminum upper and lower control arms",
+    "damperType": "MagneRide 4.0 magnetorheological adaptive dampers",
+    "antiRollBarFront": "Hollow tubular steel anti-roll bar",
+    "antiRollBarRear": "Hollow tubular steel anti-roll bar",
+    "steeringType": "Speed-sensitive electric power-assisted rack and pinion (2.37 turns lock-to-lock)",
+    "steeringRatio": {
+      "value": 15.7,
+      "unit": ":1",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "discDiameterMM": {
+        "value": 400,
+        "unit": "mm",
+        "source": "https://media.chevrolet.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 38,
+        "unit": "mm",
+        "source": "https://media.chevrolet.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6,
+      "material": "Carbon Ceramic Material (CCM) with 6-piston monobloc calipers"
+    },
+    "brakesRear": {
+      "discDiameterMM": {
+        "value": 390,
+        "unit": "mm",
+        "source": "https://media.chevrolet.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 34,
+        "unit": "mm",
+        "source": "https://media.chevrolet.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4,
+      "material": "Carbon Ceramic Material (CCM) with 4-piston monobloc calipers"
+    },
+    "wheelsFront": "20 x 10.0J forged aluminum wheels",
+    "wheelsRear": "21 x 13.0J forged aluminum wheels",
+    "tyresFront": "Michelin Pilot Sport Cup 2R 275/30 ZR20",
+    "tyresRear": "Michelin Pilot Sport Cup 2R 345/25 ZR21"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 2.5,
+      "unit": "s",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 6.7,
+      "unit": "s",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 375,
+      "unit": "km/h",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 29.8,
+      "unit": "m",
+      "source": "https://media.chevrolet.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-c8-aluminum-backbone-chassis",
+      "systemCode": "10",
+      "subCode": "10",
+      "side": "C",
+      "name": "High-Pressure Die-Cast Aluminum Backbone Chassis",
+      "material": "Extruded Aluminum 6000 & Bedford Cast Nodes",
+      "massKG": {
+        "value": 165,
+        "unit": "kg",
+        "source": "https://media.chevrolet.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "General Motors Bowling Green",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "geo_zr1_chassis",
+      "notes": "Rigid aluminum spaceframe featuring hollow center tunnel providing high bending stiffness."
+    },
+    {
+      "id": "15-10-C-zr1-flowthrough-carbon-hood",
+      "systemCode": "15",
+      "subCode": "10",
+      "side": "C",
+      "name": "Flow-Through Carbon Hood & Wide Body Fenders",
+      "material": "Carbon Fiber Composite & Sheet Molding Compound (SMC)",
+      "massKG": {
+        "value": 62,
+        "unit": "kg",
+        "source": "https://media.chevrolet.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Chevrolet Performance",
+      "explodeVector": [
+        0,
+        360,
+        0
+      ],
+      "explodeDistanceMM": 360,
+      "meshIdentifier": "geo_zr1_hood",
+      "notes": "Large front hood extractor exhausting intercooler and front radiator airflow over the roof."
+    },
+    {
+      "id": "20-10-C-lt7-twin-turbo-flat-plane-v8",
+      "systemCode": "20",
+      "subCode": "10",
+      "side": "C",
+      "name": "5.5L Twin-Turbocharged Flat-Plane LT7 V8 Engine",
+      "material": "Cast Aluminum A319 Block, Titanium Connecting Rods & Inconel Turbines",
+      "massKG": {
+        "value": 225,
+        "unit": "kg",
+        "source": "https://media.chevrolet.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "GM Performance Build Center Bowling Green",
+      "explodeVector": [
+        0,
+        -180,
+        240
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "geo_zr1_lt7_engine",
+      "notes": "Most powerful production V8 ever built in America, with twin 76mm ball-bearing turbochargers."
+    },
+    {
+      "id": "30-10-C-tremec-tr9080-8speed-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "side": "C",
+      "name": "Tremec TR-9080 8-Speed Dual-Clutch Transaxle",
+      "material": "High-Strength Cast Aluminum Casing & Dual Wet Clutches",
+      "massKG": {
+        "value": 115,
+        "unit": "kg",
+        "source": "https://media.chevrolet.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Tremec Corporation",
+      "explodeVector": [
+        0,
+        -160,
+        480
+      ],
+      "explodeDistanceMM": 480,
+      "meshIdentifier": "geo_zr1_transaxle",
+      "notes": "Reinforced 8-speed dual clutch transaxle engineered to handle 1,123 Nm of torque with electronic LSD."
+    },
+    {
+      "id": "35-10-C-quad-center-exhaust-inconel",
+      "systemCode": "35",
+      "subCode": "10",
+      "side": "C",
+      "name": "Quad Center-Exit Stainless & Inconel Exhaust System",
+      "material": "Stainless Steel & Inconel Heat Shielding",
+      "massKG": {
+        "value": 22,
+        "unit": "kg",
+        "source": "https://media.chevrolet.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Chevrolet Performance",
+      "explodeVector": [
+        0,
+        0,
+        420
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "geo_zr1_exhaust",
+      "notes": "Signature center quad-pipe exhaust featuring active electronic dual-mode acoustic bypass valves."
+    },
+    {
+      "id": "40-10-FL-magneride-double-wishbone",
+      "systemCode": "40",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left MagneRide 4.0 Double Wishbone Corner",
+      "material": "Forged Aluminum Arms & Magnetorheological Fluid Dampers",
+      "massKG": {
+        "value": 21,
+        "unit": "kg",
+        "source": "https://media.chevrolet.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "BWI Group / Chevrolet",
+      "explodeVector": [
+        -320,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 320,
+      "meshIdentifier": "geo_zr1_suspension_fl",
+      "notes": "MagneRide 4.0 reading the road 1,000 times per second to alter damping damping in milliseconds."
+    },
+    {
+      "id": "50-10-FL-ccm-brakes-400mm-rotors",
+      "systemCode": "50",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left 400mm CCM Rotor & 6-Piston Caliper",
+      "material": "Carbon Ceramic Material & Monobloc Aluminum",
+      "massKG": {
+        "value": 16.5,
+        "unit": "kg",
+        "source": "https://media.chevrolet.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo S.p.A.",
+      "explodeVector": [
+        -440,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 440,
+      "meshIdentifier": "geo_zr1_brake_fl",
+      "notes": "Massive 400mm carbon-ceramic ventilated rotor clamped by 6-piston fixed monobloc caliper."
+    },
+    {
+      "id": "55-10-FL-forged-wheels-cup2r",
+      "systemCode": "55",
+      "subCode": "10",
+      "side": "FL",
+      "name": "20\" Forged Aluminum Wheel & Michelin Pilot Sport Cup 2R",
+      "material": "Forged Aluminum Alloy & Synthetic Rubber Compound",
+      "massKG": {
+        "value": 22.5,
+        "unit": "kg",
+        "source": "https://media.chevrolet.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Alcoa / Michelin",
+      "explodeVector": [
+        -540,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 540,
+      "meshIdentifier": "geo_zr1_wheel_fl",
+      "notes": "20x10.0J forged lightweight aluminum wheels wrapped in 275/30 ZR20 Cup 2R track tyres."
+    },
+    {
+      "id": "65-10-C-ztk-high-stanchion-rear-wing",
+      "systemCode": "65",
+      "subCode": "10",
+      "side": "C",
+      "name": "ZTK Carbon-Fiber High Stanchion Rear Aerofoil Wing",
+      "material": "Carbon Fiber Composite & Billet Aluminum Pylons",
+      "massKG": {
+        "value": 14,
+        "unit": "kg",
+        "source": "https://media.chevrolet.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Chevrolet Performance",
+      "explodeVector": [
+        0,
+        240,
+        440
+      ],
+      "explodeDistanceMM": 440,
+      "meshIdentifier": "geo_zr1_ztk_wing",
+      "notes": "High-mounted rear wing generating up to 544 kg of downforce at top speed."
+    },
+    {
+      "id": "80-10-C-driver-centric-cockpit-displays",
+      "systemCode": "80",
+      "subCode": "10",
+      "side": "C",
+      "name": "Driver-Centric Fighter Jet Cockpit with Head-Up Display",
+      "material": "Carbon Fiber, Leather, Suede & Silicon Microelectronics",
+      "massKG": {
+        "value": 36,
+        "unit": "kg",
+        "source": "https://media.chevrolet.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Chevrolet",
+      "explodeVector": [
+        0,
+        140,
+        -80
+      ],
+      "explodeDistanceMM": 150,
+      "meshIdentifier": "geo_zr1_cockpit",
+      "notes": "Driver-enclosing cockpit with 12-inch reconfigurable instrument cluster and Competition Sport seats."
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

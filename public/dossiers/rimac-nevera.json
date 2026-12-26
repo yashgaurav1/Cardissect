@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "rimac-nevera",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Rimac",
+    "model": "Nevera",
+    "generation": "Production (150 units; distinct from 2024 Nevera R)",
+    "productionStart": 2021,
+    "productionEnd": null,
+    "category": "electric",
+    "layout": "Quad-Motor-AWD",
+    "structureType": "carbon_monocoque",
+    "assemblyLocation": "Sveta Nedelja, Zagreb, Croatia",
+    "torsionalRigidityNMPerDeg": 70000
+  },
+  "exterior": {
+    "lengthMM": 4750,
+    "widthMM": 2052,
+    "heightMM": 1240,
+    "wheelbaseMM": 2745,
+    "trackFrontMM": 1720,
+    "trackRearMM": 1690,
+    "overhangFrontMM": 985,
+    "groundClearanceMM": 105,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 6
+  },
+  "mechanical": {
+    "powertrainType": "electric",
+    "engine": null,
+    "performance": {
+      "acceleration0to100KMH": 1.81,
+      "acceleration0to200KMH": 4.42,
+      "topSpeedKMH": 412
+    },
+    "electricDrive": {
+      "motorCount": 4,
+      "motorType": "Permanent Magnet Synchronous Motors (PMSM) with carbon sleeve rotors",
+      "systemVoltageV": 730,
+      "batteryGrossKWH": 120,
+      "batteryNetKWH": 117,
+      "totalPowerKW": null,
+      "totalTorqueNM": null
+    },
+    "transmission": {
+      "type": "DirectDrive",
+      "designation": "Front: two independent single-speed gearboxes (one per outer end); Rear: double single-speed gearbox in one housing",
+      "speeds": 1,
+      "finalDriveRatio": 9.42,
+      "differential": "Rimac All-Wheel Torque Vectoring (R-AWTV) with individual motor torque calculations 100 times per second",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Double wishbone with electronically controlled dampers and active hydraulic lift",
+      "rearSuspension": "Double wishbone with active damper management",
+      "pushrodInboardMentioned": false,
+      "damperType": "Continuous damping control (CDC) with electric anti-roll bar actuators",
+      "steeringType": "Electric power-assisted steering with variable gear ratio",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Brembo CCMR carbon-ceramic matrix with integrated regenerative braking",
+        "discDiameterMM": 390,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "Brembo CCMR carbon-ceramic matrix with integrated regenerative braking",
+        "discDiameterMM": 390,
+        "caliperPistons": 6
+      },
+      "tyresFront": "275/35 R20 Michelin Pilot Sport 4S / Cup 2 R",
+      "tyresRear": "315/35 R20 Michelin Pilot Sport 4S / Cup 2 R",
+      "wheelsFront": "20-inch forged aluminum aerodynamic alloy wheels",
+      "wheelsRear": "20-inch forged aluminum aerodynamic alloy wheels"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 200,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 34,
+    "derived": 4,
+    "estimated": 4,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "brembo.com",
+      "cloudfront.rimac-automobili.com",
+      "rimac-automobili.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4750 mm, WB=2745 mm, W=2052 mm, H=1240 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to 275/35 R20 Michelin Pilot Sport 4S / Cup 2 R / 315/35 R20 Michelin Pilot Sport 4S / Cup 2 R."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Electric drive & battery architecture",
+      "status": "partial",
+      "note": "4 motor(s), 120 kWh gross, 730 V structural floor pack."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "pass",
+      "note": "DirectDrive · Front: two independent single-speed gearboxes (one per outer end); Rear: double single-speed gearbox in one housing."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Double wishbone with electronically controlled dampers and active hydraulic lift front / Double wishbone with active damper management rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 390 mm / Rear 390 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Front radiators + battery chiller + underfloor cooling busbars (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "200 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "pass",
+      "note": "34 published, 4 derived, 4 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 5,
+    "partial": 9,
+    "gap": 1
+  }
+}

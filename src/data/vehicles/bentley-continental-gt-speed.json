@@ -1,0 +1,616 @@
+{
+  "id": "bentley-continental-gt-speed",
+  "slug": "continental-gt-speed",
+  "make": "Bentley",
+  "model": "Continental GT Speed",
+  "generation": "Generation 4 Hybrid",
+  "productionStart": 2024,
+  "productionEnd": null,
+  "category": "grand-tourer",
+  "assemblyLocation": "Crewe, Cheshire, England",
+  "layout": "F-AWD",
+  "structureType": "aluminum_spaceframe",
+  "torsionalRigidityNMPerDeg": {
+    "value": 35000,
+    "unit": "Nm/deg",
+    "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+    "confidence": "estimated",
+    "notes": "Superformed Aluminum and High-Strength Steel Hybrid Architecture",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4895,
+      "unit": "mm",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1966,
+      "unit": "mm",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2187,
+      "unit": "mm",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1399,
+      "unit": "mm",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2851,
+      "unit": "mm",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1672,
+      "unit": "mm",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1664,
+      "unit": "mm",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 125,
+      "unit": "mm",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 985,
+      "unit": "mm",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 1059,
+      "unit": "mm",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 2459,
+      "unit": "kg",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 2380,
+      "unit": "kg",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 49,
+      "unit": "%",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 51,
+      "unit": "%",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.29,
+      "unit": "Cd",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 2.32,
+      "unit": "m²",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 120,
+      "unit": "kg",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Deployable Active Boot Spoiler",
+      "Active Aerodynamic Grille Shutters"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "EA825 Ultra Performance Hybrid",
+    "architecture": "V8",
+    "bankAngleDeg": 90,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 3996,
+      "unit": "cc",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 86,
+      "unit": "mm",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 86,
+      "unit": "mm",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 10.5,
+      "unit": ":1",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "firingOrder": "1-5-4-8-6-3-7-2",
+    "valvetrain": "32-valve DOHC variable valve timing",
+    "lubrication": "Wet sump with map-controlled oil pump",
+    "redlineRPM": {
+      "value": 6800,
+      "unit": "rpm",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 441,
+      "unit": "kW",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 592,
+      "unit": "hp",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 6000,
+      "unit": "rpm",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 800,
+      "unit": "Nm",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 2000,
+      "unit": "rpm",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": {
+    "motorCount": 1,
+    "motorType": "Transmission-Integrated Permanent Magnet Synchronous Motor",
+    "systemVoltageV": {
+      "value": 400,
+      "unit": "V",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "batteryGrossKWH": {
+      "value": 25.9,
+      "unit": "kWh",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "batteryNetKWH": {
+      "value": 21.8,
+      "unit": "kWh",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputPowerKW": {
+      "value": 575,
+      "unit": "kW",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputTorqueNM": {
+      "value": 1000,
+      "unit": "Nm",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "thermalManagement": "Liquid glycol cooling circuit with rear underfloor heat exchanger"
+  },
+  "transmission": {
+    "type": "DCT",
+    "designation": "8-Speed Dual Clutch Transmission with Integrated Electric Motor",
+    "speeds": 8,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 4.89
+      },
+      {
+        "gear": 2,
+        "ratio": 3
+      },
+      {
+        "gear": 3,
+        "ratio": 1.95
+      },
+      {
+        "gear": 4,
+        "ratio": 1.48
+      },
+      {
+        "gear": 5,
+        "ratio": 1.2
+      },
+      {
+        "gear": 6,
+        "ratio": 1
+      },
+      {
+        "gear": 7,
+        "ratio": 0.83
+      },
+      {
+        "gear": 8,
+        "ratio": 0.67
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.15,
+      "unit": ":1",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 3.99,
+      "unit": ":1",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "Electronic Limited Slip Differential (eLSD) with active torque vectoring by brake"
+  },
+  "chassis": {
+    "frontSuspension": "Aluminum Double Wishbone with dual-valve continuous damping",
+    "rearSuspension": "Multi-Link Aluminum rear axle with active rear-wheel steering",
+    "damperType": "Twin-Valve Air Suspension with independent compression and rebound",
+    "antiRollBarFront": "48V Bentley Dynamic Ride Active Anti-Roll Bar",
+    "antiRollBarRear": "48V Bentley Dynamic Ride Active Anti-Roll Bar",
+    "steeringType": "Speed-sensitive electronic power steering with active all-wheel steering",
+    "steeringRatio": {
+      "value": 14.5,
+      "unit": ":1",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": true,
+    "brakesFront": {
+      "material": "Carbon-Silicon Carbide Matrix (CSiC) with 10-piston calipers",
+      "discDiameterMM": {
+        "value": 440,
+        "unit": "mm",
+        "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 40,
+        "unit": "mm",
+        "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 10
+    },
+    "brakesRear": {
+      "material": "Carbon-Silicon Carbide Matrix (CSiC) with 4-piston calipers",
+      "discDiameterMM": {
+        "value": 410,
+        "unit": "mm",
+        "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "22-inch Forged Alloy 10-Spoke Directional Wheels",
+    "wheelsRear": "22-inch Forged Alloy 10-Spoke Directional Wheels",
+    "tyresFront": "275/35 ZR22 Pirelli P Zero Noise Cancelling System",
+    "tyresRear": "315/30 ZR22 Pirelli P Zero Noise Cancelling System"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 3.2,
+      "unit": "s",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 10.4,
+      "unit": "s",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 335,
+      "unit": "km/h",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 32.5,
+      "unit": "m",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-continental-hybrid-spaceframe",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Superformed Aluminum-Steel Body Structure",
+      "side": "C",
+      "material": "Superformed Aluminum & Boron Steel Inserts",
+      "massKG": {
+        "value": 345,
+        "unit": "kg",
+        "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bentley Crewe Facility",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_body_shell"
+    },
+    {
+      "id": "20-10-C-v8-hybrid-engine-block",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "4.0L Twin-Turbo Ultra Performance V8 Block",
+      "side": "C",
+      "material": "Aluminum-Silicon Alloy Block & Steel Crankshaft",
+      "massKG": {
+        "value": 224,
+        "unit": "kg",
+        "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bentley Motors / Porsche",
+      "explodeVector": [
+        0,
+        -0.4,
+        -0.6
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "mesh_20_10_v8_block"
+    },
+    {
+      "id": "25-10-C-continental-phev-pack",
+      "systemCode": "25",
+      "subCode": "10",
+      "name": "25.9 kWh Rear Axle Hybrid Battery Pack",
+      "side": "C",
+      "material": "Aluminum Enclosure & Prismatic Lithium-Ion Cells",
+      "massKG": {
+        "value": 178,
+        "unit": "kg",
+        "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bentley E-Mobility",
+      "explodeVector": [
+        0,
+        -0.3,
+        0.9
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_25_10_battery_pack"
+    },
+    {
+      "id": "50-10-FL-csic-brake-corner-fl",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "440mm Carbon-Silicon Carbide Front Left Rotor",
+      "side": "FL",
+      "material": "Carbon-Silicon Carbide Ceramic & Monobloc Aluminum",
+      "massKG": {
+        "value": 28,
+        "unit": "kg",
+        "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Akebono / Bentley",
+      "explodeVector": [
+        -0.6,
+        0,
+        -0.7
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "mesh_50_10_brake_fl"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

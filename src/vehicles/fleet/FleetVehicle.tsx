@@ -1,0 +1,397 @@
+'use client';
+
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import * as THREE from 'three';
+import { useFrame, useThree } from '@react-three/fiber';
+import { useVehicleStore } from '../../stores/vehicleStore';
+import { useSimulationStore } from '../../stores/simulationStore';
+import { getFleetModel, type FleetModel } from './fleetModel';
+import { buildShape } from './fleetGeometry';
+import { buildSeams } from './fleetSeams';
+import type { FleetPart } from './fleetTypes';
+import { buildBatches, classifyParts, normalizeGeometryForBatch } from './fleetBatches';
+import { displayCrankSpeed, rodAngle, smoothDamp, wristDistance } from './engineMotion';
+import { isLightStudio, useUIStore } from '../../stores/uiStore';
+import { createFresnelGhostMaterial, ghostColours } from '../../scene/ghostMaterial';
+import { createFleetMaterials } from './fleetMaterials';
+import { fleetPaint } from './fleetPaint';
+import { buildCabinSkin, createSkinMaterials, inCabin } from './cabinSkin';
+import { getEncyclopediaEntry } from '../../data/componentEncyclopedia';
+
+const UP = new THREE.Vector3(0, 1, 0);
+const RIGHT = new THREE.Vector3(1, 0, 0);
+const FORWARD = new THREE.Vector3(0, 0, 1);
+/** Seconds each system takes to settle: light outer parts first, the engine and structure last. */
+const SETTLE: Record<string, number> = { '55': 0.24, '50': 0.27, '65': 0.26, '40': 0.3, '75': 0.3, '85': 0.32, '60': 0.34, '35': 0.36, '80': 0.38, '30': 0.4, '20': 0.42 };
+/** Systems shown in Moving, and the parts of them that become see-through. */
+const RUNNING = new Set(['20', '25', '30']);
+const AXLES = /axles|propeller/i;
+const CASING = /crankcase|cylinder bank|cylinder head|cam cover|oil sump|timing cover|casing|plenum|ignition coil|exhaust manifold|battery pack|battery module|motor|inverter/i;
+
+/** Illustrative procedural dissection for any car without its own 3D module. */
+export function FleetVehicle({ displayOnly = false }: { displayOnly?: boolean } = {}) {
+  const record = useVehicleStore((s) => s.vehicleData);
+  if (!record) return null;
+  return <FleetAssembly model={getFleetModel(record)} paint={fleetPaint(record.make)} displayOnly={displayOnly} />;
+}
+
+/** `displayOnly`: shown inside a car with its own module, so it takes no clicks and publishes no anatomy. */
+function FleetAssembly({ model, paint, displayOnly }: { model: FleetModel; paint: string; displayOnly: boolean }) {
+  const invalidate = useThree((s) => s.invalidate);
+  const level = useVehicleStore((s) => s.dissectionLevel);
+  const selectedPartId = useVehicleStore((s) => s.selectedPartId);
+  const isolatedPartId = useVehicleStore((s) => s.isolatedPartId);
+  const hiddenPartIds = useVehicleStore((s) => s.hiddenPartIds);
+  const selectPart = useVehicleStore((s) => s.selectPart);
+
+  // Body off: a tinted x-ray shell in the car's own paint, with a rim that reads on either backdrop
+  const isWhite = useUIStore((s) => isLightStudio(s.studioBackdrop));
+  const inspectionMode = useUIStore((s) => s.inspectionMode);
+  const activeSystemFilters = useVehicleStore((s) => s.activeSystemFilters);
+  const xray = useMemo(() => createFresnelGhostMaterial(0.5, ...ghostColours(isWhite, paint)), [isWhite, paint]);
+  useEffect(() => () => xray.dispose(), [xray]);
+
+  // Sitting inside: the cabin gets its trim and the windows are cut out of the body (see InsideView)
+  const seated = useUIStore((s) => s.cameraPreset === 'driver') && !displayOnly && level === 1 && !selectedPartId && !isolatedPartId;
+
+  // Build indexed geometries with uniform [position, normal, uv] attributes
+  const geometries = useMemo(() => model.parts.map((p) => normalizeGeometryForBatch(buildShape(p.shape))), [model]);
+  useEffect(() => () => geometries.forEach((g) => g.dispose()), [geometries]);
+
+  const seams = useMemo(() => buildSeams(model.parts), [model]);
+  useEffect(() => () => seams?.dispose(), [seams]);
+  const materials = useMemo(() => createFleetMaterials(paint, isWhite), [paint, isWhite]);
+
+  useEffect(() => () => {
+    Object.values(materials).forEach((m) => {
+      (m as THREE.MeshStandardMaterial).bumpMap?.dispose();
+      m.dispose();
+    });
+  }, [materials]);
+
+  const { mechParts, carbonParts, metalParts, tyreParts, bodyParts, glassParts, partToMechIndex, partToCarbonIndex, partToMetalIndex, partToTyreIndex } = useMemo(() => classifyParts(model.parts), [model]);
+  const { solidBM, dimBM, carbonBM, carbonDimBM, metalBM, metalDimBM, tyreBM, tyreDimBM } = useMemo(
+    () => buildBatches(mechParts, carbonParts, metalParts, tyreParts, geometries, materials),
+    [mechParts, carbonParts, metalParts, tyreParts, geometries, materials]
+  );
+
+  useEffect(() => () => {
+    [solidBM, dimBM, carbonBM, carbonDimBM, metalBM, metalDimBM, tyreBM, tyreDimBM].forEach((b) => b.dispose());
+  }, [solidBM, dimBM, carbonBM, carbonDimBM, metalBM, metalDimBM, tyreBM, tyreDimBM]);
+
+  useEffect(() => {
+    if (displayOnly) return;
+    (window as any).__cardissect_anatomy_index = null;
+    (window as any).__cardissect_fleet_model = model;
+  }, [model, displayOnly]);
+
+  // Render on demand: wake loop on state change
+  useEffect(() => {
+    const a = useVehicleStore.subscribe(() => invalidate());
+    const b = useSimulationStore.subscribe(() => invalidate());
+    return () => { a(); b(); };
+  }, [invalidate]);
+
+  useEffect(() => {
+    materials.solid.wireframe = inspectionMode;
+    materials.paint.wireframe = inspectionMode;
+    materials.trim.wireframe = inspectionMode;
+    materials.metal.wireframe = inspectionMode;
+    invalidate();
+  }, [inspectionMode, materials, invalidate]);
+
+  const relatedSet = useMemo(() => {
+    const out = new Set<string>();
+    if (!selectedPartId) return out;
+    const sel = model.parts.find((p) => p.id === selectedPartId);
+    if (!sel) return out;
+    const entry = getEncyclopediaEntry(sel.name, sel.system);
+    if (!entry) return out;
+    for (const rel of entry.related) {
+      for (const fp of model.parts) {
+        if (fp.system === rel.code && (!rel.keyword || `${fp.name} ${fp.baseName ?? ''}`.toLowerCase().includes(rel.keyword.toLowerCase()))) {
+          out.add(fp.id);
+        }
+      }
+    }
+    return out;
+  }, [selectedPartId, model]);
+
+  useEffect(() => { invalidate(); }, [invalidate, seated, model, level, selectedPartId, isolatedPartId, hiddenPartIds, activeSystemFilters, inspectionMode]);
+
+  const crank = useRef(0);
+  const wheel = useRef(0);
+  const initExp = useVehicleStore.getState().explodeAmount;
+  const initSys = Math.min(1, initExp / 0.45);
+  const initPart = Math.max(0, (initExp - 0.45) / 0.55);
+  const getInitPos = (p: FleetPart): [number, number, number] => [
+    p.pos[0] + p.sys[0] * initSys + p.part[0] * initPart,
+    p.pos[1] + p.sys[1] * initSys + p.part[1] * initPart,
+    p.pos[2] + p.sys[2] * initSys + p.part[2] * initPart,
+  ];
+  const currentPositions = useRef<THREE.Vector3[]>(model.parts.map((p) => new THREE.Vector3(...getInitPos(p))));
+  const velocities = useRef(model.parts.map(() => [{ v: 0 }, { v: 0 }, { v: 0 }]));
+  const proxies = useRef<(THREE.Mesh | null)[]>([]);
+  const bodyMeshRefs = useRef<(THREE.Mesh | null)[]>([]);
+  const selectedProxyRef = useRef<THREE.Mesh | null>(null);
+  const reducedMotion = useMemo(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
+
+  // Update batch matrices and visibilities in useFrame
+  useFrame((state, delta) => {
+    const dt = Math.min(delta, 0.05);
+    const v = useVehicleStore.getState();
+    const e = v.explodeAmount;
+    const sysK = Math.min(1, e / 0.45);
+    const partK = Math.max(0, (e - 0.45) / 0.55);
+    const sim = useSimulationStore.getState() as any;
+    const running = v.dissectionLevel === 4 && (sim.isPlaying || sim.isDraggingRPM || sim.manualRPM !== null);
+
+    if (running) {
+      const spd = sim.playbackSpeed || 1;
+      crank.current += displayCrankSpeed(sim.manualRPM ?? sim.telemetry?.engineRPM ?? 900) * dt * spd;
+      wheel.current -= (0.3 + 1.2 * Math.min(1, (sim.telemetry?.speedKMH ?? 40) / 320)) * Math.PI * 2 * dt * spd;
+    }
+
+    let moving = false;
+    const scratchMat = new THREE.Matrix4();
+    const scratchPos = new THREE.Vector3();
+    const scratchRot = new THREE.Euler();
+    const scratchQuat = new THREE.Quaternion();
+    const spin = new THREE.Quaternion();
+    const scratchScale = new THREE.Vector3(1, 1, 1);
+
+    model.parts.forEach((p, i) => {
+      let tx = p.pos[0] + p.sys[0] * sysK + p.part[0] * partK;
+      let ty = p.pos[1] + p.sys[1] * sysK + p.part[1] * partK;
+      let tz = p.pos[2] + p.sys[2] * sysK + p.part[2] * partK;
+
+      scratchRot.set(p.rot?.[0] ?? 0, p.rot?.[1] ?? 0, p.rot?.[2] ?? 0);
+      scratchQuat.setFromEuler(scratchRot);
+      const m = p.motion;
+      if (m && v.dissectionLevel === 4) {
+        const { dir, throw: r, rodLen: l, phase = 0, bank = 0, yaw = 0 } = m;
+        if (dir && r && l) {
+          const travel = wristDistance(crank.current + phase, r, l) - wristDistance(phase, r, l);
+          tx += dir[0] * travel;
+          ty += dir[1] * travel;
+          tz += dir[2] * travel;
+        }
+        if (m.role === 'rod' && r && l) scratchQuat.setFromAxisAngle(UP, yaw).multiply(spin.setFromAxisAngle(FORWARD, rodAngle(crank.current, phase, bank, r, l)));
+        else if (m.role === 'crank') scratchQuat.multiply(p.shape.kind === 'crank' ? spin.setFromAxisAngle(FORWARD, -crank.current) : spin.setFromAxisAngle(UP, -crank.current));
+        else if (m.role === 'cam') scratchQuat.multiply(spin.setFromAxisAngle(FORWARD, -crank.current / 2));
+        else if (m.role === 'wheel') scratchQuat.multiply(spin.setFromAxisAngle(RIGHT, wheel.current));
+      }
+
+      const isQA = typeof window !== 'undefined' && ((window as any).__QA_MODE__ === true || (window as any).__cardissect_qa === true);
+      const curr = currentPositions.current[i];
+      if (isQA || reducedMotion || (v.dissectionLevel === 4 && (m?.role === 'piston' || m?.role === 'rod'))) {
+        curr.set(tx, ty, tz);
+      } else {
+        const vel = velocities.current[i];
+        const time = SETTLE[p.system] ?? 0.34; // systems leave and land a beat apart
+        const nx = smoothDamp(curr.x, tx, vel[0], time, dt);
+        const ny = smoothDamp(curr.y, ty, vel[1], time, dt);
+        const nz = smoothDamp(curr.z, tz, vel[2], time, dt);
+        if (Math.abs(nx - tx) + Math.abs(ny - ty) + Math.abs(nz - tz) > 2e-4) moving = true;
+        curr.set(nx, ny, nz);
+      }
+
+      scratchPos.copy(curr);
+      scratchMat.compose(scratchPos, scratchQuat, scratchScale);
+
+      // Determine visibility
+      const isBody = p.system === '15';
+      const isHidden = v.hiddenPartIds.includes(p.id) || (p.recordId ? v.hiddenPartIds.includes(p.recordId) : false);
+      const filterBlocks = v.activeSystemFilters.length > 0 && !v.activeSystemFilters.includes(p.system);
+      let isVisible: boolean;
+      if (isHidden) isVisible = false;
+      else if (isolatedPartId) isVisible = p.id === isolatedPartId;
+      else if (seated) isVisible = inCabin(p);
+      else if (filterBlocks) isVisible = false;
+      else if (level === 0) isVisible = isBody || p.system === '55' || p.system === '65' || (p.system === '50' && p.assembly.endsWith('corner')) || (p.system === '35' && p.id.startsWith('35-40-'));
+      else if (level === 4) isVisible = (RUNNING.has(p.system) && !AXLES.test(p.assembly)) || (electricOnly && p.system === '55') || p.id === selectedPartId;
+      else isVisible = !isBody || level === 1;
+
+      const isSelected = p.id === selectedPartId;
+      const isRelated = relatedSet.has(p.id);
+      // Moving: casings turn see-through; selecting a part keeps connected dependencies solid in 3D.
+      const isCasing = level === 4 && !isolatedPartId && CASING.test(p.baseName ?? p.name);
+      const isDimmed = (selectedPartId !== null && !isSelected && !isRelated && level >= 1) || isCasing;
+
+      // Update proxy mesh for camera framing and QA bounding boxes
+      const proxy = proxies.current[i];
+      if (proxy) {
+        proxy.position.copy(scratchPos);
+        proxy.quaternion.copy(scratchQuat);
+        proxy.updateMatrix();
+        proxy.updateMatrixWorld(true);
+      }
+
+      // Update BatchedMesh instance
+      if (p.shape.kind === 'tyre') {
+        const tIdx = partToTyreIndex[p.id];
+        if (tIdx !== undefined) {
+          tyreBM.setMatrixAt(tIdx, scratchMat);
+          tyreDimBM.setMatrixAt(tIdx, scratchMat);
+          tyreBM.setVisibleAt(tIdx, isVisible && !isDimmed);
+          tyreDimBM.setVisibleAt(tIdx, isVisible && isDimmed);
+        }
+      } else if (!isBody) {
+        const pair: [THREE.BatchedMesh, THREE.BatchedMesh, number | undefined] =
+          partToCarbonIndex[p.id] !== undefined
+            ? [carbonBM, carbonDimBM, partToCarbonIndex[p.id]]
+            : partToMetalIndex[p.id] !== undefined
+              ? [metalBM, metalDimBM, partToMetalIndex[p.id]]
+              : [solidBM, dimBM, partToMechIndex[p.id]];
+        if (pair[2] !== undefined) {
+          pair[0].setMatrixAt(pair[2], scratchMat);
+          pair[1].setMatrixAt(pair[2], scratchMat);
+          pair[0].setVisibleAt(pair[2], isVisible && !isDimmed && !isSelected);
+          pair[1].setVisibleAt(pair[2], isVisible && isDimmed && !isSelected);
+        }
+      } else {
+        const bMesh = bodyMeshRefs.current[i];
+        if (bMesh) {
+          bMesh.position.copy(scratchPos);
+          bMesh.quaternion.copy(scratchQuat);
+        }
+      }
+
+      // Update dedicated selected mesh position if this is the selected part
+      if (isSelected && selectedProxyRef.current) {
+        selectedProxyRef.current.position.copy(scratchPos);
+        selectedProxyRef.current.quaternion.copy(scratchQuat);
+      }
+    });
+
+    if (moving || running) state.invalidate();
+  });
+
+  const handlePointerDown = (ev: any, partList: { part: FleetPart }[]) => {
+    ev.stopPropagation();
+    const batchId = ev.batchId;
+    if (batchId !== undefined && partList[batchId]) {
+      const partId = partList[batchId].part.id;
+      selectPart(partId === selectedPartId ? null : partId);
+    }
+  };
+
+  const selectedPartObj = useMemo(() => {
+    if (!selectedPartId) return null;
+    const idx = model.parts.findIndex((p) => p.id === selectedPartId);
+    if (idx === -1) return null;
+    return { part: model.parts[idx], geometry: geometries[idx] };
+  }, [selectedPartId, model, geometries]);
+
+  // The shell fades rather than snapping: it dissolves in for Body off and lifts away for Systems.
+  const [shellOn, setShellOn] = useState(level === 1);
+  const shell = useRef<THREE.Mesh | null>(null);
+  const shellAlpha = useRef(level === 1 ? 1 : 0);
+  useEffect(() => { if (level === 1) setShellOn(true); }, [level]);
+  useFrame((state, delta) => {
+    const want = level === 1 ? 1 : 0;
+    const next = reducedMotion ? want : THREE.MathUtils.damp(shellAlpha.current, want, 5, Math.min(delta, 0.05));
+    shellAlpha.current = Math.abs(next - want) < 0.01 ? want : next;
+    xray.uniforms.uOpacity.value = 0.5 * shellAlpha.current;
+    if (shell.current) shell.current.position.y = level >= 2 ? (1 - shellAlpha.current) * 0.7 : 0;
+    if (shellAlpha.current !== want) state.invalidate();
+    else if (want === 0 && shellOn) setShellOn(false);
+  });
+  const electricOnly = useMemo(() => !model.parts.some((p) => p.system === '20'), [model]); // no engine: show the wheels turning
+  const envelope = useMemo(() => model.parts.findIndex((p) => p.shape.kind === 'body'), [model]);
+  const skin = useMemo(() => (seated ? { geometry: buildCabinSkin(geometries[envelope], model.parts), ...createSkinMaterials(materials.paint) } : null), [seated, geometries, envelope, model, materials]);
+  useEffect(() => () => { skin?.geometry?.dispose(); skin?.outside.dispose(); skin?.lining.dispose(); }, [skin]);
+
+  const hiddenSet = useMemo(() => new Set(hiddenPartIds), [hiddenPartIds]);
+  const bodyVisible = isolatedPartId
+    ? model.parts.find((p) => p.id === isolatedPartId)?.system === '15' && !hiddenSet.has(isolatedPartId)
+    : level === 0;
+
+  const pointerEvents = (parts: any) => displayOnly ? {} : ({
+    onClick: (ev: any) => handlePointerDown(ev, parts),
+    onPointerOver: (ev: any) => { ev.stopPropagation(); document.body.style.cursor = 'pointer'; },
+    onPointerOut: () => { document.body.style.cursor = ''; },
+  });
+
+  return (
+    <group name="Fleet_Assembly">
+      {/* Invisible proxies: 0 draw calls, provide targetObj & bounding boxes for QA & CameraRig */}
+      <group name="Fleet_Proxies" visible={false}>
+        {model.parts.map((p, i) => (
+          <mesh
+            key={p.id}
+            name={p.id}
+            position={getInitPos(p)}
+            userData={{ partId: p.id, systemCode: p.system }}
+            geometry={geometries[i]}
+            ref={(el) => { proxies.current[i] = el; }}
+          />
+        ))}
+      </group>
+
+      {/* Batched Mechanical & Tyres */}
+      <primitive object={solidBM} {...pointerEvents(mechParts)} />
+      <primitive object={dimBM} {...pointerEvents(mechParts)} />
+      <primitive object={carbonBM} {...pointerEvents(carbonParts)} />
+      <primitive object={carbonDimBM} {...pointerEvents(carbonParts)} />
+      <primitive object={metalBM} {...pointerEvents(metalParts)} />
+      <primitive object={metalDimBM} {...pointerEvents(metalParts)} />
+      <primitive object={tyreBM} {...pointerEvents(tyreParts)} />
+      <primitive object={tyreDimBM} {...pointerEvents(tyreParts)} />
+
+      {/* Body Envelopes (clearcoat paint at level 0, ghost at level 1) */}
+      {bodyVisible && bodyParts.filter(({ part }) => !hiddenSet.has(part.id)).map(({ part, originalIndex }) => (
+        <mesh
+          key={`${part.id}-${level === 1 ? 'ghost' : 'paint'}`}
+          ref={(el) => { bodyMeshRefs.current[originalIndex] = el; }}
+          geometry={geometries[originalIndex]}
+          material={level !== 0 ? xray : materials[part.finish ?? 'paint']}
+          onClick={(ev) => {
+            if (level === 1) return;
+            ev.stopPropagation();
+            selectPart(part.id === selectedPartId ? null : part.id);
+          }}
+          {...(level === 1 ? { raycast: () => null } : {})}
+        />
+      ))}
+
+      {bodyVisible && level === 0 && !isolatedPartId && seams && <mesh name="Shut_Lines" geometry={seams} material={materials.seam} raycast={() => null} />}
+
+      {skin?.geometry && [skin.lining, skin.outside].map((m) => <mesh key={m.uuid} name="Cabin_Skin" geometry={skin.geometry!} material={m} raycast={() => null} />)}
+
+      {(shellOn || level === 1) && !seated && !isolatedPartId && !selectedPartId && <mesh ref={shell} name="Xray_Shell" geometry={geometries[envelope]} material={xray} raycast={() => null} />}
+
+      {/* Glasshouse (transmissive glass at level 0, ghost at level 1) */}
+      {bodyVisible && glassParts.filter(({ part }) => !hiddenSet.has(part.id)).map(({ part, originalIndex }) => (
+        <mesh
+          key={`${part.id}-${level === 1 ? 'ghost' : 'glass'}`}
+          ref={(el) => { bodyMeshRefs.current[originalIndex] = el; }}
+          geometry={geometries[originalIndex]}
+          material={level === 0 ? materials.glass : materials.ghost}
+          onClick={(ev) => {
+            if (level === 1) return;
+            ev.stopPropagation();
+            selectPart(part.id === selectedPartId ? null : part.id);
+          }}
+          {...(level === 1 ? { raycast: () => null } : {})}
+        />
+      ))}
+
+      {/* Dedicated Highlight Mesh for Selected Part (1 draw call) */}
+      {selectedPartObj && (
+        <mesh
+          ref={selectedProxyRef}
+          name={selectedPartId ?? undefined}
+          position={getInitPos(selectedPartObj.part)}
+          userData={{ partId: selectedPartId }}
+          geometry={selectedPartObj.geometry}
+          material={materials.selected}
+          onClick={(ev) => {
+            ev.stopPropagation();
+            selectPart(null);
+          }}
+        />
+      )}
+    </group>
+  );
+}

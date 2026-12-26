@@ -1,0 +1,10134 @@
+{
+  "20-10-C-boxer6-crankcase": {
+    "id": "20-10-C-boxer6-crankcase",
+    "name": "Two-Piece Aluminum-Silicon Boxer Crankcase",
+    "systemCode": "20",
+    "parentId": "asm-20-block",
+    "batchId": 0,
+    "bbox": {
+      "min": [
+        -0.216,
+        0.297,
+        1.133
+      ],
+      "max": [
+        0.216,
+        0.603,
+        1.567
+      ]
+    },
+    "centroid": [
+      0,
+      0.45,
+      1.35
+    ],
+    "explode": {
+      "axis": [
+        0,
+        0,
+        0
+      ],
+      "distance": 0,
+      "order": 0
+    },
+    "isKinematic": false
+  },
+  "20-15-L-crankcase-half-left": {
+    "id": "20-15-L-crankcase-half-left",
+    "name": "Crankcase Left Casting (Cyl 1-3)",
+    "systemCode": "20",
+    "parentId": "asm-20-block",
+    "batchId": 1,
+    "bbox": {
+      "min": [
+        -0.283,
+        0.32,
+        1.129
+      ],
+      "max": [
+        -0.067,
+        0.58,
+        1.543
+      ]
+    },
+    "centroid": [
+      -0.175,
+      0.45,
+      1.336
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.18,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "20-15-R-crankcase-half-right": {
+    "id": "20-15-R-crankcase-half-right",
+    "name": "Crankcase Right Casting (Cyl 4-6)",
+    "systemCode": "20",
+    "parentId": "asm-20-block",
+    "batchId": 2,
+    "bbox": {
+      "min": [
+        0.067,
+        0.32,
+        1.143
+      ],
+      "max": [
+        0.283,
+        0.58,
+        1.557
+      ]
+    },
+    "centroid": [
+      0.175,
+      0.45,
+      1.35
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.18,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "20-30-C-cylinder-heads-dohc": {
+    "id": "20-30-C-cylinder-heads-dohc",
+    "name": "4-Valve DOHC Cylinder Head Bank 1 (Left)",
+    "systemCode": "20",
+    "parentId": "asm-20-block",
+    "batchId": 3,
+    "bbox": {
+      "min": [
+        0.256,
+        0.34,
+        1.153
+      ],
+      "max": [
+        0.396,
+        0.56,
+        1.547
+      ]
+    },
+    "centroid": [
+      0.326,
+      0.45,
+      1.35
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.38,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "20-30-R-cylinder-head-bank2": {
+    "id": "20-30-R-cylinder-head-bank2",
+    "name": "4-Valve DOHC Cylinder Head Bank 2 (Right)",
+    "systemCode": "20",
+    "parentId": "asm-20-block",
+    "batchId": 4,
+    "bbox": {
+      "min": [
+        -0.396,
+        0.34,
+        1.125
+      ],
+      "max": [
+        -0.256,
+        0.56,
+        1.519
+      ]
+    },
+    "centroid": [
+      -0.326,
+      0.45,
+      1.322
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.38,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "20-35-L-cam-cover-bank1": {
+    "id": "20-35-L-cam-cover-bank1",
+    "name": "Lightweight Magnesium Camshaft Cover Bank 1",
+    "systemCode": "20",
+    "parentId": "asm-20-block",
+    "batchId": 5,
+    "bbox": {
+      "min": [
+        0.323,
+        0.352,
+        1.163
+      ],
+      "max": [
+        0.384,
+        0.548,
+        1.537
+      ]
+    },
+    "centroid": [
+      0.354,
+      0.45,
+      1.35
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.38,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "20-35-R-cam-cover-bank2": {
+    "id": "20-35-R-cam-cover-bank2",
+    "name": "Lightweight Magnesium Camshaft Cover Bank 2",
+    "systemCode": "20",
+    "parentId": "asm-20-block",
+    "batchId": 6,
+    "bbox": {
+      "min": [
+        -0.384,
+        0.352,
+        1.135
+      ],
+      "max": [
+        -0.323,
+        0.548,
+        1.509
+      ]
+    },
+    "centroid": [
+      -0.354,
+      0.45,
+      1.322
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.38,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "20-38-C-timing-chain-cover": {
+    "id": "20-38-C-timing-chain-cover",
+    "name": "Front Engine Timing Chain Enclosure",
+    "systemCode": "20",
+    "parentId": "asm-20-block",
+    "batchId": 7,
+    "bbox": {
+      "min": [
+        -0.188,
+        0.317,
+        1.11
+      ],
+      "max": [
+        0.188,
+        0.583,
+        1.135
+      ]
+    },
+    "centroid": [
+      0,
+      0.45,
+      1.123
+    ],
+    "explode": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "distance": 0.28,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "20-20-C-crankshaft-flat6": {
+    "id": "20-20-C-crankshaft-flat6",
+    "name": "Forged Steel Flat-Plane Crankshaft with 8 Counterweights",
+    "systemCode": "20",
+    "parentId": "asm-20-cranktrain",
+    "batchId": 8,
+    "bbox": {
+      "min": [
+        -0.069,
+        0.373,
+        1.093
+      ],
+      "max": [
+        0.069,
+        0.527,
+        1.607
+      ]
+    },
+    "centroid": [
+      0,
+      0.45,
+      1.35
+    ],
+    "explode": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 0.08,
+      "order": 0
+    },
+    "isKinematic": true
+  },
+  "20-22-C-crankshaft-main-bearings": {
+    "id": "20-22-C-crankshaft-main-bearings",
+    "name": "Multi-Layer Polymer Coated Main Bearings Set",
+    "systemCode": "20",
+    "parentId": "asm-20-cranktrain",
+    "batchId": 9,
+    "bbox": {
+      "min": [
+        -0.034,
+        0.416,
+        1.162
+      ],
+      "max": [
+        0.034,
+        0.484,
+        1.538
+      ]
+    },
+    "centroid": [
+      0,
+      0.45,
+      1.35
+    ],
+    "explode": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 0.08,
+      "order": 0
+    },
+    "isKinematic": false
+  },
+  "20-24-C-flywheel-dual-mass": {
+    "id": "20-24-C-flywheel-dual-mass",
+    "name": "Lightweight Single-Mass Sports Flywheel",
+    "systemCode": "20",
+    "parentId": "asm-20-cranktrain",
+    "batchId": 10,
+    "bbox": {
+      "min": [
+        -0.14,
+        0.31,
+        1.595
+      ],
+      "max": [
+        0.14,
+        0.59,
+        1.619
+      ]
+    },
+    "centroid": [
+      0,
+      0.45,
+      1.607
+    ],
+    "explode": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "distance": 0.35,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "20-26-C-harmonic-damper-pulley": {
+    "id": "20-26-C-harmonic-damper-pulley",
+    "name": "Crankshaft Torsional Vibration Harmonic Damper",
+    "systemCode": "20",
+    "parentId": "asm-20-cranktrain",
+    "batchId": 11,
+    "bbox": {
+      "min": [
+        -0.08,
+        0.37,
+        1.102
+      ],
+      "max": [
+        0.08,
+        0.53,
+        1.124
+      ]
+    },
+    "centroid": [
+      0,
+      0.45,
+      1.113
+    ],
+    "explode": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "distance": 0.35,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "20-28-C-timing-chain-drive-sprocket": {
+    "id": "20-28-C-timing-chain-drive-sprocket",
+    "name": "Crankshaft Timing Drive Double Sprocket",
+    "systemCode": "20",
+    "parentId": "asm-20-cranktrain",
+    "batchId": 12,
+    "bbox": {
+      "min": [
+        -0.036,
+        0.414,
+        1.134
+      ],
+      "max": [
+        0.036,
+        0.486,
+        1.152
+      ]
+    },
+    "centroid": [
+      0,
+      0.45,
+      1.143
+    ],
+    "explode": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "distance": 0.22,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "20-29-L-timing-chain-bank1": {
+    "id": "20-29-L-timing-chain-bank1",
+    "name": "Inverted Tooth Silent Timing Chain Bank 1",
+    "systemCode": "20",
+    "parentId": "asm-20-cranktrain",
+    "batchId": 13,
+    "bbox": {
+      "min": [
+        -0.003,
+        0.372,
+        1.146
+      ],
+      "max": [
+        0.262,
+        0.528,
+        1.16
+      ]
+    },
+    "centroid": [
+      0.129,
+      0.45,
+      1.153
+    ],
+    "explode": {
+      "axis": [
+        0.7,
+        0,
+        -0.7
+      ],
+      "distance": 0.3,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "20-29-R-timing-chain-bank2": {
+    "id": "20-29-R-timing-chain-bank2",
+    "name": "Inverted Tooth Silent Timing Chain Bank 2",
+    "systemCode": "20",
+    "parentId": "asm-20-cranktrain",
+    "batchId": 14,
+    "bbox": {
+      "min": [
+        -0.262,
+        0.372,
+        1.131
+      ],
+      "max": [
+        0.003,
+        0.528,
+        1.145
+      ]
+    },
+    "centroid": [
+      -0.129,
+      0.45,
+      1.138
+    ],
+    "explode": {
+      "axis": [
+        -0.7,
+        0,
+        -0.7
+      ],
+      "distance": 0.3,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "20-25-C-piston-cyl-1": {
+    "id": "20-25-C-piston-cyl-1",
+    "name": "Forged Box-in-Box Racing Piston Cyl 1",
+    "systemCode": "20",
+    "parentId": "asm-20-pistons",
+    "batchId": 15,
+    "bbox": {
+      "min": [
+        0.146,
+        0.399,
+        1.417
+      ],
+      "max": [
+        0.196,
+        0.501,
+        1.519
+      ]
+    },
+    "centroid": [
+      0.171,
+      0.45,
+      1.468
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.42,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "20-20-FL-rod-cyl-1": {
+    "id": "20-20-FL-rod-cyl-1",
+    "name": "Forged Titanium Connecting Rod Cyl 1",
+    "systemCode": "20",
+    "parentId": "asm-20-pistons",
+    "batchId": 16,
+    "bbox": {
+      "min": [
+        0.011,
+        0.421,
+        1.459
+      ],
+      "max": [
+        0.188,
+        0.479,
+        1.477
+      ]
+    },
+    "centroid": [
+      0.1,
+      0.45,
+      1.468
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.24,
+      "order": 1
+    },
+    "isKinematic": true
+  },
+  "20-25-C-pin-cyl-1": {
+    "id": "20-25-C-pin-cyl-1",
+    "name": "DLC-Coated Steel Wrist Pin Cyl 1",
+    "systemCode": "20",
+    "parentId": "asm-20-pistons",
+    "batchId": 17,
+    "bbox": {
+      "min": [
+        0.16,
+        0.439,
+        1.43
+      ],
+      "max": [
+        0.182,
+        0.461,
+        1.506
+      ]
+    },
+    "centroid": [
+      0.171,
+      0.45,
+      1.468
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.38,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "20-25-C-rings-cyl-1": {
+    "id": "20-25-C-rings-cyl-1",
+    "name": "Low-Friction Nitrided Piston Ring Pack Cyl 1",
+    "systemCode": "20",
+    "parentId": "asm-20-pistons",
+    "batchId": 18,
+    "bbox": {
+      "min": [
+        0.167,
+        0.399,
+        1.417
+      ],
+      "max": [
+        0.175,
+        0.501,
+        1.519
+      ]
+    },
+    "centroid": [
+      0.171,
+      0.45,
+      1.468
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.5,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-25-C-piston-cyl-2": {
+    "id": "20-25-C-piston-cyl-2",
+    "name": "Forged Box-in-Box Racing Piston Cyl 2",
+    "systemCode": "20",
+    "parentId": "asm-20-pistons",
+    "batchId": 19,
+    "bbox": {
+      "min": [
+        0.146,
+        0.399,
+        1.299
+      ],
+      "max": [
+        0.196,
+        0.501,
+        1.401
+      ]
+    },
+    "centroid": [
+      0.171,
+      0.45,
+      1.35
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.42,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "20-20-FL-rod-cyl-2": {
+    "id": "20-20-FL-rod-cyl-2",
+    "name": "Forged Titanium Connecting Rod Cyl 2",
+    "systemCode": "20",
+    "parentId": "asm-20-pistons",
+    "batchId": 20,
+    "bbox": {
+      "min": [
+        0.011,
+        0.421,
+        1.341
+      ],
+      "max": [
+        0.188,
+        0.479,
+        1.359
+      ]
+    },
+    "centroid": [
+      0.1,
+      0.45,
+      1.35
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.24,
+      "order": 1
+    },
+    "isKinematic": true
+  },
+  "20-25-C-pin-cyl-2": {
+    "id": "20-25-C-pin-cyl-2",
+    "name": "DLC-Coated Steel Wrist Pin Cyl 2",
+    "systemCode": "20",
+    "parentId": "asm-20-pistons",
+    "batchId": 21,
+    "bbox": {
+      "min": [
+        0.16,
+        0.439,
+        1.312
+      ],
+      "max": [
+        0.182,
+        0.461,
+        1.388
+      ]
+    },
+    "centroid": [
+      0.171,
+      0.45,
+      1.35
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.38,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "20-25-C-rings-cyl-2": {
+    "id": "20-25-C-rings-cyl-2",
+    "name": "Low-Friction Nitrided Piston Ring Pack Cyl 2",
+    "systemCode": "20",
+    "parentId": "asm-20-pistons",
+    "batchId": 22,
+    "bbox": {
+      "min": [
+        0.167,
+        0.399,
+        1.299
+      ],
+      "max": [
+        0.175,
+        0.501,
+        1.401
+      ]
+    },
+    "centroid": [
+      0.171,
+      0.45,
+      1.35
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.5,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-25-C-piston-cyl-3": {
+    "id": "20-25-C-piston-cyl-3",
+    "name": "Forged Box-in-Box Racing Piston Cyl 3",
+    "systemCode": "20",
+    "parentId": "asm-20-pistons",
+    "batchId": 23,
+    "bbox": {
+      "min": [
+        0.146,
+        0.399,
+        1.181
+      ],
+      "max": [
+        0.196,
+        0.501,
+        1.283
+      ]
+    },
+    "centroid": [
+      0.171,
+      0.45,
+      1.232
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.42,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "20-20-FL-rod-cyl-3": {
+    "id": "20-20-FL-rod-cyl-3",
+    "name": "Forged Titanium Connecting Rod Cyl 3",
+    "systemCode": "20",
+    "parentId": "asm-20-pistons",
+    "batchId": 24,
+    "bbox": {
+      "min": [
+        0.011,
+        0.421,
+        1.223
+      ],
+      "max": [
+        0.188,
+        0.479,
+        1.241
+      ]
+    },
+    "centroid": [
+      0.1,
+      0.45,
+      1.232
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.24,
+      "order": 1
+    },
+    "isKinematic": true
+  },
+  "20-25-C-pin-cyl-3": {
+    "id": "20-25-C-pin-cyl-3",
+    "name": "DLC-Coated Steel Wrist Pin Cyl 3",
+    "systemCode": "20",
+    "parentId": "asm-20-pistons",
+    "batchId": 25,
+    "bbox": {
+      "min": [
+        0.16,
+        0.439,
+        1.194
+      ],
+      "max": [
+        0.182,
+        0.461,
+        1.27
+      ]
+    },
+    "centroid": [
+      0.171,
+      0.45,
+      1.232
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.38,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "20-25-C-rings-cyl-3": {
+    "id": "20-25-C-rings-cyl-3",
+    "name": "Low-Friction Nitrided Piston Ring Pack Cyl 3",
+    "systemCode": "20",
+    "parentId": "asm-20-pistons",
+    "batchId": 26,
+    "bbox": {
+      "min": [
+        0.167,
+        0.399,
+        1.181
+      ],
+      "max": [
+        0.175,
+        0.501,
+        1.283
+      ]
+    },
+    "centroid": [
+      0.171,
+      0.45,
+      1.232
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.5,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-25-C-piston-cyl-4": {
+    "id": "20-25-C-piston-cyl-4",
+    "name": "Forged Box-in-Box Racing Piston Cyl 4",
+    "systemCode": "20",
+    "parentId": "asm-20-pistons",
+    "batchId": 27,
+    "bbox": {
+      "min": [
+        -0.196,
+        0.399,
+        1.389
+      ],
+      "max": [
+        -0.146,
+        0.501,
+        1.491
+      ]
+    },
+    "centroid": [
+      -0.171,
+      0.45,
+      1.44
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.42,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "20-20-FL-rod-cyl-4": {
+    "id": "20-20-FL-rod-cyl-4",
+    "name": "Forged Titanium Connecting Rod Cyl 4",
+    "systemCode": "20",
+    "parentId": "asm-20-pistons",
+    "batchId": 28,
+    "bbox": {
+      "min": [
+        -0.188,
+        0.421,
+        1.431
+      ],
+      "max": [
+        -0.011,
+        0.479,
+        1.449
+      ]
+    },
+    "centroid": [
+      -0.1,
+      0.45,
+      1.44
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.24,
+      "order": 1
+    },
+    "isKinematic": true
+  },
+  "20-25-C-pin-cyl-4": {
+    "id": "20-25-C-pin-cyl-4",
+    "name": "DLC-Coated Steel Wrist Pin Cyl 4",
+    "systemCode": "20",
+    "parentId": "asm-20-pistons",
+    "batchId": 29,
+    "bbox": {
+      "min": [
+        -0.182,
+        0.439,
+        1.402
+      ],
+      "max": [
+        -0.16,
+        0.461,
+        1.478
+      ]
+    },
+    "centroid": [
+      -0.171,
+      0.45,
+      1.44
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.38,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "20-25-C-rings-cyl-4": {
+    "id": "20-25-C-rings-cyl-4",
+    "name": "Low-Friction Nitrided Piston Ring Pack Cyl 4",
+    "systemCode": "20",
+    "parentId": "asm-20-pistons",
+    "batchId": 30,
+    "bbox": {
+      "min": [
+        -0.175,
+        0.399,
+        1.389
+      ],
+      "max": [
+        -0.167,
+        0.501,
+        1.491
+      ]
+    },
+    "centroid": [
+      -0.171,
+      0.45,
+      1.44
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.5,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-25-C-piston-cyl-5": {
+    "id": "20-25-C-piston-cyl-5",
+    "name": "Forged Box-in-Box Racing Piston Cyl 5",
+    "systemCode": "20",
+    "parentId": "asm-20-pistons",
+    "batchId": 31,
+    "bbox": {
+      "min": [
+        -0.196,
+        0.399,
+        1.271
+      ],
+      "max": [
+        -0.146,
+        0.501,
+        1.373
+      ]
+    },
+    "centroid": [
+      -0.171,
+      0.45,
+      1.322
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.42,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "20-20-FL-rod-cyl-5": {
+    "id": "20-20-FL-rod-cyl-5",
+    "name": "Forged Titanium Connecting Rod Cyl 5",
+    "systemCode": "20",
+    "parentId": "asm-20-pistons",
+    "batchId": 32,
+    "bbox": {
+      "min": [
+        -0.188,
+        0.421,
+        1.313
+      ],
+      "max": [
+        -0.011,
+        0.479,
+        1.331
+      ]
+    },
+    "centroid": [
+      -0.1,
+      0.45,
+      1.322
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.24,
+      "order": 1
+    },
+    "isKinematic": true
+  },
+  "20-25-C-pin-cyl-5": {
+    "id": "20-25-C-pin-cyl-5",
+    "name": "DLC-Coated Steel Wrist Pin Cyl 5",
+    "systemCode": "20",
+    "parentId": "asm-20-pistons",
+    "batchId": 33,
+    "bbox": {
+      "min": [
+        -0.182,
+        0.439,
+        1.284
+      ],
+      "max": [
+        -0.16,
+        0.461,
+        1.36
+      ]
+    },
+    "centroid": [
+      -0.171,
+      0.45,
+      1.322
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.38,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "20-25-C-rings-cyl-5": {
+    "id": "20-25-C-rings-cyl-5",
+    "name": "Low-Friction Nitrided Piston Ring Pack Cyl 5",
+    "systemCode": "20",
+    "parentId": "asm-20-pistons",
+    "batchId": 34,
+    "bbox": {
+      "min": [
+        -0.175,
+        0.399,
+        1.271
+      ],
+      "max": [
+        -0.167,
+        0.501,
+        1.373
+      ]
+    },
+    "centroid": [
+      -0.171,
+      0.45,
+      1.322
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.5,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-25-C-piston-cyl-6": {
+    "id": "20-25-C-piston-cyl-6",
+    "name": "Forged Box-in-Box Racing Piston Cyl 6",
+    "systemCode": "20",
+    "parentId": "asm-20-pistons",
+    "batchId": 35,
+    "bbox": {
+      "min": [
+        -0.196,
+        0.399,
+        1.153
+      ],
+      "max": [
+        -0.146,
+        0.501,
+        1.255
+      ]
+    },
+    "centroid": [
+      -0.171,
+      0.45,
+      1.204
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.42,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "20-20-FL-rod-cyl-6": {
+    "id": "20-20-FL-rod-cyl-6",
+    "name": "Forged Titanium Connecting Rod Cyl 6",
+    "systemCode": "20",
+    "parentId": "asm-20-pistons",
+    "batchId": 36,
+    "bbox": {
+      "min": [
+        -0.188,
+        0.421,
+        1.195
+      ],
+      "max": [
+        -0.011,
+        0.479,
+        1.213
+      ]
+    },
+    "centroid": [
+      -0.1,
+      0.45,
+      1.204
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.24,
+      "order": 1
+    },
+    "isKinematic": true
+  },
+  "20-25-C-pin-cyl-6": {
+    "id": "20-25-C-pin-cyl-6",
+    "name": "DLC-Coated Steel Wrist Pin Cyl 6",
+    "systemCode": "20",
+    "parentId": "asm-20-pistons",
+    "batchId": 37,
+    "bbox": {
+      "min": [
+        -0.182,
+        0.439,
+        1.166
+      ],
+      "max": [
+        -0.16,
+        0.461,
+        1.242
+      ]
+    },
+    "centroid": [
+      -0.171,
+      0.45,
+      1.204
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.38,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "20-25-C-rings-cyl-6": {
+    "id": "20-25-C-rings-cyl-6",
+    "name": "Low-Friction Nitrided Piston Ring Pack Cyl 6",
+    "systemCode": "20",
+    "parentId": "asm-20-pistons",
+    "batchId": 38,
+    "bbox": {
+      "min": [
+        -0.175,
+        0.399,
+        1.153
+      ],
+      "max": [
+        -0.167,
+        0.501,
+        1.255
+      ]
+    },
+    "centroid": [
+      -0.171,
+      0.45,
+      1.204
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.5,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-32-L-camshaft-intake-b1": {
+    "id": "20-32-L-camshaft-intake-b1",
+    "name": "Intake Camshaft Bank 1 (High-Lift Profile)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 39,
+    "bbox": {
+      "min": [
+        0.283,
+        0.487,
+        1.143
+      ],
+      "max": [
+        0.309,
+        0.513,
+        1.557
+      ]
+    },
+    "centroid": [
+      0.296,
+      0.5,
+      1.35
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.2,
+        0
+      ],
+      "distance": 0.46,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-32-L-camshaft-exhaust-b1": {
+    "id": "20-32-L-camshaft-exhaust-b1",
+    "name": "Exhaust Camshaft Bank 1 (Sodium Cooled Exhaust)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 40,
+    "bbox": {
+      "min": [
+        0.283,
+        0.387,
+        1.143
+      ],
+      "max": [
+        0.309,
+        0.413,
+        1.557
+      ]
+    },
+    "centroid": [
+      0.296,
+      0.4,
+      1.35
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.2,
+        0
+      ],
+      "distance": 0.46,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-32-R-camshaft-intake-b2": {
+    "id": "20-32-R-camshaft-intake-b2",
+    "name": "Intake Camshaft Bank 2 (High-Lift Profile)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 41,
+    "bbox": {
+      "min": [
+        -0.309,
+        0.487,
+        1.115
+      ],
+      "max": [
+        -0.283,
+        0.513,
+        1.529
+      ]
+    },
+    "centroid": [
+      -0.296,
+      0.5,
+      1.322
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0.2,
+        0
+      ],
+      "distance": 0.46,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-32-R-camshaft-exhaust-b2": {
+    "id": "20-32-R-camshaft-exhaust-b2",
+    "name": "Exhaust Camshaft Bank 2",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 42,
+    "bbox": {
+      "min": [
+        -0.309,
+        0.387,
+        1.115
+      ],
+      "max": [
+        -0.283,
+        0.413,
+        1.529
+      ]
+    },
+    "centroid": [
+      -0.296,
+      0.4,
+      1.322
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0.2,
+        0
+      ],
+      "distance": 0.46,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-34-intake-valve-cyl-1-v1": {
+    "id": "20-34-intake-valve-cyl-1-v1",
+    "name": "Intake Valve Cyl 1 (#1) Titanium Head",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 43,
+    "bbox": {
+      "min": [
+        0.208,
+        0.481,
+        1.427
+      ],
+      "max": [
+        0.303,
+        0.519,
+        1.465
+      ]
+    },
+    "centroid": [
+      0.255,
+      0.5,
+      1.446
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.72,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "20-34-exhaust-valve-cyl-1-v1": {
+    "id": "20-34-exhaust-valve-cyl-1-v1",
+    "name": "Exhaust Valve Cyl 1 (#1) Sodium-Filled",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 44,
+    "bbox": {
+      "min": [
+        0.208,
+        0.384,
+        1.43
+      ],
+      "max": [
+        0.303,
+        0.416,
+        1.462
+      ]
+    },
+    "centroid": [
+      0.255,
+      0.4,
+      1.446
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.72,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "20-36-spring-intake-cyl-1-v1": {
+    "id": "20-36-spring-intake-cyl-1-v1",
+    "name": "Ovate-Wire Beehive Valve Spring In Cyl 1 (#1)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 45,
+    "bbox": {
+      "min": [
+        0.253,
+        0.485,
+        1.431
+      ],
+      "max": [
+        0.295,
+        0.515,
+        1.461
+      ]
+    },
+    "centroid": [
+      0.274,
+      0.5,
+      1.446
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-36-spring-exhaust-cyl-1-v1": {
+    "id": "20-36-spring-exhaust-cyl-1-v1",
+    "name": "Ovate-Wire Beehive Valve Spring Ex Cyl 1 (#1)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 46,
+    "bbox": {
+      "min": [
+        0.253,
+        0.385,
+        1.431
+      ],
+      "max": [
+        0.295,
+        0.415,
+        1.461
+      ]
+    },
+    "centroid": [
+      0.274,
+      0.4,
+      1.446
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-37-follower-intake-cyl-1-v1": {
+    "id": "20-37-follower-intake-cyl-1-v1",
+    "name": "DLC Rigid Finger Follower In Cyl 1 (#1)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 47,
+    "bbox": {
+      "min": [
+        0.287,
+        0.497,
+        1.438
+      ],
+      "max": [
+        0.315,
+        0.513,
+        1.454
+      ]
+    },
+    "centroid": [
+      0.301,
+      0.505,
+      1.446
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.3,
+        0
+      ],
+      "distance": 0.54,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-37-follower-exhaust-cyl-1-v1": {
+    "id": "20-37-follower-exhaust-cyl-1-v1",
+    "name": "DLC Rigid Finger Follower Ex Cyl 1 (#1)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 48,
+    "bbox": {
+      "min": [
+        0.287,
+        0.387,
+        1.438
+      ],
+      "max": [
+        0.315,
+        0.403,
+        1.454
+      ]
+    },
+    "centroid": [
+      0.301,
+      0.395,
+      1.446
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.3,
+        0
+      ],
+      "distance": 0.54,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-34-intake-valve-cyl-1-v2": {
+    "id": "20-34-intake-valve-cyl-1-v2",
+    "name": "Intake Valve Cyl 1 (#2) Titanium Head",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 49,
+    "bbox": {
+      "min": [
+        0.208,
+        0.481,
+        1.471
+      ],
+      "max": [
+        0.303,
+        0.519,
+        1.509
+      ]
+    },
+    "centroid": [
+      0.255,
+      0.5,
+      1.49
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.72,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "20-34-exhaust-valve-cyl-1-v2": {
+    "id": "20-34-exhaust-valve-cyl-1-v2",
+    "name": "Exhaust Valve Cyl 1 (#2) Sodium-Filled",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 50,
+    "bbox": {
+      "min": [
+        0.208,
+        0.384,
+        1.474
+      ],
+      "max": [
+        0.303,
+        0.416,
+        1.506
+      ]
+    },
+    "centroid": [
+      0.255,
+      0.4,
+      1.49
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.72,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "20-36-spring-intake-cyl-1-v2": {
+    "id": "20-36-spring-intake-cyl-1-v2",
+    "name": "Ovate-Wire Beehive Valve Spring In Cyl 1 (#2)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 51,
+    "bbox": {
+      "min": [
+        0.253,
+        0.485,
+        1.475
+      ],
+      "max": [
+        0.295,
+        0.515,
+        1.505
+      ]
+    },
+    "centroid": [
+      0.274,
+      0.5,
+      1.49
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-36-spring-exhaust-cyl-1-v2": {
+    "id": "20-36-spring-exhaust-cyl-1-v2",
+    "name": "Ovate-Wire Beehive Valve Spring Ex Cyl 1 (#2)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 52,
+    "bbox": {
+      "min": [
+        0.253,
+        0.385,
+        1.475
+      ],
+      "max": [
+        0.295,
+        0.415,
+        1.505
+      ]
+    },
+    "centroid": [
+      0.274,
+      0.4,
+      1.49
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-37-follower-intake-cyl-1-v2": {
+    "id": "20-37-follower-intake-cyl-1-v2",
+    "name": "DLC Rigid Finger Follower In Cyl 1 (#2)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 53,
+    "bbox": {
+      "min": [
+        0.287,
+        0.497,
+        1.482
+      ],
+      "max": [
+        0.315,
+        0.513,
+        1.498
+      ]
+    },
+    "centroid": [
+      0.301,
+      0.505,
+      1.49
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.3,
+        0
+      ],
+      "distance": 0.54,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-37-follower-exhaust-cyl-1-v2": {
+    "id": "20-37-follower-exhaust-cyl-1-v2",
+    "name": "DLC Rigid Finger Follower Ex Cyl 1 (#2)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 54,
+    "bbox": {
+      "min": [
+        0.287,
+        0.387,
+        1.482
+      ],
+      "max": [
+        0.315,
+        0.403,
+        1.498
+      ]
+    },
+    "centroid": [
+      0.301,
+      0.395,
+      1.49
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.3,
+        0
+      ],
+      "distance": 0.54,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-34-intake-valve-cyl-2-v1": {
+    "id": "20-34-intake-valve-cyl-2-v1",
+    "name": "Intake Valve Cyl 2 (#1) Titanium Head",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 55,
+    "bbox": {
+      "min": [
+        0.208,
+        0.481,
+        1.309
+      ],
+      "max": [
+        0.303,
+        0.519,
+        1.347
+      ]
+    },
+    "centroid": [
+      0.255,
+      0.5,
+      1.328
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.72,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "20-34-exhaust-valve-cyl-2-v1": {
+    "id": "20-34-exhaust-valve-cyl-2-v1",
+    "name": "Exhaust Valve Cyl 2 (#1) Sodium-Filled",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 56,
+    "bbox": {
+      "min": [
+        0.208,
+        0.384,
+        1.312
+      ],
+      "max": [
+        0.303,
+        0.416,
+        1.344
+      ]
+    },
+    "centroid": [
+      0.255,
+      0.4,
+      1.328
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.72,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "20-36-spring-intake-cyl-2-v1": {
+    "id": "20-36-spring-intake-cyl-2-v1",
+    "name": "Ovate-Wire Beehive Valve Spring In Cyl 2 (#1)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 57,
+    "bbox": {
+      "min": [
+        0.253,
+        0.485,
+        1.313
+      ],
+      "max": [
+        0.295,
+        0.515,
+        1.343
+      ]
+    },
+    "centroid": [
+      0.274,
+      0.5,
+      1.328
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-36-spring-exhaust-cyl-2-v1": {
+    "id": "20-36-spring-exhaust-cyl-2-v1",
+    "name": "Ovate-Wire Beehive Valve Spring Ex Cyl 2 (#1)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 58,
+    "bbox": {
+      "min": [
+        0.253,
+        0.385,
+        1.313
+      ],
+      "max": [
+        0.295,
+        0.415,
+        1.343
+      ]
+    },
+    "centroid": [
+      0.274,
+      0.4,
+      1.328
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-37-follower-intake-cyl-2-v1": {
+    "id": "20-37-follower-intake-cyl-2-v1",
+    "name": "DLC Rigid Finger Follower In Cyl 2 (#1)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 59,
+    "bbox": {
+      "min": [
+        0.287,
+        0.497,
+        1.32
+      ],
+      "max": [
+        0.315,
+        0.513,
+        1.336
+      ]
+    },
+    "centroid": [
+      0.301,
+      0.505,
+      1.328
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.3,
+        0
+      ],
+      "distance": 0.54,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-37-follower-exhaust-cyl-2-v1": {
+    "id": "20-37-follower-exhaust-cyl-2-v1",
+    "name": "DLC Rigid Finger Follower Ex Cyl 2 (#1)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 60,
+    "bbox": {
+      "min": [
+        0.287,
+        0.387,
+        1.32
+      ],
+      "max": [
+        0.315,
+        0.403,
+        1.336
+      ]
+    },
+    "centroid": [
+      0.301,
+      0.395,
+      1.328
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.3,
+        0
+      ],
+      "distance": 0.54,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-34-intake-valve-cyl-2-v2": {
+    "id": "20-34-intake-valve-cyl-2-v2",
+    "name": "Intake Valve Cyl 2 (#2) Titanium Head",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 61,
+    "bbox": {
+      "min": [
+        0.208,
+        0.481,
+        1.353
+      ],
+      "max": [
+        0.303,
+        0.519,
+        1.391
+      ]
+    },
+    "centroid": [
+      0.255,
+      0.5,
+      1.372
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.72,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "20-34-exhaust-valve-cyl-2-v2": {
+    "id": "20-34-exhaust-valve-cyl-2-v2",
+    "name": "Exhaust Valve Cyl 2 (#2) Sodium-Filled",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 62,
+    "bbox": {
+      "min": [
+        0.208,
+        0.384,
+        1.356
+      ],
+      "max": [
+        0.303,
+        0.416,
+        1.388
+      ]
+    },
+    "centroid": [
+      0.255,
+      0.4,
+      1.372
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.72,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "20-36-spring-intake-cyl-2-v2": {
+    "id": "20-36-spring-intake-cyl-2-v2",
+    "name": "Ovate-Wire Beehive Valve Spring In Cyl 2 (#2)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 63,
+    "bbox": {
+      "min": [
+        0.253,
+        0.485,
+        1.357
+      ],
+      "max": [
+        0.295,
+        0.515,
+        1.387
+      ]
+    },
+    "centroid": [
+      0.274,
+      0.5,
+      1.372
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-36-spring-exhaust-cyl-2-v2": {
+    "id": "20-36-spring-exhaust-cyl-2-v2",
+    "name": "Ovate-Wire Beehive Valve Spring Ex Cyl 2 (#2)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 64,
+    "bbox": {
+      "min": [
+        0.253,
+        0.385,
+        1.357
+      ],
+      "max": [
+        0.295,
+        0.415,
+        1.387
+      ]
+    },
+    "centroid": [
+      0.274,
+      0.4,
+      1.372
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-37-follower-intake-cyl-2-v2": {
+    "id": "20-37-follower-intake-cyl-2-v2",
+    "name": "DLC Rigid Finger Follower In Cyl 2 (#2)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 65,
+    "bbox": {
+      "min": [
+        0.287,
+        0.497,
+        1.364
+      ],
+      "max": [
+        0.315,
+        0.513,
+        1.38
+      ]
+    },
+    "centroid": [
+      0.301,
+      0.505,
+      1.372
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.3,
+        0
+      ],
+      "distance": 0.54,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-37-follower-exhaust-cyl-2-v2": {
+    "id": "20-37-follower-exhaust-cyl-2-v2",
+    "name": "DLC Rigid Finger Follower Ex Cyl 2 (#2)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 66,
+    "bbox": {
+      "min": [
+        0.287,
+        0.387,
+        1.364
+      ],
+      "max": [
+        0.315,
+        0.403,
+        1.38
+      ]
+    },
+    "centroid": [
+      0.301,
+      0.395,
+      1.372
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.3,
+        0
+      ],
+      "distance": 0.54,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-34-intake-valve-cyl-3-v1": {
+    "id": "20-34-intake-valve-cyl-3-v1",
+    "name": "Intake Valve Cyl 3 (#1) Titanium Head",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 67,
+    "bbox": {
+      "min": [
+        0.208,
+        0.481,
+        1.191
+      ],
+      "max": [
+        0.303,
+        0.519,
+        1.229
+      ]
+    },
+    "centroid": [
+      0.255,
+      0.5,
+      1.21
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.72,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "20-34-exhaust-valve-cyl-3-v1": {
+    "id": "20-34-exhaust-valve-cyl-3-v1",
+    "name": "Exhaust Valve Cyl 3 (#1) Sodium-Filled",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 68,
+    "bbox": {
+      "min": [
+        0.208,
+        0.384,
+        1.194
+      ],
+      "max": [
+        0.303,
+        0.416,
+        1.226
+      ]
+    },
+    "centroid": [
+      0.255,
+      0.4,
+      1.21
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.72,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "20-36-spring-intake-cyl-3-v1": {
+    "id": "20-36-spring-intake-cyl-3-v1",
+    "name": "Ovate-Wire Beehive Valve Spring In Cyl 3 (#1)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 69,
+    "bbox": {
+      "min": [
+        0.253,
+        0.485,
+        1.195
+      ],
+      "max": [
+        0.295,
+        0.515,
+        1.225
+      ]
+    },
+    "centroid": [
+      0.274,
+      0.5,
+      1.21
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-36-spring-exhaust-cyl-3-v1": {
+    "id": "20-36-spring-exhaust-cyl-3-v1",
+    "name": "Ovate-Wire Beehive Valve Spring Ex Cyl 3 (#1)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 70,
+    "bbox": {
+      "min": [
+        0.253,
+        0.385,
+        1.195
+      ],
+      "max": [
+        0.295,
+        0.415,
+        1.225
+      ]
+    },
+    "centroid": [
+      0.274,
+      0.4,
+      1.21
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-37-follower-intake-cyl-3-v1": {
+    "id": "20-37-follower-intake-cyl-3-v1",
+    "name": "DLC Rigid Finger Follower In Cyl 3 (#1)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 71,
+    "bbox": {
+      "min": [
+        0.287,
+        0.497,
+        1.202
+      ],
+      "max": [
+        0.315,
+        0.513,
+        1.218
+      ]
+    },
+    "centroid": [
+      0.301,
+      0.505,
+      1.21
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.3,
+        0
+      ],
+      "distance": 0.54,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-37-follower-exhaust-cyl-3-v1": {
+    "id": "20-37-follower-exhaust-cyl-3-v1",
+    "name": "DLC Rigid Finger Follower Ex Cyl 3 (#1)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 72,
+    "bbox": {
+      "min": [
+        0.287,
+        0.387,
+        1.202
+      ],
+      "max": [
+        0.315,
+        0.403,
+        1.218
+      ]
+    },
+    "centroid": [
+      0.301,
+      0.395,
+      1.21
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.3,
+        0
+      ],
+      "distance": 0.54,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-34-intake-valve-cyl-3-v2": {
+    "id": "20-34-intake-valve-cyl-3-v2",
+    "name": "Intake Valve Cyl 3 (#2) Titanium Head",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 73,
+    "bbox": {
+      "min": [
+        0.208,
+        0.481,
+        1.235
+      ],
+      "max": [
+        0.303,
+        0.519,
+        1.273
+      ]
+    },
+    "centroid": [
+      0.255,
+      0.5,
+      1.254
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.72,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "20-34-exhaust-valve-cyl-3-v2": {
+    "id": "20-34-exhaust-valve-cyl-3-v2",
+    "name": "Exhaust Valve Cyl 3 (#2) Sodium-Filled",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 74,
+    "bbox": {
+      "min": [
+        0.208,
+        0.384,
+        1.238
+      ],
+      "max": [
+        0.303,
+        0.416,
+        1.27
+      ]
+    },
+    "centroid": [
+      0.255,
+      0.4,
+      1.254
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.72,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "20-36-spring-intake-cyl-3-v2": {
+    "id": "20-36-spring-intake-cyl-3-v2",
+    "name": "Ovate-Wire Beehive Valve Spring In Cyl 3 (#2)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 75,
+    "bbox": {
+      "min": [
+        0.253,
+        0.485,
+        1.239
+      ],
+      "max": [
+        0.295,
+        0.515,
+        1.269
+      ]
+    },
+    "centroid": [
+      0.274,
+      0.5,
+      1.254
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-36-spring-exhaust-cyl-3-v2": {
+    "id": "20-36-spring-exhaust-cyl-3-v2",
+    "name": "Ovate-Wire Beehive Valve Spring Ex Cyl 3 (#2)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 76,
+    "bbox": {
+      "min": [
+        0.253,
+        0.385,
+        1.239
+      ],
+      "max": [
+        0.295,
+        0.415,
+        1.269
+      ]
+    },
+    "centroid": [
+      0.274,
+      0.4,
+      1.254
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-37-follower-intake-cyl-3-v2": {
+    "id": "20-37-follower-intake-cyl-3-v2",
+    "name": "DLC Rigid Finger Follower In Cyl 3 (#2)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 77,
+    "bbox": {
+      "min": [
+        0.287,
+        0.497,
+        1.246
+      ],
+      "max": [
+        0.315,
+        0.513,
+        1.262
+      ]
+    },
+    "centroid": [
+      0.301,
+      0.505,
+      1.254
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.3,
+        0
+      ],
+      "distance": 0.54,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-37-follower-exhaust-cyl-3-v2": {
+    "id": "20-37-follower-exhaust-cyl-3-v2",
+    "name": "DLC Rigid Finger Follower Ex Cyl 3 (#2)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 78,
+    "bbox": {
+      "min": [
+        0.287,
+        0.387,
+        1.246
+      ],
+      "max": [
+        0.315,
+        0.403,
+        1.262
+      ]
+    },
+    "centroid": [
+      0.301,
+      0.395,
+      1.254
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.3,
+        0
+      ],
+      "distance": 0.54,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-34-intake-valve-cyl-4-v1": {
+    "id": "20-34-intake-valve-cyl-4-v1",
+    "name": "Intake Valve Cyl 4 (#1) Titanium Head",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 79,
+    "bbox": {
+      "min": [
+        -0.303,
+        0.481,
+        1.399
+      ],
+      "max": [
+        -0.208,
+        0.519,
+        1.437
+      ]
+    },
+    "centroid": [
+      -0.255,
+      0.5,
+      1.418
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.72,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "20-34-exhaust-valve-cyl-4-v1": {
+    "id": "20-34-exhaust-valve-cyl-4-v1",
+    "name": "Exhaust Valve Cyl 4 (#1) Sodium-Filled",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 80,
+    "bbox": {
+      "min": [
+        -0.303,
+        0.384,
+        1.402
+      ],
+      "max": [
+        -0.208,
+        0.416,
+        1.434
+      ]
+    },
+    "centroid": [
+      -0.255,
+      0.4,
+      1.418
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.72,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "20-36-spring-intake-cyl-4-v1": {
+    "id": "20-36-spring-intake-cyl-4-v1",
+    "name": "Ovate-Wire Beehive Valve Spring In Cyl 4 (#1)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 81,
+    "bbox": {
+      "min": [
+        -0.295,
+        0.485,
+        1.403
+      ],
+      "max": [
+        -0.253,
+        0.515,
+        1.433
+      ]
+    },
+    "centroid": [
+      -0.274,
+      0.5,
+      1.418
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-36-spring-exhaust-cyl-4-v1": {
+    "id": "20-36-spring-exhaust-cyl-4-v1",
+    "name": "Ovate-Wire Beehive Valve Spring Ex Cyl 4 (#1)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 82,
+    "bbox": {
+      "min": [
+        -0.295,
+        0.385,
+        1.403
+      ],
+      "max": [
+        -0.253,
+        0.415,
+        1.433
+      ]
+    },
+    "centroid": [
+      -0.274,
+      0.4,
+      1.418
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-37-follower-intake-cyl-4-v1": {
+    "id": "20-37-follower-intake-cyl-4-v1",
+    "name": "DLC Rigid Finger Follower In Cyl 4 (#1)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 83,
+    "bbox": {
+      "min": [
+        -0.315,
+        0.497,
+        1.41
+      ],
+      "max": [
+        -0.287,
+        0.513,
+        1.426
+      ]
+    },
+    "centroid": [
+      -0.301,
+      0.505,
+      1.418
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0.3,
+        0
+      ],
+      "distance": 0.54,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-37-follower-exhaust-cyl-4-v1": {
+    "id": "20-37-follower-exhaust-cyl-4-v1",
+    "name": "DLC Rigid Finger Follower Ex Cyl 4 (#1)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 84,
+    "bbox": {
+      "min": [
+        -0.315,
+        0.387,
+        1.41
+      ],
+      "max": [
+        -0.287,
+        0.403,
+        1.426
+      ]
+    },
+    "centroid": [
+      -0.301,
+      0.395,
+      1.418
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0.3,
+        0
+      ],
+      "distance": 0.54,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-34-intake-valve-cyl-4-v2": {
+    "id": "20-34-intake-valve-cyl-4-v2",
+    "name": "Intake Valve Cyl 4 (#2) Titanium Head",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 85,
+    "bbox": {
+      "min": [
+        -0.303,
+        0.481,
+        1.443
+      ],
+      "max": [
+        -0.208,
+        0.519,
+        1.481
+      ]
+    },
+    "centroid": [
+      -0.255,
+      0.5,
+      1.462
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.72,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "20-34-exhaust-valve-cyl-4-v2": {
+    "id": "20-34-exhaust-valve-cyl-4-v2",
+    "name": "Exhaust Valve Cyl 4 (#2) Sodium-Filled",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 86,
+    "bbox": {
+      "min": [
+        -0.303,
+        0.384,
+        1.446
+      ],
+      "max": [
+        -0.208,
+        0.416,
+        1.478
+      ]
+    },
+    "centroid": [
+      -0.255,
+      0.4,
+      1.462
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.72,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "20-36-spring-intake-cyl-4-v2": {
+    "id": "20-36-spring-intake-cyl-4-v2",
+    "name": "Ovate-Wire Beehive Valve Spring In Cyl 4 (#2)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 87,
+    "bbox": {
+      "min": [
+        -0.295,
+        0.485,
+        1.447
+      ],
+      "max": [
+        -0.253,
+        0.515,
+        1.477
+      ]
+    },
+    "centroid": [
+      -0.274,
+      0.5,
+      1.462
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-36-spring-exhaust-cyl-4-v2": {
+    "id": "20-36-spring-exhaust-cyl-4-v2",
+    "name": "Ovate-Wire Beehive Valve Spring Ex Cyl 4 (#2)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 88,
+    "bbox": {
+      "min": [
+        -0.295,
+        0.385,
+        1.447
+      ],
+      "max": [
+        -0.253,
+        0.415,
+        1.477
+      ]
+    },
+    "centroid": [
+      -0.274,
+      0.4,
+      1.462
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-37-follower-intake-cyl-4-v2": {
+    "id": "20-37-follower-intake-cyl-4-v2",
+    "name": "DLC Rigid Finger Follower In Cyl 4 (#2)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 89,
+    "bbox": {
+      "min": [
+        -0.315,
+        0.497,
+        1.454
+      ],
+      "max": [
+        -0.287,
+        0.513,
+        1.47
+      ]
+    },
+    "centroid": [
+      -0.301,
+      0.505,
+      1.462
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0.3,
+        0
+      ],
+      "distance": 0.54,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-37-follower-exhaust-cyl-4-v2": {
+    "id": "20-37-follower-exhaust-cyl-4-v2",
+    "name": "DLC Rigid Finger Follower Ex Cyl 4 (#2)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 90,
+    "bbox": {
+      "min": [
+        -0.315,
+        0.387,
+        1.454
+      ],
+      "max": [
+        -0.287,
+        0.403,
+        1.47
+      ]
+    },
+    "centroid": [
+      -0.301,
+      0.395,
+      1.462
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0.3,
+        0
+      ],
+      "distance": 0.54,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-34-intake-valve-cyl-5-v1": {
+    "id": "20-34-intake-valve-cyl-5-v1",
+    "name": "Intake Valve Cyl 5 (#1) Titanium Head",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 91,
+    "bbox": {
+      "min": [
+        -0.303,
+        0.481,
+        1.281
+      ],
+      "max": [
+        -0.208,
+        0.519,
+        1.319
+      ]
+    },
+    "centroid": [
+      -0.255,
+      0.5,
+      1.3
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.72,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "20-34-exhaust-valve-cyl-5-v1": {
+    "id": "20-34-exhaust-valve-cyl-5-v1",
+    "name": "Exhaust Valve Cyl 5 (#1) Sodium-Filled",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 92,
+    "bbox": {
+      "min": [
+        -0.303,
+        0.384,
+        1.284
+      ],
+      "max": [
+        -0.208,
+        0.416,
+        1.316
+      ]
+    },
+    "centroid": [
+      -0.255,
+      0.4,
+      1.3
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.72,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "20-36-spring-intake-cyl-5-v1": {
+    "id": "20-36-spring-intake-cyl-5-v1",
+    "name": "Ovate-Wire Beehive Valve Spring In Cyl 5 (#1)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 93,
+    "bbox": {
+      "min": [
+        -0.295,
+        0.485,
+        1.285
+      ],
+      "max": [
+        -0.253,
+        0.515,
+        1.315
+      ]
+    },
+    "centroid": [
+      -0.274,
+      0.5,
+      1.3
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-36-spring-exhaust-cyl-5-v1": {
+    "id": "20-36-spring-exhaust-cyl-5-v1",
+    "name": "Ovate-Wire Beehive Valve Spring Ex Cyl 5 (#1)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 94,
+    "bbox": {
+      "min": [
+        -0.295,
+        0.385,
+        1.285
+      ],
+      "max": [
+        -0.253,
+        0.415,
+        1.315
+      ]
+    },
+    "centroid": [
+      -0.274,
+      0.4,
+      1.3
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-37-follower-intake-cyl-5-v1": {
+    "id": "20-37-follower-intake-cyl-5-v1",
+    "name": "DLC Rigid Finger Follower In Cyl 5 (#1)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 95,
+    "bbox": {
+      "min": [
+        -0.315,
+        0.497,
+        1.292
+      ],
+      "max": [
+        -0.287,
+        0.513,
+        1.308
+      ]
+    },
+    "centroid": [
+      -0.301,
+      0.505,
+      1.3
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0.3,
+        0
+      ],
+      "distance": 0.54,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-37-follower-exhaust-cyl-5-v1": {
+    "id": "20-37-follower-exhaust-cyl-5-v1",
+    "name": "DLC Rigid Finger Follower Ex Cyl 5 (#1)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 96,
+    "bbox": {
+      "min": [
+        -0.315,
+        0.387,
+        1.292
+      ],
+      "max": [
+        -0.287,
+        0.403,
+        1.308
+      ]
+    },
+    "centroid": [
+      -0.301,
+      0.395,
+      1.3
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0.3,
+        0
+      ],
+      "distance": 0.54,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-34-intake-valve-cyl-5-v2": {
+    "id": "20-34-intake-valve-cyl-5-v2",
+    "name": "Intake Valve Cyl 5 (#2) Titanium Head",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 97,
+    "bbox": {
+      "min": [
+        -0.303,
+        0.481,
+        1.325
+      ],
+      "max": [
+        -0.208,
+        0.519,
+        1.363
+      ]
+    },
+    "centroid": [
+      -0.255,
+      0.5,
+      1.344
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.72,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "20-34-exhaust-valve-cyl-5-v2": {
+    "id": "20-34-exhaust-valve-cyl-5-v2",
+    "name": "Exhaust Valve Cyl 5 (#2) Sodium-Filled",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 98,
+    "bbox": {
+      "min": [
+        -0.303,
+        0.384,
+        1.328
+      ],
+      "max": [
+        -0.208,
+        0.416,
+        1.36
+      ]
+    },
+    "centroid": [
+      -0.255,
+      0.4,
+      1.344
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.72,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "20-36-spring-intake-cyl-5-v2": {
+    "id": "20-36-spring-intake-cyl-5-v2",
+    "name": "Ovate-Wire Beehive Valve Spring In Cyl 5 (#2)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 99,
+    "bbox": {
+      "min": [
+        -0.295,
+        0.485,
+        1.329
+      ],
+      "max": [
+        -0.253,
+        0.515,
+        1.359
+      ]
+    },
+    "centroid": [
+      -0.274,
+      0.5,
+      1.344
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-36-spring-exhaust-cyl-5-v2": {
+    "id": "20-36-spring-exhaust-cyl-5-v2",
+    "name": "Ovate-Wire Beehive Valve Spring Ex Cyl 5 (#2)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 100,
+    "bbox": {
+      "min": [
+        -0.295,
+        0.385,
+        1.329
+      ],
+      "max": [
+        -0.253,
+        0.415,
+        1.359
+      ]
+    },
+    "centroid": [
+      -0.274,
+      0.4,
+      1.344
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-37-follower-intake-cyl-5-v2": {
+    "id": "20-37-follower-intake-cyl-5-v2",
+    "name": "DLC Rigid Finger Follower In Cyl 5 (#2)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 101,
+    "bbox": {
+      "min": [
+        -0.315,
+        0.497,
+        1.336
+      ],
+      "max": [
+        -0.287,
+        0.513,
+        1.352
+      ]
+    },
+    "centroid": [
+      -0.301,
+      0.505,
+      1.344
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0.3,
+        0
+      ],
+      "distance": 0.54,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-37-follower-exhaust-cyl-5-v2": {
+    "id": "20-37-follower-exhaust-cyl-5-v2",
+    "name": "DLC Rigid Finger Follower Ex Cyl 5 (#2)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 102,
+    "bbox": {
+      "min": [
+        -0.315,
+        0.387,
+        1.336
+      ],
+      "max": [
+        -0.287,
+        0.403,
+        1.352
+      ]
+    },
+    "centroid": [
+      -0.301,
+      0.395,
+      1.344
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0.3,
+        0
+      ],
+      "distance": 0.54,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-34-intake-valve-cyl-6-v1": {
+    "id": "20-34-intake-valve-cyl-6-v1",
+    "name": "Intake Valve Cyl 6 (#1) Titanium Head",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 103,
+    "bbox": {
+      "min": [
+        -0.303,
+        0.481,
+        1.163
+      ],
+      "max": [
+        -0.208,
+        0.519,
+        1.201
+      ]
+    },
+    "centroid": [
+      -0.255,
+      0.5,
+      1.182
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.72,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "20-34-exhaust-valve-cyl-6-v1": {
+    "id": "20-34-exhaust-valve-cyl-6-v1",
+    "name": "Exhaust Valve Cyl 6 (#1) Sodium-Filled",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 104,
+    "bbox": {
+      "min": [
+        -0.303,
+        0.384,
+        1.166
+      ],
+      "max": [
+        -0.208,
+        0.416,
+        1.198
+      ]
+    },
+    "centroid": [
+      -0.255,
+      0.4,
+      1.182
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.72,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "20-36-spring-intake-cyl-6-v1": {
+    "id": "20-36-spring-intake-cyl-6-v1",
+    "name": "Ovate-Wire Beehive Valve Spring In Cyl 6 (#1)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 105,
+    "bbox": {
+      "min": [
+        -0.295,
+        0.485,
+        1.167
+      ],
+      "max": [
+        -0.253,
+        0.515,
+        1.197
+      ]
+    },
+    "centroid": [
+      -0.274,
+      0.5,
+      1.182
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-36-spring-exhaust-cyl-6-v1": {
+    "id": "20-36-spring-exhaust-cyl-6-v1",
+    "name": "Ovate-Wire Beehive Valve Spring Ex Cyl 6 (#1)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 106,
+    "bbox": {
+      "min": [
+        -0.295,
+        0.385,
+        1.167
+      ],
+      "max": [
+        -0.253,
+        0.415,
+        1.197
+      ]
+    },
+    "centroid": [
+      -0.274,
+      0.4,
+      1.182
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-37-follower-intake-cyl-6-v1": {
+    "id": "20-37-follower-intake-cyl-6-v1",
+    "name": "DLC Rigid Finger Follower In Cyl 6 (#1)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 107,
+    "bbox": {
+      "min": [
+        -0.315,
+        0.497,
+        1.174
+      ],
+      "max": [
+        -0.287,
+        0.513,
+        1.19
+      ]
+    },
+    "centroid": [
+      -0.301,
+      0.505,
+      1.182
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0.3,
+        0
+      ],
+      "distance": 0.54,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-37-follower-exhaust-cyl-6-v1": {
+    "id": "20-37-follower-exhaust-cyl-6-v1",
+    "name": "DLC Rigid Finger Follower Ex Cyl 6 (#1)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 108,
+    "bbox": {
+      "min": [
+        -0.315,
+        0.387,
+        1.174
+      ],
+      "max": [
+        -0.287,
+        0.403,
+        1.19
+      ]
+    },
+    "centroid": [
+      -0.301,
+      0.395,
+      1.182
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0.3,
+        0
+      ],
+      "distance": 0.54,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-34-intake-valve-cyl-6-v2": {
+    "id": "20-34-intake-valve-cyl-6-v2",
+    "name": "Intake Valve Cyl 6 (#2) Titanium Head",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 109,
+    "bbox": {
+      "min": [
+        -0.303,
+        0.481,
+        1.207
+      ],
+      "max": [
+        -0.208,
+        0.519,
+        1.245
+      ]
+    },
+    "centroid": [
+      -0.255,
+      0.5,
+      1.226
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.72,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "20-34-exhaust-valve-cyl-6-v2": {
+    "id": "20-34-exhaust-valve-cyl-6-v2",
+    "name": "Exhaust Valve Cyl 6 (#2) Sodium-Filled",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 110,
+    "bbox": {
+      "min": [
+        -0.303,
+        0.384,
+        1.21
+      ],
+      "max": [
+        -0.208,
+        0.416,
+        1.242
+      ]
+    },
+    "centroid": [
+      -0.255,
+      0.4,
+      1.226
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.72,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "20-36-spring-intake-cyl-6-v2": {
+    "id": "20-36-spring-intake-cyl-6-v2",
+    "name": "Ovate-Wire Beehive Valve Spring In Cyl 6 (#2)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 111,
+    "bbox": {
+      "min": [
+        -0.295,
+        0.485,
+        1.211
+      ],
+      "max": [
+        -0.253,
+        0.515,
+        1.241
+      ]
+    },
+    "centroid": [
+      -0.274,
+      0.5,
+      1.226
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-36-spring-exhaust-cyl-6-v2": {
+    "id": "20-36-spring-exhaust-cyl-6-v2",
+    "name": "Ovate-Wire Beehive Valve Spring Ex Cyl 6 (#2)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 112,
+    "bbox": {
+      "min": [
+        -0.295,
+        0.385,
+        1.211
+      ],
+      "max": [
+        -0.253,
+        0.415,
+        1.241
+      ]
+    },
+    "centroid": [
+      -0.274,
+      0.4,
+      1.226
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-37-follower-intake-cyl-6-v2": {
+    "id": "20-37-follower-intake-cyl-6-v2",
+    "name": "DLC Rigid Finger Follower In Cyl 6 (#2)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 113,
+    "bbox": {
+      "min": [
+        -0.315,
+        0.497,
+        1.218
+      ],
+      "max": [
+        -0.287,
+        0.513,
+        1.234
+      ]
+    },
+    "centroid": [
+      -0.301,
+      0.505,
+      1.226
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0.3,
+        0
+      ],
+      "distance": 0.54,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-37-follower-exhaust-cyl-6-v2": {
+    "id": "20-37-follower-exhaust-cyl-6-v2",
+    "name": "DLC Rigid Finger Follower Ex Cyl 6 (#2)",
+    "systemCode": "20",
+    "parentId": "asm-20-valvetrain",
+    "batchId": 114,
+    "bbox": {
+      "min": [
+        -0.315,
+        0.387,
+        1.218
+      ],
+      "max": [
+        -0.287,
+        0.403,
+        1.234
+      ]
+    },
+    "centroid": [
+      -0.301,
+      0.395,
+      1.226
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0.3,
+        0
+      ],
+      "distance": 0.54,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-40-C-carbon-intake-plenum": {
+    "id": "20-40-C-carbon-intake-plenum",
+    "name": "Dual-Resonance Carbon Intake Plenum Chamber",
+    "systemCode": "20",
+    "parentId": "asm-20-induction",
+    "batchId": 115,
+    "bbox": {
+      "min": [
+        -0.065,
+        0.625,
+        1.113
+      ],
+      "max": [
+        0.065,
+        0.755,
+        1.587
+      ]
+    },
+    "centroid": [
+      0,
+      0.69,
+      1.35
+    ],
+    "explode": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "distance": 0.42,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-42-L-plenum-resonance-valve": {
+    "id": "20-42-L-plenum-resonance-valve",
+    "name": "Left Switching Flap Resonance Valve",
+    "systemCode": "20",
+    "parentId": "asm-20-induction",
+    "batchId": 116,
+    "bbox": {
+      "min": [
+        -0.104,
+        0.665,
+        1.344
+      ],
+      "max": [
+        -0.056,
+        0.715,
+        1.356
+      ]
+    },
+    "centroid": [
+      -0.08,
+      0.69,
+      1.35
+    ],
+    "explode": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "distance": 0.42,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-42-R-plenum-resonance-valve": {
+    "id": "20-42-R-plenum-resonance-valve",
+    "name": "Right Switching Flap Resonance Valve",
+    "systemCode": "20",
+    "parentId": "asm-20-induction",
+    "batchId": 117,
+    "bbox": {
+      "min": [
+        0.056,
+        0.665,
+        1.344
+      ],
+      "max": [
+        0.104,
+        0.715,
+        1.356
+      ]
+    },
+    "centroid": [
+      0.08,
+      0.69,
+      1.35
+    ],
+    "explode": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "distance": 0.42,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-44-C-air-cleaner-box-housing": {
+    "id": "20-44-C-air-cleaner-box-housing",
+    "name": "Carbon Air Filter Enclosure with Ram Ducts",
+    "systemCode": "20",
+    "parentId": "asm-20-induction",
+    "batchId": 118,
+    "bbox": {
+      "min": [
+        -0.126,
+        0.724,
+        1.32
+      ],
+      "max": [
+        0.126,
+        0.896,
+        1.58
+      ]
+    },
+    "centroid": [
+      0,
+      0.81,
+      1.45
+    ],
+    "explode": {
+      "axis": [
+        0,
+        1,
+        0.3
+      ],
+      "distance": 0.58,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-45-L-conical-air-filter-element": {
+    "id": "20-45-L-conical-air-filter-element",
+    "name": "Left High-Flow Conical Sports Air Filter",
+    "systemCode": "20",
+    "parentId": "asm-20-induction",
+    "batchId": 119,
+    "bbox": {
+      "min": [
+        -0.169,
+        0.74,
+        1.38
+      ],
+      "max": [
+        -0.031,
+        0.88,
+        1.522
+      ]
+    },
+    "centroid": [
+      -0.1,
+      0.81,
+      1.451
+    ],
+    "explode": {
+      "axis": [
+        -0.7,
+        0.7,
+        0.3
+      ],
+      "distance": 0.68,
+      "order": 5
+    },
+    "isKinematic": false
+  },
+  "20-45-R-conical-air-filter-element": {
+    "id": "20-45-R-conical-air-filter-element",
+    "name": "Right High-Flow Conical Sports Air Filter",
+    "systemCode": "20",
+    "parentId": "asm-20-induction",
+    "batchId": 120,
+    "bbox": {
+      "min": [
+        0.031,
+        0.74,
+        1.38
+      ],
+      "max": [
+        0.169,
+        0.88,
+        1.522
+      ]
+    },
+    "centroid": [
+      0.1,
+      0.81,
+      1.451
+    ],
+    "explode": {
+      "axis": [
+        0.7,
+        0.7,
+        0.3
+      ],
+      "distance": 0.68,
+      "order": 5
+    },
+    "isKinematic": false
+  },
+  "20-48-L-high-pressure-fuel-rail": {
+    "id": "20-48-L-high-pressure-fuel-rail",
+    "name": "Direct Injection High-Pressure Fuel Rail Bank 1",
+    "systemCode": "20",
+    "parentId": "asm-20-induction",
+    "batchId": 121,
+    "bbox": {
+      "min": [
+        0.115,
+        0.561,
+        1.185
+      ],
+      "max": [
+        0.132,
+        0.579,
+        1.515
+      ]
+    },
+    "centroid": [
+      0.123,
+      0.57,
+      1.35
+    ],
+    "explode": {
+      "axis": [
+        0.8,
+        0.6,
+        0
+      ],
+      "distance": 0.32,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "20-48-R-high-pressure-fuel-rail": {
+    "id": "20-48-R-high-pressure-fuel-rail",
+    "name": "Direct Injection High-Pressure Fuel Rail Bank 2",
+    "systemCode": "20",
+    "parentId": "asm-20-induction",
+    "batchId": 122,
+    "bbox": {
+      "min": [
+        -0.132,
+        0.561,
+        1.157
+      ],
+      "max": [
+        -0.115,
+        0.579,
+        1.487
+      ]
+    },
+    "centroid": [
+      -0.123,
+      0.57,
+      1.322
+    ],
+    "explode": {
+      "axis": [
+        -0.8,
+        0.6,
+        0
+      ],
+      "distance": 0.32,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "20-49-C-high-pressure-fuel-pump": {
+    "id": "20-49-C-high-pressure-fuel-pump",
+    "name": "Cam-Driven High-Pressure Fuel Pump (250 bar)",
+    "systemCode": "20",
+    "parentId": "asm-20-induction",
+    "batchId": 123,
+    "bbox": {
+      "min": [
+        -0.172,
+        0.53,
+        1.145
+      ],
+      "max": [
+        -0.116,
+        0.61,
+        1.201
+      ]
+    },
+    "centroid": [
+      -0.144,
+      0.57,
+      1.173
+    ],
+    "explode": {
+      "axis": [
+        -0.7,
+        0.5,
+        -0.5
+      ],
+      "distance": 0.35,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-46-throttle-body-cyl-1": {
+    "id": "20-46-throttle-body-cyl-1",
+    "name": "Individual Throttle Body (ITB) Cyl 1",
+    "systemCode": "20",
+    "parentId": "asm-20-induction",
+    "batchId": 124,
+    "bbox": {
+      "min": [
+        0.094,
+        0.608,
+        1.442
+      ],
+      "max": [
+        0.146,
+        0.652,
+        1.494
+      ]
+    },
+    "centroid": [
+      0.12,
+      0.63,
+      1.468
+    ],
+    "explode": {
+      "axis": [
+        0.5,
+        0.85,
+        0
+      ],
+      "distance": 0.28,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "20-47-fuel-injector-cyl-1": {
+    "id": "20-47-fuel-injector-cyl-1",
+    "name": "High-Pressure Solenoid Direct Injector Cyl 1",
+    "systemCode": "20",
+    "parentId": "asm-20-induction",
+    "batchId": 125,
+    "bbox": {
+      "min": [
+        0.137,
+        0.525,
+        1.461
+      ],
+      "max": [
+        0.151,
+        0.575,
+        1.475
+      ]
+    },
+    "centroid": [
+      0.144,
+      0.55,
+      1.468
+    ],
+    "explode": {
+      "axis": [
+        0.8,
+        0.6,
+        0
+      ],
+      "distance": 0.38,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-46-throttle-body-cyl-2": {
+    "id": "20-46-throttle-body-cyl-2",
+    "name": "Individual Throttle Body (ITB) Cyl 2",
+    "systemCode": "20",
+    "parentId": "asm-20-induction",
+    "batchId": 126,
+    "bbox": {
+      "min": [
+        0.094,
+        0.608,
+        1.324
+      ],
+      "max": [
+        0.146,
+        0.652,
+        1.376
+      ]
+    },
+    "centroid": [
+      0.12,
+      0.63,
+      1.35
+    ],
+    "explode": {
+      "axis": [
+        0.5,
+        0.85,
+        0
+      ],
+      "distance": 0.28,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "20-47-fuel-injector-cyl-2": {
+    "id": "20-47-fuel-injector-cyl-2",
+    "name": "High-Pressure Solenoid Direct Injector Cyl 2",
+    "systemCode": "20",
+    "parentId": "asm-20-induction",
+    "batchId": 127,
+    "bbox": {
+      "min": [
+        0.137,
+        0.525,
+        1.343
+      ],
+      "max": [
+        0.151,
+        0.575,
+        1.357
+      ]
+    },
+    "centroid": [
+      0.144,
+      0.55,
+      1.35
+    ],
+    "explode": {
+      "axis": [
+        0.8,
+        0.6,
+        0
+      ],
+      "distance": 0.38,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-46-throttle-body-cyl-3": {
+    "id": "20-46-throttle-body-cyl-3",
+    "name": "Individual Throttle Body (ITB) Cyl 3",
+    "systemCode": "20",
+    "parentId": "asm-20-induction",
+    "batchId": 128,
+    "bbox": {
+      "min": [
+        0.094,
+        0.608,
+        1.206
+      ],
+      "max": [
+        0.146,
+        0.652,
+        1.258
+      ]
+    },
+    "centroid": [
+      0.12,
+      0.63,
+      1.232
+    ],
+    "explode": {
+      "axis": [
+        0.5,
+        0.85,
+        0
+      ],
+      "distance": 0.28,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "20-47-fuel-injector-cyl-3": {
+    "id": "20-47-fuel-injector-cyl-3",
+    "name": "High-Pressure Solenoid Direct Injector Cyl 3",
+    "systemCode": "20",
+    "parentId": "asm-20-induction",
+    "batchId": 129,
+    "bbox": {
+      "min": [
+        0.137,
+        0.525,
+        1.225
+      ],
+      "max": [
+        0.151,
+        0.575,
+        1.239
+      ]
+    },
+    "centroid": [
+      0.144,
+      0.55,
+      1.232
+    ],
+    "explode": {
+      "axis": [
+        0.8,
+        0.6,
+        0
+      ],
+      "distance": 0.38,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-46-throttle-body-cyl-4": {
+    "id": "20-46-throttle-body-cyl-4",
+    "name": "Individual Throttle Body (ITB) Cyl 4",
+    "systemCode": "20",
+    "parentId": "asm-20-induction",
+    "batchId": 130,
+    "bbox": {
+      "min": [
+        -0.146,
+        0.608,
+        1.414
+      ],
+      "max": [
+        -0.094,
+        0.652,
+        1.466
+      ]
+    },
+    "centroid": [
+      -0.12,
+      0.63,
+      1.44
+    ],
+    "explode": {
+      "axis": [
+        -0.5,
+        0.85,
+        0
+      ],
+      "distance": 0.28,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "20-47-fuel-injector-cyl-4": {
+    "id": "20-47-fuel-injector-cyl-4",
+    "name": "High-Pressure Solenoid Direct Injector Cyl 4",
+    "systemCode": "20",
+    "parentId": "asm-20-induction",
+    "batchId": 131,
+    "bbox": {
+      "min": [
+        -0.151,
+        0.525,
+        1.433
+      ],
+      "max": [
+        -0.137,
+        0.575,
+        1.447
+      ]
+    },
+    "centroid": [
+      -0.144,
+      0.55,
+      1.44
+    ],
+    "explode": {
+      "axis": [
+        -0.8,
+        0.6,
+        0
+      ],
+      "distance": 0.38,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-46-throttle-body-cyl-5": {
+    "id": "20-46-throttle-body-cyl-5",
+    "name": "Individual Throttle Body (ITB) Cyl 5",
+    "systemCode": "20",
+    "parentId": "asm-20-induction",
+    "batchId": 132,
+    "bbox": {
+      "min": [
+        -0.146,
+        0.608,
+        1.296
+      ],
+      "max": [
+        -0.094,
+        0.652,
+        1.348
+      ]
+    },
+    "centroid": [
+      -0.12,
+      0.63,
+      1.322
+    ],
+    "explode": {
+      "axis": [
+        -0.5,
+        0.85,
+        0
+      ],
+      "distance": 0.28,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "20-47-fuel-injector-cyl-5": {
+    "id": "20-47-fuel-injector-cyl-5",
+    "name": "High-Pressure Solenoid Direct Injector Cyl 5",
+    "systemCode": "20",
+    "parentId": "asm-20-induction",
+    "batchId": 133,
+    "bbox": {
+      "min": [
+        -0.151,
+        0.525,
+        1.315
+      ],
+      "max": [
+        -0.137,
+        0.575,
+        1.329
+      ]
+    },
+    "centroid": [
+      -0.144,
+      0.55,
+      1.322
+    ],
+    "explode": {
+      "axis": [
+        -0.8,
+        0.6,
+        0
+      ],
+      "distance": 0.38,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-46-throttle-body-cyl-6": {
+    "id": "20-46-throttle-body-cyl-6",
+    "name": "Individual Throttle Body (ITB) Cyl 6",
+    "systemCode": "20",
+    "parentId": "asm-20-induction",
+    "batchId": 134,
+    "bbox": {
+      "min": [
+        -0.146,
+        0.608,
+        1.178
+      ],
+      "max": [
+        -0.094,
+        0.652,
+        1.23
+      ]
+    },
+    "centroid": [
+      -0.12,
+      0.63,
+      1.204
+    ],
+    "explode": {
+      "axis": [
+        -0.5,
+        0.85,
+        0
+      ],
+      "distance": 0.28,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "20-47-fuel-injector-cyl-6": {
+    "id": "20-47-fuel-injector-cyl-6",
+    "name": "High-Pressure Solenoid Direct Injector Cyl 6",
+    "systemCode": "20",
+    "parentId": "asm-20-induction",
+    "batchId": 135,
+    "bbox": {
+      "min": [
+        -0.151,
+        0.525,
+        1.197
+      ],
+      "max": [
+        -0.137,
+        0.575,
+        1.211
+      ]
+    },
+    "centroid": [
+      -0.144,
+      0.55,
+      1.204
+    ],
+    "explode": {
+      "axis": [
+        -0.8,
+        0.6,
+        0
+      ],
+      "distance": 0.38,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-50-C-dry-sump-oil-tank": {
+    "id": "20-50-C-dry-sump-oil-tank",
+    "name": "External Lightweight Oil Reservoir (Dry Sump)",
+    "systemCode": "20",
+    "parentId": "asm-20-ancillaries",
+    "batchId": 136,
+    "bbox": {
+      "min": [
+        0.196,
+        0.39,
+        1.485
+      ],
+      "max": [
+        0.364,
+        0.71,
+        1.655
+      ]
+    },
+    "centroid": [
+      0.28,
+      0.55,
+      1.57
+    ],
+    "explode": {
+      "axis": [
+        0.7,
+        0.3,
+        0.7
+      ],
+      "distance": 0.48,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "20-52-C-crankcase-scavenge-pumps": {
+    "id": "20-52-C-crankcase-scavenge-pumps",
+    "name": "Multi-Stage Crankcase Oil Scavenge Pump Unit",
+    "systemCode": "20",
+    "parentId": "asm-20-ancillaries",
+    "batchId": 137,
+    "bbox": {
+      "min": [
+        -0.039,
+        0.266,
+        1.26
+      ],
+      "max": [
+        0.039,
+        0.334,
+        1.44
+      ]
+    },
+    "centroid": [
+      0,
+      0.3,
+      1.35
+    ],
+    "explode": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 0.28,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "20-54-C-oil-centrifuge-separator": {
+    "id": "20-54-C-oil-centrifuge-separator",
+    "name": "Centrifugal Crankcase Oil-Air Separator",
+    "systemCode": "20",
+    "parentId": "asm-20-ancillaries",
+    "batchId": 138,
+    "bbox": {
+      "min": [
+        0.175,
+        0.61,
+        1.425
+      ],
+      "max": [
+        0.265,
+        0.73,
+        1.515
+      ]
+    },
+    "centroid": [
+      0.22,
+      0.67,
+      1.47
+    ],
+    "explode": {
+      "axis": [
+        0.7,
+        0.7,
+        0.2
+      ],
+      "distance": 0.38,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "20-56-C-starter-motor-gear-reduction": {
+    "id": "20-56-C-starter-motor-gear-reduction",
+    "name": "High-Torque Reduction Gear Starter Motor",
+    "systemCode": "20",
+    "parentId": "asm-20-ancillaries",
+    "batchId": 139,
+    "bbox": {
+      "min": [
+        -0.221,
+        0.288,
+        1.485
+      ],
+      "max": [
+        -0.139,
+        0.372,
+        1.615
+      ]
+    },
+    "centroid": [
+      -0.18,
+      0.33,
+      1.55
+    ],
+    "explode": {
+      "axis": [
+        -0.7,
+        -0.3,
+        0.7
+      ],
+      "distance": 0.36,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "20-58-C-alternator-compact-14v": {
+    "id": "20-58-C-alternator-compact-14v",
+    "name": "High-Output Compact 14V Alternator",
+    "systemCode": "20",
+    "parentId": "asm-20-ancillaries",
+    "batchId": 140,
+    "bbox": {
+      "min": [
+        -0.252,
+        0.518,
+        1.113
+      ],
+      "max": [
+        -0.148,
+        0.622,
+        1.233
+      ]
+    },
+    "centroid": [
+      -0.2,
+      0.57,
+      1.173
+    ],
+    "explode": {
+      "axis": [
+        -0.6,
+        0.6,
+        -0.6
+      ],
+      "distance": 0.42,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "20-59-C-ac-compressor-scroll": {
+    "id": "20-59-C-ac-compressor-scroll",
+    "name": "Lightweight Scroll A/C Compressor",
+    "systemCode": "20",
+    "parentId": "asm-20-ancillaries",
+    "batchId": 141,
+    "bbox": {
+      "min": [
+        0.153,
+        0.522,
+        1.108
+      ],
+      "max": [
+        0.247,
+        0.618,
+        1.238
+      ]
+    },
+    "centroid": [
+      0.2,
+      0.57,
+      1.173
+    ],
+    "explode": {
+      "axis": [
+        0.6,
+        0.6,
+        -0.6
+      ],
+      "distance": 0.42,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "20-60-L-engine-carrier-mount": {
+    "id": "20-60-L-engine-carrier-mount",
+    "name": "Hydraulic Active Dynamic Engine Mount Left",
+    "systemCode": "20",
+    "parentId": "asm-20-ancillaries",
+    "batchId": 142,
+    "bbox": {
+      "min": [
+        -0.361,
+        0.34,
+        1.418
+      ],
+      "max": [
+        -0.28,
+        0.4,
+        1.482
+      ]
+    },
+    "centroid": [
+      -0.32,
+      0.37,
+      1.45
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.45,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "20-60-R-engine-carrier-mount": {
+    "id": "20-60-R-engine-carrier-mount",
+    "name": "Hydraulic Active Dynamic Engine Mount Right",
+    "systemCode": "20",
+    "parentId": "asm-20-ancillaries",
+    "batchId": 143,
+    "bbox": {
+      "min": [
+        0.28,
+        0.34,
+        1.418
+      ],
+      "max": [
+        0.361,
+        0.4,
+        1.482
+      ]
+    },
+    "centroid": [
+      0.32,
+      0.37,
+      1.45
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.45,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "20-62-spark-plug-cyl-1": {
+    "id": "20-62-spark-plug-cyl-1",
+    "name": "Iridium-Tipped High-Heat Spark Plug Cyl 1",
+    "systemCode": "20",
+    "parentId": "asm-20-ancillaries",
+    "batchId": 144,
+    "bbox": {
+      "min": [
+        0.223,
+        0.444,
+        1.462
+      ],
+      "max": [
+        0.278,
+        0.456,
+        1.474
+      ]
+    },
+    "centroid": [
+      0.251,
+      0.45,
+      1.468
+    ],
+    "explode": {
+      "axis": [
+        0.9,
+        -0.4,
+        0
+      ],
+      "distance": 0.48,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-64-ignition-coil-cyl-1": {
+    "id": "20-64-ignition-coil-cyl-1",
+    "name": "Direct-Mount Pencil Ignition Coil Cyl 1",
+    "systemCode": "20",
+    "parentId": "asm-20-ancillaries",
+    "batchId": 145,
+    "bbox": {
+      "min": [
+        0.278,
+        0.438,
+        1.456
+      ],
+      "max": [
+        0.343,
+        0.462,
+        1.48
+      ]
+    },
+    "centroid": [
+      0.311,
+      0.45,
+      1.468
+    ],
+    "explode": {
+      "axis": [
+        0.9,
+        -0.4,
+        0
+      ],
+      "distance": 0.58,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-62-spark-plug-cyl-2": {
+    "id": "20-62-spark-plug-cyl-2",
+    "name": "Iridium-Tipped High-Heat Spark Plug Cyl 2",
+    "systemCode": "20",
+    "parentId": "asm-20-ancillaries",
+    "batchId": 146,
+    "bbox": {
+      "min": [
+        0.223,
+        0.444,
+        1.344
+      ],
+      "max": [
+        0.278,
+        0.456,
+        1.356
+      ]
+    },
+    "centroid": [
+      0.251,
+      0.45,
+      1.35
+    ],
+    "explode": {
+      "axis": [
+        0.9,
+        -0.4,
+        0
+      ],
+      "distance": 0.48,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-64-ignition-coil-cyl-2": {
+    "id": "20-64-ignition-coil-cyl-2",
+    "name": "Direct-Mount Pencil Ignition Coil Cyl 2",
+    "systemCode": "20",
+    "parentId": "asm-20-ancillaries",
+    "batchId": 147,
+    "bbox": {
+      "min": [
+        0.278,
+        0.438,
+        1.338
+      ],
+      "max": [
+        0.343,
+        0.462,
+        1.362
+      ]
+    },
+    "centroid": [
+      0.311,
+      0.45,
+      1.35
+    ],
+    "explode": {
+      "axis": [
+        0.9,
+        -0.4,
+        0
+      ],
+      "distance": 0.58,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-62-spark-plug-cyl-3": {
+    "id": "20-62-spark-plug-cyl-3",
+    "name": "Iridium-Tipped High-Heat Spark Plug Cyl 3",
+    "systemCode": "20",
+    "parentId": "asm-20-ancillaries",
+    "batchId": 148,
+    "bbox": {
+      "min": [
+        0.223,
+        0.444,
+        1.226
+      ],
+      "max": [
+        0.278,
+        0.456,
+        1.238
+      ]
+    },
+    "centroid": [
+      0.251,
+      0.45,
+      1.232
+    ],
+    "explode": {
+      "axis": [
+        0.9,
+        -0.4,
+        0
+      ],
+      "distance": 0.48,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-64-ignition-coil-cyl-3": {
+    "id": "20-64-ignition-coil-cyl-3",
+    "name": "Direct-Mount Pencil Ignition Coil Cyl 3",
+    "systemCode": "20",
+    "parentId": "asm-20-ancillaries",
+    "batchId": 149,
+    "bbox": {
+      "min": [
+        0.278,
+        0.438,
+        1.22
+      ],
+      "max": [
+        0.343,
+        0.462,
+        1.244
+      ]
+    },
+    "centroid": [
+      0.311,
+      0.45,
+      1.232
+    ],
+    "explode": {
+      "axis": [
+        0.9,
+        -0.4,
+        0
+      ],
+      "distance": 0.58,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-62-spark-plug-cyl-4": {
+    "id": "20-62-spark-plug-cyl-4",
+    "name": "Iridium-Tipped High-Heat Spark Plug Cyl 4",
+    "systemCode": "20",
+    "parentId": "asm-20-ancillaries",
+    "batchId": 150,
+    "bbox": {
+      "min": [
+        -0.278,
+        0.444,
+        1.434
+      ],
+      "max": [
+        -0.223,
+        0.456,
+        1.446
+      ]
+    },
+    "centroid": [
+      -0.251,
+      0.45,
+      1.44
+    ],
+    "explode": {
+      "axis": [
+        -0.9,
+        -0.4,
+        0
+      ],
+      "distance": 0.48,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-64-ignition-coil-cyl-4": {
+    "id": "20-64-ignition-coil-cyl-4",
+    "name": "Direct-Mount Pencil Ignition Coil Cyl 4",
+    "systemCode": "20",
+    "parentId": "asm-20-ancillaries",
+    "batchId": 151,
+    "bbox": {
+      "min": [
+        -0.343,
+        0.438,
+        1.428
+      ],
+      "max": [
+        -0.278,
+        0.462,
+        1.452
+      ]
+    },
+    "centroid": [
+      -0.311,
+      0.45,
+      1.44
+    ],
+    "explode": {
+      "axis": [
+        -0.9,
+        -0.4,
+        0
+      ],
+      "distance": 0.58,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-62-spark-plug-cyl-5": {
+    "id": "20-62-spark-plug-cyl-5",
+    "name": "Iridium-Tipped High-Heat Spark Plug Cyl 5",
+    "systemCode": "20",
+    "parentId": "asm-20-ancillaries",
+    "batchId": 152,
+    "bbox": {
+      "min": [
+        -0.278,
+        0.444,
+        1.316
+      ],
+      "max": [
+        -0.223,
+        0.456,
+        1.328
+      ]
+    },
+    "centroid": [
+      -0.251,
+      0.45,
+      1.322
+    ],
+    "explode": {
+      "axis": [
+        -0.9,
+        -0.4,
+        0
+      ],
+      "distance": 0.48,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-64-ignition-coil-cyl-5": {
+    "id": "20-64-ignition-coil-cyl-5",
+    "name": "Direct-Mount Pencil Ignition Coil Cyl 5",
+    "systemCode": "20",
+    "parentId": "asm-20-ancillaries",
+    "batchId": 153,
+    "bbox": {
+      "min": [
+        -0.343,
+        0.438,
+        1.31
+      ],
+      "max": [
+        -0.278,
+        0.462,
+        1.334
+      ]
+    },
+    "centroid": [
+      -0.311,
+      0.45,
+      1.322
+    ],
+    "explode": {
+      "axis": [
+        -0.9,
+        -0.4,
+        0
+      ],
+      "distance": 0.58,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "20-62-spark-plug-cyl-6": {
+    "id": "20-62-spark-plug-cyl-6",
+    "name": "Iridium-Tipped High-Heat Spark Plug Cyl 6",
+    "systemCode": "20",
+    "parentId": "asm-20-ancillaries",
+    "batchId": 154,
+    "bbox": {
+      "min": [
+        -0.278,
+        0.444,
+        1.198
+      ],
+      "max": [
+        -0.223,
+        0.456,
+        1.21
+      ]
+    },
+    "centroid": [
+      -0.251,
+      0.45,
+      1.204
+    ],
+    "explode": {
+      "axis": [
+        -0.9,
+        -0.4,
+        0
+      ],
+      "distance": 0.48,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "20-64-ignition-coil-cyl-6": {
+    "id": "20-64-ignition-coil-cyl-6",
+    "name": "Direct-Mount Pencil Ignition Coil Cyl 6",
+    "systemCode": "20",
+    "parentId": "asm-20-ancillaries",
+    "batchId": 155,
+    "bbox": {
+      "min": [
+        -0.343,
+        0.438,
+        1.192
+      ],
+      "max": [
+        -0.278,
+        0.462,
+        1.216
+      ]
+    },
+    "centroid": [
+      -0.311,
+      0.45,
+      1.204
+    ],
+    "explode": {
+      "axis": [
+        -0.9,
+        -0.4,
+        0
+      ],
+      "distance": 0.58,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "30-10-C-pdk-transmission-7speed": {
+    "id": "30-10-C-pdk-transmission-7speed",
+    "name": "7-Speed Dual-Clutch Gearbox Aluminum Casing",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 0,
+    "bbox": {
+      "min": [
+        -0.17,
+        0.27,
+        0.72
+      ],
+      "max": [
+        0.17,
+        0.57,
+        1.18
+      ]
+    },
+    "centroid": [
+      0,
+      0.42,
+      0.95
+    ],
+    "explode": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 0.16,
+      "order": 0
+    },
+    "isKinematic": false
+  },
+  "30-15-C-dual-clutch-wet-pack": {
+    "id": "30-15-C-dual-clutch-wet-pack",
+    "name": "Wet Multi-Plate Dual Clutch Assembly (K1/K2)",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 1,
+    "bbox": {
+      "min": [
+        -0.12,
+        0.32,
+        1.121
+      ],
+      "max": [
+        0.12,
+        0.56,
+        1.179
+      ]
+    },
+    "centroid": [
+      0,
+      0.44,
+      1.15
+    ],
+    "explode": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "distance": 0.34,
+      "order": 1
+    },
+    "isKinematic": true
+  },
+  "30-20-C-inner-solid-input-shaft": {
+    "id": "30-20-C-inner-solid-input-shaft",
+    "name": "Solid Inner Input Shaft 1 (Gears 1, 3, 5, 7)",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 2,
+    "bbox": {
+      "min": [
+        -0.015,
+        0.445,
+        0.748
+      ],
+      "max": [
+        0.015,
+        0.475,
+        1.152
+      ]
+    },
+    "centroid": [
+      0,
+      0.46,
+      0.95
+    ],
+    "explode": {
+      "axis": [
+        0,
+        0.5,
+        0.85
+      ],
+      "distance": 0.42,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "30-22-C-outer-hollow-input-shaft": {
+    "id": "30-22-C-outer-hollow-input-shaft",
+    "name": "Hollow Outer Input Shaft 2 (Gears 2, 4, 6, R)",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 3,
+    "bbox": {
+      "min": [
+        -0.022,
+        0.438,
+        0.9
+      ],
+      "max": [
+        0.022,
+        0.482,
+        1.12
+      ]
+    },
+    "centroid": [
+      0,
+      0.46,
+      1.01
+    ],
+    "explode": {
+      "axis": [
+        0,
+        -0.5,
+        0.85
+      ],
+      "distance": 0.42,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "30-25-C-pinion-output-shaft": {
+    "id": "30-25-C-pinion-output-shaft",
+    "name": "Helical Pinion Output Shaft to Final Drive",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 4,
+    "bbox": {
+      "min": [
+        -0.018,
+        0.362,
+        0.761
+      ],
+      "max": [
+        0.018,
+        0.398,
+        1.139
+      ]
+    },
+    "centroid": [
+      0,
+      0.38,
+      0.95
+    ],
+    "explode": {
+      "axis": [
+        0,
+        -0.8,
+        0.5
+      ],
+      "distance": 0.4,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "30-31-C-gear-set-1st": {
+    "id": "30-31-C-gear-set-1st",
+    "name": "Shortened Ratio 1st Speed Gear Pair",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 5,
+    "bbox": {
+      "min": [
+        -0.075,
+        0.345,
+        0.781
+      ],
+      "max": [
+        0.075,
+        0.556,
+        0.799
+      ]
+    },
+    "centroid": [
+      0,
+      0.451,
+      0.79
+    ],
+    "explode": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "distance": 0.31000000000000005,
+      "order": 3
+    },
+    "isKinematic": true
+  },
+  "30-32-C-gear-set-2nd": {
+    "id": "30-32-C-gear-set-2nd",
+    "name": "Shortened Ratio 2nd Speed Gear Pair",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 6,
+    "bbox": {
+      "min": [
+        -0.066,
+        0.354,
+        0.823
+      ],
+      "max": [
+        0.066,
+        0.565,
+        0.841
+      ]
+    },
+    "centroid": [
+      0,
+      0.459,
+      0.832
+    ],
+    "explode": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "distance": 0.34,
+      "order": 3
+    },
+    "isKinematic": true
+  },
+  "30-33-C-gear-set-3rd": {
+    "id": "30-33-C-gear-set-3rd",
+    "name": "Shortened Ratio 3rd Speed Gear Pair",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 7,
+    "bbox": {
+      "min": [
+        -0.06,
+        0.36,
+        0.865
+      ],
+      "max": [
+        0.06,
+        0.571,
+        0.883
+      ]
+    },
+    "centroid": [
+      0,
+      0.466,
+      0.874
+    ],
+    "explode": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "distance": 0.37,
+      "order": 3
+    },
+    "isKinematic": true
+  },
+  "30-34-C-gear-set-4th": {
+    "id": "30-34-C-gear-set-4th",
+    "name": "Shortened Ratio 4th Speed Gear Pair",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 8,
+    "bbox": {
+      "min": [
+        -0.058,
+        0.367,
+        0.907
+      ],
+      "max": [
+        0.058,
+        0.578,
+        0.925
+      ]
+    },
+    "centroid": [
+      0,
+      0.472,
+      0.916
+    ],
+    "explode": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "distance": 0.4,
+      "order": 3
+    },
+    "isKinematic": true
+  },
+  "30-35-C-gear-set-5th": {
+    "id": "30-35-C-gear-set-5th",
+    "name": "Shortened Ratio 5th Speed Gear Pair",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 9,
+    "bbox": {
+      "min": [
+        -0.062,
+        0.371,
+        0.949
+      ],
+      "max": [
+        0.062,
+        0.582,
+        0.967
+      ]
+    },
+    "centroid": [
+      0,
+      0.476,
+      0.958
+    ],
+    "explode": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "distance": 0.43000000000000005,
+      "order": 3
+    },
+    "isKinematic": true
+  },
+  "30-36-C-gear-set-6th": {
+    "id": "30-36-C-gear-set-6th",
+    "name": "Shortened Ratio 6th Speed Gear Pair",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 10,
+    "bbox": {
+      "min": [
+        -0.066,
+        0.375,
+        0.991
+      ],
+      "max": [
+        0.066,
+        0.586,
+        1.009
+      ]
+    },
+    "centroid": [
+      0,
+      0.481,
+      1
+    ],
+    "explode": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "distance": 0.46,
+      "order": 3
+    },
+    "isKinematic": true
+  },
+  "30-37-C-gear-set-7th": {
+    "id": "30-37-C-gear-set-7th",
+    "name": "Track-Tuned 7th Top Speed Gear Pair",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 11,
+    "bbox": {
+      "min": [
+        -0.071,
+        0.38,
+        1.033
+      ],
+      "max": [
+        0.071,
+        0.591,
+        1.051
+      ]
+    },
+    "centroid": [
+      0,
+      0.485,
+      1.042
+    ],
+    "explode": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "distance": 0.49,
+      "order": 3
+    },
+    "isKinematic": true
+  },
+  "30-38-C-gear-set-reverse": {
+    "id": "30-38-C-gear-set-reverse",
+    "name": "Reverse Idler & Gear Pair Assembly",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 12,
+    "bbox": {
+      "min": [
+        -0.064,
+        0.373,
+        1.075
+      ],
+      "max": [
+        0.064,
+        0.584,
+        1.093
+      ]
+    },
+    "centroid": [
+      0,
+      0.479,
+      1.084
+    ],
+    "explode": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "distance": 0.31000000000000005,
+      "order": 3
+    },
+    "isKinematic": true
+  },
+  "30-40-C-shift-fork-actuators": {
+    "id": "30-40-C-shift-fork-actuators",
+    "name": "Electro-Hydraulic Shift Fork Actuators (x4)",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 13,
+    "bbox": {
+      "min": [
+        -0.062,
+        0.508,
+        0.942
+      ],
+      "max": [
+        0.062,
+        0.592,
+        0.958
+      ]
+    },
+    "centroid": [
+      0,
+      0.55,
+      0.95
+    ],
+    "explode": {
+      "axis": [
+        0,
+        1,
+        0.3
+      ],
+      "distance": 0.32,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "30-42-C-mechatronic-valve-body": {
+    "id": "30-42-C-mechatronic-valve-body",
+    "name": "PDK Hydraulic Valve Body & Solenoids",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 14,
+    "bbox": {
+      "min": [
+        -0.093,
+        0.247,
+        0.928
+      ],
+      "max": [
+        0.093,
+        0.373,
+        0.973
+      ]
+    },
+    "centroid": [
+      0,
+      0.31,
+      0.95
+    ],
+    "explode": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 0.36,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "30-44-C-transmission-oil-pump": {
+    "id": "30-44-C-transmission-oil-pump",
+    "name": "Integrated Mechanical Transmission Fluid Pump",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 15,
+    "bbox": {
+      "min": [
+        0.048,
+        0.343,
+        0.748
+      ],
+      "max": [
+        0.132,
+        0.377,
+        0.832
+      ]
+    },
+    "centroid": [
+      0.09,
+      0.36,
+      0.79
+    ],
+    "explode": {
+      "axis": [
+        0.7,
+        -0.7,
+        0
+      ],
+      "distance": 0.32,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "30-20-C-ptv-differential-lock": {
+    "id": "30-20-C-ptv-differential-lock",
+    "name": "PTV Plus Electronically Controlled Locking Differential",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 16,
+    "bbox": {
+      "min": [
+        -0.074,
+        0.335,
+        0.935
+      ],
+      "max": [
+        0.07,
+        0.505,
+        1.105
+      ]
+    },
+    "centroid": [
+      -0.002,
+      0.42,
+      1.02
+    ],
+    "explode": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "distance": 0.38,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "30-52-C-final-drive-ring-gear": {
+    "id": "30-52-C-final-drive-ring-gear",
+    "name": "Hypoid Crown Final Drive Ring Gear",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 17,
+    "bbox": {
+      "min": [
+        0.027,
+        0.305,
+        0.905
+      ],
+      "max": [
+        0.053,
+        0.535,
+        1.135
+      ]
+    },
+    "centroid": [
+      0.04,
+      0.42,
+      1.02
+    ],
+    "explode": {
+      "axis": [
+        0.5,
+        0,
+        -0.85
+      ],
+      "distance": 0.36,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "30-54-L-halfshaft-high-strength": {
+    "id": "30-54-L-halfshaft-high-strength",
+    "name": "Rear Left High-Strength Tubular Drive Halfshaft",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 18,
+    "bbox": {
+      "min": [
+        -0.75,
+        0.4,
+        1
+      ],
+      "max": [
+        -0.13,
+        0.44,
+        1.04
+      ]
+    },
+    "centroid": [
+      -0.44,
+      0.42,
+      1.02
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.42,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "30-54-R-halfshaft-high-strength": {
+    "id": "30-54-R-halfshaft-high-strength",
+    "name": "Rear Right High-Strength Tubular Drive Halfshaft",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 19,
+    "bbox": {
+      "min": [
+        0.13,
+        0.4,
+        1
+      ],
+      "max": [
+        0.75,
+        0.44,
+        1.04
+      ]
+    },
+    "centroid": [
+      0.44,
+      0.42,
+      1.02
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.42,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "30-56-L-inner-cv-joint": {
+    "id": "30-56-L-inner-cv-joint",
+    "name": "Inner Constant Velocity (CV) Plunging Tripod Left",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 20,
+    "bbox": {
+      "min": [
+        -0.203,
+        0.376,
+        0.976
+      ],
+      "max": [
+        -0.097,
+        0.464,
+        1.064
+      ]
+    },
+    "centroid": [
+      -0.15,
+      0.42,
+      1.02
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        -0.3
+      ],
+      "distance": 0.48,
+      "order": 3
+    },
+    "isKinematic": true
+  },
+  "30-56-R-inner-cv-joint": {
+    "id": "30-56-R-inner-cv-joint",
+    "name": "Inner Constant Velocity (CV) Plunging Tripod Right",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 21,
+    "bbox": {
+      "min": [
+        0.097,
+        0.376,
+        0.976
+      ],
+      "max": [
+        0.203,
+        0.464,
+        1.064
+      ]
+    },
+    "centroid": [
+      0.15,
+      0.42,
+      1.02
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        -0.3
+      ],
+      "distance": 0.48,
+      "order": 3
+    },
+    "isKinematic": true
+  },
+  "30-58-L-outer-cv-joint": {
+    "id": "30-58-L-outer-cv-joint",
+    "name": "Outer Fixed Rzeppa Ball CV Joint Left",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 22,
+    "bbox": {
+      "min": [
+        -0.743,
+        0.376,
+        0.976
+      ],
+      "max": [
+        -0.637,
+        0.464,
+        1.064
+      ]
+    },
+    "centroid": [
+      -0.69,
+      0.42,
+      1.02
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0.3
+      ],
+      "distance": 0.58,
+      "order": 4
+    },
+    "isKinematic": true
+  },
+  "30-58-R-outer-cv-joint": {
+    "id": "30-58-R-outer-cv-joint",
+    "name": "Outer Fixed Rzeppa Ball CV Joint Right",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 23,
+    "bbox": {
+      "min": [
+        0.637,
+        0.376,
+        0.976
+      ],
+      "max": [
+        0.743,
+        0.464,
+        1.064
+      ]
+    },
+    "centroid": [
+      0.69,
+      0.42,
+      1.02
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0.3
+      ],
+      "distance": 0.58,
+      "order": 4
+    },
+    "isKinematic": true
+  },
+  "30-60-L-transmission-mount": {
+    "id": "30-60-L-transmission-mount",
+    "name": "Hydraulic Transmission Bushing Mount Left",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 24,
+    "bbox": {
+      "min": [
+        -0.269,
+        0.461,
+        0.782
+      ],
+      "max": [
+        -0.171,
+        0.539,
+        0.837
+      ]
+    },
+    "centroid": [
+      -0.22,
+      0.5,
+      0.81
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0.6,
+        0
+      ],
+      "distance": 0.36,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "30-60-R-transmission-mount": {
+    "id": "30-60-R-transmission-mount",
+    "name": "Hydraulic Transmission Bushing Mount Right",
+    "systemCode": "30",
+    "parentId": "asm-30-pdk",
+    "batchId": 25,
+    "bbox": {
+      "min": [
+        0.171,
+        0.461,
+        0.782
+      ],
+      "max": [
+        0.269,
+        0.539,
+        0.837
+      ]
+    },
+    "centroid": [
+      0.22,
+      0.5,
+      0.81
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.6,
+        0
+      ],
+      "distance": 0.36,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "35-10-C-titanium-exhaust-system": {
+    "id": "35-10-C-titanium-exhaust-system",
+    "name": "Equal-Length Hydroformed Exhaust Headers Bank 1",
+    "systemCode": "35",
+    "parentId": "asm-35-exhaust",
+    "batchId": 0,
+    "bbox": {
+      "min": [
+        0.198,
+        0.218,
+        1.265
+      ],
+      "max": [
+        0.306,
+        0.366,
+        1.67
+      ]
+    },
+    "centroid": [
+      0.252,
+      0.292,
+      1.467
+    ],
+    "explode": {
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "distance": 0.8094830513000488,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "35-12-R-exhaust-header-bank2": {
+    "id": "35-12-R-exhaust-header-bank2",
+    "name": "Equal-Length Hydroformed Exhaust Headers Bank 2",
+    "systemCode": "35",
+    "parentId": "asm-35-exhaust",
+    "batchId": 1,
+    "bbox": {
+      "min": [
+        -0.306,
+        0.218,
+        1.237
+      ],
+      "max": [
+        -0.198,
+        0.366,
+        1.667
+      ]
+    },
+    "centroid": [
+      -0.252,
+      0.292,
+      1.452
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        -0.3,
+        0
+      ],
+      "distance": 0.4,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "35-20-L-catalytic-converter-sport": {
+    "id": "35-20-L-catalytic-converter-sport",
+    "name": "High-Flow 200-Cell Metal Matrix Pre-Cat Bank 1",
+    "systemCode": "35",
+    "parentId": "asm-35-exhaust",
+    "batchId": 2,
+    "bbox": {
+      "min": [
+        -0.274,
+        0.206,
+        1.65
+      ],
+      "max": [
+        -0.166,
+        0.314,
+        1.81
+      ]
+    },
+    "centroid": [
+      -0.22,
+      0.26,
+      1.73
+    ],
+    "explode": {
+      "axis": [
+        -0.8,
+        -0.4,
+        0.3
+      ],
+      "distance": 0.48,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "35-20-R-catalytic-converter-sport": {
+    "id": "35-20-R-catalytic-converter-sport",
+    "name": "High-Flow 200-Cell Metal Matrix Pre-Cat Bank 2",
+    "systemCode": "35",
+    "parentId": "asm-35-exhaust",
+    "batchId": 3,
+    "bbox": {
+      "min": [
+        0.166,
+        0.206,
+        1.65
+      ],
+      "max": [
+        0.274,
+        0.314,
+        1.81
+      ]
+    },
+    "centroid": [
+      0.22,
+      0.26,
+      1.73
+    ],
+    "explode": {
+      "axis": [
+        0.8,
+        -0.4,
+        0.3
+      ],
+      "distance": 0.48,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "35-25-L-gpf-particulate-filter": {
+    "id": "35-25-L-gpf-particulate-filter",
+    "name": "Gasoline Particulate Filter (GPF) Canister Left",
+    "systemCode": "35",
+    "parentId": "asm-35-exhaust",
+    "batchId": 4,
+    "bbox": {
+      "min": [
+        -0.278,
+        0.232,
+        1.78
+      ],
+      "max": [
+        -0.162,
+        0.348,
+        1.96
+      ]
+    },
+    "centroid": [
+      -0.22,
+      0.29,
+      1.87
+    ],
+    "explode": {
+      "axis": [
+        -0.8,
+        -0.4,
+        0.4
+      ],
+      "distance": 0.56,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "35-25-R-gpf-particulate-filter": {
+    "id": "35-25-R-gpf-particulate-filter",
+    "name": "Gasoline Particulate Filter (GPF) Canister Right",
+    "systemCode": "35",
+    "parentId": "asm-35-exhaust",
+    "batchId": 5,
+    "bbox": {
+      "min": [
+        0.162,
+        0.232,
+        1.78
+      ],
+      "max": [
+        0.278,
+        0.348,
+        1.96
+      ]
+    },
+    "centroid": [
+      0.22,
+      0.29,
+      1.87
+    ],
+    "explode": {
+      "axis": [
+        0.8,
+        -0.4,
+        0.4
+      ],
+      "distance": 0.56,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "35-30-C-titanium-silencer-muffler": {
+    "id": "35-30-C-titanium-silencer-muffler",
+    "name": "Lightweight Titanium Transverse Center Silencer",
+    "systemCode": "35",
+    "parentId": "asm-35-exhaust",
+    "batchId": 6,
+    "bbox": {
+      "min": [
+        -0.34,
+        0.216,
+        1.811
+      ],
+      "max": [
+        0.34,
+        0.404,
+        2.089
+      ]
+    },
+    "centroid": [
+      0,
+      0.31,
+      1.95
+    ],
+    "explode": {
+      "axis": [
+        0,
+        -0.2,
+        1
+      ],
+      "distance": 0.46,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "35-40-C-dual-center-tailpipes": {
+    "id": "35-40-C-dual-center-tailpipes",
+    "name": "Dual Center Exit Thin-Wall Titanium Tailpipes",
+    "systemCode": "35",
+    "parentId": "asm-35-exhaust",
+    "batchId": 7,
+    "bbox": {
+      "min": [
+        -0.109,
+        0.266,
+        2.03
+      ],
+      "max": [
+        0.109,
+        0.354,
+        2.21
+      ]
+    },
+    "centroid": [
+      0,
+      0.31,
+      2.12
+    ],
+    "explode": {
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "distance": 0.74,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "35-50-L-active-exhaust-valve": {
+    "id": "35-50-L-active-exhaust-valve",
+    "name": "Electronic Servo Exhaust Flap Valve Left",
+    "systemCode": "35",
+    "parentId": "asm-35-exhaust",
+    "batchId": 8,
+    "bbox": {
+      "min": [
+        -0.253,
+        0.276,
+        1.898
+      ],
+      "max": [
+        -0.187,
+        0.344,
+        1.977
+      ]
+    },
+    "centroid": [
+      -0.22,
+      0.31,
+      1.937
+    ],
+    "explode": {
+      "axis": [
+        -0.7,
+        0,
+        0.7
+      ],
+      "distance": 0.52,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "35-50-R-active-exhaust-valve": {
+    "id": "35-50-R-active-exhaust-valve",
+    "name": "Electronic Servo Exhaust Flap Valve Right",
+    "systemCode": "35",
+    "parentId": "asm-35-exhaust",
+    "batchId": 9,
+    "bbox": {
+      "min": [
+        0.187,
+        0.276,
+        1.898
+      ],
+      "max": [
+        0.253,
+        0.344,
+        1.977
+      ]
+    },
+    "centroid": [
+      0.22,
+      0.31,
+      1.937
+    ],
+    "explode": {
+      "axis": [
+        0.7,
+        0,
+        0.7
+      ],
+      "distance": 0.52,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "35-60-L-exhaust-heat-shield-embossed": {
+    "id": "35-60-L-exhaust-heat-shield-embossed",
+    "name": "Embossed Inconel Thermal Heat Shield Left",
+    "systemCode": "35",
+    "parentId": "asm-35-exhaust",
+    "batchId": 10,
+    "bbox": {
+      "min": [
+        -0.351,
+        0.417,
+        1.709
+      ],
+      "max": [
+        -0.089,
+        0.423,
+        1.911
+      ]
+    },
+    "centroid": [
+      -0.22,
+      0.42,
+      1.81
+    ],
+    "explode": {
+      "axis": [
+        -0.7,
+        0.7,
+        0
+      ],
+      "distance": 0.4,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "35-60-R-exhaust-heat-shield-embossed": {
+    "id": "35-60-R-exhaust-heat-shield-embossed",
+    "name": "Embossed Inconel Thermal Heat Shield Right",
+    "systemCode": "35",
+    "parentId": "asm-35-exhaust",
+    "batchId": 11,
+    "bbox": {
+      "min": [
+        0.089,
+        0.417,
+        1.709
+      ],
+      "max": [
+        0.351,
+        0.423,
+        1.911
+      ]
+    },
+    "centroid": [
+      0.22,
+      0.42,
+      1.81
+    ],
+    "explode": {
+      "axis": [
+        0.7,
+        0.7,
+        0
+      ],
+      "distance": 0.4,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "40-10-FL-aero-double-wishbone-lower": {
+    "id": "40-10-FL-aero-double-wishbone-lower",
+    "name": "Front Left Aero-Profiled Lower Wishbone (40kg downforce)",
+    "systemCode": "40",
+    "parentId": "asm-40-front-suspension",
+    "batchId": 0,
+    "bbox": {
+      "min": [
+        -0.695,
+        0.184,
+        -1.669
+      ],
+      "max": [
+        -0.371,
+        0.236,
+        -1.224
+      ]
+    },
+    "centroid": [
+      -0.533,
+      0.21,
+      -1.447
+    ],
+    "explode": {
+      "axis": [
+        1,
+        -0.35,
+        0
+      ],
+      "distance": 0.38,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "40-10-FR-aero-double-wishbone-lower": {
+    "id": "40-10-FR-aero-double-wishbone-lower",
+    "name": "Front Right Aero-Profiled Lower Wishbone",
+    "systemCode": "40",
+    "parentId": "asm-40-front-suspension",
+    "batchId": 1,
+    "bbox": {
+      "min": [
+        0.371,
+        0.184,
+        -1.669
+      ],
+      "max": [
+        0.695,
+        0.236,
+        -1.224
+      ]
+    },
+    "centroid": [
+      0.533,
+      0.21,
+      -1.447
+    ],
+    "explode": {
+      "axis": [
+        1,
+        -0.35,
+        0
+      ],
+      "distance": 0.38,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "40-12-FL-wishbone-upper": {
+    "id": "40-12-FL-wishbone-upper",
+    "name": "Front Left Forged Aluminum Upper Wishbone",
+    "systemCode": "40",
+    "parentId": "asm-40-front-suspension",
+    "batchId": 2,
+    "bbox": {
+      "min": [
+        -0.682,
+        0.437,
+        -1.608
+      ],
+      "max": [
+        -0.433,
+        0.483,
+        -1.286
+      ]
+    },
+    "centroid": [
+      -0.557,
+      0.46,
+      -1.447
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.35,
+        0
+      ],
+      "distance": 0.42,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "40-12-FR-wishbone-upper": {
+    "id": "40-12-FR-wishbone-upper",
+    "name": "Front Right Forged Aluminum Upper Wishbone",
+    "systemCode": "40",
+    "parentId": "asm-40-front-suspension",
+    "batchId": 3,
+    "bbox": {
+      "min": [
+        0.433,
+        0.437,
+        -1.608
+      ],
+      "max": [
+        0.682,
+        0.483,
+        -1.286
+      ]
+    },
+    "centroid": [
+      0.557,
+      0.46,
+      -1.447
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.35,
+        0
+      ],
+      "distance": 0.42,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "40-14-FL-wheel-upright-knuckle": {
+    "id": "40-14-FL-wheel-upright-knuckle",
+    "name": "Front Left Forged Aluminum Wheel Upright",
+    "systemCode": "40",
+    "parentId": "asm-40-front-suspension",
+    "batchId": 4,
+    "bbox": {
+      "min": [
+        -0.723,
+        0.165,
+        -1.511
+      ],
+      "max": [
+        -0.668,
+        0.495,
+        -1.363
+      ]
+    },
+    "centroid": [
+      -0.695,
+      0.33,
+      -1.437
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.52,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "40-14-FR-wheel-upright-knuckle": {
+    "id": "40-14-FR-wheel-upright-knuckle",
+    "name": "Front Right Forged Aluminum Wheel Upright",
+    "systemCode": "40",
+    "parentId": "asm-40-front-suspension",
+    "batchId": 5,
+    "bbox": {
+      "min": [
+        0.668,
+        0.165,
+        -1.511
+      ],
+      "max": [
+        0.723,
+        0.495,
+        -1.363
+      ]
+    },
+    "centroid": [
+      0.695,
+      0.33,
+      -1.437
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.52,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "40-16-FL-wheel-bearing-hub": {
+    "id": "40-16-FL-wheel-bearing-hub",
+    "name": "Front Left Low-Friction Wheel Hub Bearing",
+    "systemCode": "40",
+    "parentId": "asm-40-front-suspension",
+    "batchId": 6,
+    "bbox": {
+      "min": [
+        -0.825,
+        0.282,
+        -1.485
+      ],
+      "max": [
+        -0.733,
+        0.378,
+        -1.389
+      ]
+    },
+    "centroid": [
+      -0.779,
+      0.33,
+      -1.437
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": true
+  },
+  "40-16-FR-wheel-bearing-hub": {
+    "id": "40-16-FR-wheel-bearing-hub",
+    "name": "Front Right Low-Friction Wheel Hub Bearing",
+    "systemCode": "40",
+    "parentId": "asm-40-front-suspension",
+    "batchId": 7,
+    "bbox": {
+      "min": [
+        0.705,
+        0.282,
+        -1.485
+      ],
+      "max": [
+        0.798,
+        0.378,
+        -1.389
+      ]
+    },
+    "centroid": [
+      0.751,
+      0.33,
+      -1.437
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": true
+  },
+  "40-18-FL-coilover-damper-pasm": {
+    "id": "40-18-FL-coilover-damper-pasm",
+    "name": "Front Left Inverted Coilover Damper (PASM 4-Way)",
+    "systemCode": "40",
+    "parentId": "asm-40-front-suspension",
+    "batchId": 8,
+    "bbox": {
+      "min": [
+        -0.606,
+        0.272,
+        -1.514
+      ],
+      "max": [
+        -0.464,
+        0.708,
+        -1.4
+      ]
+    },
+    "centroid": [
+      -0.535,
+      0.49,
+      -1.457
+    ],
+    "explode": {
+      "axis": [
+        0.8,
+        0.6,
+        0
+      ],
+      "distance": 0.46,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "40-18-FR-coilover-damper-pasm": {
+    "id": "40-18-FR-coilover-damper-pasm",
+    "name": "Front Right Inverted Coilover Damper (PASM 4-Way)",
+    "systemCode": "40",
+    "parentId": "asm-40-front-suspension",
+    "batchId": 9,
+    "bbox": {
+      "min": [
+        0.464,
+        0.272,
+        -1.514
+      ],
+      "max": [
+        0.62,
+        0.708,
+        -1.4
+      ]
+    },
+    "centroid": [
+      0.542,
+      0.49,
+      -1.457
+    ],
+    "explode": {
+      "axis": [
+        0.8,
+        0.6,
+        0
+      ],
+      "distance": 0.46,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "40-19-FL-spring-helper-set": {
+    "id": "40-19-FL-spring-helper-set",
+    "name": "Front Left Main Spring + Helper Spring Set",
+    "systemCode": "40",
+    "parentId": "asm-40-front-suspension",
+    "batchId": 10,
+    "bbox": {
+      "min": [
+        -0.611,
+        0.352,
+        -1.526
+      ],
+      "max": [
+        -0.461,
+        0.625,
+        -1.389
+      ]
+    },
+    "centroid": [
+      -0.536,
+      0.488,
+      -1.458
+    ],
+    "explode": {
+      "axis": [
+        0.8,
+        0.6,
+        0
+      ],
+      "distance": 0.56,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "40-19-FR-spring-helper-set": {
+    "id": "40-19-FR-spring-helper-set",
+    "name": "Front Right Main Spring + Helper Spring Set",
+    "systemCode": "40",
+    "parentId": "asm-40-front-suspension",
+    "batchId": 11,
+    "bbox": {
+      "min": [
+        0.459,
+        0.359,
+        -1.526
+      ],
+      "max": [
+        0.614,
+        0.616,
+        -1.389
+      ]
+    },
+    "centroid": [
+      0.537,
+      0.488,
+      -1.458
+    ],
+    "explode": {
+      "axis": [
+        0.8,
+        0.6,
+        0
+      ],
+      "distance": 0.56,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "40-22-C-front-anti-roll-bar": {
+    "id": "40-22-C-front-anti-roll-bar",
+    "name": "Tubular Lightweight Front Anti-Roll Bar",
+    "systemCode": "40",
+    "parentId": "asm-40-front-suspension",
+    "batchId": 12,
+    "bbox": {
+      "min": [
+        -0.705,
+        0.163,
+        -1.344
+      ],
+      "max": [
+        0.705,
+        0.255,
+        -1.196
+      ]
+    },
+    "centroid": [
+      0,
+      0.209,
+      -1.27
+    ],
+    "explode": {
+      "axis": [
+        0,
+        -1,
+        -0.6
+      ],
+      "distance": 0.32,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "40-20-C-rear-multilink-suspension": {
+    "id": "40-20-C-rear-multilink-suspension",
+    "name": "Rear Multi-Link Architecture with Ball Joints",
+    "systemCode": "40",
+    "parentId": "asm-40-rear-suspension",
+    "batchId": 13,
+    "bbox": {
+      "min": [
+        -0.448,
+        0.14,
+        0.722
+      ],
+      "max": [
+        0.448,
+        0.3,
+        1.158
+      ]
+    },
+    "centroid": [
+      0,
+      0.22,
+      0.94
+    ],
+    "explode": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 0.22,
+      "order": 0
+    },
+    "isKinematic": false
+  },
+  "40-24-RL-camber-link-upper": {
+    "id": "40-24-RL-camber-link-upper",
+    "name": "Rear Left Forged Upper Camber Link",
+    "systemCode": "40",
+    "parentId": "asm-40-rear-suspension",
+    "batchId": 14,
+    "bbox": {
+      "min": [
+        -0.696,
+        0.393,
+        0.86
+      ],
+      "max": [
+        -0.364,
+        0.447,
+        0.9
+      ]
+    },
+    "centroid": [
+      -0.53,
+      0.42,
+      0.88
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.5,
+        -0.3
+      ],
+      "distance": 0.4,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "40-24-RR-camber-link-upper": {
+    "id": "40-24-RR-camber-link-upper",
+    "name": "Rear Right Forged Upper Camber Link",
+    "systemCode": "40",
+    "parentId": "asm-40-rear-suspension",
+    "batchId": 15,
+    "bbox": {
+      "min": [
+        0.364,
+        0.393,
+        0.86
+      ],
+      "max": [
+        0.696,
+        0.447,
+        0.9
+      ]
+    },
+    "centroid": [
+      0.53,
+      0.42,
+      0.88
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.5,
+        -0.3
+      ],
+      "distance": 0.4,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "40-26-RL-track-control-arm": {
+    "id": "40-26-RL-track-control-arm",
+    "name": "Rear Left Lower Track Control Arm",
+    "systemCode": "40",
+    "parentId": "asm-40-rear-suspension",
+    "batchId": 16,
+    "bbox": {
+      "min": [
+        -0.695,
+        0.198,
+        1.12
+      ],
+      "max": [
+        -0.365,
+        0.242,
+        1.16
+      ]
+    },
+    "centroid": [
+      -0.53,
+      0.22,
+      1.14
+    ],
+    "explode": {
+      "axis": [
+        1,
+        -0.4,
+        0.3
+      ],
+      "distance": 0.4,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "40-26-RR-track-control-arm": {
+    "id": "40-26-RR-track-control-arm",
+    "name": "Rear Right Lower Track Control Arm",
+    "systemCode": "40",
+    "parentId": "asm-40-rear-suspension",
+    "batchId": 17,
+    "bbox": {
+      "min": [
+        0.365,
+        0.198,
+        1.12
+      ],
+      "max": [
+        0.695,
+        0.242,
+        1.16
+      ]
+    },
+    "centroid": [
+      0.53,
+      0.22,
+      1.14
+    ],
+    "explode": {
+      "axis": [
+        1,
+        -0.4,
+        0.3
+      ],
+      "distance": 0.4,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "40-28-RL-trailing-arm-link": {
+    "id": "40-28-RL-trailing-arm-link",
+    "name": "Rear Left Longitudinal Trailing Arm",
+    "systemCode": "40",
+    "parentId": "asm-40-rear-suspension",
+    "batchId": 18,
+    "bbox": {
+      "min": [
+        -0.693,
+        0.205,
+        0.641
+      ],
+      "max": [
+        -0.428,
+        0.295,
+        1.028
+      ]
+    },
+    "centroid": [
+      -0.56,
+      0.25,
+      0.835
+    ],
+    "explode": {
+      "axis": [
+        0.7,
+        0,
+        -0.7
+      ],
+      "distance": 0.38,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "40-28-RR-trailing-arm-link": {
+    "id": "40-28-RR-trailing-arm-link",
+    "name": "Rear Right Longitudinal Trailing Arm",
+    "systemCode": "40",
+    "parentId": "asm-40-rear-suspension",
+    "batchId": 19,
+    "bbox": {
+      "min": [
+        0.428,
+        0.205,
+        0.641
+      ],
+      "max": [
+        0.693,
+        0.295,
+        1.028
+      ]
+    },
+    "centroid": [
+      0.56,
+      0.25,
+      0.835
+    ],
+    "explode": {
+      "axis": [
+        0.7,
+        0,
+        -0.7
+      ],
+      "distance": 0.38,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "40-30-RL-wheel-upright-cast": {
+    "id": "40-30-RL-wheel-upright-cast",
+    "name": "Rear Left Forged Aluminum Wheel Upright",
+    "systemCode": "40",
+    "parentId": "asm-40-rear-suspension",
+    "batchId": 20,
+    "bbox": {
+      "min": [
+        -0.698,
+        0.165,
+        0.938
+      ],
+      "max": [
+        -0.643,
+        0.515,
+        1.102
+      ]
+    },
+    "centroid": [
+      -0.671,
+      0.34,
+      1.02
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.52,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "40-30-RR-wheel-upright-cast": {
+    "id": "40-30-RR-wheel-upright-cast",
+    "name": "Rear Right Forged Aluminum Wheel Upright",
+    "systemCode": "40",
+    "parentId": "asm-40-rear-suspension",
+    "batchId": 21,
+    "bbox": {
+      "min": [
+        0.643,
+        0.165,
+        0.938
+      ],
+      "max": [
+        0.698,
+        0.515,
+        1.102
+      ]
+    },
+    "centroid": [
+      0.671,
+      0.34,
+      1.02
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.52,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "40-32-RL-wheel-bearing-hub": {
+    "id": "40-32-RL-wheel-bearing-hub",
+    "name": "Rear Left Heavy-Duty Wheel Hub Bearing",
+    "systemCode": "40",
+    "parentId": "asm-40-rear-suspension",
+    "batchId": 22,
+    "bbox": {
+      "min": [
+        -0.801,
+        0.292,
+        0.972
+      ],
+      "max": [
+        -0.709,
+        0.388,
+        1.068
+      ]
+    },
+    "centroid": [
+      -0.755,
+      0.34,
+      1.02
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": true
+  },
+  "40-32-RR-wheel-bearing-hub": {
+    "id": "40-32-RR-wheel-bearing-hub",
+    "name": "Rear Right Heavy-Duty Wheel Hub Bearing",
+    "systemCode": "40",
+    "parentId": "asm-40-rear-suspension",
+    "batchId": 23,
+    "bbox": {
+      "min": [
+        0.681,
+        0.292,
+        0.972
+      ],
+      "max": [
+        0.774,
+        0.388,
+        1.068
+      ]
+    },
+    "centroid": [
+      0.727,
+      0.34,
+      1.02
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.62,
+      "order": 4
+    },
+    "isKinematic": true
+  },
+  "40-34-RL-coilover-damper-pasm": {
+    "id": "40-34-RL-coilover-damper-pasm",
+    "name": "Rear Left Coilover Damper with Remote Reservoir",
+    "systemCode": "40",
+    "parentId": "asm-40-rear-suspension",
+    "batchId": 24,
+    "bbox": {
+      "min": [
+        -0.587,
+        0.262,
+        1.027
+      ],
+      "max": [
+        -0.435,
+        0.738,
+        1.133
+      ]
+    },
+    "centroid": [
+      -0.511,
+      0.5,
+      1.08
+    ],
+    "explode": {
+      "axis": [
+        0.8,
+        0.6,
+        0
+      ],
+      "distance": 0.46,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "40-34-RR-coilover-damper-pasm": {
+    "id": "40-34-RR-coilover-damper-pasm",
+    "name": "Rear Right Coilover Damper with Remote Reservoir",
+    "systemCode": "40",
+    "parentId": "asm-40-rear-suspension",
+    "batchId": 25,
+    "bbox": {
+      "min": [
+        0.435,
+        0.262,
+        1.027
+      ],
+      "max": [
+        0.596,
+        0.738,
+        1.133
+      ]
+    },
+    "centroid": [
+      0.516,
+      0.5,
+      1.08
+    ],
+    "explode": {
+      "axis": [
+        0.8,
+        0.6,
+        0
+      ],
+      "distance": 0.46,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "40-36-RL-progressive-spring": {
+    "id": "40-36-RL-progressive-spring",
+    "name": "Rear Left Linear Main Spring + Helper Spring",
+    "systemCode": "40",
+    "parentId": "asm-40-rear-suspension",
+    "batchId": 26,
+    "bbox": {
+      "min": [
+        -0.589,
+        0.353,
+        1.016
+      ],
+      "max": [
+        -0.435,
+        0.645,
+        1.148
+      ]
+    },
+    "centroid": [
+      -0.512,
+      0.499,
+      1.082
+    ],
+    "explode": {
+      "axis": [
+        0.8,
+        0.6,
+        0
+      ],
+      "distance": 0.56,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "40-36-RR-progressive-spring": {
+    "id": "40-36-RR-progressive-spring",
+    "name": "Rear Right Linear Main Spring + Helper Spring",
+    "systemCode": "40",
+    "parentId": "asm-40-rear-suspension",
+    "batchId": 27,
+    "bbox": {
+      "min": [
+        0.433,
+        0.365,
+        1.016
+      ],
+      "max": [
+        0.592,
+        0.638,
+        1.148
+      ]
+    },
+    "centroid": [
+      0.512,
+      0.502,
+      1.082
+    ],
+    "explode": {
+      "axis": [
+        0.8,
+        0.6,
+        0
+      ],
+      "distance": 0.56,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "40-38-C-rear-anti-roll-bar": {
+    "id": "40-38-C-rear-anti-roll-bar",
+    "name": "Adjustable Rear Tubular Anti-Roll Bar",
+    "systemCode": "40",
+    "parentId": "asm-40-rear-suspension",
+    "batchId": 28,
+    "bbox": {
+      "min": [
+        -0.685,
+        0.163,
+        0.706
+      ],
+      "max": [
+        0.685,
+        0.255,
+        0.854
+      ]
+    },
+    "centroid": [
+      0,
+      0.209,
+      0.78
+    ],
+    "explode": {
+      "axis": [
+        0,
+        -1,
+        0.6
+      ],
+      "distance": 0.32,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "40-40-L-active-rear-axle-steer-actuator": {
+    "id": "40-40-L-active-rear-axle-steer-actuator",
+    "name": "Active Rear-Axle Steering Linear Actuator Left",
+    "systemCode": "40",
+    "parentId": "asm-40-rear-suspension",
+    "batchId": 29,
+    "bbox": {
+      "min": [
+        -0.5,
+        0.287,
+        0.926
+      ],
+      "max": [
+        -0.21,
+        0.353,
+        0.994
+      ]
+    },
+    "centroid": [
+      -0.355,
+      0.32,
+      0.96
+    ],
+    "explode": {
+      "axis": [
+        -0.8,
+        0,
+        -0.5
+      ],
+      "distance": 0.45,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "40-40-R-active-rear-axle-steer-actuator": {
+    "id": "40-40-R-active-rear-axle-steer-actuator",
+    "name": "Active Rear-Axle Steering Linear Actuator Right",
+    "systemCode": "40",
+    "parentId": "asm-40-rear-suspension",
+    "batchId": 30,
+    "bbox": {
+      "min": [
+        0.21,
+        0.287,
+        0.926
+      ],
+      "max": [
+        0.5,
+        0.353,
+        0.994
+      ]
+    },
+    "centroid": [
+      0.355,
+      0.32,
+      0.96
+    ],
+    "explode": {
+      "axis": [
+        0.8,
+        0,
+        -0.5
+      ],
+      "distance": 0.45,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "45-10-C-steering-rack": {
+    "id": "45-10-C-steering-rack",
+    "name": "Variable-Ratio Dual-Pinion Electric Steering Rack",
+    "systemCode": "45",
+    "parentId": "asm-45-steering",
+    "batchId": 0,
+    "bbox": {
+      "min": [
+        -0.36,
+        0.283,
+        -1.369
+      ],
+      "max": [
+        0.36,
+        0.43,
+        -1.305
+      ]
+    },
+    "centroid": [
+      0,
+      0.356,
+      -1.337
+    ],
+    "explode": {
+      "axis": [
+        0,
+        -1,
+        0
+      ],
+      "distance": 0.25,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "45-20-C-electric-assist-servo-motor": {
+    "id": "45-20-C-electric-assist-servo-motor",
+    "name": "Brushless DC Electric Power Steering Motor",
+    "systemCode": "45",
+    "parentId": "asm-45-steering",
+    "batchId": 1,
+    "bbox": {
+      "min": [
+        0.138,
+        0.287,
+        -1.41
+      ],
+      "max": [
+        0.237,
+        0.433,
+        -1.264
+      ]
+    },
+    "centroid": [
+      0.188,
+      0.36,
+      -1.337
+    ],
+    "explode": {
+      "axis": [
+        0.6,
+        0.8,
+        0
+      ],
+      "distance": 0.34,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "45-30-L-tie-rod-inner-outer": {
+    "id": "45-30-L-tie-rod-inner-outer",
+    "name": "Steering Tie Rod & Track Rod End Left",
+    "systemCode": "45",
+    "parentId": "asm-45-steering",
+    "batchId": 2,
+    "bbox": {
+      "min": [
+        -0.608,
+        0.294,
+        -1.355
+      ],
+      "max": [
+        -0.31,
+        0.326,
+        -1.319
+      ]
+    },
+    "centroid": [
+      -0.459,
+      0.31,
+      -1.337
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.46,
+      "order": 3
+    },
+    "isKinematic": true
+  },
+  "45-30-R-tie-rod-inner-outer": {
+    "id": "45-30-R-tie-rod-inner-outer",
+    "name": "Steering Tie Rod & Track Rod End Right",
+    "systemCode": "45",
+    "parentId": "asm-45-steering",
+    "batchId": 3,
+    "bbox": {
+      "min": [
+        0.31,
+        0.294,
+        -1.355
+      ],
+      "max": [
+        0.608,
+        0.326,
+        -1.319
+      ]
+    },
+    "centroid": [
+      0.459,
+      0.31,
+      -1.337
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.46,
+      "order": 3
+    },
+    "isKinematic": true
+  },
+  "45-40-C-steering-column-intermediate": {
+    "id": "45-40-C-steering-column-intermediate",
+    "name": "Telescoping Safety Steering Column with U-Joints",
+    "systemCode": "45",
+    "parentId": "asm-45-steering",
+    "batchId": 4,
+    "bbox": {
+      "min": [
+        -0.24,
+        0.339,
+        -1.323
+      ],
+      "max": [
+        -0.2,
+        0.666,
+        -0.996
+      ]
+    },
+    "centroid": [
+      -0.22,
+      0.502,
+      -1.159
+    ],
+    "explode": {
+      "axis": [
+        -0.5,
+        0.8,
+        0.3
+      ],
+      "distance": 0.42,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "45-50-C-steering-torque-sensor": {
+    "id": "45-50-C-steering-torque-sensor",
+    "name": "Contactless Optical Steering Torque & Angle Sensor",
+    "systemCode": "45",
+    "parentId": "asm-45-steering",
+    "batchId": 5,
+    "bbox": {
+      "min": [
+        -0.198,
+        0.349,
+        -1.375
+      ],
+      "max": [
+        -0.122,
+        0.391,
+        -1.299
+      ]
+    },
+    "centroid": [
+      -0.16,
+      0.37,
+      -1.337
+    ],
+    "explode": {
+      "axis": [
+        -0.5,
+        0.6,
+        0
+      ],
+      "distance": 0.32,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "45-60-L-rack-protective-bellows": {
+    "id": "45-60-L-rack-protective-bellows",
+    "name": "Silicone Steering Rack Boot Bellows Left",
+    "systemCode": "45",
+    "parentId": "asm-45-steering",
+    "batchId": 6,
+    "bbox": {
+      "min": [
+        -0.4,
+        0.278,
+        -1.369
+      ],
+      "max": [
+        -0.28,
+        0.342,
+        -1.305
+      ]
+    },
+    "centroid": [
+      -0.34,
+      0.31,
+      -1.337
+    ],
+    "explode": {
+      "axis": [
+        -1,
+        0,
+        0
+      ],
+      "distance": 0.35,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "45-60-R-rack-protective-bellows": {
+    "id": "45-60-R-rack-protective-bellows",
+    "name": "Silicone Steering Rack Boot Bellows Right",
+    "systemCode": "45",
+    "parentId": "asm-45-steering",
+    "batchId": 7,
+    "bbox": {
+      "min": [
+        0.28,
+        0.278,
+        -1.369
+      ],
+      "max": [
+        0.4,
+        0.342,
+        -1.305
+      ]
+    },
+    "centroid": [
+      0.34,
+      0.31,
+      -1.337
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.35,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "50-10-FL-rotor-pccb": {
+    "id": "50-10-FL-rotor-pccb",
+    "name": "Front Left 408 mm Carbon-Ceramic Internally Vented Disc",
+    "systemCode": "50",
+    "parentId": "asm-50-rotors",
+    "batchId": 0,
+    "bbox": {
+      "min": [
+        -0.817,
+        0.126,
+        -1.641
+      ],
+      "max": [
+        -0.768,
+        0.534,
+        -1.233
+      ]
+    },
+    "centroid": [
+      -0.792,
+      0.33,
+      -1.437
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.38,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "50-10-FR-rotor-pccb": {
+    "id": "50-10-FR-rotor-pccb",
+    "name": "Front Right 408 mm Carbon-Ceramic Internally Vented Disc",
+    "systemCode": "50",
+    "parentId": "asm-50-rotors",
+    "batchId": 1,
+    "bbox": {
+      "min": [
+        0.768,
+        0.126,
+        -1.641
+      ],
+      "max": [
+        0.817,
+        0.534,
+        -1.233
+      ]
+    },
+    "centroid": [
+      0.792,
+      0.33,
+      -1.437
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.38,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "50-10-RL-rotor-pccb": {
+    "id": "50-10-RL-rotor-pccb",
+    "name": "Rear Left 380 mm Carbon-Ceramic Internally Vented Disc",
+    "systemCode": "50",
+    "parentId": "asm-50-rotors",
+    "batchId": 2,
+    "bbox": {
+      "min": [
+        -0.791,
+        0.15,
+        0.83
+      ],
+      "max": [
+        -0.748,
+        0.53,
+        1.21
+      ]
+    },
+    "centroid": [
+      -0.77,
+      0.34,
+      1.02
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.38,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "50-10-RR-rotor-pccb": {
+    "id": "50-10-RR-rotor-pccb",
+    "name": "Rear Right 380 mm Carbon-Ceramic Internally Vented Disc",
+    "systemCode": "50",
+    "parentId": "asm-50-rotors",
+    "batchId": 3,
+    "bbox": {
+      "min": [
+        0.748,
+        0.15,
+        0.83
+      ],
+      "max": [
+        0.791,
+        0.53,
+        1.21
+      ]
+    },
+    "centroid": [
+      0.77,
+      0.34,
+      1.02
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.38,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "50-20-FL-caliper-6piston-monobloc": {
+    "id": "50-20-FL-caliper-6piston-monobloc",
+    "name": "Front Left 6-Piston Aluminum Monobloc Caliper (Red)",
+    "systemCode": "50",
+    "parentId": "asm-50-calipers",
+    "batchId": 4,
+    "bbox": {
+      "min": [
+        -0.884,
+        0.407,
+        -1.554
+      ],
+      "max": [
+        -0.716,
+        0.582,
+        -1.2
+      ]
+    },
+    "centroid": [
+      -0.8,
+      0.494,
+      -1.377
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.4,
+        0
+      ],
+      "distance": 0.52,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "50-20-FR-caliper-6piston-monobloc": {
+    "id": "50-20-FR-caliper-6piston-monobloc",
+    "name": "Front Right 6-Piston Aluminum Monobloc Caliper (Red)",
+    "systemCode": "50",
+    "parentId": "asm-50-calipers",
+    "batchId": 5,
+    "bbox": {
+      "min": [
+        0.716,
+        0.407,
+        -1.554
+      ],
+      "max": [
+        0.884,
+        0.582,
+        -1.2
+      ]
+    },
+    "centroid": [
+      0.8,
+      0.494,
+      -1.377
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.4,
+        0
+      ],
+      "distance": 0.52,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "50-20-RL-caliper-4piston-monobloc": {
+    "id": "50-20-RL-caliper-4piston-monobloc",
+    "name": "Rear Left 4-Piston Aluminum Monobloc Caliper (Red)",
+    "systemCode": "50",
+    "parentId": "asm-50-calipers",
+    "batchId": 6,
+    "bbox": {
+      "min": [
+        -0.85,
+        0.42,
+        0.816
+      ],
+      "max": [
+        -0.702,
+        0.57,
+        1.11
+      ]
+    },
+    "centroid": [
+      -0.776,
+      0.495,
+      0.963
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.4,
+        0
+      ],
+      "distance": 0.52,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "50-20-RR-caliper-4piston-monobloc": {
+    "id": "50-20-RR-caliper-4piston-monobloc",
+    "name": "Rear Right 4-Piston Aluminum Monobloc Caliper (Red)",
+    "systemCode": "50",
+    "parentId": "asm-50-calipers",
+    "batchId": 7,
+    "bbox": {
+      "min": [
+        0.702,
+        0.42,
+        0.816
+      ],
+      "max": [
+        0.85,
+        0.57,
+        1.11
+      ]
+    },
+    "centroid": [
+      0.776,
+      0.495,
+      0.963
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.4,
+        0
+      ],
+      "distance": 0.52,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "50-25-FL-pad-inner": {
+    "id": "50-25-FL-pad-inner",
+    "name": "Front Left Inner High-Friction Track Brake Pad",
+    "systemCode": "50",
+    "parentId": "asm-50-calipers",
+    "batchId": 8,
+    "bbox": {
+      "min": [
+        -0.798,
+        0.46,
+        -1.461
+      ],
+      "max": [
+        -0.758,
+        0.529,
+        -1.293
+      ]
+    },
+    "centroid": [
+      -0.778,
+      0.494,
+      -1.377
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.4,
+        0
+      ],
+      "distance": 0.42,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "50-25-FL-pad-outer": {
+    "id": "50-25-FL-pad-outer",
+    "name": "Front Left Outer High-Friction Track Brake Pad",
+    "systemCode": "50",
+    "parentId": "asm-50-calipers",
+    "batchId": 9,
+    "bbox": {
+      "min": [
+        -0.842,
+        0.46,
+        -1.461
+      ],
+      "max": [
+        -0.802,
+        0.529,
+        -1.293
+      ]
+    },
+    "centroid": [
+      -0.822,
+      0.494,
+      -1.377
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.4,
+        0
+      ],
+      "distance": 0.6,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "50-25-FR-pad-inner": {
+    "id": "50-25-FR-pad-inner",
+    "name": "Front Right Inner High-Friction Track Brake Pad",
+    "systemCode": "50",
+    "parentId": "asm-50-calipers",
+    "batchId": 10,
+    "bbox": {
+      "min": [
+        0.758,
+        0.46,
+        -1.461
+      ],
+      "max": [
+        0.798,
+        0.529,
+        -1.293
+      ]
+    },
+    "centroid": [
+      0.778,
+      0.494,
+      -1.377
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.4,
+        0
+      ],
+      "distance": 0.42,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "50-25-FR-pad-outer": {
+    "id": "50-25-FR-pad-outer",
+    "name": "Front Right Outer High-Friction Track Brake Pad",
+    "systemCode": "50",
+    "parentId": "asm-50-calipers",
+    "batchId": 11,
+    "bbox": {
+      "min": [
+        0.802,
+        0.46,
+        -1.461
+      ],
+      "max": [
+        0.842,
+        0.529,
+        -1.293
+      ]
+    },
+    "centroid": [
+      0.822,
+      0.494,
+      -1.377
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.4,
+        0
+      ],
+      "distance": 0.6,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "50-25-RL-pad-inner": {
+    "id": "50-25-RL-pad-inner",
+    "name": "Rear Left Inner High-Friction Track Brake Pad",
+    "systemCode": "50",
+    "parentId": "asm-50-calipers",
+    "batchId": 12,
+    "bbox": {
+      "min": [
+        -0.772,
+        0.465,
+        0.894
+      ],
+      "max": [
+        -0.736,
+        0.525,
+        1.033
+      ]
+    },
+    "centroid": [
+      -0.754,
+      0.495,
+      0.963
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.4,
+        0
+      ],
+      "distance": 0.42,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "50-25-RL-pad-outer": {
+    "id": "50-25-RL-pad-outer",
+    "name": "Rear Left Outer High-Friction Track Brake Pad",
+    "systemCode": "50",
+    "parentId": "asm-50-calipers",
+    "batchId": 13,
+    "bbox": {
+      "min": [
+        -0.816,
+        0.465,
+        0.894
+      ],
+      "max": [
+        -0.78,
+        0.525,
+        1.033
+      ]
+    },
+    "centroid": [
+      -0.798,
+      0.495,
+      0.963
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.4,
+        0
+      ],
+      "distance": 0.6,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "50-25-RR-pad-inner": {
+    "id": "50-25-RR-pad-inner",
+    "name": "Rear Right Inner High-Friction Track Brake Pad",
+    "systemCode": "50",
+    "parentId": "asm-50-calipers",
+    "batchId": 14,
+    "bbox": {
+      "min": [
+        0.736,
+        0.465,
+        0.894
+      ],
+      "max": [
+        0.772,
+        0.525,
+        1.033
+      ]
+    },
+    "centroid": [
+      0.754,
+      0.495,
+      0.963
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.4,
+        0
+      ],
+      "distance": 0.42,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "50-25-RR-pad-outer": {
+    "id": "50-25-RR-pad-outer",
+    "name": "Rear Right Outer High-Friction Track Brake Pad",
+    "systemCode": "50",
+    "parentId": "asm-50-calipers",
+    "batchId": 15,
+    "bbox": {
+      "min": [
+        0.78,
+        0.465,
+        0.894
+      ],
+      "max": [
+        0.816,
+        0.525,
+        1.033
+      ]
+    },
+    "centroid": [
+      0.798,
+      0.495,
+      0.963
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.4,
+        0
+      ],
+      "distance": 0.6,
+      "order": 4
+    },
+    "isKinematic": false
+  },
+  "50-30-C-tandem-master-cylinder": {
+    "id": "50-30-C-tandem-master-cylinder",
+    "name": "Tandem Bore Brake Master Cylinder Assembly",
+    "systemCode": "50",
+    "parentId": "asm-50-hydraulics",
+    "batchId": 16,
+    "bbox": {
+      "min": [
+        -0.365,
+        0.405,
+        -1.087
+      ],
+      "max": [
+        -0.275,
+        0.495,
+        -0.877
+      ]
+    },
+    "centroid": [
+      -0.32,
+      0.45,
+      -0.982
+    ],
+    "explode": {
+      "axis": [
+        -0.3,
+        0.6,
+        -0.6
+      ],
+      "distance": 0.38,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "50-32-C-electronic-brake-booster": {
+    "id": "50-32-C-electronic-brake-booster",
+    "name": "Electronic On-Demand Brake Booster (i-Booster)",
+    "systemCode": "50",
+    "parentId": "asm-50-hydraulics",
+    "batchId": 17,
+    "bbox": {
+      "min": [
+        -0.405,
+        0.365,
+        -0.987
+      ],
+      "max": [
+        -0.235,
+        0.535,
+        -0.847
+      ]
+    },
+    "centroid": [
+      -0.32,
+      0.45,
+      -0.917
+    ],
+    "explode": {
+      "axis": [
+        -0.3,
+        0.6,
+        -0.4
+      ],
+      "distance": 0.45,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "50-34-C-brake-fluid-reservoir": {
+    "id": "50-34-C-brake-fluid-reservoir",
+    "name": "Pressurized Dual-Chamber Brake Fluid Reservoir",
+    "systemCode": "50",
+    "parentId": "asm-50-hydraulics",
+    "batchId": 18,
+    "bbox": {
+      "min": [
+        -0.398,
+        0.497,
+        -1.135
+      ],
+      "max": [
+        -0.242,
+        0.603,
+        -1.039
+      ]
+    },
+    "centroid": [
+      -0.32,
+      0.55,
+      -1.087
+    ],
+    "explode": {
+      "axis": [
+        -0.3,
+        0.8,
+        -0.2
+      ],
+      "distance": 0.52,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "50-40-C-abs-esc-hydraulic-modulator": {
+    "id": "50-40-C-abs-esc-hydraulic-modulator",
+    "name": "ABS/ESC Hydraulic Valve Block",
+    "systemCode": "50",
+    "parentId": "asm-50-hydraulics",
+    "batchId": 19,
+    "bbox": {
+      "min": [
+        -0.28,
+        0.3,
+        -1.059
+      ],
+      "max": [
+        -0.16,
+        0.4,
+        -0.975
+      ]
+    },
+    "centroid": [
+      -0.22,
+      0.35,
+      -1.017
+    ],
+    "explode": {
+      "axis": [
+        0,
+        0.6,
+        -0.5
+      ],
+      "distance": 0.4,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "50-45-FL-braided-stainless-line": {
+    "id": "50-45-FL-braided-stainless-line",
+    "name": "Front Left Braided Stainless Steel PTFE Brake Line",
+    "systemCode": "50",
+    "parentId": "asm-50-hydraulics",
+    "batchId": 20,
+    "bbox": {
+      "min": [
+        -0.772,
+        0.417,
+        -1.384
+      ],
+      "max": [
+        -0.437,
+        0.538,
+        -1.324
+      ]
+    },
+    "centroid": [
+      -0.604,
+      0.478,
+      -1.354
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.3,
+        0
+      ],
+      "distance": 0.3,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "50-45-FR-braided-stainless-line": {
+    "id": "50-45-FR-braided-stainless-line",
+    "name": "Front Right Braided Stainless Steel PTFE Brake Line",
+    "systemCode": "50",
+    "parentId": "asm-50-hydraulics",
+    "batchId": 21,
+    "bbox": {
+      "min": [
+        0.437,
+        0.417,
+        -1.384
+      ],
+      "max": [
+        0.772,
+        0.538,
+        -1.324
+      ]
+    },
+    "centroid": [
+      0.604,
+      0.478,
+      -1.354
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.3,
+        0
+      ],
+      "distance": 0.3,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "50-45-RL-braided-stainless-line": {
+    "id": "50-45-RL-braided-stainless-line",
+    "name": "Rear Left Braided Stainless Steel PTFE Brake Line",
+    "systemCode": "50",
+    "parentId": "asm-50-hydraulics",
+    "batchId": 22,
+    "bbox": {
+      "min": [
+        -0.751,
+        0.407,
+        0.896
+      ],
+      "max": [
+        -0.437,
+        0.527,
+        0.964
+      ]
+    },
+    "centroid": [
+      -0.594,
+      0.467,
+      0.93
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.3,
+        0
+      ],
+      "distance": 0.3,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "50-45-RR-braided-stainless-line": {
+    "id": "50-45-RR-braided-stainless-line",
+    "name": "Rear Right Braided Stainless Steel PTFE Brake Line",
+    "systemCode": "50",
+    "parentId": "asm-50-hydraulics",
+    "batchId": 23,
+    "bbox": {
+      "min": [
+        0.437,
+        0.407,
+        0.896
+      ],
+      "max": [
+        0.751,
+        0.527,
+        0.964
+      ]
+    },
+    "centroid": [
+      0.594,
+      0.467,
+      0.93
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0.3,
+        0
+      ],
+      "distance": 0.3,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "50-50-FL-wheel-speed-hall-sensor": {
+    "id": "50-50-FL-wheel-speed-hall-sensor",
+    "name": "Front Left Active Hall-Effect Wheel Speed Sensor",
+    "systemCode": "50",
+    "parentId": "asm-50-hydraulics",
+    "batchId": 24,
+    "bbox": {
+      "min": [
+        -0.781,
+        0.41,
+        -1.453
+      ],
+      "max": [
+        -0.749,
+        0.462,
+        -1.421
+      ]
+    },
+    "centroid": [
+      -0.765,
+      0.436,
+      -1.437
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        -0.3
+      ],
+      "distance": 0.28,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "50-50-FR-wheel-speed-hall-sensor": {
+    "id": "50-50-FR-wheel-speed-hall-sensor",
+    "name": "Front Right Active Hall-Effect Wheel Speed Sensor",
+    "systemCode": "50",
+    "parentId": "asm-50-hydraulics",
+    "batchId": 25,
+    "bbox": {
+      "min": [
+        0.749,
+        0.41,
+        -1.453
+      ],
+      "max": [
+        0.781,
+        0.462,
+        -1.421
+      ]
+    },
+    "centroid": [
+      0.765,
+      0.436,
+      -1.437
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        -0.3
+      ],
+      "distance": 0.28,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "50-50-RL-wheel-speed-hall-sensor": {
+    "id": "50-50-RL-wheel-speed-hall-sensor",
+    "name": "Rear Left Active Hall-Effect Wheel Speed Sensor",
+    "systemCode": "50",
+    "parentId": "asm-50-hydraulics",
+    "batchId": 26,
+    "bbox": {
+      "min": [
+        -0.757,
+        0.42,
+        1.004
+      ],
+      "max": [
+        -0.725,
+        0.472,
+        1.036
+      ]
+    },
+    "centroid": [
+      -0.741,
+      0.446,
+      1.02
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        -0.3
+      ],
+      "distance": 0.28,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "50-50-RR-wheel-speed-hall-sensor": {
+    "id": "50-50-RR-wheel-speed-hall-sensor",
+    "name": "Rear Right Active Hall-Effect Wheel Speed Sensor",
+    "systemCode": "50",
+    "parentId": "asm-50-hydraulics",
+    "batchId": 27,
+    "bbox": {
+      "min": [
+        0.725,
+        0.42,
+        1.004
+      ],
+      "max": [
+        0.757,
+        0.472,
+        1.036
+      ]
+    },
+    "centroid": [
+      0.741,
+      0.446,
+      1.02
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        -0.3
+      ],
+      "distance": 0.28,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "55-10-FL-wheel-rim-forged": {
+    "id": "55-10-FL-wheel-rim-forged",
+    "name": "Front Left 20-inch Forged Lightweight Magnesium Rim",
+    "systemCode": "55",
+    "parentId": "asm-55-wheels-tyres",
+    "batchId": 0,
+    "bbox": {
+      "min": [
+        -0.937,
+        0.064,
+        -1.709
+      ],
+      "max": [
+        -0.692,
+        0.596,
+        -1.165
+      ]
+    },
+    "centroid": [
+      -0.815,
+      0.33,
+      -1.437
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.66,
+      "order": 4
+    },
+    "isKinematic": true
+  },
+  "55-10-FR-wheel-rim-forged": {
+    "id": "55-10-FR-wheel-rim-forged",
+    "name": "Front Right 20-inch Forged Lightweight Magnesium Rim",
+    "systemCode": "55",
+    "parentId": "asm-55-wheels-tyres",
+    "batchId": 1,
+    "bbox": {
+      "min": [
+        0.692,
+        0.064,
+        -1.709
+      ],
+      "max": [
+        0.938,
+        0.596,
+        -1.165
+      ]
+    },
+    "centroid": [
+      0.815,
+      0.33,
+      -1.437
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.66,
+      "order": 4
+    },
+    "isKinematic": true
+  },
+  "55-10-RL-wheel-rim-forged": {
+    "id": "55-10-RL-wheel-rim-forged",
+    "name": "Rear Left 21-inch Forged Lightweight Magnesium Rim",
+    "systemCode": "55",
+    "parentId": "asm-55-wheels-tyres",
+    "batchId": 2,
+    "bbox": {
+      "min": [
+        -0.951,
+        0.06,
+        0.734
+      ],
+      "max": [
+        -0.631,
+        0.62,
+        1.306
+      ]
+    },
+    "centroid": [
+      -0.791,
+      0.34,
+      1.02
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.66,
+      "order": 4
+    },
+    "isKinematic": true
+  },
+  "55-10-RR-wheel-rim-forged": {
+    "id": "55-10-RR-wheel-rim-forged",
+    "name": "Rear Right 21-inch Forged Lightweight Magnesium Rim",
+    "systemCode": "55",
+    "parentId": "asm-55-wheels-tyres",
+    "batchId": 3,
+    "bbox": {
+      "min": [
+        0.631,
+        0.06,
+        0.734
+      ],
+      "max": [
+        0.951,
+        0.62,
+        1.306
+      ]
+    },
+    "centroid": [
+      0.791,
+      0.34,
+      1.02
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.66,
+      "order": 4
+    },
+    "isKinematic": true
+  },
+  "55-20-FL-tyre-cup2r": {
+    "id": "55-20-FL-tyre-cup2r",
+    "name": "Front Left Michelin Pilot Sport Cup 2 R 275/35 ZR 20",
+    "systemCode": "55",
+    "parentId": "asm-55-wheels-tyres",
+    "batchId": 4,
+    "bbox": {
+      "min": [
+        -0.966,
+        -0.02,
+        -1.787
+      ],
+      "max": [
+        -0.664,
+        0.68,
+        -1.087
+      ]
+    },
+    "centroid": [
+      -0.815,
+      0.33,
+      -1.437
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.68,
+      "order": 4
+    },
+    "isKinematic": true
+  },
+  "55-20-FR-tyre-cup2r": {
+    "id": "55-20-FR-tyre-cup2r",
+    "name": "Front Right Michelin Pilot Sport Cup 2 R 275/35 ZR 20",
+    "systemCode": "55",
+    "parentId": "asm-55-wheels-tyres",
+    "batchId": 5,
+    "bbox": {
+      "min": [
+        0.664,
+        -0.02,
+        -1.787
+      ],
+      "max": [
+        0.966,
+        0.68,
+        -1.087
+      ]
+    },
+    "centroid": [
+      0.815,
+      0.33,
+      -1.437
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.68,
+      "order": 4
+    },
+    "isKinematic": true
+  },
+  "55-20-RL-tyre-cup2r": {
+    "id": "55-20-RL-tyre-cup2r",
+    "name": "Rear Left Michelin Pilot Sport Cup 2 R 335/30 ZR 21",
+    "systemCode": "55",
+    "parentId": "asm-55-wheels-tyres",
+    "batchId": 6,
+    "bbox": {
+      "min": [
+        -0.973,
+        -0.027,
+        0.653
+      ],
+      "max": [
+        -0.609,
+        0.707,
+        1.387
+      ]
+    },
+    "centroid": [
+      -0.791,
+      0.34,
+      1.02
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.68,
+      "order": 4
+    },
+    "isKinematic": true
+  },
+  "55-20-RR-tyre-cup2r": {
+    "id": "55-20-RR-tyre-cup2r",
+    "name": "Rear Right Michelin Pilot Sport Cup 2 R 335/30 ZR 21",
+    "systemCode": "55",
+    "parentId": "asm-55-wheels-tyres",
+    "batchId": 7,
+    "bbox": {
+      "min": [
+        0.609,
+        -0.027,
+        0.653
+      ],
+      "max": [
+        0.973,
+        0.707,
+        1.387
+      ]
+    },
+    "centroid": [
+      0.791,
+      0.34,
+      1.02
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.68,
+      "order": 4
+    },
+    "isKinematic": true
+  },
+  "55-30-FL-centrelock-nut-anodized": {
+    "id": "55-30-FL-centrelock-nut-anodized",
+    "name": "Front Left Center-Lock Wheel Nut",
+    "systemCode": "55",
+    "parentId": "asm-55-wheels-tyres",
+    "batchId": 8,
+    "bbox": {
+      "min": [
+        -0.945,
+        0.284,
+        -1.483
+      ],
+      "max": [
+        -0.9,
+        0.376,
+        -1.391
+      ]
+    },
+    "centroid": [
+      -0.922,
+      0.33,
+      -1.437
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.78,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "55-30-FR-centrelock-nut-anodized": {
+    "id": "55-30-FR-centrelock-nut-anodized",
+    "name": "Front Right Center-Lock Wheel Nut",
+    "systemCode": "55",
+    "parentId": "asm-55-wheels-tyres",
+    "batchId": 9,
+    "bbox": {
+      "min": [
+        0.9,
+        0.284,
+        -1.483
+      ],
+      "max": [
+        0.945,
+        0.376,
+        -1.391
+      ]
+    },
+    "centroid": [
+      0.922,
+      0.33,
+      -1.437
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.78,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "55-30-RL-centrelock-nut-anodized": {
+    "id": "55-30-RL-centrelock-nut-anodized",
+    "name": "Rear Left Center-Lock Wheel Nut",
+    "systemCode": "55",
+    "parentId": "asm-55-wheels-tyres",
+    "batchId": 10,
+    "bbox": {
+      "min": [
+        -0.958,
+        0.294,
+        0.974
+      ],
+      "max": [
+        -0.913,
+        0.386,
+        1.066
+      ]
+    },
+    "centroid": [
+      -0.935,
+      0.34,
+      1.02
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.78,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "55-30-RR-centrelock-nut-anodized": {
+    "id": "55-30-RR-centrelock-nut-anodized",
+    "name": "Rear Right Center-Lock Wheel Nut",
+    "systemCode": "55",
+    "parentId": "asm-55-wheels-tyres",
+    "batchId": 11,
+    "bbox": {
+      "min": [
+        0.913,
+        0.294,
+        0.974
+      ],
+      "max": [
+        0.958,
+        0.386,
+        1.066
+      ]
+    },
+    "centroid": [
+      0.935,
+      0.34,
+      1.02
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.78,
+      "order": 5
+    },
+    "isKinematic": true
+  },
+  "55-35-FL-hub-drive-pins": {
+    "id": "55-35-FL-hub-drive-pins",
+    "name": "Front Left Drive Pin Locking Interface",
+    "systemCode": "55",
+    "parentId": "asm-55-wheels-tyres",
+    "batchId": 12,
+    "bbox": {
+      "min": [
+        -0.9,
+        0.262,
+        -1.505
+      ],
+      "max": [
+        -0.859,
+        0.398,
+        -1.369
+      ]
+    },
+    "centroid": [
+      -0.88,
+      0.33,
+      -1.437
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.44,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "55-35-FR-hub-drive-pins": {
+    "id": "55-35-FR-hub-drive-pins",
+    "name": "Front Right Drive Pin Locking Interface",
+    "systemCode": "55",
+    "parentId": "asm-55-wheels-tyres",
+    "batchId": 13,
+    "bbox": {
+      "min": [
+        0.859,
+        0.262,
+        -1.505
+      ],
+      "max": [
+        0.9,
+        0.398,
+        -1.369
+      ]
+    },
+    "centroid": [
+      0.88,
+      0.33,
+      -1.437
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.44,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "55-35-RL-hub-drive-pins": {
+    "id": "55-35-RL-hub-drive-pins",
+    "name": "Rear Left Drive Pin Locking Interface",
+    "systemCode": "55",
+    "parentId": "asm-55-wheels-tyres",
+    "batchId": 14,
+    "bbox": {
+      "min": [
+        -0.914,
+        0.272,
+        0.952
+      ],
+      "max": [
+        -0.873,
+        0.408,
+        1.088
+      ]
+    },
+    "centroid": [
+      -0.894,
+      0.34,
+      1.02
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.44,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "55-35-RR-hub-drive-pins": {
+    "id": "55-35-RR-hub-drive-pins",
+    "name": "Rear Right Drive Pin Locking Interface",
+    "systemCode": "55",
+    "parentId": "asm-55-wheels-tyres",
+    "batchId": 15,
+    "bbox": {
+      "min": [
+        0.873,
+        0.272,
+        0.952
+      ],
+      "max": [
+        0.914,
+        0.408,
+        1.088
+      ]
+    },
+    "centroid": [
+      0.894,
+      0.34,
+      1.02
+    ],
+    "explode": {
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "distance": 0.44,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "60-10-C-central-racing-radiator": {
+    "id": "60-10-C-central-racing-radiator",
+    "name": "Single Central Racing Radiator Core (Angled in Nose)",
+    "systemCode": "60",
+    "parentId": "asm-60-cooling",
+    "batchId": 0,
+    "bbox": {
+      "min": [
+        -0.39,
+        0.256,
+        -1.965
+      ],
+      "max": [
+        0.39,
+        0.624,
+        -1.749
+      ]
+    },
+    "centroid": [
+      0,
+      0.44,
+      -1.857
+    ],
+    "explode": {
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "distance": 0.55,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "60-12-C-carbon-radiator-air-duct": {
+    "id": "60-12-C-carbon-radiator-air-duct",
+    "name": "Carbon Fiber Nose Extraction Shroud & Hood Duct",
+    "systemCode": "60",
+    "parentId": "asm-60-cooling",
+    "batchId": 1,
+    "bbox": {
+      "min": [
+        -0.393,
+        0.237,
+        -2.094
+      ],
+      "max": [
+        0.393,
+        0.727,
+        -1.749
+      ]
+    },
+    "centroid": [
+      0,
+      0.482,
+      -1.922
+    ],
+    "explode": {
+      "axis": [
+        0,
+        0.8,
+        -0.6
+      ],
+      "distance": 0.65,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "60-15-L-hood-air-guide-fins": {
+    "id": "60-15-L-hood-air-guide-fins",
+    "name": "Left Roof Air Guide Fin (Diverts Hot Air Away from Intake)",
+    "systemCode": "60",
+    "parentId": "asm-60-cooling",
+    "batchId": 2,
+    "bbox": {
+      "min": [
+        -0.326,
+        1.224,
+        -0.013
+      ],
+      "max": [
+        -0.314,
+        1.276,
+        0.413
+      ]
+    },
+    "centroid": [
+      -0.32,
+      1.25,
+      0.2
+    ],
+    "explode": {
+      "axis": [
+        -0.7,
+        0.7,
+        0
+      ],
+      "distance": 0.45,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "60-15-R-hood-air-guide-fins": {
+    "id": "60-15-R-hood-air-guide-fins",
+    "name": "Right Roof Air Guide Fin (Diverts Hot Air Away from Intake)",
+    "systemCode": "60",
+    "parentId": "asm-60-cooling",
+    "batchId": 3,
+    "bbox": {
+      "min": [
+        0.314,
+        1.224,
+        -0.013
+      ],
+      "max": [
+        0.326,
+        1.276,
+        0.413
+      ]
+    },
+    "centroid": [
+      0.32,
+      1.25,
+      0.2
+    ],
+    "explode": {
+      "axis": [
+        0.7,
+        0.7,
+        0
+      ],
+      "distance": 0.45,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "60-20-L-auxiliary-oil-cooler": {
+    "id": "60-20-L-auxiliary-oil-cooler",
+    "name": "Front Left Wheel Arch Transmission/Auxiliary Oil Cooler",
+    "systemCode": "60",
+    "parentId": "asm-60-cooling",
+    "batchId": 4,
+    "bbox": {
+      "min": [
+        -0.715,
+        0.226,
+        -1.988
+      ],
+      "max": [
+        -0.405,
+        0.454,
+        -1.866
+      ]
+    },
+    "centroid": [
+      -0.56,
+      0.34,
+      -1.927
+    ],
+    "explode": {
+      "axis": [
+        -0.8,
+        0,
+        -0.6
+      ],
+      "distance": 0.5,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "60-20-R-auxiliary-oil-cooler": {
+    "id": "60-20-R-auxiliary-oil-cooler",
+    "name": "Front Right Wheel Arch Auxiliary Radiator Core",
+    "systemCode": "60",
+    "parentId": "asm-60-cooling",
+    "batchId": 5,
+    "bbox": {
+      "min": [
+        0.405,
+        0.226,
+        -1.988
+      ],
+      "max": [
+        0.715,
+        0.454,
+        -1.866
+      ]
+    },
+    "centroid": [
+      0.56,
+      0.34,
+      -1.927
+    ],
+    "explode": {
+      "axis": [
+        0.8,
+        0,
+        -0.6
+      ],
+      "distance": 0.5,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "60-30-L-electric-cooling-fan": {
+    "id": "60-30-L-electric-cooling-fan",
+    "name": "High-Flow Brushless Electric Radiator Fan Left",
+    "systemCode": "60",
+    "parentId": "asm-60-cooling",
+    "batchId": 6,
+    "bbox": {
+      "min": [
+        -0.322,
+        0.29,
+        -1.907
+      ],
+      "max": [
+        0.002,
+        0.597,
+        -1.724
+      ]
+    },
+    "centroid": [
+      -0.16,
+      0.443,
+      -1.815
+    ],
+    "explode": {
+      "axis": [
+        -0.3,
+        0.4,
+        -0.8
+      ],
+      "distance": 0.58,
+      "order": 3
+    },
+    "isKinematic": true
+  },
+  "60-30-R-electric-cooling-fan": {
+    "id": "60-30-R-electric-cooling-fan",
+    "name": "High-Flow Brushless Electric Radiator Fan Right",
+    "systemCode": "60",
+    "parentId": "asm-60-cooling",
+    "batchId": 7,
+    "bbox": {
+      "min": [
+        -0.002,
+        0.29,
+        -1.907
+      ],
+      "max": [
+        0.322,
+        0.597,
+        -1.724
+      ]
+    },
+    "centroid": [
+      0.16,
+      0.443,
+      -1.815
+    ],
+    "explode": {
+      "axis": [
+        0.3,
+        0.4,
+        -0.8
+      ],
+      "distance": 0.58,
+      "order": 3
+    },
+    "isKinematic": true
+  },
+  "60-40-C-coolant-expansion-tank": {
+    "id": "60-40-C-coolant-expansion-tank",
+    "name": "Pressurized Composite Coolant Expansion Header Tank",
+    "systemCode": "60",
+    "parentId": "asm-60-cooling",
+    "batchId": 8,
+    "bbox": {
+      "min": [
+        -0.509,
+        0.542,
+        1.57
+      ],
+      "max": [
+        -0.331,
+        0.802,
+        1.73
+      ]
+    },
+    "centroid": [
+      -0.42,
+      0.672,
+      1.65
+    ],
+    "explode": {
+      "axis": [
+        -0.7,
+        0.7,
+        0.2
+      ],
+      "distance": 0.48,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "60-50-L-coolant-tunnel-pipe-feed": {
+    "id": "60-50-L-coolant-tunnel-pipe-feed",
+    "name": "Underfloor Aluminum Coolant Delivery Conduit (Feed)",
+    "systemCode": "60",
+    "parentId": "asm-60-cooling",
+    "batchId": 9,
+    "bbox": {
+      "min": [
+        0.062,
+        0.123,
+        -1.811
+      ],
+      "max": [
+        0.238,
+        0.513,
+        0.982
+      ]
+    },
+    "centroid": [
+      0.15,
+      0.318,
+      -0.414
+    ],
+    "explode": {
+      "axis": [
+        -0.5,
+        -0.8,
+        0
+      ],
+      "distance": 0.3,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "60-50-R-coolant-tunnel-pipe-return": {
+    "id": "60-50-R-coolant-tunnel-pipe-return",
+    "name": "Underfloor Aluminum Coolant Return Conduit",
+    "systemCode": "60",
+    "parentId": "asm-60-cooling",
+    "batchId": 10,
+    "bbox": {
+      "min": [
+        -0.238,
+        0.123,
+        -1.811
+      ],
+      "max": [
+        -0.062,
+        0.513,
+        0.982
+      ]
+    },
+    "centroid": [
+      -0.15,
+      0.318,
+      -0.414
+    ],
+    "explode": {
+      "axis": [
+        0.5,
+        -0.8,
+        0
+      ],
+      "distance": 0.3,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "60-60-C-water-pump-mechanical": {
+    "id": "60-60-C-water-pump-mechanical",
+    "name": "Engine Block Mechanical High-Flow Water Pump",
+    "systemCode": "60",
+    "parentId": "asm-60-cooling",
+    "batchId": 11,
+    "bbox": {
+      "min": [
+        -0.072,
+        0.328,
+        1.67
+      ],
+      "max": [
+        0.09,
+        0.472,
+        1.785
+      ]
+    },
+    "centroid": [
+      0.009,
+      0.4,
+      1.727
+    ],
+    "explode": {
+      "axis": [
+        0,
+        -0.4,
+        0.8
+      ],
+      "distance": 0.42,
+      "order": 2
+    },
+    "isKinematic": true
+  },
+  "70-10-C-fuel-tank-composite": {
+    "id": "70-10-C-fuel-tank-composite",
+    "name": "64-Litre Lightweight Blow-Moulded Fuel Cell",
+    "systemCode": "70",
+    "parentId": "asm-70-fuel",
+    "batchId": 0,
+    "bbox": {
+      "min": [
+        -0.365,
+        0.08,
+        -1.177
+      ],
+      "max": [
+        0.365,
+        0.575,
+        -0.797
+      ]
+    },
+    "centroid": [
+      0,
+      0.327,
+      -0.987
+    ],
+    "explode": {
+      "axis": [
+        0,
+        -0.6,
+        0.4
+      ],
+      "distance": 0.45,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "70-20-C-internal-fuel-pump-module": {
+    "id": "70-20-C-internal-fuel-pump-module",
+    "name": "Internal High-Flow Swirl-Pot Electric Lift Pump",
+    "systemCode": "70",
+    "parentId": "asm-70-fuel",
+    "batchId": 1,
+    "bbox": {
+      "min": [
+        0.038,
+        0.3,
+        -1.069
+      ],
+      "max": [
+        0.202,
+        0.512,
+        -0.905
+      ]
+    },
+    "centroid": [
+      0.12,
+      0.406,
+      -0.987
+    ],
+    "explode": {
+      "axis": [
+        0.3,
+        0.8,
+        0
+      ],
+      "distance": 0.55,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "70-30-R-fuel-filler-neck-cap": {
+    "id": "70-30-R-fuel-filler-neck-cap",
+    "name": "Fuel Filler Neck",
+    "systemCode": "70",
+    "parentId": "asm-70-fuel",
+    "batchId": 2,
+    "bbox": {
+      "min": [
+        0.268,
+        0.457,
+        -1.105
+      ],
+      "max": [
+        0.777,
+        0.779,
+        -0.991
+      ]
+    },
+    "centroid": [
+      0.523,
+      0.618,
+      -1.048
+    ],
+    "explode": {
+      "axis": [
+        0.8,
+        0.6,
+        0
+      ],
+      "distance": 0.52,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "70-40-C-fuel-level-sender-unit": {
+    "id": "70-40-C-fuel-level-sender-unit",
+    "name": "Solid-State Acoustic Fuel Tank Level Sender",
+    "systemCode": "70",
+    "parentId": "asm-70-fuel",
+    "batchId": 3,
+    "bbox": {
+      "min": [
+        -0.157,
+        0.24,
+        -1.025
+      ],
+      "max": [
+        -0.083,
+        0.486,
+        -0.949
+      ]
+    },
+    "centroid": [
+      -0.12,
+      0.363,
+      -0.987
+    ],
+    "explode": {
+      "axis": [
+        -0.3,
+        0.8,
+        0
+      ],
+      "distance": 0.5,
+      "order": 3
+    },
+    "isKinematic": false
+  },
+  "70-50-C-fuel-tank-vent-evap-valve": {
+    "id": "70-50-C-fuel-tank-vent-evap-valve",
+    "name": "Rollover Safety Vent & EVAP Pressure Valve",
+    "systemCode": "70",
+    "parentId": "asm-70-fuel",
+    "batchId": 4,
+    "bbox": {
+      "min": [
+        -0.024,
+        0.493,
+        -0.911
+      ],
+      "max": [
+        0.038,
+        0.548,
+        -0.863
+      ]
+    },
+    "centroid": [
+      0.007,
+      0.52,
+      -0.887
+    ],
+    "explode": {
+      "axis": [
+        0,
+        -0.6,
+        0.4
+      ],
+      "distance": 0.45,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "70-60-C-carbon-evap-canister": {
+    "id": "70-60-C-carbon-evap-canister",
+    "name": "Activated Carbon Evaporative Purge Canister",
+    "systemCode": "70",
+    "parentId": "asm-70-fuel",
+    "batchId": 5,
+    "bbox": {
+      "min": [
+        -0.341,
+        0.335,
+        -0.909
+      ],
+      "max": [
+        -0.219,
+        0.538,
+        -0.805
+      ]
+    },
+    "centroid": [
+      -0.28,
+      0.436,
+      -0.857
+    ],
+    "explode": {
+      "axis": [
+        -0.8,
+        0.4,
+        0.2
+      ],
+      "distance": 0.48,
+      "order": 2
+    },
+    "isKinematic": false
+  },
+  "70-70-L-fuel-feed-line-underfloor": {
+    "id": "70-70-L-fuel-feed-line-underfloor",
+    "name": "Stainless Steel Armored Fuel Feed Line to Engine",
+    "systemCode": "70",
+    "parentId": "asm-70-fuel",
+    "batchId": 6,
+    "bbox": {
+      "min": [
+        0.043,
+        0.156,
+        -0.992
+      ],
+      "max": [
+        0.127,
+        0.635,
+        1.454
+      ]
+    },
+    "centroid": [
+      0.085,
+      0.396,
+      0.231
+    ],
+    "explode": {
+      "axis": [
+        -0.5,
+        -0.7,
+        0
+      ],
+      "distance": 0.28,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "70-70-R-fuel-return-line-underfloor": {
+    "id": "70-70-R-fuel-return-line-underfloor",
+    "name": "Low-Pressure Fuel Return Line",
+    "systemCode": "70",
+    "parentId": "asm-70-fuel",
+    "batchId": 7,
+    "bbox": {
+      "min": [
+        -0.125,
+        0.158,
+        -0.991
+      ],
+      "max": [
+        -0.045,
+        0.634,
+        1.453
+      ]
+    },
+    "centroid": [
+      -0.085,
+      0.396,
+      0.231
+    ],
+    "explode": {
+      "axis": [
+        0.5,
+        -0.7,
+        0
+      ],
+      "distance": 0.28,
+      "order": 1
+    },
+    "isKinematic": false
+  },
+  "70-80-C-inline-micro-fuel-filter": {
+    "id": "70-80-C-inline-micro-fuel-filter",
+    "name": "High-Pressure 10-Micron Inline Fuel Filter",
+    "systemCode": "70",
+    "parentId": "asm-70-fuel",
+    "batchId": 8,
+    "bbox": {
+      "min": [
+        0.045,
+        0.192,
+        0.055
+      ],
+      "max": [
+        0.115,
+        0.248,
+        0.145
+      ]
+    },
+    "centroid": [
+      0.08,
+      0.22,
+      0.1
+    ],
+    "explode": {
+      "axis": [
+        0.4,
+        -0.6,
+        0
+      ],
+      "distance": 0.32,
+      "order": 2
+    },
+    "isKinematic": false
+  }
+}

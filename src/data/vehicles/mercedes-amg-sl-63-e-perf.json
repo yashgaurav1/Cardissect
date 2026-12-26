@@ -1,0 +1,723 @@
+{
+  "id": "mercedes-amg-sl-63-e-perf",
+  "slug": "sl-63-e-perf",
+  "make": "Mercedes-AMG",
+  "model": "SL 63 S E Performance",
+  "generation": "R232",
+  "productionStart": 2024,
+  "productionEnd": null,
+  "category": "supercar",
+  "assemblyLocation": "Bremen, Germany",
+  "layout": "F-AWD",
+  "structureType": "aluminum_spaceframe",
+  "torsionalRigidityNMPerDeg": {
+    "value": 32500,
+    "unit": "Nm/deg",
+    "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+    "confidence": "published",
+    "notes": "Lightweight composite aluminum spaceframe chassis combining cast aluminum nodes, extruded sections and magnesium instrument panel carrier",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4705,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1915,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2100,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1359,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2700,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1665,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1629,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 120,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 928,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 1077,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 2195,
+      "unit": "kg",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "notes": "P3 hybrid drivetrain with rear electric drive unit and high-power directly cooled 6.1 kWh 400V battery",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 2110,
+      "unit": "kg",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 50.5,
+      "unit": "%",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 49.5,
+      "unit": "%",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.315,
+      "unit": "Cd",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 2.32,
+      "unit": "m2",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 50,
+      "unit": "kg",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "notes": "Combined downforce generated by active front underbody carbon profile and 5-stage rear spoiler",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Active front underbody carbon profile extending downwards by 40 mm via Venturi effect above 80 km/h",
+      "AIRPANEL active air louvre control system in front fascia",
+      "Seamlessly integrated 5-position active rear boot spoiler"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "M177 AMG Performance",
+    "architecture": "V8",
+    "bankAngleDeg": 90,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 3982,
+      "unit": "cc",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 83,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 92,
+      "unit": "mm",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 8.6,
+      "unit": ":1",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "firingOrder": "1-5-4-8-6-3-7-2",
+    "valvetrain": "DOHC 32V with variable CAMTRONIC valve lift and hot-inside-V twin-scroll turbochargers",
+    "lubrication": "Wet sump with dynamic oil baffle system and high-efficiency heat exchanger",
+    "redlineRPM": {
+      "value": 7000,
+      "unit": "RPM",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 450,
+      "unit": "kW",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 612,
+      "unit": "hp",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 5750,
+      "unit": "RPM",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 850,
+      "unit": "Nm",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 2500,
+      "unit": "RPM",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": {
+    "motorCount": 1,
+    "motorType": "Permanently Excited Synchronous Motor (P3 EDU on Rear Axle)",
+    "systemVoltageV": {
+      "value": 400,
+      "unit": "V",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "batteryGrossKWH": {
+      "value": 6.1,
+      "unit": "kWh",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "batteryNetKWH": {
+      "value": 4.8,
+      "unit": "kWh",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputPowerKW": {
+      "value": 600,
+      "unit": "kW",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputTorqueNM": {
+      "value": 1420,
+      "unit": "Nm",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "thermalManagement": "Formula 1-derived high-tech direct cooling liquid flowing around each of the 560 cylindrical cells individually"
+  },
+  "transmission": {
+    "type": "DCT",
+    "designation": "AMG SPEEDSHIFT MCT 9G with wet start-off clutch and rear axle 2-speed electric transmission",
+    "speeds": 9,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 5.354
+      },
+      {
+        "gear": 2,
+        "ratio": 3.243
+      },
+      {
+        "gear": 3,
+        "ratio": 2.252
+      },
+      {
+        "gear": 4,
+        "ratio": 1.636
+      },
+      {
+        "gear": 5,
+        "ratio": 1.211
+      },
+      {
+        "gear": 6,
+        "ratio": 1
+      },
+      {
+        "gear": 7,
+        "ratio": 0.865
+      },
+      {
+        "gear": 8,
+        "ratio": 0.717
+      },
+      {
+        "gear": 9,
+        "ratio": 0.601
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.27,
+      "unit": ":1",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 4.798,
+      "unit": ":1",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "AMG Performance 4MATIC+ fully variable all-wheel drive with electromechanical rear axle differential lock"
+  },
+  "chassis": {
+    "frontSuspension": "Five-link multi-link aluminum axle with interlinked hydraulic active roll stabilization",
+    "rearSuspension": "Five-link multi-link aluminum axle with active rear-wheel steering (up to 2.5 degrees)",
+    "damperType": "AMG ACTIVE RIDE CONTROL hydraulic interconnection replacing conventional mechanical anti-roll bars",
+    "antiRollBarFront": "Hydraulic interlink circuit with high-speed valve modulation",
+    "antiRollBarRear": "Hydraulic interlink circuit with high-speed valve modulation",
+    "steeringType": "Electromechanical speed-sensitive power rack-and-pinion with rear-wheel steering",
+    "steeringRatio": {
+      "value": 12.8,
+      "unit": ":1",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": true,
+    "brakesFront": {
+      "material": "AMG Carbon Ceramic High-Performance Composite Discs",
+      "discDiameterMM": {
+        "value": 420,
+        "unit": "mm",
+        "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 40,
+        "unit": "mm",
+        "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6
+    },
+    "brakesRear": {
+      "material": "AMG Carbon Ceramic High-Performance Composite Discs",
+      "discDiameterMM": {
+        "value": 380,
+        "unit": "mm",
+        "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 1
+    },
+    "wheelsFront": "9.5J x 21 forged AMG multi-spoke alloy in bronze tech finish",
+    "wheelsRear": "11.0J x 21 forged AMG multi-spoke alloy in bronze tech finish",
+    "tyresFront": "Michelin Pilot Sport 4S 275/35 ZR21 (103Y) XL",
+    "tyresRear": "Michelin Pilot Sport 4S 305/30 ZR21 (104Y) XL"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 2.9,
+      "unit": "s",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 9.8,
+      "unit": "s",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 317,
+      "unit": "km/h",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 31.8,
+      "unit": "m",
+      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-chassis-spaceframe",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Lightweight Composite Aluminum Spaceframe Architecture",
+      "side": "C",
+      "material": "Cast Aluminum Nodes, Extrusions & High-Strength Tubular Members",
+      "massKG": {
+        "value": 270,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Mercedes-AMG GmbH",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_chassis"
+    },
+    {
+      "id": "20-10-C-amg-v8-biturbo",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "Handcrafted AMG 4.0L V8 Biturbo Engine (612 hp / 850 Nm)",
+      "side": "C",
+      "material": "Sand-Cast Aluminum Closed-Deck Block with NANOSLIDE Cylinder Coating",
+      "massKG": {
+        "value": 209,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Mercedes-AMG GmbH Affalterbach",
+      "explodeVector": [
+        0,
+        0.4,
+        -0.6
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "mesh_20_10_v8_biturbo"
+    },
+    {
+      "id": "45-10-C-rear-electric-drive-unit",
+      "systemCode": "45",
+      "subCode": "10",
+      "name": "P3 Rear Electric Drive Unit (204 hp PMSM + 2-Speed Gearbox + eLSD)",
+      "side": "C",
+      "material": "High-Power Copper Stator, Lightweight Rotor & Aluminum Casing",
+      "massKG": {
+        "value": 110,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Mercedes-AMG GmbH",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.6
+      ],
+      "explodeDistanceMM": 360,
+      "meshIdentifier": "mesh_45_10_rear_edu"
+    },
+    {
+      "id": "80-10-C-amg-hpb-battery",
+      "systemCode": "80",
+      "subCode": "10",
+      "name": "6.1 kWh High-Performance 400V Battery with F1 Direct Liquid Cell Cooling",
+      "side": "C",
+      "material": "Carbon-Reinforced Enclosure & 560 High-Discharge Cylindrical Cells",
+      "massKG": {
+        "value": 89,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Mercedes-AMG GmbH Affalterbach",
+      "explodeVector": [
+        0,
+        0.2,
+        0.5
+      ],
+      "explodeDistanceMM": 320,
+      "meshIdentifier": "mesh_80_10_amg_battery"
+    },
+    {
+      "id": "30-10-C-amg-mct-9g-gearbox",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "AMG SPEEDSHIFT MCT 9G Wet-Clutch Transmission",
+      "side": "C",
+      "material": "Magnesium / Aluminum Housing & Dual Planetary Gearsets",
+      "massKG": {
+        "value": 96,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Mercedes-Benz Group AG",
+      "explodeVector": [
+        0,
+        -0.2,
+        -0.1
+      ],
+      "explodeDistanceMM": 340,
+      "meshIdentifier": "mesh_30_10_mct_9g"
+    },
+    {
+      "id": "40-10-FL-active-ride-control-strut",
+      "systemCode": "40",
+      "subCode": "10",
+      "name": "AMG ACTIVE RIDE CONTROL Interlinked Hydraulic Damper & Spring Assembly",
+      "side": "FL",
+      "material": "Forged Aluminum Wishbones & High-Pressure Hydraulic Valving",
+      "massKG": {
+        "value": 14.8,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Tenneco / Mercedes-AMG",
+      "explodeVector": [
+        -0.6,
+        0.2,
+        -0.4
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "mesh_40_10_hydraulic_suspension"
+    },
+    {
+      "id": "50-10-FL-carbon-ceramic-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "420mm Carbon Ceramic Composite Front Brake Rotor & 6-Piston Caliper",
+      "side": "FL",
+      "material": "Carbon-Silicon Carbide Matrix & Forged Monobloc Caliper in Bronze Finish",
+      "massKG": {
+        "value": 13.5,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo S.p.A. / AMG",
+      "explodeVector": [
+        -0.8,
+        0,
+        -0.3
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_50_10_ccb_front"
+    },
+    {
+      "id": "65-10-C-active-underbody-aero",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Active Underbody Carbon Aerodynamic Profile (-40mm Extension at 80 km/h)",
+      "side": "C",
+      "material": "Carbon-Fibre Composite with High-Speed Linear Actuator",
+      "massKG": {
+        "value": 2.6,
+        "unit": "kg",
+        "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Mercedes-AMG GmbH",
+      "explodeVector": [
+        0,
+        -0.4,
+        -0.3
+      ],
+      "explodeDistanceMM": 250,
+      "meshIdentifier": "mesh_65_10_underbody_aero"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

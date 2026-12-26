@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "mclaren-675lt",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "McLaren",
+    "model": "675LT",
+    "generation": "Longtail Coupé",
+    "productionStart": 2015,
+    "productionEnd": 2017,
+    "category": "supercar",
+    "layout": "Mid-RWD",
+    "structureType": "carbon_monocoque",
+    "assemblyLocation": "Woking, Surrey, England",
+    "torsionalRigidityNMPerDeg": 40000
+  },
+  "exterior": {
+    "lengthMM": 4546,
+    "widthMM": 2095,
+    "heightMM": 1188,
+    "wheelbaseMM": 2670,
+    "trackFrontMM": 1656,
+    "trackRearMM": 1583,
+    "overhangFrontMM": 1060,
+    "groundClearanceMM": 100,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 4
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "V8",
+      "bankAngleDeg": 90,
+      "aspiration": "Twin-Turbo",
+      "turboCount": 2,
+      "displacementCC": 3799,
+      "boreMM": 93,
+      "strokeMM": 69.9,
+      "firingOrder": "1-8-3-6-4-5-2-7",
+      "valvetrain": "DOHC 4 valves per cylinder with dual VVT and lightweight camshafts",
+      "redlineRPM": 8500,
+      "peakPowerKW": 496,
+      "peakPowerHP": 675,
+      "maxTorqueNM": 700
+    },
+    "performance": {
+      "acceleration0to100KMH": 2.9,
+      "acceleration0to200KMH": 7.9,
+      "topSpeedKMH": 330
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "DCT",
+      "designation": "7-Speed Seamless Shift Gearbox (SSG)",
+      "speeds": 7,
+      "finalDriveRatio": 3.31,
+      "differential": "Open differential with active brake steer torque vectoring",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Independent Aluminum Double Wishbone with ProActive Chassis Control (PCC)",
+      "rearSuspension": "Independent Aluminum Double Wishbone with ProActive Chassis Control (PCC)",
+      "pushrodInboardMentioned": false,
+      "damperType": "PCC interconnected hydraulic dampers with 27% stiffer front and 63% stiffer rear springs",
+      "steeringType": "Hydraulic rack and pinion power-assisted steering",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Carbon-Ceramic Matrix (CCM) with forged 6-piston aluminum calipers",
+        "discDiameterMM": 394,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "Carbon-Ceramic Matrix (CCM) with forged 4-piston aluminum calipers",
+        "discDiameterMM": 380,
+        "caliperPistons": 4
+      },
+      "tyresFront": "Pirelli P Zero Trofeo R 235/35 R19",
+      "tyresRear": "Pirelli P Zero Trofeo R 305/30 R20",
+      "wheelsFront": "19 x 8.5J Ultra-lightweight 10-spoke forged alloy wheels",
+      "wheelsRear": "20 x 11.0J Ultra-lightweight 10-spoke forged alloy wheels"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 260,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 36,
+    "derived": 3,
+    "estimated": 6,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "cars.mclaren.com",
+      "fastestlaps.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4546 mm, WB=2670 mm, W=2095 mm, H=1188 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to Pirelli P Zero Trofeo R 235/35 R19 / Pirelli P Zero Trofeo R 305/30 R20."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V8 3799 cc, Twin-Turbo."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "DCT · 7-Speed Seamless Shift Gearbox (SSG)."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Independent Aluminum Double Wishbone with ProActive Chassis Control (PCC) front / Independent Aluminum Double Wishbone with ProActive Chassis Control (PCC) rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 394 mm / Rear 380 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Dual nose radiators + twin side-pod charge-air intercoolers behind door intakes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (no-wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "260 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "pass",
+      "note": "36 published, 3 derived, 6 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 4,
+    "partial": 10,
+    "gap": 1
+  }
+}

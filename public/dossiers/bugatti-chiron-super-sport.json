@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "bugatti-chiron-super-sport",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Bugatti",
+    "model": "Chiron Super Sport",
+    "generation": "SS 300+ / Super Sport",
+    "productionStart": 2021,
+    "productionEnd": null,
+    "category": "hypercar",
+    "layout": "Mid-AWD",
+    "structureType": "carbon_monocoque",
+    "assemblyLocation": "Molsheim, Alsace, France",
+    "torsionalRigidityNMPerDeg": 50000
+  },
+  "exterior": {
+    "lengthMM": 4744,
+    "widthMM": 2038,
+    "heightMM": 1212,
+    "wheelbaseMM": 2711,
+    "trackFrontMM": 1749,
+    "trackRearMM": 1661,
+    "overhangFrontMM": 1012,
+    "groundClearanceMM": 95,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 7
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "W16",
+      "bankAngleDeg": 90,
+      "aspiration": "Quad-Turbo",
+      "turboCount": 4,
+      "displacementCC": 7993,
+      "boreMM": 86,
+      "strokeMM": 86,
+      "firingOrder": "1-14-9-4-7-12-15-6-13-8-3-16-11-2-5-10",
+      "valvetrain": "DOHC 4 valves per cylinder (64 valves total)",
+      "redlineRPM": 7100,
+      "peakPowerKW": 1176,
+      "peakPowerHP": 1578,
+      "maxTorqueNM": 1600
+    },
+    "performance": {
+      "acceleration0to100KMH": 2.4,
+      "acceleration0to200KMH": 5.5,
+      "topSpeedKMH": 440
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "DCT",
+      "designation": "Ricardo 7-Speed Dual-Clutch Longitudinal Transaxle",
+      "speeds": 7,
+      "finalDriveRatio": 3.64,
+      "differential": "Permanent Haldex all-wheel drive with electronically controlled limited-slip front and rear differential",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Double wishbone aluminum axle with motorsport uniball bearings",
+      "rearSuspension": "Double wishbone axle with aerospace-grade forged links",
+      "pushrodInboardMentioned": false,
+      "damperType": "Adaptive electronically controlled hydraulic dampers",
+      "steeringType": "Electromechanical rack-and-pinion power steering",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Carbon-silicon-carbide (CSIC) discs with titanium 8-piston monobloc calipers",
+        "discDiameterMM": 420,
+        "caliperPistons": 8
+      },
+      "brakesRear": {
+        "material": "Carbon-silicon-carbide (CSIC) discs with titanium 6-piston monobloc calipers",
+        "discDiameterMM": 400,
+        "caliperPistons": 6
+      },
+      "tyresFront": "285/30 R20 Michelin Pilot Sport Cup 2 (reinforced)",
+      "tyresRear": "355/25 R21 Michelin Pilot Sport Cup 2 (reinforced)",
+      "wheelsFront": "20-inch bespoke forged magnesium alloy wheels",
+      "wheelsRear": "21-inch bespoke forged magnesium alloy wheels"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 310,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 8,
+    "derived": 4,
+    "estimated": 35,
+    "deadLinks": 18,
+    "nullFields": 0,
+    "sourceHosts": [
+      "bugatti.com",
+      "caranddriver.com",
+      "newsroom.bugatti.com",
+      "ricardo.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4744 mm, WB=2711 mm, W=2038 mm, H=1212 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to 285/30 R20 Michelin Pilot Sport Cup 2 (reinforced) / 355/25 R21 Michelin Pilot Sport Cup 2 (reinforced)."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "W16 7993 cc, Quad-Turbo."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "DCT · Ricardo 7-Speed Dual-Clutch Longitudinal Transaxle."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Double wishbone aluminum axle with motorsport uniball bearings front / Double wishbone axle with aerospace-grade forged links rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 420 mm / Rear 400 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Dual nose radiators + central low-temp circuit + side-pod charge-air intercoolers + rear gearbox oil cooler (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "310 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "partial",
+      "note": "8 published, 4 derived, 35 estimated, 18 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 3,
+    "partial": 11,
+    "gap": 1
+  }
+}

@@ -1,0 +1,686 @@
+{
+  "id": "lamborghini-urus-performante",
+  "slug": "urus-performante",
+  "make": "Lamborghini",
+  "model": "Urus Performante",
+  "generation": "Tipo FML",
+  "productionStart": 2022,
+  "productionEnd": null,
+  "category": "luxury-suv",
+  "assemblyLocation": "Sant'Agata Bolognese, Emilia-Romagna, Italy",
+  "layout": "F-AWD",
+  "structureType": "steel_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 34000,
+    "unit": "Nm/deg",
+    "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+    "confidence": "published",
+    "notes": "Hybrid multi-material architecture integrating hot-formed ultra-high-strength steel with aluminum closures and composite front fenders",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 5137,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 2026,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2181,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1618,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 3006,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1711,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1726,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 185,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1032,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 1099,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 2150,
+      "unit": "kg",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "notes": "47 kg reduction over base Urus via carbon bonnet, carbon roof, steel coil springs and Akrapovic titanium exhaust",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 2070,
+      "unit": "kg",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 56.5,
+      "unit": "%",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 43.5,
+      "unit": "%",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.355,
+      "unit": "Cd",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 2.82,
+      "unit": "m2",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 38,
+      "unit": "kg",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "notes": "+38% rear downforce over base Urus generated by the fixed carbon-fibre roof spoiler with endplate fins",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Front bumper air curtains and intercooler brake cooling flow ducts",
+      "Carbon-fibre bonnet extractors relieving underhood stagnation pressure",
+      "Carbon-fibre rear lip spoiler with aerodynamic fin profile"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "EA825 (Sant'Agata Special Tuning)",
+    "architecture": "V8",
+    "bankAngleDeg": 90,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 3996,
+      "unit": "cc",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Displacement 3,996 cm³"
+    },
+    "boreMM": {
+      "value": 86,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 86,
+      "unit": "mm",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 9.7,
+      "unit": ":1",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "firingOrder": "1-5-4-8-6-3-7-2",
+    "valvetrain": "DOHC 32V with variable valve timing and dual twin-scroll turbochargers in hot-inner V configuration",
+    "lubrication": "Wet sump with multi-stage scavenging pump and integrated dual oil cooler",
+    "redlineRPM": {
+      "value": 6800,
+      "unit": "RPM",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 490,
+      "unit": "kW",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Max. power 666 CV (490 kW) @ 6,000 rpm"
+    },
+    "peakPowerHP": {
+      "value": 666,
+      "unit": "hp",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Max. power 666 CV (490 kW) @ 6,000 rpm"
+    },
+    "peakPowerRPM": {
+      "value": 6000,
+      "unit": "RPM",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Max. power 666 CV (490 kW) @ 6,000 rpm"
+    },
+    "peakTorqueNM": {
+      "value": 850,
+      "unit": "Nm",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "With 666 CV and 850 Nm"
+    },
+    "peakTorqueRPM": {
+      "value": 2300,
+      "unit": "RPM",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "TorqueConverterAuto",
+    "designation": "ZF 8HP90 8-Speed Automatic with calibrated torque converter lockup and Torsen central differential",
+    "speeds": 8,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 4.714
+      },
+      {
+        "gear": 2,
+        "ratio": 3.143
+      },
+      {
+        "gear": 3,
+        "ratio": 2.106
+      },
+      {
+        "gear": 4,
+        "ratio": 1.667
+      },
+      {
+        "gear": 5,
+        "ratio": 1.285
+      },
+      {
+        "gear": 6,
+        "ratio": 1
+      },
+      {
+        "gear": 7,
+        "ratio": 0.839
+      },
+      {
+        "gear": 8,
+        "ratio": 0.667
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.154,
+      "unit": ":1",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 3.317,
+      "unit": ":1",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "Torsen T-3 central self-locking differential (40:60 nominal F/R split, up to 70% front / 87% rear) with active electro-mechanical rear torque vectoring"
+  },
+  "chassis": {
+    "frontSuspension": "Multi-link independent with recalibrated steel coil springs (-20mm ride height drop) and anti-dive kinematics",
+    "rearSuspension": "Multi-link independent with steel springs, active electromechanical 48V roll stabilization and active rear-wheel steering",
+    "damperType": "MagneRide magneto-rheological adaptive dampers with Rally / Strada / Sport / Corsa specific maps",
+    "antiRollBarFront": "48V active electromechanical actuator system with decoupling capability",
+    "antiRollBarRear": "48V active electromechanical actuator system with high-speed dynamic roll compensation",
+    "steeringType": "Electromechanical speed-sensitive rack-and-pinion with rear-wheel steering (up to +/- 3.0 deg)",
+    "steeringRatio": {
+      "value": 13.3,
+      "unit": ":1",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": true,
+    "brakesFront": {
+      "material": "Carbon Ceramic CCM-R Discs",
+      "discDiameterMM": {
+        "value": 440,
+        "unit": "mm",
+        "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 40,
+        "unit": "mm",
+        "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 10
+    },
+    "brakesRear": {
+      "material": "Carbon Ceramic CCM Discs",
+      "discDiameterMM": {
+        "value": 370,
+        "unit": "mm",
+        "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 30,
+        "unit": "mm",
+        "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6
+    },
+    "wheelsFront": "10.0J x 22 forged lightweight titanium-finish alloy",
+    "wheelsRear": "11.5J x 22 forged lightweight titanium-finish alloy",
+    "tyresFront": "Pirelli P Zero Trofeo R 285/40 ZR22 106Y AO",
+    "tyresRear": "Pirelli P Zero Trofeo R 325/35 ZR22 110Y AO"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 3.3,
+      "unit": "s",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "3.3 s 0-100 km/h"
+    },
+    "acceleration0to200KMH": {
+      "value": 11.5,
+      "unit": "s",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 306,
+      "unit": "km/h",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Top speed 306 km/h"
+    },
+    "braking100to0M": {
+      "value": 32.9,
+      "unit": "m",
+      "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": {
+      "value": 632.064,
+      "unit": "s",
+      "source": "https://www.lamborghini.com/en-en/news/urus-performante-sets-pikes-peak-record",
+      "confidence": "published",
+      "notes": "Official Pikes Peak International Hill Climb production SUV record: 10:32.064 set by Simone Faggioli",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-chassis-monocoque",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Hybrid Multi-Material Core Structure & Floor Assembly",
+      "side": "C",
+      "material": "Ultra-High-Strength Steel & Extruded Aluminum Alloy",
+      "massKG": {
+        "value": 380,
+        "unit": "kg",
+        "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Automobili Lamborghini S.p.A.",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_chassis"
+    },
+    {
+      "id": "20-10-C-v8-twin-turbo-engine",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "4.0L 90° Twin-Turbocharged V8 Engine Block (666 PS)",
+      "side": "C",
+      "material": "AlSi7Mg Cast Aluminum Block with Plasma-Coated Cylinder Liners",
+      "massKG": {
+        "value": 218,
+        "unit": "kg",
+        "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Audi Hungaria / Automobili Lamborghini",
+      "explodeVector": [
+        0,
+        0.4,
+        -0.6
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "mesh_20_10_v8_twin_turbo"
+    },
+    {
+      "id": "35-10-C-akrapovic-titanium-exhaust",
+      "systemCode": "35",
+      "subCode": "10",
+      "name": "Akrapovič Lightweight Titanium Quad-Pipe Exhaust System",
+      "side": "C",
+      "material": "Titanium Grade 2 Alloy & Carbon-Coated Finish Tips",
+      "massKG": {
+        "value": 10.4,
+        "unit": "kg",
+        "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Akrapovic d.d.",
+      "explodeVector": [
+        0,
+        -0.3,
+        0.8
+      ],
+      "explodeDistanceMM": 500,
+      "meshIdentifier": "mesh_35_10_akrapovic_exhaust"
+    },
+    {
+      "id": "30-10-C-zf-8hp90-transmission",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "ZF 8HP90 8-Speed Automatic Transmission & Torsen Center Differential",
+      "side": "C",
+      "material": "Die-Cast Aluminum Casing & Hardened Helical Gearsets",
+      "massKG": {
+        "value": 98,
+        "unit": "kg",
+        "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "ZF Friedrichshafen AG",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.3
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_30_10_transmission"
+    },
+    {
+      "id": "40-10-FL-steel-spring-suspension",
+      "systemCode": "40",
+      "subCode": "10",
+      "name": "Lowered Steel Coil Spring & MagneRide Damper Assembly (-20mm Ride Height)",
+      "side": "FL",
+      "material": "High-Tensile Spring Steel & Forged Aluminum Wishbones",
+      "massKG": {
+        "value": 18.2,
+        "unit": "kg",
+        "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "BWI Group / Automobili Lamborghini",
+      "explodeVector": [
+        -0.6,
+        0.2,
+        -0.4
+      ],
+      "explodeDistanceMM": 320,
+      "meshIdentifier": "mesh_40_10_steel_suspension"
+    },
+    {
+      "id": "50-10-FL-ccm-r-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "440mm Carbon Ceramic CCM-R Front Disc & 10-Piston Monobloc Caliper",
+      "side": "FL",
+      "material": "Carbon-Silicon Carbide Matrix & Forged Monobloc Aluminum",
+      "massKG": {
+        "value": 15.6,
+        "unit": "kg",
+        "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo S.p.A.",
+      "explodeVector": [
+        -0.8,
+        0,
+        -0.3
+      ],
+      "explodeDistanceMM": 380,
+      "meshIdentifier": "mesh_50_10_ccm_r_front"
+    },
+    {
+      "id": "60-10-C-carbon-bonnet-assembly",
+      "systemCode": "60",
+      "subCode": "10",
+      "name": "Vented Carbon-Fibre Bonnet with Air Extraction Slats",
+      "side": "C",
+      "material": "Autoclaved Pre-Preg Carbon Fibre Composite",
+      "massKG": {
+        "value": 8.5,
+        "unit": "kg",
+        "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Automobili Lamborghini S.p.A.",
+      "explodeVector": [
+        0,
+        0.6,
+        -0.5
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "mesh_60_10_carbon_bonnet"
+    },
+    {
+      "id": "65-10-C-carbon-roof-spoiler",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Aerodynamic Carbon-Fibre Roof Spoiler with Integrated Endplate Fins (+38% Downforce)",
+      "side": "C",
+      "material": "Dry Twill 2x2 Carbon Fibre",
+      "massKG": {
+        "value": 4.2,
+        "unit": "kg",
+        "source": "https://www.lamborghini.com/en-en/models/urus/urus-performante",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Automobili Lamborghini S.p.A.",
+      "explodeVector": [
+        0,
+        0.5,
+        0.7
+      ],
+      "explodeDistanceMM": 360,
+      "meshIdentifier": "mesh_65_10_carbon_spoiler"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

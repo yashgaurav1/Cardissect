@@ -1,0 +1,211 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "mercedes-amg-sl-63-e-perf",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Mercedes-AMG",
+    "model": "SL 63 S E Performance",
+    "generation": "R232",
+    "productionStart": 2024,
+    "productionEnd": null,
+    "category": "supercar",
+    "layout": "F-AWD",
+    "structureType": "aluminum_spaceframe",
+    "assemblyLocation": "Bremen, Germany",
+    "torsionalRigidityNMPerDeg": 32500
+  },
+  "exterior": {
+    "lengthMM": 4705,
+    "widthMM": 1915,
+    "heightMM": 1359,
+    "wheelbaseMM": 2700,
+    "trackFrontMM": 1665,
+    "trackRearMM": 1629,
+    "overhangFrontMM": 928,
+    "groundClearanceMM": 120,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 8
+  },
+  "mechanical": {
+    "powertrainType": "hybrid",
+    "engine": {
+      "architecture": "V8",
+      "bankAngleDeg": 90,
+      "aspiration": "Twin-Turbo",
+      "turboCount": 2,
+      "displacementCC": 3982,
+      "boreMM": 83,
+      "strokeMM": 92,
+      "firingOrder": "1-5-4-8-6-3-7-2",
+      "valvetrain": "DOHC 32V with variable CAMTRONIC valve lift and hot-inside-V twin-scroll turbochargers",
+      "redlineRPM": 7000,
+      "peakPowerKW": 450,
+      "peakPowerHP": 612,
+      "maxTorqueNM": 850
+    },
+    "performance": {
+      "acceleration0to100KMH": 2.9,
+      "acceleration0to200KMH": 9.8,
+      "topSpeedKMH": 317
+    },
+    "electricDrive": {
+      "motorCount": 1,
+      "motorType": "Permanently Excited Synchronous Motor (P3 EDU on Rear Axle)",
+      "systemVoltageV": 400,
+      "batteryGrossKWH": 6.1,
+      "batteryNetKWH": 4.8,
+      "totalPowerKW": null,
+      "totalTorqueNM": null
+    },
+    "transmission": {
+      "type": "DCT",
+      "designation": "AMG SPEEDSHIFT MCT 9G with wet start-off clutch and rear axle 2-speed electric transmission",
+      "speeds": 9,
+      "finalDriveRatio": 3.27,
+      "differential": "AMG Performance 4MATIC+ fully variable all-wheel drive with electromechanical rear axle differential lock",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Five-link multi-link aluminum axle with interlinked hydraulic active roll stabilization",
+      "rearSuspension": "Five-link multi-link aluminum axle with active rear-wheel steering (up to 2.5 degrees)",
+      "pushrodInboardMentioned": false,
+      "damperType": "AMG ACTIVE RIDE CONTROL hydraulic interconnection replacing conventional mechanical anti-roll bars",
+      "steeringType": "Electromechanical speed-sensitive power rack-and-pinion with rear-wheel steering",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "AMG Carbon Ceramic High-Performance Composite Discs",
+        "discDiameterMM": 420,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "AMG Carbon Ceramic High-Performance Composite Discs",
+        "discDiameterMM": 380,
+        "caliperPistons": 1
+      },
+      "tyresFront": "Michelin Pilot Sport 4S 275/35 ZR21 (103Y) XL",
+      "tyresRear": "Michelin Pilot Sport 4S 305/30 ZR21 (104Y) XL",
+      "wheelsFront": "9.5J x 21 forged AMG multi-spoke alloy in bronze tech finish",
+      "wheelsRear": "11.0J x 21 forged AMG multi-spoke alloy in bronze tech finish"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 252,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 47,
+    "derived": 4,
+    "estimated": 2,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "media.mercedes-benz.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4705 mm, WB=2700 mm, W=1915 mm, H=1359 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to Michelin Pilot Sport 4S 275/35 ZR21 (103Y) XL / Michelin Pilot Sport 4S 305/30 ZR21 (104Y) XL."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: aluminum_spaceframe. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V8 3982 cc, Twin-Turbo + 1 hybrid motor(s)."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "DCT · AMG SPEEDSHIFT MCT 9G with wet start-off clutch and rear axle 2-speed electric transmission."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Five-link multi-link aluminum axle with interlinked hydraulic active roll stabilization front / Five-link multi-link aluminum axle with active rear-wheel steering (up to 2.5 degrees) rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 420 mm / Rear 380 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Layout-appropriate nose radiator(s), cooling fan(s), and tunnel pipes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (no-wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "252 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "pass",
+      "note": "47 published, 4 derived, 2 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 4,
+    "partial": 10,
+    "gap": 1
+  }
+}

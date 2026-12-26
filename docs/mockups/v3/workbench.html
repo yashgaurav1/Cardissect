@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Dissect — Workbench (Technical Illustration & Object Label)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian: #0E0D0B;
+      --graphite: #1C1A17;
+      --graphite-elevated: #24211D;
+      --ivory: #F2EDE4;
+      --stone: #8C867B;
+      --stone-dim: #5E5A52;
+      --champagne-bronze: #B08D57;
+      --hairline: 1px solid rgba(242, 237, 228, 0.12);
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--obsidian);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .view-switcher {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 1000;
+      background: var(--graphite);
+      border: var(--hairline);
+      padding: 6px 12px;
+      display: flex;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .view-switcher button {
+      background: none;
+      border: none;
+      color: var(--stone);
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+    .view-switcher button.active {
+      color: var(--ivory);
+      font-weight: 500;
+      border-bottom: 1px solid var(--ivory);
+    }
+
+    .frame-container {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--obsidian);
+      position: relative;
+    }
+    .frame-container.desktop {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    .frame-container.phone {
+      max-width: 390px;
+      margin: 0 auto;
+      border-left: var(--hairline);
+      border-right: var(--hairline);
+      height: auto;
+      min-height: 100vh;
+    }
+
+    /* Minimal Header */
+    header {
+      height: 52px;
+      border-bottom: var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      flex-shrink: 0;
+      background: var(--obsidian);
+      z-index: 20;
+    }
+    .phone header { padding: 0 16px; }
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      color: var(--ivory);
+      text-decoration: none;
+    }
+    .brand em { font-style: italic; }
+    .car-title {
+      font-size: 14px;
+      color: var(--stone);
+    }
+    .car-title strong {
+      color: var(--ivory);
+      font-weight: 500;
+    }
+    .header-nav a {
+      color: var(--stone);
+      text-decoration: none;
+      font-size: 14px;
+      margin-left: 20px;
+    }
+    .header-nav a:hover { color: var(--ivory); }
+
+    /* Workbench Main Layout */
+    .workbench-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      position: relative;
+      overflow: hidden;
+    }
+    .phone .workbench-layout {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+      overflow: visible;
+    }
+
+    /* 3D Viewport ~75% */
+    .viewport-area {
+      position: relative;
+      background: var(--obsidian);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .phone .viewport-area {
+      height: 480px;
+      flex-shrink: 0;
+      border-bottom: var(--hairline);
+    }
+
+    /* Studio canvas screenshot backdrop */
+    .canvas-sim {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .canvas-sim img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.95;
+    }
+
+    /* Horizon line */
+    .ground-line {
+      position: absolute;
+      bottom: 22%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(242, 237, 228, 0.12);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Technical illustration callouts */
+    .callout-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+    /* Selected callout: radiator */
+    .callout-point {
+      position: absolute;
+      top: 54%;
+      left: 48%;
+      width: 6px;
+      height: 6px;
+      background: var(--champagne-bronze);
+      border-radius: 50%;
+    }
+    /* SVG leader line to margin column outside car silhouette */
+    .callout-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .leader-line {
+      stroke: var(--champagne-bronze);
+      stroke-width: 1px;
+      fill: none;
+    }
+    /* Callout label in margin column (Inter 15px, no box, no background) */
+    .callout-label {
+      position: absolute;
+      top: 36%;
+      left: 64px;
+      font-size: 15px;
+      color: var(--ivory);
+      pointer-events: auto;
+      cursor: pointer;
+      line-height: 1.3;
+    }
+    .phone .callout-label {
+      top: 24%;
+      left: 20px;
+      font-size: 14px;
+    }
+    .callout-label .code-lead {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--stone);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .callout-label.active {
+      color: var(--champagne-bronze);
+    }
+
+    /* Unselected callout: rear wing */
+    .callout-label-wing {
+      position: absolute;
+      top: 30%;
+      right: 64px;
+      font-size: 15px;
+      color: var(--stone);
+      pointer-events: auto;
+      cursor: pointer;
+      text-align: right;
+    }
+    .phone .callout-label-wing { display: none; }
+    .callout-label-wing:hover { color: var(--ivory); }
+
+    /* Bottom Control Bar */
+    .bottom-bar {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 15;
+      pointer-events: auto;
+    }
+    .phone .bottom-bar {
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+    }
+
+    /* Segmented Control: Outside · Structure · Exploded · Moving */
+    .segmented-control {
+      display: inline-flex;
+      background: var(--graphite);
+      border: var(--hairline);
+      padding: 3px;
+    }
+    .segmented-control button {
+      background: none;
+      border: none;
+      color: var(--stone);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      padding: 6px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .phone .segmented-control button {
+      font-size: 12px;
+      padding: 6px 8px;
+    }
+    .segmented-control button.active {
+      background: var(--graphite-elevated);
+      color: var(--ivory);
+    }
+    .segmented-control button:hover:not(.active) {
+      color: var(--ivory);
+    }
+
+    /* Right tools: Parts and Tools text buttons */
+    .tool-actions {
+      display: flex;
+      gap: 12px;
+    }
+    .text-tool-btn {
+      background: var(--graphite);
+      border: var(--hairline);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      padding: 7px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .text-tool-btn:hover {
+      background: var(--graphite-elevated);
+    }
+
+    /* Inspector Column: Museum Object Label */
+    .inspector-pane {
+      background: var(--obsidian);
+      border-left: var(--hairline);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 36px 32px;
+      z-index: 10;
+    }
+    .phone .inspector-pane {
+      border-left: none;
+      padding: 24px 16px 48px;
+      overflow-y: visible;
+    }
+
+    .inspector-label-track {
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: var(--stone);
+      margin-bottom: 8px;
+    }
+    .inspector-title {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      line-height: 1.05;
+      color: var(--ivory);
+      margin-bottom: 12px;
+      font-weight: 400;
+    }
+    .phone .inspector-title { font-size: 30px; }
+    
+    .inspector-function {
+      font-size: 18px;
+      line-height: 1.4;
+      color: var(--ivory);
+      margin-bottom: 24px;
+      border-bottom: var(--hairline);
+      padding-bottom: 20px;
+    }
+    .phone .inspector-function { font-size: 16px; }
+
+    .narrative-block {
+      margin-bottom: 24px;
+    }
+    .narrative-heading {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--stone);
+      margin-bottom: 6px;
+    }
+    .narrative-p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ivory);
+    }
+    .narrative-p sup {
+      font-family: var(--font-mono);
+      color: var(--champagne-bronze);
+      font-size: 12px;
+      font-weight: bold;
+      margin-left: 2px;
+    }
+
+    /* Two-column quiet spec list */
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+    }
+    .spec-table td {
+      padding: 10px 0;
+      font-size: 14px;
+      border-bottom: var(--hairline);
+    }
+    .spec-table tr:last-child td { border-bottom: none; }
+    .spec-label {
+      color: var(--stone);
+    }
+    .spec-val {
+      text-align: right;
+      font-family: var(--font-mono);
+      color: var(--ivory);
+    }
+
+    /* Geometry note in italics */
+    .geometry-note {
+      font-size: 13px;
+      font-style: italic;
+      color: var(--stone);
+      margin-bottom: 24px;
+    }
+
+    /* Footnote list at bottom */
+    .footnote-section {
+      border-top: var(--hairline);
+      padding-top: 20px;
+      margin-top: auto;
+    }
+    .footnote-heading {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--stone);
+      margin-bottom: 8px;
+    }
+    .footnote-entry {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--stone);
+    }
+    .footnote-entry strong {
+      color: var(--ivory);
+      font-weight: 400;
+    }
+    .footnote-entry a {
+      color: var(--ivory);
+      text-decoration: none;
+      border-bottom: 1px solid var(--stone);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="view-switcher">
+    <button onclick="setViewport('desktop')" id="btn-desktop" class="active">1440 × 900</button>
+    <button onclick="setViewport('phone')" id="btn-phone">390 × 844</button>
+  </div>
+
+  <div class="frame-container desktop" id="viewport-frame">
+    
+    <header>
+      <div style="display: flex; align-items: baseline; gap: 16px;">
+        <a href="#" class="brand">Car <em>Dissect</em></a>
+        <span class="car-title">Porsche <strong>911 GT3 RS</strong></span>
+      </div>
+      <div class="header-nav">
+        <a href="#">Garage</a>
+        <a href="#">About</a>
+      </div>
+    </header>
+
+    <div class="workbench-layout">
+      
+      <!-- 75% 3D VIEWPORT -->
+      <div class="viewport-area">
+        <div class="canvas-sim">
+          <img src="../../qa/step-11/workbench_selected_radiator_1440x900.png" alt="Dissected chassis with central racing radiator highlighted in bronze">
+        </div>
+        
+        <div class="ground-line"></div>
+
+        <!-- Technical illustration callout overlay -->
+        <div class="callout-overlay">
+          <!-- 6px bronze dot on part -->
+          <div class="callout-point"></div>
+
+          <!-- 1px leader line drawing into margin column -->
+          <svg class="callout-svg">
+            <!-- Leader line: from radiator center [48% x, 54% y] to label [180px, 37%] -->
+            <polyline class="leader-line" points="475,410 320,335 190,335" />
+          </svg>
+
+          <!-- Label in margin column: Inter 15px, no box, never sits on paint -->
+          <div class="callout-label active">
+            <span class="code-lead">60-10-C · Start here</span>
+            Central racing radiator
+          </div>
+
+          <!-- Secondary quiet callout outside silhouette -->
+          <div class="callout-label-wing">
+            <span class="code-lead">10-70-R</span>
+            Active swan-neck rear wing
+          </div>
+        </div>
+
+        <!-- REPLACED BOTTOM BAR: Segmented Control + Text Action Buttons -->
+        <div class="bottom-bar">
+          <div class="segmented-control" role="tablist" aria-label="Inspection layers">
+            <button role="tab" aria-selected="false">Outside</button>
+            <button role="tab" aria-selected="true" class="active">Structure</button>
+            <button role="tab" aria-selected="false">Exploded</button>
+            <button role="tab" aria-selected="false">Moving</button>
+          </div>
+
+          <div class="tool-actions">
+            <button class="text-tool-btn">Parts</button>
+            <button class="text-tool-btn">Tools ▾</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- INSPECTOR AS MUSEUM OBJECT LABEL -->
+      <aside class="inspector-pane" aria-labelledby="inspector-title">
+        <p class="inspector-label-track">ADS 60-10-C · COOLING</p>
+        <h2 id="inspector-title" class="inspector-title">Central radiator</h2>
+        
+        <p class="inspector-function">
+          Single large angled heat exchanger replacing the previous three-radiator layout
+        </p>
+
+        <div class="narrative-block">
+          <h3 class="narrative-heading">What it does</h3>
+          <p class="narrative-p">
+            Draws high-pressure air through the central front bumper aperture, angles it through a single motorsport-derived radiator core, and vents heated exhaust out through active nostrils in the carbon front lid.
+          </p>
+        </div>
+
+        <div class="narrative-block">
+          <h3 class="narrative-heading">Why it matters on this car</h3>
+          <p class="narrative-p">
+            Eliminating two lateral radiators freed the wheel houses for active underbody diffusers, doubling total aerodynamic downforce to 860 kg at 285 km/h<sup>1</sup> compared to its predecessor.
+          </p>
+        </div>
+
+        <table class="spec-table">
+          <tbody>
+            <tr>
+              <td class="spec-label">Core configuration</td>
+              <td class="spec-val">Single inclined module</td>
+            </tr>
+            <tr>
+              <td class="spec-label">Total downforce at speed</td>
+              <td class="spec-val">860 kg @ 285 km/h</td>
+            </tr>
+            <tr>
+              <td class="spec-label">System mass</td>
+              <td class="spec-val">8.4 kg</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="geometry-note">
+          Shape: procedural illustration, not a scan.
+        </p>
+
+        <div class="footnote-section">
+          <h4 class="footnote-heading">Source documentation</h4>
+          <p class="footnote-entry">
+            <strong>1.</strong> Porsche Newsroom, world premiere release, 17 Aug 2022. Published: the figure appears on that page. Checked 19 Nov 2026. <a href="https://newsroom.porsche.com" target="_blank" rel="noreferrer">newsroom.porsche.com</a>
+          </p>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    function setViewport(mode) {
+      const frame = document.getElementById('viewport-frame');
+      const btnDesk = document.getElementById('btn-desktop');
+      const btnPhone = document.getElementById('btn-phone');
+      if (mode === 'desktop') {
+        frame.className = 'frame-container desktop';
+        btnDesk.className = 'active';
+        btnPhone.className = '';
+      } else {
+        frame.className = 'frame-container phone';
+        btnDesk.className = '';
+        btnPhone.className = 'active';
+      }
+    }
+  </script>
+</body>
+</html>

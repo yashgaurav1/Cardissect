@@ -1,0 +1,619 @@
+{
+  "id": "ferrari-sf90-stradale",
+  "slug": "sf90-stradale",
+  "make": "Ferrari",
+  "model": "SF90 Stradale",
+  "generation": "Assetto Fiorano / Standard",
+  "productionStart": 2019,
+  "productionEnd": null,
+  "category": "supercar",
+  "assemblyLocation": "Maranello, Emilia-Romagna, Italy",
+  "layout": "Mid-AWD",
+  "structureType": "aluminum_spaceframe",
+  "torsionalRigidityNMPerDeg": {
+    "value": 41000,
+    "unit": "Nm/deg",
+    "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+    "confidence": "published",
+    "notes": "Multi-material aluminum spaceframe and carbon bulkhead chassis, +40% torsional rigidity",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4710,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1972,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2130,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1186,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2650,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1679,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1652,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 100,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1040,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 1020,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1570,
+      "unit": "kg",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "notes": "With lightweight Assetto Fiorano option",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1570,
+      "unit": "kg",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 45,
+      "unit": "%",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 55,
+      "unit": "%",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.34,
+      "unit": "Cd",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.95,
+      "unit": "m²",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 390,
+      "unit": "kg",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Shut-off Gurney active rear aero flap",
+      "Vortex generator front underbody"
+    ],
+    "dragReductionSystemDRS": true
+  },
+  "engine": {
+    "engineCode": "F154FA",
+    "architecture": "V8",
+    "bankAngleDeg": 90,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 3990,
+      "unit": "cc",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 88,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 82,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 9.5,
+      "unit": ":1",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "firingOrder": "1-8-2-7-4-5-3-6",
+    "valvetrain": "DOHC 4 valves per cylinder with 350-bar direct injection",
+    "lubrication": "Dry sump with compact scavenge pumps",
+    "redlineRPM": {
+      "value": 8000,
+      "unit": "rpm",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 574,
+      "unit": "kW",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "notes": "780 cv ICE output alone",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 769,
+      "unit": "hp",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 7500,
+      "unit": "rpm",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 800,
+      "unit": "Nm",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 6000,
+      "unit": "rpm",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": {
+    "motorCount": 3,
+    "motorType": "Dual front axial flux motors + 1 rear MGU-K motor",
+    "systemVoltageV": {
+      "value": 350,
+      "unit": "V",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "batteryGrossKWH": {
+      "value": 7.9,
+      "unit": "kWh",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "batteryNetKWH": {
+      "value": 7.2,
+      "unit": "kWh",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputPowerKW": {
+      "value": 735,
+      "unit": "kW",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "notes": "1000 cv / 986 hp total combined hybrid output",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputTorqueNM": {
+      "value": 900,
+      "unit": "Nm",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "thermalManagement": "Dedicated liquid cooling circuit with front lateral radiators"
+  },
+  "transmission": {
+    "type": "DCT",
+    "designation": "8-Speed Dual-Clutch Oil-Bath Transmission (No Reverse Gear, EV Reverse)",
+    "speeds": 8,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.1
+      },
+      {
+        "gear": 2,
+        "ratio": 2.16
+      },
+      {
+        "gear": 3,
+        "ratio": 1.63
+      },
+      {
+        "gear": 4,
+        "ratio": 1.29
+      },
+      {
+        "gear": 5,
+        "ratio": 1.03
+      },
+      {
+        "gear": 6,
+        "ratio": 0.85
+      },
+      {
+        "gear": 7,
+        "ratio": 0.7
+      },
+      {
+        "gear": 8,
+        "ratio": 0.58
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.82,
+      "unit": ":1",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 3.1,
+      "unit": ":1",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "Electronic differential (E-Diff 3) with RAC-e front axle torque vectoring"
+  },
+  "chassis": {
+    "frontSuspension": "Double wishbone with aluminum uprights",
+    "rearSuspension": "Multi-link rear axle with hollow aluminum control arms",
+    "damperType": "MagneRide active magnetorheological dampers (SCM-Frs) or Multimatic DSSV",
+    "antiRollBarFront": "Adjustable anti-roll bar",
+    "antiRollBarRear": "Adjustable anti-roll bar",
+    "steeringType": "Electronic Power Steering (EPS)",
+    "steeringRatio": {
+      "value": 14.1,
+      "unit": ":1",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "material": "Brembo carbon-ceramic CCM-R discs with integrated brake-by-wire",
+      "discDiameterMM": {
+        "value": 398,
+        "unit": "mm",
+        "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 38,
+        "unit": "mm",
+        "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6
+    },
+    "brakesRear": {
+      "material": "Brembo carbon-ceramic CCM-R discs with integrated electronic parking brake",
+      "discDiameterMM": {
+        "value": 360,
+        "unit": "mm",
+        "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "20-inch forged aluminum alloy wheels",
+    "wheelsRear": "20-inch forged aluminum alloy wheels",
+    "tyresFront": "255/35 ZR20 Michelin Pilot Sport Cup 2",
+    "tyresRear": "315/30 ZR20 Michelin Pilot Sport Cup 2"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 2.5,
+      "unit": "s",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 6.7,
+      "unit": "s",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 340,
+      "unit": "km/h",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 29.5,
+      "unit": "m",
+      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-sf90-chassis-spaceframe",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Aluminum Multi-Alloy Spaceframe with Carbon Firewall",
+      "side": "C",
+      "material": "Forged, Extruded & Cast Aluminum with Carbon Bulkhead",
+      "massKG": {
+        "value": 215,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ferrari Maranello",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_spaceframe"
+    },
+    {
+      "id": "20-10-C-f154-twin-turbo-v8",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "3.99L Twin-Turbo 90-Degree V8 Engine (F154FA)",
+      "side": "C",
+      "material": "Die-Cast Aluminum Crankcase with 350-bar GDI Fuel System",
+      "massKG": {
+        "value": 195,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ferrari Engine Factory Maranello",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.6
+      ],
+      "explodeDistanceMM": 380,
+      "meshIdentifier": "mesh_20_10_v8_engine"
+    },
+    {
+      "id": "25-10-FL-rac-e-front-motor",
+      "systemCode": "25",
+      "subCode": "10",
+      "name": "Front Dual Axial-Flux Electric Drive Unit (RAC-e)",
+      "side": "FL",
+      "material": "Permanent Magnet Rotor with Integrated Planetary Reduction",
+      "massKG": {
+        "value": 42,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ferrari Innovation",
+      "explodeVector": [
+        -0.8,
+        0,
+        -0.5
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_25_10_rac_e"
+    },
+    {
+      "id": "65-10-C-shut-off-gurney-flap",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Patented Active Shut-Off Gurney Rear Aero System",
+      "side": "C",
+      "material": "Carbon Fiber Movable Panel with Twin Electric Actuators",
+      "massKG": {
+        "value": 6.8,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ferrari Aerodynamics",
+      "explodeVector": [
+        0,
+        0.6,
+        0.4
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_65_10_gurney"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

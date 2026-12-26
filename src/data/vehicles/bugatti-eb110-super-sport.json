@@ -1,0 +1,742 @@
+{
+  "id": "bugatti-eb110-super-sport",
+  "slug": "bugatti-eb110-super-sport",
+  "make": "Bugatti",
+  "model": "EB110 Super Sport",
+  "generation": "EB110 SS",
+  "productionStart": 1992,
+  "productionEnd": 1995,
+  "category": "hypercar",
+  "assemblyLocation": "Campogalliano, Modena, Italy",
+  "layout": "Mid-AWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 19000,
+    "unit": "Nm/deg",
+    "source": "https://newsroom.bugatti.com/",
+    "confidence": "estimated",
+    "notes": "Aviation-grade carbon-fibre monocoque chassis developed and manufactured by Aérospatiale.; Source is a bare domain or homepage, not specific document evidence",
+    "sourceStatus": "not-evidence",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4400,
+      "unit": "mm",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1940,
+      "unit": "mm",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2080,
+      "unit": "mm",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1125,
+      "unit": "mm",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2550,
+      "unit": "mm",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1550,
+      "unit": "mm",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1618,
+      "unit": "mm",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 110,
+      "unit": "mm",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 980,
+      "unit": "mm",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 870,
+      "unit": "mm",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1418,
+      "unit": "kg",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1335,
+      "unit": "kg",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 40,
+      "unit": "%",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 60,
+      "unit": "%",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.35,
+      "unit": "Cd",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.88,
+      "unit": "m²",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 160,
+      "unit": "kg",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 300,
+      "unit": "km/h",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Fixed Lightweight Carbon-Fibre Rear Aerofoil Wing",
+      "5 Circular Cooling Portholes per B-Pillar Side Flank",
+      "Micro Horseshoe Front Radiator Airfoil"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "Bugatti 3.5L 60-Valve Quad-Turbocharged 60-Degree V12",
+    "architecture": "V12",
+    "bankAngleDeg": 60,
+    "aspiration": "Quad-Turbo",
+    "displacementCC": {
+      "value": 3500,
+      "unit": "cc",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 81,
+      "unit": "mm",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 56.6,
+      "unit": "mm",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 7.8,
+      "unit": ":1",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "valvetrain": "DOHC 5 valves per cylinder (3 intake, 2 exhaust, 60 valves total) with titanium connecting rods",
+    "firingOrder": "1-12-5-8-3-10-6-7-2-11-4-9",
+    "lubrication": "Dry sump lubrication with high-capacity twin scavenge pumps and aluminum oil reservoir",
+    "redlineRPM": {
+      "value": 8500,
+      "unit": "rpm",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 450,
+      "unit": "kW",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 603,
+      "unit": "hp",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 8250,
+      "unit": "rpm",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 650,
+      "unit": "Nm",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 4200,
+      "unit": "rpm",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "Manual",
+    "designation": "Bugatti Longitudinal 6-Speed Manual with Permanent All-Wheel Drive",
+    "speeds": 6,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.76
+      },
+      {
+        "gear": 2,
+        "ratio": 2.51
+      },
+      {
+        "gear": 3,
+        "ratio": 1.83
+      },
+      {
+        "gear": 4,
+        "ratio": 1.42
+      },
+      {
+        "gear": 5,
+        "ratio": 1.15
+      },
+      {
+        "gear": 6,
+        "ratio": 0.94
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.73,
+      "unit": ":1",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 3.4,
+      "unit": ":1",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "differential": "Permanent central epicyclic differential with 27% front / 73% rear torque split and viscous lock"
+  },
+  "chassis": {
+    "frontSuspension": "Independent double wishbones, coaxial coil springs, pushrod dampers, anti-roll bar",
+    "rearSuspension": "Independent double wishbones, twin shock absorbers per wheel, anti-roll bar",
+    "damperType": "Bilstein competition dampers",
+    "antiRollBarFront": "Tubular steel anti-roll bar",
+    "antiRollBarRear": "Tubular steel anti-roll bar",
+    "steeringType": "Hydraulically power-assisted rack and pinion (2.8 turns lock-to-lock)",
+    "steeringRatio": {
+      "value": 16,
+      "unit": ":1",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "discDiameterMM": {
+        "value": 332,
+        "unit": "mm",
+        "source": "https://newsroom.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://newsroom.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4,
+      "material": "Cross-drilled ventilated cast iron Brembo discs with 4-piston calipers and Bosch ABS"
+    },
+    "brakesRear": {
+      "discDiameterMM": {
+        "value": 332,
+        "unit": "mm",
+        "source": "https://newsroom.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://newsroom.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4,
+      "material": "Cross-drilled ventilated cast iron Brembo discs with 4-piston calipers and Bosch ABS"
+    },
+    "wheelsFront": "18 x 9.0J BBS 7-spoke one-piece forged magnesium wheels",
+    "wheelsRear": "18 x 12.0J BBS 7-spoke one-piece forged magnesium wheels",
+    "tyresFront": "Michelin Pilot MXX3 245/40 ZR18",
+    "tyresRear": "Michelin Pilot MXX3 325/30 ZR18"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 3.26,
+      "unit": "s",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 10.9,
+      "unit": "s",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 355,
+      "unit": "km/h",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "notes": "Verified at Nardo Ring test facility in May 1993, achieving official 351 km/h and later 355 km/h recorded run.; Source is a bare domain or homepage, not specific document evidence",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 34,
+      "unit": "m",
+      "source": "https://newsroom.bugatti.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-aerospatiale-carbon-monocoque",
+      "systemCode": "10",
+      "subCode": "10",
+      "side": "C",
+      "name": "Aérospatiale High-Modulus Carbon-Fibre Monocoque Tub",
+      "material": "Aerospace Carbon Fibre Composite with Aluminum Honeycomb Core",
+      "massKG": {
+        "value": 125,
+        "unit": "kg",
+        "source": "https://newsroom.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Aérospatiale France / Bugatti Automobili",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "geo_eb110_monocoque",
+      "notes": "World's most advanced aerospace-contracted carbon tub of its era."
+    },
+    {
+      "id": "15-10-L-scissor-door-assembly",
+      "systemCode": "15",
+      "subCode": "10",
+      "side": "L",
+      "name": "Left Vertically Articulating Scissor Door with 5-Pinhole B-Pillar",
+      "material": "Carbon Fibre Composite & Aluminum Frame",
+      "massKG": {
+        "value": 8,
+        "unit": "kg",
+        "source": "https://newsroom.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bugatti Campogalliano",
+      "explodeVector": [
+        -320,
+        260,
+        -50
+      ],
+      "explodeDistanceMM": 360,
+      "meshIdentifier": "geo_eb110_door_l",
+      "notes": "Features signature five circular induction vents on the rear pillar unique to the Super Sport."
+    },
+    {
+      "id": "20-10-C-60v-quad-turbo-v12-engine",
+      "systemCode": "20",
+      "subCode": "10",
+      "side": "C",
+      "name": "3.5L 60-Valve Quad-Turbocharged 60-Degree V12 Engine",
+      "material": "Aluminum Alloy Block, Titanium Connecting Rods, 4 IHI Turbos",
+      "massKG": {
+        "value": 240,
+        "unit": "kg",
+        "source": "https://newsroom.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bugatti Automobili (Paolo Stanzani / Nicola Materazzi)",
+      "explodeVector": [
+        0,
+        -160,
+        220
+      ],
+      "explodeDistanceMM": 340,
+      "meshIdentifier": "geo_eb110_engine_v12",
+      "notes": "Five valves per cylinder with four compact IHI turbochargers producing 603 hp."
+    },
+    {
+      "id": "30-10-C-6spd-manual-awd-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "side": "C",
+      "name": "Longitudinal 6-Speed Manual Transaxle & Central AWD Transfer",
+      "material": "Cast Magnesium Casing, Straight-Cut Hardened Gears",
+      "massKG": {
+        "value": 85,
+        "unit": "kg",
+        "source": "https://newsroom.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bugatti Campogalliano",
+      "explodeVector": [
+        0,
+        -110,
+        390
+      ],
+      "explodeDistanceMM": 410,
+      "meshIdentifier": "geo_eb110_transaxle",
+      "notes": "Splits 27% drive to front wheels and 73% to rear wheels for race-car turn-in agility."
+    },
+    {
+      "id": "40-10-FL-double-wishbone-suspension",
+      "systemCode": "40",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left Double Wishbone Assembly with Pushrod Damper",
+      "material": "Cast Aluminum Wishbones, Bilstein Competition Strut",
+      "massKG": {
+        "value": 15.5,
+        "unit": "kg",
+        "source": "https://newsroom.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bilstein / Bugatti",
+      "explodeVector": [
+        -360,
+        0,
+        -160
+      ],
+      "explodeDistanceMM": 360,
+      "meshIdentifier": "geo_eb110_susp_fl",
+      "notes": "High torsional rigidity suspension corners engineered to withstand AWD launch loads."
+    },
+    {
+      "id": "50-10-FL-brembo-cross-drilled-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left 332mm Cross-Drilled Rotor & 4-Piston Caliper with ABS",
+      "material": "Cast Iron Cross-Drilled Rotor with Brembo 4-Piston Caliper",
+      "massKG": {
+        "value": 12,
+        "unit": "kg",
+        "source": "https://newsroom.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo / Bosch",
+      "explodeVector": [
+        -430,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 430,
+      "meshIdentifier": "geo_eb110_brake_fl",
+      "notes": "Equipped with advanced 4-channel Bosch anti-lock braking system."
+    },
+    {
+      "id": "55-10-FL-bbs-forged-magnesium-wheels",
+      "systemCode": "55",
+      "subCode": "10",
+      "side": "FL",
+      "name": "18\" BBS 7-Spoke One-Piece Forged Magnesium Alloy Wheel",
+      "material": "Forged Magnesium Alloy",
+      "massKG": {
+        "value": 13.5,
+        "unit": "kg",
+        "source": "https://newsroom.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "BBS Motorsport Germany",
+      "explodeVector": [
+        -530,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 530,
+      "meshIdentifier": "geo_eb110_wheel_fl",
+      "notes": "Lightweight BBS motorsport casting saves critical rotational inertia."
+    },
+    {
+      "id": "65-10-C-fixed-carbon-rear-aerofoil",
+      "systemCode": "65",
+      "subCode": "10",
+      "side": "C",
+      "name": "Fixed High-Downforce Carbon-Fibre Rear Aerofoil Wing",
+      "material": "Pre-preg Carbon Fibre Composite",
+      "massKG": {
+        "value": 6.5,
+        "unit": "kg",
+        "source": "https://newsroom.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bugatti Automobili",
+      "explodeVector": [
+        0,
+        190,
+        420
+      ],
+      "explodeDistanceMM": 430,
+      "meshIdentifier": "geo_eb110_wing",
+      "notes": "Super Sport fixed wing replaces the motorized speed-sensitive wing of the GT for mass reduction."
+    },
+    {
+      "id": "80-10-C-super-sport-carbon-cockpit",
+      "systemCode": "80",
+      "subCode": "10",
+      "side": "C",
+      "name": "Super Sport Carbon-Fibre Cockpit Console with Polished Aluminum Dials",
+      "material": "Matte Carbon Fibre Fascia, Polished Billet Aluminum & Grey Leather",
+      "massKG": {
+        "value": 22,
+        "unit": "kg",
+        "source": "https://newsroom.bugatti.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Bugatti Campogalliano / Poltrona Frau",
+      "explodeVector": [
+        0,
+        110,
+        -60
+      ],
+      "explodeDistanceMM": 160,
+      "meshIdentifier": "geo_eb110_cockpit",
+      "notes": "Features genuine carbon-fibre dashboard fascia replacing the GT's wood veneer."
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

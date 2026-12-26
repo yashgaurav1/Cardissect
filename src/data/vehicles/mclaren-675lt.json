@@ -1,0 +1,575 @@
+{
+  "id": "mclaren-675lt",
+  "slug": "675lt",
+  "make": "McLaren",
+  "model": "675LT",
+  "generation": "Longtail Coupé",
+  "productionStart": 2015,
+  "productionEnd": 2017,
+  "category": "supercar",
+  "assemblyLocation": "Woking, Surrey, England",
+  "layout": "Mid-RWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 40000,
+    "unit": "Nm/deg",
+    "source": "https://cars.mclaren.com/en/legacy/675lt",
+    "confidence": "estimated",
+    "notes": "One-piece Carbon Fiber Monocell passenger cell weighing just 75 kg",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4546,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 2095,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2095,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1188,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2670,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1656,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1583,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 100,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1060,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 816,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1328,
+      "unit": "kg",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1230,
+      "unit": "kg",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "notes": "100 kg lighter than standard 650S",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 42,
+      "unit": "%",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 58,
+      "unit": "%",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.36,
+      "unit": "Cd",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.96,
+      "unit": "m²",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 220,
+      "unit": "kg",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "notes": "+40% downforce over 650S (220 kg at 250 km/h)",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 250,
+      "unit": "km/h",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Active Longtail Airbrake with 50% increased surface area over 650S",
+      "Extended front carbon-fiber splitter with endplate end flics",
+      "Rear carbon-fiber underbody diffuser with twin titanium exhaust outlets"
+    ],
+    "dragReductionSystemDRS": true
+  },
+  "engine": {
+    "engineCode": "M838TL",
+    "architecture": "V8",
+    "bankAngleDeg": 90,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 3799,
+      "unit": "cc",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 93,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 69.9,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 8.7,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "valvetrain": "DOHC 4 valves per cylinder with dual VVT and lightweight camshafts",
+    "firingOrder": "1-8-3-6-4-5-2-7",
+    "lubrication": "Dry sump lubrication system with integrated scavenge and pressure pumps",
+    "redlineRPM": {
+      "value": 8500,
+      "unit": "rpm",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 675,
+      "unit": "hp",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 496,
+      "unit": "kW",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 7100,
+      "unit": "rpm",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 700,
+      "unit": "Nm",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 5500,
+      "unit": "rpm",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "DCT",
+    "designation": "7-Speed Seamless Shift Gearbox (SSG)",
+    "speeds": 7,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.98
+      },
+      {
+        "gear": 2,
+        "ratio": 2.61
+      },
+      {
+        "gear": 3,
+        "ratio": 1.9
+      },
+      {
+        "gear": 4,
+        "ratio": 1.48
+      },
+      {
+        "gear": 5,
+        "ratio": 1.16
+      },
+      {
+        "gear": 6,
+        "ratio": 0.91
+      },
+      {
+        "gear": 7,
+        "ratio": 0.69
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.31,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 2.8,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "Open differential with active brake steer torque vectoring"
+  },
+  "chassis": {
+    "frontSuspension": "Independent Aluminum Double Wishbone with ProActive Chassis Control (PCC)",
+    "rearSuspension": "Independent Aluminum Double Wishbone with ProActive Chassis Control (PCC)",
+    "damperType": "PCC interconnected hydraulic dampers with 27% stiffer front and 63% stiffer rear springs",
+    "antiRollBarFront": "Hydraulically interconnected suspension (no mechanical anti-roll bars)",
+    "antiRollBarRear": "Hydraulically interconnected suspension (no mechanical anti-roll bars)",
+    "steeringType": "Hydraulic rack and pinion power-assisted steering",
+    "steeringRatio": {
+      "value": 13.9,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "material": "Carbon-Ceramic Matrix (CCM) with forged 6-piston aluminum calipers",
+      "discDiameterMM": {
+        "value": 394,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/en/legacy/675lt",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 36,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/en/legacy/675lt",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6
+    },
+    "brakesRear": {
+      "material": "Carbon-Ceramic Matrix (CCM) with forged 4-piston aluminum calipers",
+      "discDiameterMM": {
+        "value": 380,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/en/legacy/675lt",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 34,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/en/legacy/675lt",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "19 x 8.5J Ultra-lightweight 10-spoke forged alloy wheels",
+    "wheelsRear": "20 x 11.0J Ultra-lightweight 10-spoke forged alloy wheels",
+    "tyresFront": "Pirelli P Zero Trofeo R 235/35 R19",
+    "tyresRear": "Pirelli P Zero Trofeo R 305/30 R20"
+  },
+  "performance": {
+    "topSpeedKMH": {
+      "value": 330,
+      "unit": "km/h",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to100KMH": {
+      "value": 2.9,
+      "unit": "s",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 7.9,
+      "unit": "s",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 30.2,
+      "unit": "m",
+      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": {
+      "value": 448,
+      "unit": "s",
+      "source": "https://fastestlaps.com/models/mclaren-675lt",
+      "confidence": "published",
+      "notes": "Sport Auto estimated/tested lap time ~7:28",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-carbon-monocell",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "One-Piece Carbon-Fiber MonoCell Chassis Tub",
+      "side": "C",
+      "material": "Autoclaved Pre-Preg Carbon Fiber Composite",
+      "massKG": {
+        "value": 75,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/legacy/675lt",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Automotive Woking",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_monocell"
+    },
+    {
+      "id": "20-10-C-m838tl-v8-engine",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "3.8L Twin-Turbo M838TL V8 Engine Block",
+      "side": "C",
+      "material": "Aluminum Alloy Block with Lightweight Titanium Exhaust",
+      "massKG": {
+        "value": 190,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/legacy/675lt",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ricardo / McLaren",
+      "explodeVector": [
+        0,
+        -0.3,
+        0.4
+      ],
+      "explodeDistanceMM": 380,
+      "meshIdentifier": "mesh_20_10_m838tl_engine"
+    },
+    {
+      "id": "30-10-C-7speed-ssg-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "7-Speed Seamless Shift Dual-Clutch Transaxle",
+      "side": "C",
+      "material": "Die-Cast Aluminum Casing & Steel Gearsets",
+      "massKG": {
+        "value": 118,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/legacy/675lt",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Dana Graziano / McLaren",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.7
+      ],
+      "explodeDistanceMM": 330,
+      "meshIdentifier": "mesh_30_10_ssg_transaxle"
+    },
+    {
+      "id": "65-10-C-active-longtail-airbrake",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "50% Enlarged Active Carbon-Fiber Longtail Airbrake",
+      "side": "C",
+      "material": "Carbon Fiber with High-Speed Hydraulic Struts",
+      "massKG": {
+        "value": 5.8,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/legacy/675lt",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Automotive",
+      "explodeVector": [
+        0,
+        0.5,
+        0.3
+      ],
+      "explodeDistanceMM": 320,
+      "meshIdentifier": "mesh_65_10_longtail_airbrake"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "lexus-lfa",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Lexus",
+    "model": "LFA",
+    "generation": "LFA10",
+    "productionStart": 2010,
+    "productionEnd": 2012,
+    "category": "icon",
+    "layout": "F-Mid-RWD",
+    "structureType": "carbon_monocoque",
+    "assemblyLocation": "Motomachi Plant, Toyota City, Aichi Prefecture, Japan",
+    "torsionalRigidityNMPerDeg": 39000
+  },
+  "exterior": {
+    "lengthMM": 4505,
+    "widthMM": 1895,
+    "heightMM": 1220,
+    "wheelbaseMM": 2605,
+    "trackFrontMM": 1580,
+    "trackRearMM": 1570,
+    "overhangFrontMM": 1045,
+    "groundClearanceMM": 115,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 19
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "V10",
+      "bankAngleDeg": 72,
+      "aspiration": "Naturally Aspirated",
+      "turboCount": 0,
+      "displacementCC": 4805,
+      "boreMM": 88,
+      "strokeMM": 79,
+      "firingOrder": "1-10-9-4-3-6-5-8-7-2",
+      "valvetrain": "DOHC 40-valve, titanium valves and rocker arms, Dual VVT-i (Variable Valve Timing-intelligent)",
+      "redlineRPM": 9000,
+      "peakPowerKW": 412,
+      "peakPowerHP": 552,
+      "maxTorqueNM": 480
+    },
+    "performance": {
+      "acceleration0to100KMH": 3.7,
+      "acceleration0to200KMH": 11.4,
+      "topSpeedKMH": 325
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "Sequential",
+      "designation": "Aisin 6-Speed Automated Sequential Gearbox (ASG) Transaxle",
+      "speeds": 6,
+      "finalDriveRatio": 3.417,
+      "differential": "Torsen torque-sensing mechanical limited slip differential",
+      "rearTransaxlePlacement": true
+    },
+    "chassis": {
+      "frontSuspension": "Double wishbones with aluminum alloy arms and hollow anti-roll bar",
+      "rearSuspension": "Multi-link with aluminum alloy control arms and hollow anti-roll bar",
+      "pushrodInboardMentioned": false,
+      "damperType": "KYB monotube gas-pressurized dampers with remote fluid reservoirs",
+      "steeringType": "Speed-sensitive electric power-assisted rack and pinion (2.35 turns lock-to-lock)",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Brembo Carbon Ceramic Material (CCM) discs with 6-piston aluminum monobloc calipers",
+        "discDiameterMM": 390,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "Brembo Carbon Ceramic Material (CCM) discs with 4-piston aluminum monobloc calipers",
+        "discDiameterMM": 360,
+        "caliperPistons": 4
+      },
+      "tyresFront": "Bridgestone Potenza S001 265/35 ZR20 (95Y)",
+      "tyresRear": "Bridgestone Potenza S001 305/30 ZR20 (99Y)",
+      "wheelsFront": "BBS 20 x 9.5J forged 10-spoke lightweight aluminum alloy",
+      "wheelsRear": "BBS 20 x 11.5J forged 10-spoke lightweight aluminum alloy"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 250,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 43,
+    "derived": 3,
+    "estimated": 14,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "global.toyota"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4505 mm, WB=2605 mm, W=1895 mm, H=1220 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to Bridgestone Potenza S001 265/35 ZR20 (95Y) / Bridgestone Potenza S001 305/30 ZR20 (99Y)."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V10 4805 cc, Naturally Aspirated."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "pass",
+      "note": "Sequential · Aisin 6-Speed Automated Sequential Gearbox (ASG) Transaxle (rear transaxle + rigid torque tube)."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Double wishbones with aluminum alloy arms and hollow anti-roll bar front / Multi-link with aluminum alloy control arms and hollow anti-roll bar rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 390 mm / Rear 360 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Layout-appropriate nose radiator(s), cooling fan(s), and tunnel pipes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (centre-drive aware)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "250 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "pass",
+      "note": "43 published, 3 derived, 14 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 5,
+    "partial": 9,
+    "gap": 1
+  }
+}

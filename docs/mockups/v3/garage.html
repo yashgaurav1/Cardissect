@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Dissect — Garage (Catalogue Index)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian: #0E0D0B;
+      --graphite: #1C1A17;
+      --graphite-elevated: #24211D;
+      --ivory: #F2EDE4;
+      --stone: #8C867B;
+      --stone-dim: #5E5A52;
+      --champagne-bronze: #B08D57;
+      --hairline: 1px solid rgba(242, 237, 228, 0.12);
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--obsidian);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .view-switcher {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 1000;
+      background: var(--graphite);
+      border: var(--hairline);
+      padding: 6px 12px;
+      display: flex;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .view-switcher button {
+      background: none;
+      border: none;
+      color: var(--stone);
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+    .view-switcher button.active {
+      color: var(--ivory);
+      font-weight: 500;
+      border-bottom: 1px solid var(--ivory);
+    }
+
+    .frame-container {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      background: var(--obsidian);
+    }
+    .frame-container.desktop {
+      max-width: 1440px;
+    }
+    .frame-container.phone {
+      max-width: 390px;
+      border-left: var(--hairline);
+      border-right: var(--hairline);
+    }
+
+    /* Header */
+    header {
+      width: 100%;
+      height: 56px;
+      border-bottom: var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+    }
+    .phone header { padding: 0 16px; }
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--ivory);
+      text-decoration: none;
+    }
+    .brand em { font-style: italic; }
+    nav a {
+      color: var(--stone);
+      text-decoration: none;
+      font-size: 14px;
+      margin-left: 24px;
+    }
+    nav a:hover { color: var(--ivory); }
+
+    /* Main article layout */
+    main {
+      padding: 48px 32px 80px;
+      width: 100%;
+    }
+    .phone main { padding: 24px 16px 48px; }
+
+    /* Title Block */
+    .title-block {
+      max-width: 720px;
+      margin-bottom: 36px;
+    }
+    .meta-track {
+      font-size: 13px;
+      font-family: var(--font-mono);
+      color: var(--stone);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 56px;
+      line-height: 1.0;
+      font-weight: 400;
+      color: var(--ivory);
+      margin-bottom: 12px;
+    }
+    .phone h1 { font-size: 38px; }
+    h1 em { font-style: italic; }
+    .lead-text {
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--stone);
+    }
+
+    /* Filter Toolbar: Search + 3 Filters (Era, Layout, 3D Available) */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: var(--hairline);
+    }
+    .phone .filter-toolbar {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 260px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      background: var(--graphite);
+      border: var(--hairline);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      padding: 10px 14px;
+      outline: none;
+    }
+    .search-box input:focus {
+      border-color: var(--ivory);
+    }
+
+    .filter-select {
+      background: var(--graphite);
+      border: var(--hairline);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      padding: 10px 14px;
+      outline: none;
+      cursor: pointer;
+    }
+    .filter-select:focus {
+      border-color: var(--ivory);
+    }
+
+    /* Catalogue Table */
+    .catalogue-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--hairline);
+    }
+    .catalogue-table th {
+      text-align: left;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--stone);
+      padding: 12px 16px;
+      border-bottom: var(--hairline);
+      font-weight: 400;
+    }
+    .catalogue-table td {
+      padding: 18px 16px;
+      border-bottom: var(--hairline);
+      font-size: 15px;
+      vertical-align: middle;
+    }
+    .catalogue-table tr:hover td {
+      background: var(--graphite);
+    }
+    
+    .car-title-cell {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--ivory);
+      text-decoration: none;
+      display: block;
+    }
+    .car-subtitle {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--stone);
+      margin-top: 2px;
+    }
+
+    .tiny-drawing-svg {
+      width: 120px;
+      height: 36px;
+      display: block;
+    }
+    .phone .tiny-drawing-cell { display: none; }
+
+    .status-badge {
+      font-size: 13px;
+    }
+    .status-badge.has-3d {
+      color: var(--champagne-bronze);
+      font-weight: 500;
+    }
+    .status-badge.spec-only {
+      color: var(--stone);
+    }
+
+    .view-link {
+      font-size: 14px;
+      color: var(--ivory);
+      text-decoration: none;
+      border-bottom: 1px solid var(--stone);
+      padding-bottom: 1px;
+    }
+    .view-link:hover { border-bottom-color: var(--ivory); }
+
+    /* Footer */
+    footer {
+      padding: 40px 32px;
+      border-top: var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      color: var(--stone);
+      font-size: 14px;
+      width: 100%;
+    }
+    .phone footer {
+      flex-direction: column;
+      gap: 12px;
+      padding: 24px 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="view-switcher">
+    <button onclick="setViewport('desktop')" id="btn-desktop" class="active">1440 × 900</button>
+    <button onclick="setViewport('phone')" id="btn-phone">390 × 844</button>
+  </div>
+
+  <div class="frame-container desktop" id="viewport-frame">
+    <div style="width: 100%; min-height: 100vh; display: flex; flex-direction: column;">
+      
+      <header>
+        <a href="#" class="brand">Car <em>Dissect</em></a>
+        <nav>
+          <a href="#" style="color: var(--ivory);">Garage</a>
+          <a href="#">About</a>
+        </nav>
+      </header>
+
+      <main>
+        <div class="title-block">
+          <p class="meta-track">THE ARCHIVE</p>
+          <h1>The <em>Garage</em></h1>
+          <p class="lead-text">60 vehicles catalogued across six decades of automotive architecture. Sourced mechanical specifications, dimensional schematics, and interactive 3D workbenches.</p>
+        </div>
+
+        <!-- SEARCH + 3 FILTERS (Era, Layout, 3D Available) -->
+        <div class="filter-toolbar">
+          <div class="search-box">
+            <input type="text" placeholder="Search by marque, model, engine or year..." aria-label="Search vehicles">
+          </div>
+          
+          <select class="filter-select" aria-label="Filter by era">
+            <option value="all">Era: All</option>
+            <option value="modern">Modern (2010–present)</option>
+            <option value="analog">Analog (1990–2009)</option>
+            <option value="classic">Classic (Pre-1990)</option>
+          </select>
+
+          <select class="filter-select" aria-label="Filter by layout">
+            <option value="all">Layout: All</option>
+            <option value="rear">Rear-engine (RR)</option>
+            <option value="mid">Mid-engine (MR / M4)</option>
+            <option value="front">Front-engine (FR / F4)</option>
+          </select>
+
+          <select class="filter-select" aria-label="Filter by 3D availability">
+            <option value="all">Models: All (60)</option>
+            <option value="3d">Interactive 3D (1)</option>
+            <option value="spec">Specifications only (59)</option>
+          </select>
+        </div>
+
+        <!-- CATALOGUE TABLE -->
+        <table class="catalogue-table">
+          <thead>
+            <tr>
+              <th style="width: 32%;">Vehicle</th>
+              <th style="width: 20%;">Layout & Architecture</th>
+              <th style="width: 22%;" class="phone-hide">Dimensional Schematic</th>
+              <th style="width: 16%;">Status</th>
+              <th style="width: 10%; text-align: right;">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <a href="#" class="car-title-cell">Porsche 911 GT3 RS</a>
+                <div class="car-subtitle">992 Generation · 2022</div>
+              </td>
+              <td>Rear-engine, rear-wheel drive</td>
+              <td class="tiny-drawing-cell">
+                <svg class="tiny-drawing-svg" viewBox="0 0 120 36">
+                  <line x1="5" y1="30" x2="115" y2="30" stroke="#8C867B" stroke-width="1" />
+                  <circle cx="28" cy="24" r="6" stroke="#F2EDE4" stroke-width="1.5" fill="none" />
+                  <circle cx="88" cy="24" r="6" stroke="#F2EDE4" stroke-width="1.5" fill="none" />
+                  <line x1="28" y1="12" x2="88" y2="12" stroke="#8C867B" stroke-width="1" stroke-dasharray="1,1" />
+                </svg>
+              </td>
+              <td><span class="status-badge has-3d">3D workbench</span></td>
+              <td style="text-align: right;"><a href="#" class="view-link">Inspect</a></td>
+            </tr>
+
+            <tr>
+              <td>
+                <a href="#" class="car-title-cell">Bugatti Chiron Super Sport</a>
+                <div class="car-subtitle">SS 300+ · 2021</div>
+              </td>
+              <td>Mid-engine, all-wheel drive</td>
+              <td class="tiny-drawing-cell">
+                <svg class="tiny-drawing-svg" viewBox="0 0 120 36">
+                  <line x1="5" y1="30" x2="115" y2="30" stroke="#8C867B" stroke-width="1" />
+                  <circle cx="26" cy="24" r="6" stroke="#F2EDE4" stroke-width="1.5" fill="none" />
+                  <circle cx="92" cy="23.5" r="6.5" stroke="#F2EDE4" stroke-width="1.5" fill="none" />
+                  <line x1="26" y1="12" x2="92" y2="12" stroke="#8C867B" stroke-width="1" stroke-dasharray="1,1" />
+                </svg>
+              </td>
+              <td><span class="status-badge spec-only">Specifications · Unreviewed</span></td>
+              <td style="text-align: right;"><a href="#" class="view-link">Record</a></td>
+            </tr>
+
+            <tr>
+              <td>
+                <a href="#" class="car-title-cell">Ferrari F40</a>
+                <div class="car-subtitle">Tipo F120 · 1987</div>
+              </td>
+              <td>Mid-engine, rear-wheel drive</td>
+              <td class="tiny-drawing-cell">
+                <svg class="tiny-drawing-svg" viewBox="0 0 120 36">
+                  <line x1="5" y1="30" x2="115" y2="30" stroke="#8C867B" stroke-width="1" />
+                  <circle cx="27" cy="24" r="6" stroke="#F2EDE4" stroke-width="1.5" fill="none" />
+                  <circle cx="85" cy="24" r="6" stroke="#F2EDE4" stroke-width="1.5" fill="none" />
+                  <line x1="27" y1="12" x2="85" y2="12" stroke="#8C867B" stroke-width="1" stroke-dasharray="1,1" />
+                </svg>
+              </td>
+              <td><span class="status-badge spec-only">Specifications · Unreviewed</span></td>
+              <td style="text-align: right;"><a href="#" class="view-link">Record</a></td>
+            </tr>
+
+            <tr>
+              <td>
+                <a href="#" class="car-title-cell">McLaren F1</a>
+                <div class="car-subtitle">XP5 · 1992</div>
+              </td>
+              <td>Mid-engine, rear-wheel drive</td>
+              <td class="tiny-drawing-cell">
+                <svg class="tiny-drawing-svg" viewBox="0 0 120 36">
+                  <line x1="5" y1="30" x2="115" y2="30" stroke="#8C867B" stroke-width="1" />
+                  <circle cx="28" cy="24" r="6" stroke="#F2EDE4" stroke-width="1.5" fill="none" />
+                  <circle cx="86" cy="24" r="6" stroke="#F2EDE4" stroke-width="1.5" fill="none" />
+                  <line x1="28" y1="12" x2="86" y2="12" stroke="#8C867B" stroke-width="1" stroke-dasharray="1,1" />
+                </svg>
+              </td>
+              <td><span class="status-badge spec-only">Specifications · Unreviewed</span></td>
+              <td style="text-align: right;"><a href="#" class="view-link">Record</a></td>
+            </tr>
+          </tbody>
+        </table>
+
+      </main>
+
+      <footer>
+        <span>Car Dissect · Garage fleet index</span>
+        <span>60 vehicles catalogued</span>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    function setViewport(mode) {
+      const frame = document.getElementById('viewport-frame');
+      const btnDesk = document.getElementById('btn-desktop');
+      const btnPhone = document.getElementById('btn-phone');
+      if (mode === 'desktop') {
+        frame.className = 'frame-container desktop';
+        btnDesk.className = 'active';
+        btnPhone.className = '';
+      } else {
+        frame.className = 'frame-container phone';
+        btnDesk.className = '';
+        btnPhone.className = 'active';
+      }
+    }
+  </script>
+</body>
+</html>

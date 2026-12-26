@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "mercedes-benz-300-sl",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Mercedes-Benz",
+    "model": "300 SL Gullwing",
+    "generation": "W198 I",
+    "productionStart": 1954,
+    "productionEnd": 1957,
+    "category": "icon",
+    "layout": "FR",
+    "structureType": "tubular_spaceframe",
+    "assemblyLocation": "Sindelfingen, Baden-Württemberg, West Germany",
+    "torsionalRigidityNMPerDeg": 14000
+  },
+  "exterior": {
+    "lengthMM": 4520,
+    "widthMM": 1790,
+    "heightMM": 1300,
+    "wheelbaseMM": 2400,
+    "trackFrontMM": 1385,
+    "trackRearMM": 1435,
+    "overhangFrontMM": 1050,
+    "groundClearanceMM": 130,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 10
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "I6",
+      "bankAngleDeg": 0,
+      "aspiration": "Naturally Aspirated",
+      "turboCount": 0,
+      "displacementCC": 2996,
+      "boreMM": 85,
+      "strokeMM": 88,
+      "firingOrder": "1-5-3-6-2-4",
+      "valvetrain": "Chain-driven SOHC 12-valve with sodium-filled exhaust valves, canted at 50 degrees to the left",
+      "redlineRPM": 6600,
+      "peakPowerKW": 158,
+      "peakPowerHP": 215,
+      "maxTorqueNM": 275
+    },
+    "performance": {
+      "acceleration0to100KMH": 7.4,
+      "acceleration0to200KMH": 24.5,
+      "topSpeedKMH": 260
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "Manual",
+      "designation": "Mercedes-Benz 4-Speed Fully Synchronized Manual Transmission",
+      "speeds": 4,
+      "finalDriveRatio": 3.64,
+      "differential": "Hypoid bevel mechanical final drive",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Double wishbones with coil springs and hydraulic telescopic shock absorbers",
+      "rearSuspension": "Single-joint low-pivot swing axle with coil springs and radius rods",
+      "pushrodInboardMentioned": false,
+      "damperType": "Hydraulic double-acting telescopic shock absorbers",
+      "steeringType": "Recirculating ball steering with steering damper",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Alfin aluminum-finned hydraulic drum brakes with vacuum servo assistance",
+        "discDiameterMM": 260,
+        "caliperPistons": 2
+      },
+      "brakesRear": {
+        "material": "Alfin aluminum-finned hydraulic drum brakes with vacuum servo assistance",
+        "discDiameterMM": 260,
+        "caliperPistons": 2
+      },
+      "tyresFront": "6.50-15 Dunlop Racing / Continental Super Sport",
+      "tyresRear": "6.50-15 Dunlop Racing / Continental Super Sport",
+      "wheelsFront": "15 x 5.5K steel/aluminum composite wheels with Rudge center-lock knock-off hubs",
+      "wheelsRear": "15 x 5.5K steel/aluminum composite wheels with Rudge center-lock knock-off hubs"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 199,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [
+      "Front tyre size",
+      "Rear tyre size"
+    ],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 0,
+    "derived": 0,
+    "estimated": 50,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "mercedes-benz-publicarchive.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4520 mm, WB=2400 mm, W=1790 mm, H=1300 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to 6.50-15 Dunlop Racing / Continental Super Sport / 6.50-15 Dunlop Racing / Continental Super Sport."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: tubular_spaceframe. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "I6 2996 cc, Naturally Aspirated."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "Manual · Mercedes-Benz 4-Speed Fully Synchronized Manual Transmission."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Double wishbones with coil springs and hydraulic telescopic shock absorbers front / Single-joint low-pivot swing axle with coil springs and radius rods rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 260 mm / Rear 260 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Layout-appropriate nose radiator(s), cooling fan(s), and tunnel pipes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "199 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "partial",
+      "note": "0 published, 0 derived, 50 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 3,
+    "partial": 11,
+    "gap": 1
+  }
+}

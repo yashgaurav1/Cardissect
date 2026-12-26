@@ -1,0 +1,730 @@
+{
+  "id": "ferrari-purosangue",
+  "slug": "purosangue",
+  "make": "Ferrari",
+  "model": "Purosangue",
+  "generation": "Tipo F175",
+  "productionStart": 2023,
+  "productionEnd": null,
+  "category": "supercar",
+  "assemblyLocation": "Maranello, Emilia-Romagna, Italy",
+  "layout": "F-Mid-AWD",
+  "structureType": "aluminum_spaceframe",
+  "torsionalRigidityNMPerDeg": {
+    "value": 37500,
+    "unit": "Nm/deg",
+    "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+    "confidence": "published",
+    "notes": "Extruded and cast aluminum alloy chassis with standard carbon-fibre roof; 30% stiffer than GTC4Lusso",
+    "sourceStatus": "dead",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked",
+    "auditStatus": "retired_unresolved"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4973,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "widthMM": {
+      "value": 2028,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2135,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "estimated",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "heightMM": {
+      "value": 1589,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "wheelbaseMM": {
+      "value": 3018,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "trackFrontMM": {
+      "value": 1737,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "trackRearMM": {
+      "value": 1720,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "groundClearanceMM": {
+      "value": 185,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "overhangFrontMM": {
+      "value": 985,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "derived",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "overhangRearMM": {
+      "value": 970,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "derived",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 2180,
+      "unit": "kg",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "dryWeightKG": {
+      "value": 2033,
+      "unit": "kg",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "weightDistributionFront": {
+      "value": 49,
+      "unit": "%",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "notes": "Optimal 49:51 front:rear transaxle weight balance",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "weightDistributionRear": {
+      "value": 51,
+      "unit": "%",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.35,
+      "unit": "Cd",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "frontalAreaM2": {
+      "value": 2.58,
+      "unit": "m²",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "estimated",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "downforceMaxKG": {
+      "value": 150,
+      "unit": "kg",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "estimated",
+      "notes": "Generated by front Aerobridge, wheel arch air curtains, and suspended rear roof aerofoil at 312 km/h",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "downforceSpeedKMH": {
+      "value": 312,
+      "unit": "km/h",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "activeElements": [
+      "Aerobridge front bonnet channels",
+      "Wheel arch louvre air curtains",
+      "Multimatic 48V active suspension ride height trimming"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "code": "Tipo F140IA",
+    "engineCode": "Tipo F140IA",
+    "architecture": "V12",
+    "bankAngleDeg": 65,
+    "aspiration": "Naturally Aspirated",
+    "displacementCC": {
+      "value": 6496,
+      "unit": "cc",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "boreMM": {
+      "value": 94,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "strokeMM": {
+      "value": 78,
+      "unit": "mm",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "compressionRatio": {
+      "value": 13.6,
+      "unit": ":1",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "valvetrain": "DOHC per bank, 4 valves per cylinder with variable valve timing and DLC coated finger followers",
+    "firingOrder": "1-12-5-8-3-10-6-7-2-11-4-9",
+    "lubrication": "Dry sump with multi-rotor scavenge pump",
+    "redlineRPM": {
+      "value": 8250,
+      "unit": "rpm",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "peakPowerHP": {
+      "value": 725,
+      "unit": "hp",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "peakPowerKW": {
+      "value": 533,
+      "unit": "kW",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "peakPowerRPM": {
+      "value": 7750,
+      "unit": "rpm",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "peakTorqueNM": {
+      "value": 716,
+      "unit": "Nm",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "notes": "80 percent of maximum torque available from 2,100 rpm",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "peakTorqueRPM": {
+      "value": 6250,
+      "unit": "rpm",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "DCT",
+    "designation": "8-speed F1 dual-clutch rear transaxle + 4RM-S evo front power transfer unit",
+    "speeds": 8,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.4
+      },
+      {
+        "gear": 2,
+        "ratio": 2.19
+      },
+      {
+        "gear": 3,
+        "ratio": 1.63
+      },
+      {
+        "gear": 4,
+        "ratio": 1.29
+      },
+      {
+        "gear": 5,
+        "ratio": 1.03
+      },
+      {
+        "gear": 6,
+        "ratio": 0.84
+      },
+      {
+        "gear": 7,
+        "ratio": 0.67
+      },
+      {
+        "gear": 8,
+        "ratio": 0.54
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.93,
+      "unit": ":1",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "reverseRatio": {
+      "value": 2.78,
+      "unit": ":1",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "estimated",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "differential": "Electronic E-Diff with independent 4-wheel steering (4WS) and torque vectoring"
+  },
+  "chassis": {
+    "frontSuspension": "Independent double wishbone aluminum axle with Multimatic True Active Spool Valve (TASV) 48V electric motor actuators",
+    "rearSuspension": "Independent multi-link aluminum axle with Multimatic TASV 48V electric motor actuators and independent rear-wheel steering",
+    "damperType": "Multimatic True Active Spool Valve (TASV) 48V electro-mechanical motor actuators",
+    "antiRollBarFront": "Decoupled active electromechanical anti-roll control via 48V TASV motor units",
+    "antiRollBarRear": "Decoupled active electromechanical anti-roll control via 48V TASV motor units",
+    "steeringType": "Electromechanical power steering with independent 4-wheel steering",
+    "steeringRatio": {
+      "value": 13.8,
+      "unit": ":1",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "rearAxleSteering": true,
+    "brakesFront": {
+      "material": "Brembo Carbon-Ceramic Matrix (CCM)",
+      "discDiameterMM": {
+        "value": 398,
+        "unit": "mm",
+        "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "discThicknessMM": {
+        "value": 38,
+        "unit": "mm",
+        "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "caliperPistons": 6
+    },
+    "brakesRear": {
+      "material": "Brembo Carbon-Ceramic Matrix (CCM)",
+      "discDiameterMM": {
+        "value": 380,
+        "unit": "mm",
+        "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "discThicknessMM": {
+        "value": 34,
+        "unit": "mm",
+        "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "9.0J x 22 forged alloy",
+    "wheelsRear": "11.0J x 23 forged alloy",
+    "tyresFront": "255/35 R22 Michelin Pilot Sport 4S",
+    "tyresRear": "315/30 R23 Michelin Pilot Sport 4S"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 3.3,
+      "unit": "s",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "acceleration0to200KMH": {
+      "value": 10.6,
+      "unit": "s",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "topSpeedKMH": {
+      "value": 312,
+      "unit": "km/h",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "braking100to0M": {
+      "value": 32.8,
+      "unit": "m",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "nurburgringLapTimeSec": {
+      "value": null,
+      "unit": "s",
+      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "confidence": "published",
+      "notes": "No official Nordschleife time published for Purosangue",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    }
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-aluminum-alloy-spaceframe",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "All-New High-Rigidity Aluminum Alloy Spaceframe Chassis",
+      "side": "C",
+      "material": "High-Strength Extruded & Cast Aluminum",
+      "massKG": {
+        "value": 340,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "supplierOEM": "Scaglietti / Ferrari",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_purosangue_chassis"
+    },
+    {
+      "id": "20-10-C-tipo-f140ia-v12",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "6.5L 65° Naturally Aspirated F140IA V12 Engine Block",
+      "side": "C",
+      "material": "High-Strength Cast Aluminum Alloy",
+      "massKG": {
+        "value": 262,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "supplierOEM": "Ferrari S.p.A. Maranello",
+      "explodeVector": [
+        0,
+        -0.2,
+        -0.5
+      ],
+      "explodeDistanceMM": 360,
+      "meshIdentifier": "mesh_20_10_f140ia_v12"
+    },
+    {
+      "id": "35-10-C-quad-exhaust-system",
+      "systemCode": "35",
+      "subCode": "10",
+      "name": "Quad Tailpipe Equal-Length Inconel & Steel Exhaust System",
+      "side": "C",
+      "material": "Equal-Length Stainless Steel with Inconel Hot Sections",
+      "massKG": {
+        "value": 19.5,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "supplierOEM": "Ferrari S.p.A.",
+      "explodeVector": [
+        0,
+        0.2,
+        0.9
+      ],
+      "explodeDistanceMM": 390,
+      "meshIdentifier": "mesh_35_10_purosangue_exhaust"
+    },
+    {
+      "id": "30-10-C-f1-8speed-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "8-Speed F1 Dual-Clutch Rear Transaxle Gearbox & PTU",
+      "side": "C",
+      "material": "Die-Cast Aluminum Casing & Helical Gears",
+      "massKG": {
+        "value": 98,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "supplierOEM": "Magna / Ferrari",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.7
+      ],
+      "explodeDistanceMM": 340,
+      "meshIdentifier": "mesh_30_10_purosangue_transaxle"
+    },
+    {
+      "id": "40-10-FL-multimatic-tasv-fl",
+      "systemCode": "40",
+      "subCode": "10",
+      "name": "Front Left Multimatic TASV 48V True Active Damper Actuator",
+      "side": "FL",
+      "material": "Spool Valve Damper with Brushless 48V Electric Motor",
+      "massKG": {
+        "value": 16.5,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "supplierOEM": "Multimatic Inc.",
+      "explodeVector": [
+        -0.6,
+        0,
+        -0.3
+      ],
+      "explodeDistanceMM": 270,
+      "meshIdentifier": "mesh_40_10_tasv_fl"
+    },
+    {
+      "id": "50-10-FL-ccm-brakes-front",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "398mm CCM Carbon-Ceramic Front Rotor & 6-Piston Caliper",
+      "side": "FL",
+      "material": "Carbon-Ceramic Matrix & Billet Aluminum",
+      "massKG": {
+        "value": 14.8,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "supplierOEM": "Brembo S.p.A.",
+      "explodeVector": [
+        -0.7,
+        0,
+        -0.3
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "mesh_50_10_ccm_front"
+    },
+    {
+      "id": "60-10-C-carbon-roof-panel",
+      "systemCode": "60",
+      "subCode": "10",
+      "name": "Full Carbon-Fibre Roof Panel with Integrated Acoustic Damping",
+      "side": "C",
+      "material": "Autoclaved Carbon Composite",
+      "massKG": {
+        "value": 9.5,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "supplierOEM": "Ferrari S.p.A.",
+      "explodeVector": [
+        0,
+        0.5,
+        0
+      ],
+      "explodeDistanceMM": 280,
+      "meshIdentifier": "mesh_60_10_carbon_roof"
+    },
+    {
+      "id": "60-20-RL-welcome-suicide-doors",
+      "systemCode": "60",
+      "subCode": "20",
+      "name": "Rear-Hinged Electric Welcome Suicide Doors (73° Opening)",
+      "side": "RL",
+      "material": "Aluminum Skin & High-Strength Steel Kinematic Hinges",
+      "massKG": {
+        "value": 21,
+        "unit": "kg",
+        "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+        "confidence": "published",
+        "sourceStatus": "dead",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked",
+        "auditStatus": "retired_unresolved"
+      },
+      "supplierOEM": "Ferrari S.p.A.",
+      "explodeVector": [
+        -0.8,
+        0,
+        0.4
+      ],
+      "explodeDistanceMM": 360,
+      "meshIdentifier": "mesh_60_20_suicide_doors"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

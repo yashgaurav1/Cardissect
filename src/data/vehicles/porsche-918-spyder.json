@@ -1,0 +1,749 @@
+{
+  "id": "porsche-918-spyder",
+  "slug": "918-spyder",
+  "make": "Porsche",
+  "model": "918 Spyder",
+  "generation": "Weissach Package",
+  "productionStart": 2013,
+  "productionEnd": 2015,
+  "category": "hypercar",
+  "assemblyLocation": "Stuttgart-Zuffenhausen, Baden-Württemberg, Germany",
+  "layout": "Mid-AWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 40000,
+    "unit": "Nm/deg",
+    "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+    "confidence": "published",
+    "notes": "Carbon fiber reinforced plastic (CFRP) monocoque with integrated rollover protection",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4643,
+      "unit": "mm",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1940,
+      "unit": "mm",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2090,
+      "unit": "mm",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1167,
+      "unit": "mm",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2730,
+      "unit": "mm",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1664,
+      "unit": "mm",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1612,
+      "unit": "mm",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 105,
+      "unit": "mm",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 985,
+      "unit": "mm",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 928,
+      "unit": "mm",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1634,
+      "unit": "kg",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "notes": "1,634 kg with lightweight Weissach Package (1,675 kg standard)",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1540,
+      "unit": "kg",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 43,
+      "unit": "%",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 57,
+      "unit": "%",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.36,
+      "unit": "Cd",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "notes": "0.36 in Speed mode; 0.44 in Race mode",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.95,
+      "unit": "m²",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 310,
+      "unit": "kg",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 340,
+      "unit": "km/h",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Active three-stage rear wing and spoiler",
+      "Active front underbody aeroflaps in front bumper",
+      "Active cooling air flaps in front air intakes"
+    ],
+    "dragReductionSystemDRS": true
+  },
+  "engine": {
+    "engineCode": "MR6",
+    "architecture": "V8",
+    "bankAngleDeg": 90,
+    "aspiration": "Naturally Aspirated",
+    "displacementCC": {
+      "value": 4593,
+      "unit": "cc",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 95,
+      "unit": "mm",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 81,
+      "unit": "mm",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 13.5,
+      "unit": ":1",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "firingOrder": "1-8-3-6-4-5-2-7",
+    "valvetrain": "DOHC 32-valve flat-plane crank with DLC finger followers",
+    "lubrication": "Dry sump with separate oil tank and scavenge stages",
+    "redlineRPM": {
+      "value": 9150,
+      "unit": "rpm",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 447,
+      "unit": "kW",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 608,
+      "unit": "hp",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 8700,
+      "unit": "rpm",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 540,
+      "unit": "Nm",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 6700,
+      "unit": "rpm",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": {
+    "motorCount": 2,
+    "motorType": "Front permanent magnet synchronous motor (129 hp) + rear hybrid module motor (156 hp)",
+    "systemVoltageV": {
+      "value": 385,
+      "unit": "V",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "batteryGrossKWH": {
+      "value": 6.8,
+      "unit": "kWh",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "batteryNetKWH": {
+      "value": 6.1,
+      "unit": "kWh",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputPowerKW": {
+      "value": 652,
+      "unit": "kW",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputTorqueNM": {
+      "value": 1280,
+      "unit": "Nm",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "thermalManagement": "Dedicated liquid glycol-water loop for battery pack and power electronics"
+  },
+  "transmission": {
+    "type": "DCT",
+    "designation": "7-speed Porsche Doppelkupplung (PDK)",
+    "speeds": 7,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.91
+      },
+      {
+        "gear": 2,
+        "ratio": 2.29
+      },
+      {
+        "gear": 3,
+        "ratio": 1.58
+      },
+      {
+        "gear": 4,
+        "ratio": 1.18
+      },
+      {
+        "gear": 5,
+        "ratio": 0.94
+      },
+      {
+        "gear": 6,
+        "ratio": 0.79
+      },
+      {
+        "gear": 7,
+        "ratio": 0.62
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.09,
+      "unit": ":1",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 3.55,
+      "unit": ":1",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "Mechanical limited-slip differential with Porsche Torque Vectoring Plus (PTV Plus)"
+  },
+  "chassis": {
+    "frontSuspension": "Double wishbone with electro-mechanical power steering",
+    "rearSuspension": "Multi-link with active rear-wheel steering (up to 3 degrees)",
+    "damperType": "Porsche Active Suspension Management (PASM) with adaptive dampers",
+    "antiRollBarFront": "Tubular anti-roll bar with carbon composite links",
+    "antiRollBarRear": "Tubular anti-roll bar with carbon composite links",
+    "steeringType": "Electro-mechanical power steering with variable ratio",
+    "steeringRatio": {
+      "value": 13,
+      "unit": ":1",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": true,
+    "brakesFront": {
+      "material": "Porsche Ceramic Composite Brake (PCCB)",
+      "discDiameterMM": {
+        "value": 410,
+        "unit": "mm",
+        "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 36,
+        "unit": "mm",
+        "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6
+    },
+    "brakesRear": {
+      "material": "Porsche Ceramic Composite Brake (PCCB)",
+      "discDiameterMM": {
+        "value": 390,
+        "unit": "mm",
+        "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "20-inch Weissach Lightweight Magnesium Wheels",
+    "wheelsRear": "21-inch Weissach Lightweight Magnesium Wheels",
+    "tyresFront": "265/35 ZR20 Michelin Pilot Sport Cup 2",
+    "tyresRear": "325/30 ZR21 Michelin Pilot Sport Cup 2"
+  },
+  "performance": {
+    "topSpeedKMH": {
+      "value": 345,
+      "unit": "km/h",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to100KMH": {
+      "value": 2.6,
+      "unit": "s",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 7.2,
+      "unit": "s",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 29.4,
+      "unit": "m",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": {
+      "value": 417,
+      "unit": "s",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "confidence": "published",
+      "notes": "6:57.00 Nordschleife production record driven by Marc Lieb in September 2013",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-918-cfrp-monocoque-tub",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "CFRP Monocoque Tub & Engine Support Subframe",
+      "side": "C",
+      "material": "Carbon Fiber Reinforced Plastic",
+      "massKG": {
+        "value": 140,
+        "unit": "kg",
+        "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Porsche Motorsport / Carbo Tech",
+      "explodeVector": [
+        0,
+        0.4,
+        0
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "mesh_10_10_918_monocoque"
+    },
+    {
+      "id": "15-10-C-918-targa-roof-panels",
+      "systemCode": "15",
+      "subCode": "10",
+      "name": "Two-Piece Removable Carbon Targa Roof Panels",
+      "side": "C",
+      "material": "Carbon Fiber Prepreg",
+      "massKG": {
+        "value": 6,
+        "unit": "kg",
+        "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Porsche Karosserie",
+      "explodeVector": [
+        0,
+        0.9,
+        0
+      ],
+      "explodeDistanceMM": 500,
+      "meshIdentifier": "mesh_15_10_targa_roof"
+    },
+    {
+      "id": "20-10-C-918-mr6-flatplane-v8",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "4.6L Naturally Aspirated 90° Flat-Plane V8 Engine",
+      "side": "C",
+      "material": "Cast Aluminium & Titanium Connecting Rods",
+      "massKG": {
+        "value": 135,
+        "unit": "kg",
+        "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Porsche Motorsport Weissach",
+      "explodeVector": [
+        0,
+        -0.4,
+        0.6
+      ],
+      "explodeDistanceMM": 650,
+      "meshIdentifier": "mesh_20_10_mr6_engine"
+    },
+    {
+      "id": "25-10-F-918-front-electric-motor",
+      "systemCode": "25",
+      "subCode": "10",
+      "name": "Front Axle Permanent Magnet Synchronous Motor (129 PS)",
+      "side": "C",
+      "material": "Rare Earth Magnets & Copper",
+      "massKG": {
+        "value": 31,
+        "unit": "kg",
+        "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "GKN Driveline",
+      "explodeVector": [
+        0,
+        -0.3,
+        -0.8
+      ],
+      "explodeDistanceMM": 500,
+      "meshIdentifier": "mesh_25_10_front_motor"
+    },
+    {
+      "id": "25-20-C-918-liquid-cooled-hybrid-battery",
+      "systemCode": "25",
+      "subCode": "20",
+      "name": "6.8 kWh Liquid-Cooled Lithium-Ion Traction Battery",
+      "side": "C",
+      "material": "312 Cylindrical Lithium-Ion Cells",
+      "massKG": {
+        "value": 138,
+        "unit": "kg",
+        "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Samsung SDI / Porsche",
+      "explodeVector": [
+        0,
+        -0.5,
+        0.1
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "mesh_25_20_battery_pack"
+    },
+    {
+      "id": "30-10-C-918-7speed-pdk-transmission",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "7-Speed Dual-Clutch PDK Transmission (Inverted Mounting)",
+      "side": "C",
+      "material": "Aluminium Case & Hardened Steel Gears",
+      "massKG": {
+        "value": 115,
+        "unit": "kg",
+        "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+        "confidence": "derived",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "ZF Friedrichshafen",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.9
+      ],
+      "explodeDistanceMM": 550,
+      "meshIdentifier": "mesh_30_10_pdk_gearbox"
+    },
+    {
+      "id": "35-10-C-918-top-pipe-inconel-exhaust",
+      "systemCode": "35",
+      "subCode": "10",
+      "name": "Top Pipes High-Mount Inconel Exhaust System",
+      "side": "C",
+      "material": "Thin-Wall Inconel Superalloy",
+      "massKG": {
+        "value": 12.5,
+        "unit": "kg",
+        "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Eissmann / Porsche",
+      "explodeVector": [
+        0,
+        0.6,
+        0.5
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "mesh_35_10_top_pipes"
+    },
+    {
+      "id": "50-10-FL-918-pccb-ceramic-composite-rotor",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "410mm PCCB Carbon Ceramic Front Rotors",
+      "side": "FL",
+      "material": "Carbon Fiber Reinforced Ceramic",
+      "massKG": {
+        "value": 6.1,
+        "unit": "kg",
+        "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+        "confidence": "derived",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo",
+      "explodeVector": [
+        -1,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 550,
+      "meshIdentifier": "mesh_50_10_pccb_fl"
+    },
+    {
+      "id": "65-10-C-918-active-aero-wing",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Active Multi-Stage Rear Carbon Wing and Flap System",
+      "side": "C",
+      "material": "Carbon Fiber Composite",
+      "massKG": {
+        "value": 13,
+        "unit": "kg",
+        "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+        "confidence": "derived",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Porsche Aerodynamics",
+      "explodeVector": [
+        0,
+        0.8,
+        0.5
+      ],
+      "explodeDistanceMM": 550,
+      "meshIdentifier": "mesh_65_10_rear_wing"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

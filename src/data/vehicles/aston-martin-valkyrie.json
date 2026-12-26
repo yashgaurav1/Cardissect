@@ -1,0 +1,777 @@
+{
+  "id": "aston-martin-valkyrie",
+  "slug": "aston-martin-valkyrie",
+  "make": "Aston Martin",
+  "model": "Valkyrie",
+  "generation": "Adrian Newey Design",
+  "productionStart": 2021,
+  "productionEnd": null,
+  "category": "hypercar",
+  "assemblyLocation": "Gaydon, Warwickshire, England",
+  "layout": "Mid-RWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 45000,
+    "unit": "Nm/deg",
+    "source": "https://www.astonmartin.com/en/models/valkyrie",
+    "confidence": "published",
+    "notes": "Formula 1-derived structural carbon-fiber monocoque with zero steel structural components",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4500,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1940,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 1980,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1070,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2770,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1720,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1640,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 90,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 910,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 820,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1130,
+      "unit": "kg",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1030,
+      "unit": "kg",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 44,
+      "unit": "%",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 56,
+      "unit": "%",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.35,
+      "unit": "Cd",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.75,
+      "unit": "m²",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 1100,
+      "unit": "kg",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 300,
+      "unit": "km/h",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Twin Longitudinal Underbody Venturi Ground-Effect Tunnels",
+      "Active Front Diffuser Flaps",
+      "Active Rear Aerofoil Flaps"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "Cosworth 6.5L Naturally Aspirated 65° V12",
+    "architecture": "V12",
+    "bankAngleDeg": 65,
+    "aspiration": "Naturally Aspirated",
+    "displacementCC": {
+      "value": 6500,
+      "unit": "cc",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 98,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 71.8,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 13,
+      "unit": ":1",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "valvetrain": "Gear-driven DOHC 4 valves per cylinder with titanium valves and F1-derived finger followers",
+    "firingOrder": "1-12-5-8-3-10-6-7-2-11-4-9",
+    "lubrication": "Structural dry sump with multi-stage centrifugal scavenge pumps",
+    "redlineRPM": {
+      "value": 11100,
+      "unit": "rpm",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Max Engine Speed: 11,100 rpm"
+    },
+    "peakPowerKW": {
+      "value": 746,
+      "unit": "kW",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 1000,
+      "unit": "hp",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 10500,
+      "unit": "rpm",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 740,
+      "unit": "Nm",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 7000,
+      "unit": "rpm",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "figureFound": true,
+      "quote": "Engine Torque: 780 Nm @ 7,000 rpm"
+    }
+  },
+  "electricDrive": {
+    "motorCount": 1,
+    "motorType": "Integral Powertrain / Rimac High-Power Density E-Motor",
+    "systemVoltageV": {
+      "value": 400,
+      "unit": "V",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "batteryGrossKWH": {
+      "value": 1.68,
+      "unit": "kWh",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "batteryNetKWH": {
+      "value": 1.45,
+      "unit": "kWh",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputPowerKW": {
+      "value": 850,
+      "unit": "kW",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputTorqueNM": {
+      "value": 900,
+      "unit": "Nm",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "thermalManagement": "Immersion liquid-cooled Rimac high-C-rate battery module"
+  },
+  "transmission": {
+    "type": "Sequential",
+    "designation": "Ricardo 7-Speed Single-Clutch Paddle Shift Sequential",
+    "speeds": 7,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.12
+      },
+      {
+        "gear": 2,
+        "ratio": 2.25
+      },
+      {
+        "gear": 3,
+        "ratio": 1.7
+      },
+      {
+        "gear": 4,
+        "ratio": 1.34
+      },
+      {
+        "gear": 5,
+        "ratio": 1.08
+      },
+      {
+        "gear": 6,
+        "ratio": 0.89
+      },
+      {
+        "gear": 7,
+        "ratio": 0.75
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.55,
+      "unit": ":1",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 2.9,
+      "unit": ":1",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "Structural mechanical limited-slip differential integrated into magnesium transaxle case"
+  },
+  "chassis": {
+    "frontSuspension": "F1-style pushrod double wishbones with carbon-fiber aero suspension shrouds",
+    "rearSuspension": "F1-style pushrod double wishbones with carbon-fiber aero suspension shrouds",
+    "damperType": "Multimatic active DSSV spool-valve dampers with active ride height",
+    "antiRollBarFront": "Torsion bar anti-roll system with hydraulic heave spring",
+    "antiRollBarRear": "Torsion bar anti-roll system with hydraulic heave spring",
+    "steeringType": "Electro-hydraulic rack and pinion",
+    "steeringRatio": {
+      "value": 11.2,
+      "unit": ":1",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "discDiameterMM": {
+        "value": 420,
+        "unit": "mm",
+        "source": "https://www.astonmartin.com/en/models/valkyrie",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2026-12-26",
+        "figureFound": true,
+        "quote": "Front: Ventilated CCM-R brake discs (420mm diameter) with six-piston calipers"
+      },
+      "discThicknessMM": {
+        "value": 34,
+        "unit": "mm",
+        "source": "https://www.astonmartin.com/en/models/valkyrie",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6,
+      "material": "Surface Transforms carbon-silicon carbide (CCST) discs with titanium calipers"
+    },
+    "brakesRear": {
+      "discDiameterMM": {
+        "value": 385,
+        "unit": "mm",
+        "source": "https://www.astonmartin.com/en/models/valkyrie",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2026-12-26",
+        "figureFound": true,
+        "quote": "Rear: Ventilated CCM-R brake discs (385mm diameter) with six-piston calipers"
+      },
+      "discThicknessMM": {
+        "value": 34,
+        "unit": "mm",
+        "source": "https://www.astonmartin.com/en/models/valkyrie",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6,
+      "material": "Surface Transforms carbon-silicon carbide (CCST) discs with titanium calipers"
+    },
+    "wheelsFront": "20 x 9.5J ultra-lightweight magnesium alloy with carbon aero discs",
+    "wheelsRear": "21 x 11.5J ultra-lightweight magnesium alloy with carbon aero discs",
+    "tyresFront": "Michelin Pilot Sport Cup 2 265/35 ZR20",
+    "tyresRear": "Michelin Pilot Sport Cup 2 325/30 ZR21"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 2.5,
+      "unit": "s",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 5.4,
+      "unit": "s",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 355,
+      "unit": "km/h",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 28.5,
+      "unit": "m",
+      "source": "https://www.astonmartin.com/en/models/valkyrie",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-valkyrie-monocoque",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Full Carbon-Fiber Teardrop Monocoque Tub",
+      "side": "C",
+      "material": "T1000 High-Modulus Carbon Fiber with Zero Steel Inclusions",
+      "massKG": {
+        "value": 85,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/valkyrie",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Multimatic / Red Bull Advanced Technologies",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "geo_valkyrie_tub",
+      "notes": "Radical shrink-wrapped teardrop cockpit creating massive underfloor Venturi tunnels"
+    },
+    {
+      "id": "15-10-C-valkyrie-gullwing-doors",
+      "systemCode": "15",
+      "subCode": "10",
+      "name": "Miniature Gullwing Roof-Hinged Doors",
+      "side": "C",
+      "material": "Pre-preg Carbon Composite",
+      "massKG": {
+        "value": 8,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/valkyrie",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Aston Martin",
+      "explodeVector": [
+        0.4,
+        0.5,
+        0
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "geo_valkyrie_doors",
+      "notes": "Minimal roof-hinged access hatches preserving unbroken aero flank lines"
+    },
+    {
+      "id": "20-10-C-valkyrie-cosworth-v12",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "6.5L Naturally Aspirated 65° V12 Engine (11,100 RPM)",
+      "side": "C",
+      "material": "Billet Milled Aluminium-Silicon with F1-Spec Titanium Rods",
+      "massKG": {
+        "value": 206,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/valkyrie",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Cosworth Engineering",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.5
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "geo_valkyrie_cosworth_v12",
+      "notes": "Fully stressed structural member bolting directly to monocoque; redlines at 11,100 RPM"
+    },
+    {
+      "id": "25-10-C-valkyrie-rimac-kers",
+      "systemCode": "25",
+      "subCode": "10",
+      "name": "Rimac Hybrid KERS System & 1.68 kWh Battery Cell",
+      "side": "C",
+      "material": "Permanent Magnet Synchronous Machine & Carbon Pack",
+      "massKG": {
+        "value": 45,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/valkyrie",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Rimac Automobili / Integral Powertrain",
+      "explodeVector": [
+        0,
+        -0.1,
+        0.8
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "geo_valkyrie_rimac_kers",
+      "notes": "Provides 160 hp electric boost and powers reverse gear via the electric motor"
+    },
+    {
+      "id": "30-10-C-valkyrie-ricardo-box",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "Ricardo 7-Speed Sequential Structural Transaxle",
+      "side": "C",
+      "material": "Magnesium Case & Hardened CrMo Gearsets",
+      "massKG": {
+        "value": 75,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/valkyrie",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ricardo plc",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.9
+      ],
+      "explodeDistanceMM": 500,
+      "meshIdentifier": "geo_valkyrie_gearbox",
+      "notes": "Acts as the structural mounting point for the entire rear pushrod suspension assembly"
+    },
+    {
+      "id": "40-10-C-valkyrie-multimatic-suspension",
+      "systemCode": "40",
+      "subCode": "10",
+      "name": "Pushrod Double Wishbones with Multimatic Active DSSV",
+      "side": "C",
+      "material": "Carbon-Aerofoil Shrouded Wishbones & DSSV Spool Valves",
+      "massKG": {
+        "value": 29,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/valkyrie",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Multimatic Motorsports",
+      "explodeVector": [
+        -0.6,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "geo_valkyrie_suspension",
+      "notes": "Active heave control resisting extreme aero downforce loads exceeding 1.1 tonnes"
+    },
+    {
+      "id": "50-10-C-valkyrie-ccst-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "420mm Surface Transforms Carbon-Silicon Carbide Brakes",
+      "side": "C",
+      "material": "Continuous-Fiber Carbon Silicon Carbide (CCST)",
+      "massKG": {
+        "value": 30,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/valkyrie",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Surface Transforms / Alcon",
+      "explodeVector": [
+        0.6,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "geo_valkyrie_brakes",
+      "notes": "Advanced carbon-ceramic matrix offering twice the thermal conductivity of standard discs"
+    },
+    {
+      "id": "55-10-C-valkyrie-magnesium-rims",
+      "systemCode": "55",
+      "subCode": "10",
+      "name": "Forged Magnesium Wheels with Carbon Aero Discs",
+      "side": "C",
+      "material": "Forged Magnesium Alloy & Autoclave Carbon Laminate",
+      "massKG": {
+        "value": 31,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/valkyrie",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "BBS / Aston Martin",
+      "explodeVector": [
+        0.8,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 550,
+      "meshIdentifier": "geo_valkyrie_wheels",
+      "notes": "Center-lock magnesium wheels fitted with rotating carbon turbofans to evacuate brake heat"
+    },
+    {
+      "id": "65-10-C-valkyrie-venturi-tunnels",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Full-Length Underfloor Venturi Ground-Effect Tunnels",
+      "side": "C",
+      "material": "Structural Carbon Composite with Kevlar Skid Blocks",
+      "massKG": {
+        "value": 24,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/valkyrie",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Red Bull Advanced Technologies",
+      "explodeVector": [
+        0,
+        -0.4,
+        0
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "geo_valkyrie_venturi",
+      "notes": "Adrian Newey's signature innovation: twin full-length underbody venturis generating 1,100 kg downforce"
+    },
+    {
+      "id": "80-10-C-valkyrie-f1-feet-up-cockpit",
+      "systemCode": "80",
+      "subCode": "10",
+      "name": "Formula 1 'Feet-Up' Recumbent Driving Cell",
+      "side": "C",
+      "material": "Bonded Foam Pads onto Raw Monocoque & Detachable F1 Wheel",
+      "massKG": {
+        "value": 11,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/en/models/valkyrie",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Aston Martin",
+      "explodeVector": [
+        0,
+        0.3,
+        0
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "geo_valkyrie_cockpit",
+      "notes": "Driver and passenger sit in a true feet-up Formula 1 reclined position to maximize aero tunnel volume"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "porsche-918-spyder",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Porsche",
+    "model": "918 Spyder",
+    "generation": "Weissach Package",
+    "productionStart": 2013,
+    "productionEnd": 2015,
+    "category": "hypercar",
+    "layout": "Mid-AWD",
+    "structureType": "carbon_monocoque",
+    "assemblyLocation": "Stuttgart-Zuffenhausen, Baden-Württemberg, Germany",
+    "torsionalRigidityNMPerDeg": 40000
+  },
+  "exterior": {
+    "lengthMM": 4643,
+    "widthMM": 1940,
+    "heightMM": 1167,
+    "wheelbaseMM": 2730,
+    "trackFrontMM": 1664,
+    "trackRearMM": 1612,
+    "overhangFrontMM": 985,
+    "groundClearanceMM": 105,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 9
+  },
+  "mechanical": {
+    "powertrainType": "hybrid",
+    "engine": {
+      "architecture": "V8",
+      "bankAngleDeg": 90,
+      "aspiration": "Naturally Aspirated",
+      "turboCount": 0,
+      "displacementCC": 4593,
+      "boreMM": 95,
+      "strokeMM": 81,
+      "firingOrder": "1-8-3-6-4-5-2-7",
+      "valvetrain": "DOHC 32-valve flat-plane crank with DLC finger followers",
+      "redlineRPM": 9150,
+      "peakPowerKW": 447,
+      "peakPowerHP": 608,
+      "maxTorqueNM": 540
+    },
+    "performance": {
+      "acceleration0to100KMH": 2.6,
+      "acceleration0to200KMH": 7.2,
+      "topSpeedKMH": 345
+    },
+    "electricDrive": {
+      "motorCount": 2,
+      "motorType": "Front permanent magnet synchronous motor (129 hp) + rear hybrid module motor (156 hp)",
+      "systemVoltageV": 385,
+      "batteryGrossKWH": 6.8,
+      "batteryNetKWH": 6.1,
+      "totalPowerKW": null,
+      "totalTorqueNM": null
+    },
+    "transmission": {
+      "type": "DCT",
+      "designation": "7-speed Porsche Doppelkupplung (PDK)",
+      "speeds": 7,
+      "finalDriveRatio": 3.09,
+      "differential": "Mechanical limited-slip differential with Porsche Torque Vectoring Plus (PTV Plus)",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Double wishbone with electro-mechanical power steering",
+      "rearSuspension": "Multi-link with active rear-wheel steering (up to 3 degrees)",
+      "pushrodInboardMentioned": false,
+      "damperType": "Porsche Active Suspension Management (PASM) with adaptive dampers",
+      "steeringType": "Electro-mechanical power steering with variable ratio",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Porsche Ceramic Composite Brake (PCCB)",
+        "discDiameterMM": 410,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "Porsche Ceramic Composite Brake (PCCB)",
+        "discDiameterMM": 390,
+        "caliperPistons": 4
+      },
+      "tyresFront": "265/35 ZR20 Michelin Pilot Sport Cup 2",
+      "tyresRear": "325/30 ZR21 Michelin Pilot Sport Cup 2",
+      "wheelsFront": "20-inch Weissach Lightweight Magnesium Wheels",
+      "wheelsRear": "21-inch Weissach Lightweight Magnesium Wheels"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 261,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 47,
+    "derived": 7,
+    "estimated": 1,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "press.porsche.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4643 mm, WB=2730 mm, W=1940 mm, H=1167 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to 265/35 ZR20 Michelin Pilot Sport Cup 2 / 325/30 ZR21 Michelin Pilot Sport Cup 2."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V8 4593 cc, Naturally Aspirated + 2 hybrid motor(s)."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "DCT · 7-speed Porsche Doppelkupplung (PDK)."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Double wishbone with electro-mechanical power steering front / Multi-link with active rear-wheel steering (up to 3 degrees) rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 410 mm / Rear 390 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Layout-appropriate nose radiator(s), cooling fan(s), and tunnel pipes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "261 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "pass",
+      "note": "47 published, 7 derived, 1 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 4,
+    "partial": 10,
+    "gap": 1
+  }
+}

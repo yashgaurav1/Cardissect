@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "jaguar-xj220",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Jaguar",
+    "model": "XJ220",
+    "generation": "XJ220 Road Car",
+    "productionStart": 1992,
+    "productionEnd": 1994,
+    "category": "icon",
+    "layout": "Mid-RWD",
+    "structureType": "carbon_monocoque",
+    "assemblyLocation": "Bloxham, Oxfordshire, England",
+    "torsionalRigidityNMPerDeg": 12500
+  },
+  "exterior": {
+    "lengthMM": 4930,
+    "widthMM": 2009,
+    "heightMM": 1150,
+    "wheelbaseMM": 2640,
+    "trackFrontMM": 1650,
+    "trackRearMM": 1588,
+    "overhangFrontMM": 1090,
+    "groundClearanceMM": 105,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 9
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "V6",
+      "bankAngleDeg": 90,
+      "aspiration": "Twin-Turbo",
+      "turboCount": 2,
+      "displacementCC": 3498,
+      "boreMM": 94,
+      "strokeMM": 84,
+      "firingOrder": "1-6-3-2-5-4",
+      "valvetrain": "DOHC 4 valves per cylinder (24 valves total) derived from Group B Austin Metro 6R4",
+      "redlineRPM": 7200,
+      "peakPowerKW": 404,
+      "peakPowerHP": 542,
+      "maxTorqueNM": 644
+    },
+    "performance": {
+      "acceleration0to100KMH": 3.8,
+      "acceleration0to200KMH": 12,
+      "topSpeedKMH": 349.4
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "Manual",
+      "designation": "FF Developments Transverse 5-Speed Manual Transaxle",
+      "speeds": 5,
+      "finalDriveRatio": 3.36,
+      "differential": "Viscous coupling limited-slip differential",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Double wishbones, Bilstein gas-pressurized dampers, coaxial coil springs, anti-roll bar",
+      "rearSuspension": "Double wishbones, dual coilover dampers per side, anti-roll bar",
+      "pushrodInboardMentioned": false,
+      "damperType": "Bilstein competition gas dampers with hydraulic height adjustment",
+      "steeringType": "Unassisted rack and pinion (2.5 turns lock-to-lock)",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Cross-drilled ventilated cast iron rotors with AP Racing 4-piston aluminum calipers",
+        "discDiameterMM": 330,
+        "caliperPistons": 4
+      },
+      "brakesRear": {
+        "material": "Cross-drilled ventilated cast iron rotors with AP Racing 4-piston aluminum calipers",
+        "discDiameterMM": 300,
+        "caliperPistons": 4
+      },
+      "tyresFront": "Bridgestone Expedia S-01 255/45 ZR17",
+      "tyresRear": "Bridgestone Expedia S-01 345/35 ZR18",
+      "wheelsFront": "17 x 9.0J Speedline 5-spoke modular alloy wheels",
+      "wheelsRear": "18 x 11.0J Speedline 5-spoke modular alloy wheels"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 236,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 0,
+    "derived": 0,
+    "estimated": 50,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "jaguar.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4930 mm, WB=2640 mm, W=2009 mm, H=1150 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to Bridgestone Expedia S-01 255/45 ZR17 / Bridgestone Expedia S-01 345/35 ZR18."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V6 3498 cc, Twin-Turbo."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "Manual · FF Developments Transverse 5-Speed Manual Transaxle."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Double wishbones, Bilstein gas-pressurized dampers, coaxial coil springs, anti-roll bar front / Double wishbones, dual coilover dampers per side, anti-roll bar rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 330 mm / Rear 300 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Dual nose radiators + twin side-pod charge-air intercoolers behind door intakes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (wing, no-splitter, diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "236 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "partial",
+      "note": "0 published, 0 derived, 50 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 3,
+    "partial": 11,
+    "gap": 1
+  }
+}

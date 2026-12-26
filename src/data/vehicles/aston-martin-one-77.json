@@ -1,0 +1,742 @@
+{
+  "id": "aston-martin-one-77",
+  "slug": "aston-martin-one-77",
+  "make": "Aston Martin",
+  "model": "One-77",
+  "generation": "One-77",
+  "productionStart": 2009,
+  "productionEnd": 2012,
+  "category": "hypercar",
+  "assemblyLocation": "Gaydon, Warwickshire, England",
+  "layout": "F-Mid-RWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 30000,
+    "unit": "Nm/deg",
+    "source": "https://www.astonmartin.com/",
+    "confidence": "estimated",
+    "notes": "Full carbon-fibre monocoque tub engineered in partnership with Multimatic Canada.; Source is a bare domain or homepage, not specific document evidence",
+    "sourceStatus": "not-evidence",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4601,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 1999,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2204,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1222,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2791,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1706,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1627,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 100,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 960,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 850,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1630,
+      "unit": "kg",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1500,
+      "unit": "kg",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 49,
+      "unit": "%",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 51,
+      "unit": "%",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.35,
+      "unit": "Cd",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.98,
+      "unit": "m²",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 240,
+      "unit": "kg",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 300,
+      "unit": "km/h",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Active Deployable Aerodynamic Rear Aerofoil Spoiler",
+      "Front Fender Strakes Cutting Aerodynamic Flow Around Doors",
+      "Carbon-Fibre Underbody Diffuser Tunnels"
+    ],
+    "dragReductionSystemDRS": false
+  },
+  "engine": {
+    "engineCode": "Cosworth-Aston Martin 7.3L 65-Degree Naturally Aspirated V12",
+    "architecture": "V12",
+    "bankAngleDeg": 65,
+    "aspiration": "Naturally Aspirated",
+    "displacementCC": {
+      "value": 7312,
+      "unit": "cc",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 94,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 87.8,
+      "unit": "mm",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 10.9,
+      "unit": ":1",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "valvetrain": "Quad-cam 4 valves per cylinder (48 valves total) with CNC-ported combustion chambers and titanium intake valves",
+    "firingOrder": "1-7-5-11-3-9-6-12-2-8-4-10",
+    "lubrication": "Dry sump lubrication with 4-stage scavenge pumps and aluminum oil reservoir",
+    "redlineRPM": {
+      "value": 8000,
+      "unit": "rpm",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 559,
+      "unit": "kW",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 750,
+      "unit": "hp",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 7500,
+      "unit": "rpm",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 750,
+      "unit": "Nm",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 5000,
+      "unit": "rpm",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "Sequential",
+    "designation": "Graziano 6-Speed Automated Manual Rear Transaxle",
+    "speeds": 6,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.15
+      },
+      {
+        "gear": 2,
+        "ratio": 1.95
+      },
+      {
+        "gear": 3,
+        "ratio": 1.44
+      },
+      {
+        "gear": 4,
+        "ratio": 1.15
+      },
+      {
+        "gear": 5,
+        "ratio": 0.94
+      },
+      {
+        "gear": 6,
+        "ratio": 0.79
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.73,
+      "unit": ":1",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 3.2,
+      "unit": ":1",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "differential": "Mechanical limited-slip differential with carbon torque tube link"
+  },
+  "chassis": {
+    "frontSuspension": "Independent double wishbones, pushrod-actuated inboard Multimatic DSSV dampers, anti-roll bar",
+    "rearSuspension": "Independent double wishbones, pushrod-actuated inboard Multimatic DSSV dampers, anti-roll bar",
+    "damperType": "Multimatic Dynamic Suspensions Spool Valve (DSSV) dampers with electrohydraulic ride height control",
+    "antiRollBarFront": "Tubular steel anti-roll bar",
+    "antiRollBarRear": "Tubular steel anti-roll bar",
+    "steeringType": "Hydraulically power-assisted rack and pinion (2.7 turns lock-to-lock)",
+    "steeringRatio": {
+      "value": 15,
+      "unit": ":1",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "discDiameterMM": {
+        "value": 398,
+        "unit": "mm",
+        "source": "https://www.astonmartin.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 36,
+        "unit": "mm",
+        "source": "https://www.astonmartin.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6,
+      "material": "Carbon Ceramic Matrix (CCM) with Brembo 6-piston monobloc calipers"
+    },
+    "brakesRear": {
+      "discDiameterMM": {
+        "value": 360,
+        "unit": "mm",
+        "source": "https://www.astonmartin.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://www.astonmartin.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4,
+      "material": "Carbon Ceramic Matrix (CCM) with Brembo 4-piston monobloc calipers"
+    },
+    "wheelsFront": "20 x 9.5J 10-spoke forged aluminum alloy wheels",
+    "wheelsRear": "20 x 12.0J 10-spoke forged aluminum alloy wheels",
+    "tyresFront": "Pirelli P Zero Corsa 255/35 ZR20",
+    "tyresRear": "Pirelli P Zero Corsa 335/30 ZR20"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 3.5,
+      "unit": "s",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 10.2,
+      "unit": "s",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "topSpeedKMH": {
+      "value": 354,
+      "unit": "km/h",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "notes": "Officially clocked at 220.007 mph (354.067 km/h) in engineering high-speed testing in December 2009.; Source is a bare domain or homepage, not specific document evidence",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 32.5,
+      "unit": "m",
+      "source": "https://www.astonmartin.com/",
+      "confidence": "estimated",
+      "sourceStatus": "not-evidence",
+      "checkedAt": "2026-11-19",
+      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-multimatic-carbon-monocoque",
+      "systemCode": "10",
+      "subCode": "10",
+      "side": "C",
+      "name": "Full Carbon-Fibre Monocoque Safety Tub & Aluminum Subframes",
+      "material": "Toray Carbon Fibre Pre-preg & Billet Machined Aluminum Subframes",
+      "massKG": {
+        "value": 115,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Multimatic Canada / Aston Martin",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "geo_one77_monocoque",
+      "notes": "Ultra-rigid tub engineered to withstand front-mid 750 hp V12 torsional loads."
+    },
+    {
+      "id": "15-10-C-handcrafted-aluminum-panels",
+      "systemCode": "15",
+      "subCode": "10",
+      "side": "C",
+      "name": "Hand-Wheeled Aluminum Body Panels with Sculpted Venturi Strakes",
+      "material": "Hand-Beaten Sheet Aluminum Alloy",
+      "massKG": {
+        "value": 72,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Aston Martin Works Gaydon",
+      "explodeVector": [
+        0,
+        230,
+        0
+      ],
+      "explodeDistanceMM": 250,
+      "meshIdentifier": "geo_one77_body",
+      "notes": "Each panel beaten by hand over wooden bucks; seamless coachbuilt surfacing."
+    },
+    {
+      "id": "20-10-C-cosworth-7-3l-v12-engine",
+      "systemCode": "20",
+      "subCode": "10",
+      "side": "C",
+      "name": "Cosworth 7.3L 65-Degree Naturally Aspirated V12 Engine Assembly",
+      "material": "Aluminum Alloy Block, Titanium Valves, Dry Sump Casing",
+      "massKG": {
+        "value": 260,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Cosworth Northampton",
+      "explodeVector": [
+        0,
+        -150,
+        -220
+      ],
+      "explodeDistanceMM": 340,
+      "meshIdentifier": "geo_one77_engine_v12",
+      "notes": "Most powerful naturally aspirated production road car engine at launch (750 hp)."
+    },
+    {
+      "id": "30-10-C-carbon-torque-tube-transaxle",
+      "systemCode": "30",
+      "subCode": "10",
+      "side": "C",
+      "name": "Magnesium Torque Tube with Carbon Prop-Shaft & Graziano 6-Speed Transaxle",
+      "material": "Magnesium Casing, Carbon-Fibre Prop-Shaft",
+      "massKG": {
+        "value": 78,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Graziano Trasmissioni Italy",
+      "explodeVector": [
+        0,
+        -100,
+        390
+      ],
+      "explodeDistanceMM": 410,
+      "meshIdentifier": "geo_one77_transaxle",
+      "notes": "Rear mid-mounted transaxle achieves nearly perfect 49/51 front-to-rear mass distribution."
+    },
+    {
+      "id": "40-10-FL-multimatic-dssv-suspension",
+      "systemCode": "40",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left Inboard Pushrod Double Wishbone & Multimatic Spool-Valve Damper",
+      "material": "Forged Aluminum Wishbones, Stainless Pushrod, DSSV Spool Valve",
+      "massKG": {
+        "value": 15,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Multimatic Motorsports Canada",
+      "explodeVector": [
+        -370,
+        0,
+        -170
+      ],
+      "explodeDistanceMM": 370,
+      "meshIdentifier": "geo_one77_susp_fl",
+      "notes": "First road car in history equipped with precision Multimatic DSSV spool-valve dampers."
+    },
+    {
+      "id": "50-10-FL-brembo-ccm-brakes",
+      "systemCode": "50",
+      "subCode": "10",
+      "side": "FL",
+      "name": "Front-Left 398mm Carbon-Ceramic Rotor & Brembo 6-Piston Caliper",
+      "material": "Carbon Ceramic Matrix (CCM) & Monobloc Aluminum Caliper",
+      "massKG": {
+        "value": 11.5,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Brembo",
+      "explodeVector": [
+        -440,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 440,
+      "meshIdentifier": "geo_one77_brake_fl",
+      "notes": "Massive 398mm rotors with unique internal cooling vane architecture."
+    },
+    {
+      "id": "55-10-FL-10spoke-forged-wheels",
+      "systemCode": "55",
+      "subCode": "10",
+      "side": "FL",
+      "name": "20\" 10-Spoke Forged Aluminum Road Wheel",
+      "material": "Forged Aluminum Alloy",
+      "massKG": {
+        "value": 14.5,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Aston Martin Gaydon",
+      "explodeVector": [
+        -540,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 540,
+      "meshIdentifier": "geo_one77_wheel_fl",
+      "notes": "Diamond-turned finish with graphite grey inner spokes."
+    },
+    {
+      "id": "65-10-C-active-deployable-rear-wing",
+      "systemCode": "65",
+      "subCode": "10",
+      "side": "C",
+      "name": "Active Electrically Deployable Rear Aerofoil Wing",
+      "material": "Carbon Fibre Composite with Electric Actuators",
+      "massKG": {
+        "value": 6.8,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Aston Martin Gaydon",
+      "explodeVector": [
+        0,
+        180,
+        420
+      ],
+      "explodeDistanceMM": 430,
+      "meshIdentifier": "geo_one77_wing",
+      "notes": "Deploys automatically at high speeds to balance front and rear downforce."
+    },
+    {
+      "id": "80-10-C-handcrafted-leather-cockpit",
+      "systemCode": "80",
+      "subCode": "10",
+      "side": "C",
+      "name": "Handcrafted Leather Atelier Cockpit with Anodized Aluminum Controls",
+      "material": "Semi-Aniline Bridge of Weir Leather, Billet Aluminum & Carbon Fibre",
+      "massKG": {
+        "value": 31,
+        "unit": "kg",
+        "source": "https://www.astonmartin.com/",
+        "confidence": "estimated",
+        "sourceStatus": "not-evidence",
+        "checkedAt": "2026-11-19",
+        "notes": "Source is a bare domain or homepage, not specific document evidence",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Aston Martin Gaydon",
+      "explodeVector": [
+        0,
+        110,
+        -50
+      ],
+      "explodeDistanceMM": 150,
+      "meshIdentifier": "geo_one77_cockpit",
+      "notes": "Flat-bottomed steering wheel wrapped in Alcantara with integrated start button."
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

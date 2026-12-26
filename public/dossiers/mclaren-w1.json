@@ -1,0 +1,212 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "mclaren-w1",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "McLaren",
+    "model": "W1",
+    "generation": "1-Car Pinnacle Lineage",
+    "productionStart": 2025,
+    "productionEnd": null,
+    "category": "hypercar",
+    "layout": "Mid-RWD",
+    "structureType": "carbon_monocoque",
+    "assemblyLocation": "Woking, Surrey, United Kingdom",
+    "torsionalRigidityNMPerDeg": 62000
+  },
+  "exterior": {
+    "lengthMM": 4635,
+    "widthMM": 2074,
+    "heightMM": 1182,
+    "wheelbaseMM": 2680,
+    "trackFrontMM": 1720,
+    "trackRearMM": 1670,
+    "overhangFrontMM": 1010,
+    "groundClearanceMM": 105,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 8
+  },
+  "mechanical": {
+    "powertrainType": "hybrid",
+    "engine": {
+      "architecture": "V8",
+      "bankAngleDeg": 90,
+      "aspiration": "Twin-Turbo",
+      "turboCount": 2,
+      "displacementCC": 3988,
+      "boreMM": 83,
+      "strokeMM": 92.2,
+      "firingOrder": "1-8-2-7-4-5-3-6",
+      "valvetrain": "DOHC 32-valve flat-plane crank with finger follower actuation",
+      "redlineRPM": 9200,
+      "peakPowerKW": 682,
+      "peakPowerHP": 928,
+      "maxTorqueNM": 900
+    },
+    "performance": {
+      "acceleration0to100KMH": 2.7,
+      "acceleration0to200KMH": 5.8,
+      "topSpeedKMH": 350
+    },
+    "electricDrive": {
+      "motorCount": 1,
+      "motorType": "Radial Flux E-module with integrated silicon carbide motor control",
+      "systemVoltageV": 800,
+      "batteryGrossKWH": 1.384,
+      "batteryNetKWH": 1.25,
+      "totalPowerKW": null,
+      "totalTorqueNM": null
+    },
+    "transmission": {
+      "type": "DCT",
+      "designation": "8-speed dual-clutch transmission with E-reverse",
+      "speeds": 8,
+      "finalDriveRatio": 3.48,
+      "differential": "Hydraulic electronic limited-slip differential (E-Diff)",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "McLaren Active Chassis Control III with Formula 1 pushrod geometry",
+      "rearSuspension": "Inboard pushrod suspension with active heave dampers",
+      "pushrodInboardMentioned": true,
+      "damperType": "Active Chassis Control III Hydraulic Interlinked Dampers",
+      "steeringType": "Hydraulic power-assisted rack and pinion steering",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "McLaren Carbon Ceramic Racing (MCCR+)",
+        "discDiameterMM": 390,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "McLaren Carbon Ceramic Racing (MCCR+)",
+        "discDiameterMM": 390,
+        "caliperPistons": 4
+      },
+      "tyresFront": "265/35 R19 Pirelli P Zero Trofeo RS",
+      "tyresRear": "335/30 R20 Pirelli P Zero Trofeo RS",
+      "wheelsFront": "19-inch Forged Magnesium Lightweight Wheels",
+      "wheelsRear": "20-inch Forged Magnesium Lightweight Wheels"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 267,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD",
+      "Record documents pushrod/inboard suspension; rendered geometry uses illustrative wishbone/coilover proxy"
+    ]
+  },
+  "provenance": {
+    "published": 35,
+    "derived": 14,
+    "estimated": 4,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "cars.mclaren.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4635 mm, WB=2680 mm, W=2074 mm, H=1182 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to 265/35 R19 Pirelli P Zero Trofeo RS / 335/30 R20 Pirelli P Zero Trofeo RS."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V8 3988 cc, Twin-Turbo + 1 hybrid motor(s)."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "DCT · 8-speed dual-clutch transmission with E-reverse."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "McLaren Active Chassis Control III with Formula 1 pushrod geometry front / Inboard pushrod suspension with active heave dampers rear (record names pushrod/inboard layout; rendered with illustrative wishbone+coilover proxy)."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 390 mm / Rear 390 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Dual nose radiators + twin side-pod charge-air intercoolers behind door intakes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "267 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "pass",
+      "note": "35 published, 14 derived, 4 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 4,
+    "partial": 10,
+    "gap": 1
+  }
+}

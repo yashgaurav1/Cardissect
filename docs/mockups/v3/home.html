@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Dissect — Home (Museum Object Label Direction)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian: #0E0D0B;
+      --graphite: #1C1A17;
+      --graphite-elevated: #24211D;
+      --ivory: #F2EDE4;
+      --stone: #8C867B;
+      --stone-dim: #5E5A52;
+      --champagne-bronze: #B08D57;
+      --hairline: 1px solid rgba(242, 237, 228, 0.12);
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--obsidian);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Device frame wrapper for testing 1440x900 and 390x844 */
+    .view-switcher {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 1000;
+      background: var(--graphite);
+      border: var(--hairline);
+      padding: 6px 12px;
+      display: flex;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .view-switcher button {
+      background: none;
+      border: none;
+      color: var(--stone);
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 13px;
+    }
+    .view-switcher button.active {
+      color: var(--ivory);
+      font-weight: 500;
+      border-bottom: 1px solid var(--ivory);
+    }
+
+    .frame-container {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      background: var(--obsidian);
+    }
+    .frame-container.desktop {
+      max-width: 1440px;
+    }
+    .frame-container.phone {
+      max-width: 390px;
+      border-left: var(--hairline);
+      border-right: var(--hairline);
+    }
+
+    /* Site Header */
+    header {
+      width: 100%;
+      height: 56px;
+      border-bottom: var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+    }
+    .phone header { padding: 0 16px; }
+    .brand {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--ivory);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    .brand em {
+      font-style: italic;
+    }
+    nav a {
+      color: var(--stone);
+      text-decoration: none;
+      font-size: 14px;
+      margin-left: 24px;
+    }
+    nav a:hover { color: var(--ivory); }
+
+    /* Hero stage: 12-column layout */
+    .hero-stage {
+      position: relative;
+      min-height: calc(100vh - 56px);
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      align-items: center;
+      padding: 40px 32px 60px;
+      border-bottom: var(--hairline);
+      overflow: hidden;
+    }
+    .phone .hero-stage {
+      display: flex;
+      flex-direction: column-reverse;
+      padding: 24px 16px 40px;
+      min-height: auto;
+    }
+
+    /* Studio Car Canvas crop */
+    .hero-visual {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .phone .hero-visual {
+      height: 240px;
+      margin-bottom: 24px;
+    }
+    .hero-visual img {
+      max-width: 120%;
+      height: auto;
+      object-fit: cover;
+      transform: translateX(10%);
+    }
+    .phone .hero-visual img {
+      max-width: 130%;
+      transform: translateX(5%);
+    }
+    /* 1px horizon ground line */
+    .horizon-line {
+      position: absolute;
+      bottom: 24%;
+      left: -100px;
+      right: -100px;
+      height: 1px;
+      background: rgba(242, 237, 228, 0.12);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Museum Object Label */
+    .museum-label {
+      max-width: 440px;
+      z-index: 2;
+    }
+    .meta-track {
+      font-size: 13px;
+      color: var(--stone);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 64px;
+      line-height: 0.96;
+      font-weight: 400;
+      color: var(--ivory);
+      margin-bottom: 8px;
+    }
+    .phone h1 { font-size: 44px; }
+    h1 em { font-style: italic; }
+
+    .generation-tag {
+      font-size: 15px;
+      color: var(--stone);
+      margin-bottom: 20px;
+    }
+    .statement {
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--ivory);
+      margin-bottom: 20px;
+    }
+    .phone .statement { font-size: 15px; }
+
+    .credit-line {
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--stone);
+      border-top: var(--hairline);
+      padding-top: 16px;
+      margin-bottom: 28px;
+    }
+    .credit-line strong {
+      color: var(--ivory);
+      font-weight: 400;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .primary-btn {
+      display: inline-block;
+      background: var(--ivory);
+      color: var(--obsidian);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 12px 24px;
+      transition: opacity 0.15s ease;
+    }
+    .primary-btn:hover { opacity: 0.9; }
+    .secondary-link {
+      font-size: 15px;
+      color: var(--ivory);
+      text-decoration: none;
+      border-bottom: 1px solid var(--stone);
+      padding-bottom: 2px;
+    }
+    .secondary-link:hover { border-bottom-color: var(--ivory); }
+
+    /* Three short thematic sections without numbered labels */
+    .section-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+      padding: 64px 32px;
+      border-bottom: var(--hairline);
+    }
+    .phone .section-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 40px 16px;
+    }
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      color: var(--ivory);
+      font-weight: 400;
+    }
+    .section-content {
+      max-width: 680px;
+    }
+    .section-content p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ivory);
+      margin-bottom: 20px;
+    }
+    .phone .section-content p { font-size: 15px; }
+
+    /* Visual 1: component callout preview */
+    .visual-callout {
+      border: var(--hairline);
+      background: var(--graphite);
+      padding: 24px;
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .phone .visual-callout {
+      grid-template-columns: 1fr;
+    }
+    .visual-callout img {
+      width: 100%;
+      height: auto;
+      border: var(--hairline);
+    }
+    .callout-text h4 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--ivory);
+      margin-bottom: 6px;
+    }
+    .callout-text p {
+      font-size: 14px;
+      color: var(--stone);
+      margin-bottom: 0;
+      line-height: 1.45;
+    }
+
+    /* Visual 2: Evidence footnote card */
+    .footnote-exhibit {
+      border: var(--hairline);
+      background: var(--graphite);
+      padding: 20px 24px;
+      margin-top: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ivory);
+    }
+    .footnote-exhibit .fn-num {
+      font-family: var(--font-mono);
+      color: var(--stone);
+      margin-right: 8px;
+    }
+    .footnote-exhibit a {
+      color: var(--ivory);
+      border-bottom: 1px solid var(--stone);
+      text-decoration: none;
+    }
+
+    /* Visual 3: Garage excerpt table */
+    .garage-excerpt {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      border: var(--hairline);
+    }
+    .garage-excerpt th {
+      text-align: left;
+      font-size: 13px;
+      color: var(--stone);
+      padding: 10px 16px;
+      border-bottom: var(--hairline);
+      font-weight: 400;
+    }
+    .garage-excerpt td {
+      padding: 14px 16px;
+      border-bottom: var(--hairline);
+      font-size: 15px;
+    }
+    .garage-excerpt tr:last-child td { border-bottom: none; }
+    .car-title-cell {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--ivory);
+    }
+    .mono-cell {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--stone);
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: var(--stone);
+    }
+    .phone footer {
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 24px 16px;
+    }
+    footer a { color: var(--stone); text-decoration: none; }
+    footer a:hover { color: var(--ivory); }
+  </style>
+</head>
+<body>
+
+  <div class="view-switcher">
+    <button onclick="setViewport('desktop')" id="btn-desktop" class="active">1440 × 900</button>
+    <button onclick="setViewport('phone')" id="btn-phone">390 × 844</button>
+  </div>
+
+  <div class="frame-container desktop" id="viewport-frame">
+    <div style="width: 100%; min-height: 100vh; display: flex; flex-direction: column;">
+      
+      <header>
+        <a href="#" class="brand">Car <em>Dissect</em></a>
+        <nav>
+          <a href="#">Garage</a>
+          <a href="#">Part codes</a>
+          <a href="#">About</a>
+        </nav>
+      </header>
+
+      <!-- HERO STAGE -->
+      <section class="hero-stage">
+        <!-- 1px Horizon Line across stage -->
+        <div class="horizon-line"></div>
+
+        <!-- Museum Object Label -->
+        <div class="museum-label">
+          <p class="meta-track">Exhibition piece 01</p>
+          <h1>Porsche <em>911 GT3 RS</em></h1>
+          <p class="generation-tag">992 generation · 2022</p>
+          <p class="statement">
+            Open the car, choose a component, and read what it does, why it matters on this car, and where each figure comes from.
+          </p>
+          <p class="credit-line">
+            Shown: stand-in body (CarConcept, © 2024 Darmstadt Graphics Group GmbH, CC BY 4.0), not a Porsche.
+          </p>
+          <div class="cta-row">
+            <a href="#" class="primary-btn">Inspect the 911 GT3 RS</a>
+            <a href="#" class="secondary-link">Garage · 60 cars</a>
+          </div>
+        </div>
+
+        <!-- Hero visual: real screenshot of the 3D model positioned on horizon -->
+        <div class="hero-visual">
+          <img src="../../qa/step-11/landing_1440x900.png" alt="Porsche 911 GT3 RS three-quarter perspective">
+        </div>
+      </section>
+
+      <!-- SECTION 1: ANATOMY & DISSECTION -->
+      <section class="section-grid">
+        <h2 class="section-heading">Anatomy</h2>
+        <div class="section-content">
+          <p>
+            Automobiles are dissected layer by layer: exterior coachwork, structural monocoque, cooling and powertrain, down to individual kinematic joints.
+          </p>
+          <div class="visual-callout">
+            <img src="../../qa/step-11/workbench_selected_radiator_1440x900.png" alt="Central racing radiator callout">
+            <div class="callout-text">
+              <h4>Central racing radiator</h4>
+              <p>Replaces the traditional three-radiator setup with one inclined core in the nose, channelling air through active bonnet nostrils to generate downforce.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: EVIDENCE & CITATION -->
+      <section class="section-grid">
+        <h2 class="section-heading">Evidence</h2>
+        <div class="section-content">
+          <p>
+            Every specification is verified against manufacturer technical documentation, homologation papers, or primary instrumented tests. Figures without a primary source show as unreviewed.
+          </p>
+          <div class="footnote-exhibit">
+            <span class="fn-num">1.</span> Porsche Newsroom, world premiere release, 17 Aug 2022. Published: <span style="font-family: var(--font-mono);">860 kg</span> downforce at <span style="font-family: var(--font-mono);">285 km/h</span>. <a href="https://newsroom.porsche.com" target="_blank" rel="noreferrer">newsroom.porsche.com</a>. Checked 19 Nov 2026.
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: THE FLEET -->
+      <section class="section-grid">
+        <h2 class="section-heading">Catalogue</h2>
+        <div class="section-content">
+          <p>
+            60 vehicles catalogued across six decades of sports and competition engineering. One interactive 3D workbench, with 59 technical records awaiting verified CAD models.
+          </p>
+          <table class="garage-excerpt">
+            <thead>
+              <tr>
+                <th>Vehicle</th>
+                <th>Layout</th>
+                <th>Review status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="car-title-cell">Porsche 911 GT3 RS (992)</td>
+                <td>Rear-engine, RWD</td>
+                <td><span style="color: var(--champagne-bronze);">3D workbench</span></td>
+              </tr>
+              <tr>
+                <td class="car-title-cell">Bugatti Chiron</td>
+                <td>Mid-engine, AWD</td>
+                <td class="mono-cell">Unreviewed sources</td>
+              </tr>
+              <tr>
+                <td class="car-title-cell">Ferrari F40</td>
+                <td>Mid-engine, RWD</td>
+                <td class="mono-cell">Unreviewed sources</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer>
+        <span>The anatomy of extraordinary cars</span>
+        <div>
+          <a href="#">Sources and licences</a> · <a href="#">Internal coding system</a>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    function setViewport(mode) {
+      const frame = document.getElementById('viewport-frame');
+      const btnDesk = document.getElementById('btn-desktop');
+      const btnPhone = document.getElementById('btn-phone');
+      if (mode === 'desktop') {
+        frame.className = 'frame-container desktop';
+        btnDesk.className = 'active';
+        btnPhone.className = '';
+      } else {
+        frame.className = 'frame-container phone';
+        btnDesk.className = '';
+        btnPhone.className = 'active';
+      }
+    }
+  </script>
+</body>
+</html>

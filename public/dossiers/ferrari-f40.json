@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "ferrari-f40",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Ferrari",
+    "model": "F40",
+    "generation": "Tipo F120",
+    "productionStart": 1987,
+    "productionEnd": 1992,
+    "category": "icon",
+    "layout": "Mid-RWD",
+    "structureType": "carbon_monocoque",
+    "assemblyLocation": "Maranello, Modena, Italy",
+    "torsionalRigidityNMPerDeg": 11000
+  },
+  "exterior": {
+    "lengthMM": 4358,
+    "widthMM": 1970,
+    "heightMM": 1124,
+    "wheelbaseMM": 2450,
+    "trackFrontMM": 1594,
+    "trackRearMM": 1606,
+    "overhangFrontMM": 1010,
+    "groundClearanceMM": 105,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 9
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "V8",
+      "bankAngleDeg": 90,
+      "aspiration": "Twin-Turbo",
+      "turboCount": 2,
+      "displacementCC": 2936,
+      "boreMM": 82,
+      "strokeMM": 69.5,
+      "firingOrder": "1-8-3-6-4-5-2-7",
+      "valvetrain": "DOHC 4 valves per cylinder (32 valves total), belt-driven camshafts",
+      "redlineRPM": 7750,
+      "peakPowerKW": 352,
+      "peakPowerHP": 471,
+      "maxTorqueNM": 577
+    },
+    "performance": {
+      "acceleration0to100KMH": 4.1,
+      "acceleration0to200KMH": 11,
+      "topSpeedKMH": 324
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "Manual",
+      "designation": "Ferrari 5-Speed Manual Longitudinal Transaxle",
+      "speeds": 5,
+      "finalDriveRatio": 2.9,
+      "differential": "ZF plate-type mechanical limited-slip differential (40% lockup)",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Independent unequal-length double wishbones, coaxial coil springs, Koni adjustable hydraulic dampers",
+      "rearSuspension": "Independent unequal-length double wishbones, coaxial coil springs, Koni adjustable dampers",
+      "pushrodInboardMentioned": false,
+      "damperType": "Koni adjustable hydraulic dampers with cockpit ride height lift",
+      "steeringType": "Unassisted rack and pinion (3.0 turns lock-to-lock)",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Cast Iron Cross-Drilled Brembo with 4-Piston Caliper",
+        "discDiameterMM": 330,
+        "caliperPistons": 4
+      },
+      "brakesRear": {
+        "material": "Cast Iron Cross-Drilled Brembo with 4-Piston Caliper",
+        "discDiameterMM": 330,
+        "caliperPistons": 4
+      },
+      "tyresFront": "Pirelli P Zero Asimmetrico 245/40 ZR17",
+      "tyresRear": "Pirelli P Zero Asimmetrico 335/35 ZR17",
+      "wheelsFront": "17 x 8.0J Speedline 3-piece modular alloy with center-lock nuts",
+      "wheelsRear": "17 x 13.0J Speedline 3-piece modular alloy with center-lock nuts"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 246,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 0,
+    "derived": 0,
+    "estimated": 49,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "ferrari.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4358 mm, WB=2450 mm, W=1970 mm, H=1124 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to Pirelli P Zero Asimmetrico 245/40 ZR17 / Pirelli P Zero Asimmetrico 335/35 ZR17."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V8 2936 cc, Twin-Turbo."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "Manual · Ferrari 5-Speed Manual Longitudinal Transaxle."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Independent unequal-length double wishbones, coaxial coil springs, Koni adjustable hydraulic dampers front / Independent unequal-length double wishbones, coaxial coil springs, Koni adjustable dampers rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 330 mm / Rear 330 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Dual nose radiators + twin side-pod charge-air intercoolers behind door intakes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (no-wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "246 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "partial",
+      "note": "0 published, 0 derived, 49 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 3,
+    "partial": 11,
+    "gap": 1
+  }
+}

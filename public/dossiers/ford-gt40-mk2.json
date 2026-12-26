@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "ford-gt40-mk2",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Ford",
+    "model": "GT40 Mk II",
+    "generation": "Mk II Le Mans 7.0L",
+    "productionStart": 1965,
+    "productionEnd": 1967,
+    "category": "icon",
+    "layout": "Mid-RWD",
+    "structureType": "steel_monocoque",
+    "assemblyLocation": "Slough, Berkshire, England / Shelby American, Venice, California, USA",
+    "torsionalRigidityNMPerDeg": 14000
+  },
+  "exterior": {
+    "lengthMM": 4140,
+    "widthMM": 1778,
+    "heightMM": 1029,
+    "wheelbaseMM": 2413,
+    "trackFrontMM": 1372,
+    "trackRearMM": 1372,
+    "overhangFrontMM": 940,
+    "groundClearanceMM": 102,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 8
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "V8",
+      "bankAngleDeg": 90,
+      "aspiration": "Naturally Aspirated",
+      "turboCount": 0,
+      "displacementCC": 6997,
+      "boreMM": 107.4,
+      "strokeMM": 96,
+      "firingOrder": "1-5-4-2-6-3-7-8",
+      "valvetrain": "Overhead Valve (OHV) 16V with pushrods, solid mechanical lifters and forged aluminum roller rockers",
+      "redlineRPM": 6500,
+      "peakPowerKW": 362,
+      "peakPowerHP": 485,
+      "maxTorqueNM": 644
+    },
+    "performance": {
+      "acceleration0to100KMH": 3.8,
+      "acceleration0to200KMH": 10.2,
+      "topSpeedKMH": 330
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "Manual",
+      "designation": "Kar-Kraft / Ford T44 Heavy-Duty 4-Speed Manual Transaxle",
+      "speeds": 4,
+      "finalDriveRatio": 2.77,
+      "differential": "Heavy-duty Detroit Locker mechanical positive-locking limited-slip differential",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Unequal-length double wishbones with coilover damper units and adjustable anti-roll bar",
+      "rearSuspension": "Inverted lower wishbone, single upper link, twin trailing radius rods and coil springs",
+      "pushrodInboardMentioned": false,
+      "damperType": "Koni competition twin-tube hydraulic telescopic dampers",
+      "steeringType": "Direct unassisted rack-and-pinion steering",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Ventilated Cast Iron Discs",
+        "discDiameterMM": 305,
+        "caliperPistons": 4
+      },
+      "brakesRear": {
+        "material": "Ventilated Cast Iron Discs",
+        "discDiameterMM": 305,
+        "caliperPistons": 4
+      },
+      "tyresFront": "Goodyear Blue Streak Racing 8.00-15",
+      "tyresRear": "Goodyear Blue Streak Racing 9.50-15",
+      "wheelsFront": "8.0J x 15 cast magnesium Halibrand pin-drive wheels with knock-off spinners",
+      "wheelsRear": "9.5J x 15 cast magnesium Halibrand pin-drive wheels with knock-off spinners"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 241,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [
+      "Front tyre size",
+      "Rear tyre size"
+    ],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 42,
+    "derived": 3,
+    "estimated": 3,
+    "deadLinks": 48,
+    "nullFields": 0,
+    "sourceHosts": [
+      "shelby.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4140 mm, WB=2413 mm, W=1778 mm, H=1029 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to Goodyear Blue Streak Racing 8.00-15 / Goodyear Blue Streak Racing 9.50-15."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: steel_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V8 6997 cc, Naturally Aspirated."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "Manual · Kar-Kraft / Ford T44 Heavy-Duty 4-Speed Manual Transaxle."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Unequal-length double wishbones with coilover damper units and adjustable anti-roll bar front / Inverted lower wishbone, single upper link, twin trailing radius rods and coil springs rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 305 mm / Rear 305 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Layout-appropriate nose radiator(s), cooling fan(s), and tunnel pipes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (no-wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "241 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "partial",
+      "note": "42 published, 3 derived, 3 estimated, 48 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 3,
+    "partial": 11,
+    "gap": 1
+  }
+}

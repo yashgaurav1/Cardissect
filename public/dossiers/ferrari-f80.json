@@ -1,0 +1,212 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "ferrari-f80",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Ferrari",
+    "model": "F80",
+    "generation": "Halo Supercar",
+    "productionStart": 2025,
+    "productionEnd": null,
+    "category": "hypercar",
+    "layout": "Mid-AWD",
+    "structureType": "carbon_monocoque",
+    "assemblyLocation": "Maranello, Emilia-Romagna, Italy",
+    "torsionalRigidityNMPerDeg": 68000
+  },
+  "exterior": {
+    "lengthMM": 4840,
+    "widthMM": 2060,
+    "heightMM": 1138,
+    "wheelbaseMM": 2665,
+    "trackFrontMM": 1701,
+    "trackRearMM": 1660,
+    "overhangFrontMM": 1120,
+    "groundClearanceMM": 100,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 8
+  },
+  "mechanical": {
+    "powertrainType": "hybrid",
+    "engine": {
+      "architecture": "V6",
+      "bankAngleDeg": 120,
+      "aspiration": "Twin-Turbo",
+      "turboCount": 2,
+      "displacementCC": 2992,
+      "boreMM": 88,
+      "strokeMM": 82,
+      "firingOrder": "1-6-3-4-5-2",
+      "valvetrain": "DOHC 24-valve direct injection with MGU-H e-turbos",
+      "redlineRPM": 9200,
+      "peakPowerKW": 662,
+      "peakPowerHP": 900,
+      "maxTorqueNM": 850
+    },
+    "performance": {
+      "acceleration0to100KMH": 2.15,
+      "acceleration0to200KMH": 5.75,
+      "topSpeedKMH": 350
+    },
+    "electricDrive": {
+      "motorCount": 3,
+      "motorType": "Dual front e-4WD axial flux motors (284 hp) + rear MGU-K motor (80 hp)",
+      "systemVoltageV": 800,
+      "batteryGrossKWH": 2.3,
+      "batteryNetKWH": 2.1,
+      "totalPowerKW": null,
+      "totalTorqueNM": null
+    },
+    "transmission": {
+      "type": "DCT",
+      "designation": "8-speed F1 dual-clutch transmission",
+      "speeds": 8,
+      "finalDriveRatio": 3.42,
+      "differential": "Electronic E-Diff with independent front axle torque distribution",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Active 48V motor-driven spool-valve pushrod double-wishbone",
+      "rearSuspension": "Active 48V motor-driven pushrod double-wishbone",
+      "pushrodInboardMentioned": true,
+      "damperType": "Multimatic 48V Active Spool Valve Suspension",
+      "steeringType": "Electric power steering with dynamic rear-wheel steering",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "CCM-R Plus Carbon-Ceramic",
+        "discDiameterMM": 408,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "CCM-R Plus Carbon-Ceramic",
+        "discDiameterMM": 390,
+        "caliperPistons": 4
+      },
+      "tyresFront": "285/30 R20 Michelin Pilot Sport Cup 2 R",
+      "tyresRear": "345/30 R21 Michelin Pilot Sport Cup 2 R",
+      "wheelsFront": "20-inch Forged Carbon-Infused Wheels",
+      "wheelsRear": "21-inch Forged Carbon-Infused Wheels"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 278,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD",
+      "Record documents pushrod/inboard suspension; rendered geometry uses illustrative wishbone/coilover proxy"
+    ]
+  },
+  "provenance": {
+    "published": 36,
+    "derived": 13,
+    "estimated": 4,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "ferrari.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4840 mm, WB=2665 mm, W=2060 mm, H=1138 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to 285/30 R20 Michelin Pilot Sport Cup 2 R / 345/30 R21 Michelin Pilot Sport Cup 2 R."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V6 2992 cc, Twin-Turbo + 3 hybrid motor(s)."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "DCT · 8-speed F1 dual-clutch transmission."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Active 48V motor-driven spool-valve pushrod double-wishbone front / Active 48V motor-driven pushrod double-wishbone rear (record names pushrod/inboard layout; rendered with illustrative wishbone+coilover proxy)."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 408 mm / Rear 390 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Dual nose radiators + twin side-pod charge-air intercoolers behind door intakes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "278 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "pass",
+      "note": "36 published, 13 derived, 4 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 4,
+    "partial": 10,
+    "gap": 1
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "aston-martin-vanquish-2025",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Aston Martin",
+    "model": "Vanquish",
+    "generation": "Third Generation V12",
+    "productionStart": 2024,
+    "productionEnd": null,
+    "category": "grand-tourer",
+    "layout": "F-Mid-RWD",
+    "structureType": "aluminum_spaceframe",
+    "assemblyLocation": "Gaydon, Warwickshire, United Kingdom",
+    "torsionalRigidityNMPerDeg": 38000
+  },
+  "exterior": {
+    "lengthMM": 4850,
+    "widthMM": 2044,
+    "heightMM": 1290,
+    "wheelbaseMM": 2885,
+    "trackFrontMM": 1682,
+    "trackRearMM": 1678,
+    "overhangFrontMM": 940,
+    "groundClearanceMM": 115,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 8
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "V12",
+      "bankAngleDeg": 60,
+      "aspiration": "Twin-Turbo",
+      "turboCount": 2,
+      "displacementCC": 5204,
+      "boreMM": 89,
+      "strokeMM": 69.7,
+      "firingOrder": "1-12-5-8-3-10-6-7-2-11-4-9",
+      "valvetrain": "DOHC per cylinder bank, 4 valves per cylinder (48 valves total with reprofiled camshafts)",
+      "redlineRPM": 7000,
+      "peakPowerKW": 614,
+      "peakPowerHP": 824,
+      "maxTorqueNM": 1000
+    },
+    "performance": {
+      "acceleration0to100KMH": 3.3,
+      "acceleration0to200KMH": 9.4,
+      "topSpeedKMH": 345
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "TorqueConverterAuto",
+      "designation": "Rear mid-mounted ZF 8HP95 8-speed torque converter transaxle",
+      "speeds": 8,
+      "finalDriveRatio": 2.93,
+      "differential": "Electronic limited-slip rear differential (e-diff) integrated into ZF transaxle",
+      "rearTransaxlePlacement": true
+    },
+    "chassis": {
+      "frontSuspension": "Independent double wishbone aluminum axle with Bilstein DTX adaptive dampers",
+      "rearSuspension": "Multi-link aluminum axle with Bilstein DTX adaptive dampers and anti-roll bar",
+      "pushrodInboardMentioned": false,
+      "damperType": "Bilstein DTX continuously variable electronic twin-valve dampers",
+      "steeringType": "Electromechanical non-isolated speed-sensitive power rack and pinion",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Carbon Ceramic Matrix (CCB) ventilated cross-drilled rotors",
+        "discDiameterMM": 410,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "Carbon Ceramic Matrix (CCB) ventilated cross-drilled rotors",
+        "discDiameterMM": 360,
+        "caliperPistons": 4
+      },
+      "tyresFront": "275/35 ZR21 Pirelli P Zero PZ4 (AML)",
+      "tyresRear": "325/30 ZR21 Pirelli P Zero PZ4 (AML)",
+      "wheelsFront": "9.5J x 21 forged lightweight alloy",
+      "wheelsRear": "11.5J x 21 forged lightweight alloy"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 252,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 42,
+    "derived": 3,
+    "estimated": 4,
+    "deadLinks": 0,
+    "nullFields": 1,
+    "sourceHosts": [
+      "astonmartin.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4850 mm, WB=2885 mm, W=2044 mm, H=1290 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to 275/35 ZR21 Pirelli P Zero PZ4 (AML) / 325/30 ZR21 Pirelli P Zero PZ4 (AML)."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: aluminum_spaceframe. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V12 5204 cc, Twin-Turbo."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "pass",
+      "note": "TorqueConverterAuto · Rear mid-mounted ZF 8HP95 8-speed torque converter transaxle (rear transaxle + rigid torque tube)."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Independent double wishbone aluminum axle with Bilstein DTX adaptive dampers front / Multi-link aluminum axle with Bilstein DTX adaptive dampers and anti-roll bar rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 410 mm / Rear 360 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Layout-appropriate nose radiator(s), cooling fan(s), and tunnel pipes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (no-wing, no-splitter, no-diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "252 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "pass",
+      "note": "42 published, 3 derived, 4 estimated, 0 dead source links, 1 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 5,
+    "partial": 9,
+    "gap": 1
+  }
+}

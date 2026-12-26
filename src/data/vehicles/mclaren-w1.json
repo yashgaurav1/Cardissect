@@ -1,0 +1,718 @@
+{
+  "id": "mclaren-w1",
+  "slug": "w1",
+  "make": "McLaren",
+  "model": "W1",
+  "generation": "1-Car Pinnacle Lineage",
+  "productionStart": 2025,
+  "productionEnd": null,
+  "category": "hypercar",
+  "assemblyLocation": "Woking, Surrey, United Kingdom",
+  "layout": "Mid-RWD",
+  "structureType": "carbon_monocoque",
+  "torsionalRigidityNMPerDeg": {
+    "value": 62000,
+    "unit": "Nm/deg",
+    "source": "https://cars.mclaren.com/en/w1",
+    "confidence": "published",
+    "notes": "McLaren Aerocell carbon fiber monocoque with integrated seating",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4635,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthMM": {
+      "value": 2074,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2190,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "heightMM": {
+      "value": 1182,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "wheelbaseMM": {
+      "value": 2680,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackFrontMM": {
+      "value": 1720,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "trackRearMM": {
+      "value": 1670,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "groundClearanceMM": {
+      "value": 105,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangFrontMM": {
+      "value": 1010,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "overhangRearMM": {
+      "value": 945,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1499,
+      "unit": "kg",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "dryWeightKG": {
+      "value": 1399,
+      "unit": "kg",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionFront": {
+      "value": 43,
+      "unit": "%",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 57,
+      "unit": "%",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.34,
+      "unit": "Cd",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "frontalAreaM2": {
+      "value": 1.98,
+      "unit": "m²",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 1000,
+      "unit": "kg",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "notes": "1,000 kg peak downforce in Race mode (350 kg front / 650 kg rear)",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceSpeedKMH": {
+      "value": 280,
+      "unit": "km/h",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "activeElements": [
+      "Active Long Tail rear wing extending rearward by 300mm",
+      "Active front aerodynamic underbody flaps",
+      "Active hydraulic ride height lowering (37mm front / 17mm rear)"
+    ],
+    "dragReductionSystemDRS": true
+  },
+  "engine": {
+    "engineCode": "MHP-8",
+    "architecture": "V8",
+    "bankAngleDeg": 90,
+    "aspiration": "Twin-Turbo",
+    "displacementCC": {
+      "value": 3988,
+      "unit": "cc",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "boreMM": {
+      "value": 83,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "strokeMM": {
+      "value": 92.2,
+      "unit": "mm",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "compressionRatio": {
+      "value": 9.8,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "firingOrder": "1-8-2-7-4-5-3-6",
+    "valvetrain": "DOHC 32-valve flat-plane crank with finger follower actuation",
+    "lubrication": "Dry sump with multi-scavenge pumps",
+    "redlineRPM": {
+      "value": 9200,
+      "unit": "rpm",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerKW": {
+      "value": 682,
+      "unit": "kW",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerHP": {
+      "value": 928,
+      "unit": "hp",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakPowerRPM": {
+      "value": 9200,
+      "unit": "rpm",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueNM": {
+      "value": 900,
+      "unit": "Nm",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "peakTorqueRPM": {
+      "value": 6000,
+      "unit": "rpm",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "electricDrive": {
+    "motorCount": 1,
+    "motorType": "Radial Flux E-module with integrated silicon carbide motor control",
+    "systemVoltageV": {
+      "value": 800,
+      "unit": "V",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "batteryGrossKWH": {
+      "value": 1.384,
+      "unit": "kWh",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "batteryNetKWH": {
+      "value": 1.25,
+      "unit": "kWh",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputPowerKW": {
+      "value": 938,
+      "unit": "kW",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "combinedOutputTorqueNM": {
+      "value": 1340,
+      "unit": "Nm",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "thermalManagement": "Formula 1 derived direct cell dielectric immersion cooling"
+  },
+  "transmission": {
+    "type": "DCT",
+    "designation": "8-speed dual-clutch transmission with E-reverse",
+    "speeds": 8,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.12
+      },
+      {
+        "gear": 2,
+        "ratio": 2.22
+      },
+      {
+        "gear": 3,
+        "ratio": 1.66
+      },
+      {
+        "gear": 4,
+        "ratio": 1.31
+      },
+      {
+        "gear": 5,
+        "ratio": 1.04
+      },
+      {
+        "gear": 6,
+        "ratio": 0.85
+      },
+      {
+        "gear": 7,
+        "ratio": 0.71
+      },
+      {
+        "gear": 8,
+        "ratio": 0.58
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 3.48,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "reverseRatio": {
+      "value": 2.8,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "derived",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "differential": "Hydraulic electronic limited-slip differential (E-Diff)"
+  },
+  "chassis": {
+    "frontSuspension": "McLaren Active Chassis Control III with Formula 1 pushrod geometry",
+    "rearSuspension": "Inboard pushrod suspension with active heave dampers",
+    "damperType": "Active Chassis Control III Hydraulic Interlinked Dampers",
+    "antiRollBarFront": "Hydraulic heave and roll actuator",
+    "antiRollBarRear": "Hydraulic heave and roll actuator",
+    "steeringType": "Hydraulic power-assisted rack and pinion steering",
+    "steeringRatio": {
+      "value": 12.5,
+      "unit": ":1",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "rearAxleSteering": false,
+    "brakesFront": {
+      "material": "McLaren Carbon Ceramic Racing (MCCR+)",
+      "discDiameterMM": {
+        "value": 390,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/en/w1",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 36,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/en/w1",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 6
+    },
+    "brakesRear": {
+      "material": "McLaren Carbon Ceramic Racing (MCCR+)",
+      "discDiameterMM": {
+        "value": 390,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/en/w1",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "discThicknessMM": {
+        "value": 36,
+        "unit": "mm",
+        "source": "https://cars.mclaren.com/en/w1",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "19-inch Forged Magnesium Lightweight Wheels",
+    "wheelsRear": "20-inch Forged Magnesium Lightweight Wheels",
+    "tyresFront": "265/35 R19 Pirelli P Zero Trofeo RS",
+    "tyresRear": "335/30 R20 Pirelli P Zero Trofeo RS"
+  },
+  "performance": {
+    "topSpeedKMH": {
+      "value": 350,
+      "unit": "km/h",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to100KMH": {
+      "value": 2.7,
+      "unit": "s",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "acceleration0to200KMH": {
+      "value": 5.8,
+      "unit": "s",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "braking100to0M": {
+      "value": 29,
+      "unit": "m",
+      "source": "https://cars.mclaren.com/en/w1",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "nurburgringLapTimeSec": null
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-w1-aerocell-monocoque",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "McLaren Aerocell Carbon Fiber Monocoque",
+      "side": "C",
+      "material": "Structural Prepreg Carbon Fiber",
+      "massKG": {
+        "value": 85,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/w1",
+        "confidence": "derived",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Composites Technology Centre",
+      "explodeVector": [
+        0,
+        0.4,
+        0
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "mesh_10_10_w1_tub"
+    },
+    {
+      "id": "15-10-L-w1-anhedral-door-left",
+      "systemCode": "15",
+      "subCode": "10",
+      "name": "McLaren Anhedral Gullwing Door",
+      "side": "L",
+      "material": "Prepreg Carbon Fiber",
+      "massKG": {
+        "value": 9.8,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/w1",
+        "confidence": "derived",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Automotive",
+      "explodeVector": [
+        -1,
+        0.9,
+        0
+      ],
+      "explodeDistanceMM": 650,
+      "meshIdentifier": "mesh_15_10_door_l"
+    },
+    {
+      "id": "20-10-C-w1-mhp8-twin-turbo-v8",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "4.0L Flat-Plane Twin-Turbo V8 Engine (MHP-8)",
+      "side": "C",
+      "material": "Cast Aluminium & Plasma-Coated Bores",
+      "massKG": {
+        "value": 182,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/w1",
+        "confidence": "derived",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Ricardo / McLaren",
+      "explodeVector": [
+        0,
+        -0.4,
+        0.6
+      ],
+      "explodeDistanceMM": 650,
+      "meshIdentifier": "mesh_20_10_v8_block"
+    },
+    {
+      "id": "25-10-C-w1-radial-flux-e-module",
+      "systemCode": "25",
+      "subCode": "10",
+      "name": "Formula 1 Derived Radial Flux E-Module (347 PS)",
+      "side": "C",
+      "material": "IndyCar/Formula E Radial Rotor & Stator",
+      "massKG": {
+        "value": 20,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/w1",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Applied",
+      "explodeVector": [
+        0,
+        -0.3,
+        0.9
+      ],
+      "explodeDistanceMM": 500,
+      "meshIdentifier": "mesh_25_10_radial_motor"
+    },
+    {
+      "id": "30-10-C-w1-8speed-dual-clutch",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "8-Speed Seamless Shift DCT with E-Motor Integration",
+      "side": "C",
+      "material": "Aluminium Case & Lightweight Gearsets",
+      "massKG": {
+        "value": 92,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/w1",
+        "confidence": "derived",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Graziano / McLaren",
+      "explodeVector": [
+        0,
+        -0.2,
+        1
+      ],
+      "explodeDistanceMM": 550,
+      "meshIdentifier": "mesh_30_10_transmission"
+    },
+    {
+      "id": "40-10-FL-w1-inboard-pushrod-damper",
+      "systemCode": "40",
+      "subCode": "10",
+      "name": "Inboard F1 Pushrod Damper with Active Heave Spring",
+      "side": "FL",
+      "material": "Titanium & Billet Aluminium",
+      "massKG": {
+        "value": 6.2,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/w1",
+        "confidence": "derived",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Tenneco / McLaren",
+      "explodeVector": [
+        -0.8,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "mesh_40_10_pushrod_fl"
+    },
+    {
+      "id": "50-10-FL-w1-mccr-plus-carbon-ceramic",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "390mm MCCR+ Carbon Ceramic Front Brake Discs",
+      "side": "FL",
+      "material": "Carbon Ceramic Matrix with Friction Layer",
+      "massKG": {
+        "value": 5.4,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/w1",
+        "confidence": "derived",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Akebono",
+      "explodeVector": [
+        -1,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 550,
+      "meshIdentifier": "mesh_50_10_rotor_fl"
+    },
+    {
+      "id": "65-10-C-w1-active-long-tail-wing",
+      "systemCode": "65",
+      "subCode": "10",
+      "name": "Active Long Tail Rear Wing with 300mm Extension",
+      "side": "C",
+      "material": "High-Modulus Carbon Fiber",
+      "massKG": {
+        "value": 15,
+        "unit": "kg",
+        "source": "https://cars.mclaren.com/en/w1",
+        "confidence": "published",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "McLaren Aerodynamics",
+      "explodeVector": [
+        0,
+        0.8,
+        0.6
+      ],
+      "explodeDistanceMM": 600,
+      "meshIdentifier": "mesh_65_10_longtail_wing"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

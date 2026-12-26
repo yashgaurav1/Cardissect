@@ -1,0 +1,212 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "aston-martin-valkyrie",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "Aston Martin",
+    "model": "Valkyrie",
+    "generation": "Adrian Newey Design",
+    "productionStart": 2021,
+    "productionEnd": null,
+    "category": "hypercar",
+    "layout": "Mid-RWD",
+    "structureType": "carbon_monocoque",
+    "assemblyLocation": "Gaydon, Warwickshire, England",
+    "torsionalRigidityNMPerDeg": 45000
+  },
+  "exterior": {
+    "lengthMM": 4500,
+    "widthMM": 1940,
+    "heightMM": 1070,
+    "wheelbaseMM": 2770,
+    "trackFrontMM": 1720,
+    "trackRearMM": 1640,
+    "overhangFrontMM": 910,
+    "groundClearanceMM": 90,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 10
+  },
+  "mechanical": {
+    "powertrainType": "hybrid",
+    "engine": {
+      "architecture": "V12",
+      "bankAngleDeg": 65,
+      "aspiration": "Naturally Aspirated",
+      "turboCount": 0,
+      "displacementCC": 6500,
+      "boreMM": 98,
+      "strokeMM": 71.8,
+      "firingOrder": "1-12-5-8-3-10-6-7-2-11-4-9",
+      "valvetrain": "Gear-driven DOHC 4 valves per cylinder with titanium valves and F1-derived finger followers",
+      "redlineRPM": 11100,
+      "peakPowerKW": 746,
+      "peakPowerHP": 1000,
+      "maxTorqueNM": 740
+    },
+    "performance": {
+      "acceleration0to100KMH": 2.5,
+      "acceleration0to200KMH": 5.4,
+      "topSpeedKMH": 355
+    },
+    "electricDrive": {
+      "motorCount": 1,
+      "motorType": "Integral Powertrain / Rimac High-Power Density E-Motor",
+      "systemVoltageV": 400,
+      "batteryGrossKWH": 1.68,
+      "batteryNetKWH": 1.45,
+      "totalPowerKW": null,
+      "totalTorqueNM": null
+    },
+    "transmission": {
+      "type": "Sequential",
+      "designation": "Ricardo 7-Speed Single-Clutch Paddle Shift Sequential",
+      "speeds": 7,
+      "finalDriveRatio": 3.55,
+      "differential": "Structural mechanical limited-slip differential integrated into magnesium transaxle case",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "F1-style pushrod double wishbones with carbon-fiber aero suspension shrouds",
+      "rearSuspension": "F1-style pushrod double wishbones with carbon-fiber aero suspension shrouds",
+      "pushrodInboardMentioned": true,
+      "damperType": "Multimatic active DSSV spool-valve dampers with active ride height",
+      "steeringType": "Electro-hydraulic rack and pinion",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Surface Transforms carbon-silicon carbide (CCST) discs with titanium calipers",
+        "discDiameterMM": 420,
+        "caliperPistons": 6
+      },
+      "brakesRear": {
+        "material": "Surface Transforms carbon-silicon carbide (CCST) discs with titanium calipers",
+        "discDiameterMM": 385,
+        "caliperPistons": 6
+      },
+      "tyresFront": "Michelin Pilot Sport Cup 2 265/35 ZR20",
+      "tyresRear": "Michelin Pilot Sport Cup 2 325/30 ZR21",
+      "wheelsFront": "20 x 9.5J ultra-lightweight magnesium alloy with carbon aero discs",
+      "wheelsRear": "21 x 11.5J ultra-lightweight magnesium alloy with carbon aero discs"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 259,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD",
+      "Record documents pushrod/inboard suspension; rendered geometry uses illustrative wishbone/coilover proxy"
+    ]
+  },
+  "provenance": {
+    "published": 48,
+    "derived": 3,
+    "estimated": 4,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "astonmartin.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4500 mm, WB=2770 mm, W=1940 mm, H=1070 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to Michelin Pilot Sport Cup 2 265/35 ZR20 / Michelin Pilot Sport Cup 2 325/30 ZR21."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V12 6500 cc, Naturally Aspirated + 1 hybrid motor(s)."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "Sequential · Ricardo 7-Speed Single-Clutch Paddle Shift Sequential."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "F1-style pushrod double wishbones with carbon-fiber aero suspension shrouds front / F1-style pushrod double wishbones with carbon-fiber aero suspension shrouds rear (record names pushrod/inboard layout; rendered with illustrative wishbone+coilover proxy)."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 420 mm / Rear 385 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Layout-appropriate nose radiator(s), cooling fan(s), and tunnel pipes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (wing, no-splitter, diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (LHD/layout proxy)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "259 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "pass",
+      "note": "48 published, 3 derived, 4 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 4,
+    "partial": 10,
+    "gap": 1
+  }
+}

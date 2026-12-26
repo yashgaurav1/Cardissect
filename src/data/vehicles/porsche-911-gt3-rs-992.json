@@ -1,0 +1,1568 @@
+{
+  "id": "porsche-911-gt3-rs-992",
+  "slug": "911-gt3-rs-992",
+  "make": "Porsche",
+  "model": "911 GT3 RS",
+  "generation": "992.1",
+  "productionStart": 2022,
+  "productionEnd": null,
+  "category": "supercar",
+  "assemblyLocation": "Stuttgart-Zuffenhausen, Germany",
+  "layout": "Rear-RWD",
+  "structureType": "aluminum_spaceframe",
+  "torsionalRigidityNMPerDeg": {
+    "value": 40000,
+    "unit": "Nm/deg",
+    "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&language=en&open=&id=992_gt3rs",
+    "confidence": "estimated",
+    "notes": "Derived from 992 Cup chassis telemetry and factory engineering publications",
+    "sourceStatus": "reachable",
+    "checkedAt": "2026-11-19",
+    "figureFound": "unchecked"
+  },
+  "dimensions": {
+    "lengthMM": {
+      "value": 4572,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "estimated",
+      "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    },
+    "widthMM": {
+      "value": 1900,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "estimated",
+      "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    },
+    "widthWithMirrorsMM": {
+      "value": 2027,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "estimated",
+      "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    },
+    "heightMM": {
+      "value": 1322,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "estimated",
+      "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    },
+    "wheelbaseMM": {
+      "value": 2457,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "estimated",
+      "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    },
+    "trackFrontMM": {
+      "value": 1630,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "estimated",
+      "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    },
+    "trackRearMM": {
+      "value": 1582,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "estimated",
+      "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    },
+    "groundClearanceMM": {
+      "value": 100,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "estimated",
+      "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    },
+    "overhangFrontMM": {
+      "value": 1058,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "derived",
+      "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    },
+    "overhangRearMM": {
+      "value": 1057,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "derived",
+      "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    }
+  },
+  "mass": {
+    "curbWeightDIN_KG": {
+      "value": 1450,
+      "unit": "kg",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "published",
+      "notes": "DIN unladen weight with 90% fuel tank and standard equipment",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "quote": "the 911 GT3 RS weighs in at only 1,450 kg (kerb weight according to DIN)",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": true
+    },
+    "dryWeightKG": {
+      "value": 1380,
+      "unit": "kg",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "derived",
+      "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    },
+    "weightDistributionFront": {
+      "value": 38.5,
+      "unit": "%",
+      "source": "https://www.caranddriver.com/reviews/a44410986/2023-porsche-911-gt3-rs-test/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "weightDistributionRear": {
+      "value": 61.5,
+      "unit": "%",
+      "source": "https://www.caranddriver.com/reviews/a44410986/2023-porsche-911-gt3-rs-test/",
+      "confidence": "published",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    }
+  },
+  "aerodynamics": {
+    "dragCoefficientCd": {
+      "value": 0.39,
+      "unit": "Cd",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "estimated",
+      "notes": "Low downforce DRS mode The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    },
+    "frontalAreaM2": {
+      "value": 2.08,
+      "unit": "m²",
+      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&language=en&open=&id=992_gt3rs",
+      "confidence": "estimated",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked"
+    },
+    "downforceMaxKG": {
+      "value": 860,
+      "unit": "kg",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "published",
+      "notes": "860 kg at 285 km/h; 409 kg at 200 km/h",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "quote": "At 285 km/h, total downforce is 860 kg.",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": true
+    },
+    "downforceSpeedKMH": {
+      "value": 285,
+      "unit": "km/h",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "quote": "At 285 km/h, total downforce is 860 kg.",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": true
+    },
+    "activeElements": [
+      "Continuously adjustable two-stage front underbody flaps",
+      "Upper rear wing active hydraulic DRS blade"
+    ],
+    "dragReductionSystemDRS": true
+  },
+  "engine": {
+    "engineCode": "MA275",
+    "architecture": "Flat-6",
+    "bankAngleDeg": 180,
+    "aspiration": "Naturally Aspirated",
+    "displacementCC": {
+      "value": 3996,
+      "unit": "cc",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "estimated",
+      "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    },
+    "boreMM": {
+      "value": 102,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "estimated",
+      "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    },
+    "strokeMM": {
+      "value": 81.5,
+      "unit": "mm",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "estimated",
+      "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    },
+    "compressionRatio": {
+      "value": 13.3,
+      "unit": ":1",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "estimated",
+      "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    },
+    "firingOrder": "1-6-2-4-3-5",
+    "valvetrain": "DOHC 4 valves per cylinder with rigid rocker arms, individual throttle bodies (ITBs)",
+    "lubrication": "Dry sump with separate engine oil tank and 7-stage suction scavenge pump",
+    "redlineRPM": {
+      "value": 9000,
+      "unit": "rpm",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "estimated",
+      "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    },
+    "peakPowerKW": {
+      "value": 386,
+      "unit": "kW",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "quote": "The increase in power to 386 kW (525 PS) is achieved primarily via new camshafts with modified cam profiles.",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": true
+    },
+    "peakPowerHP": {
+      "value": 518,
+      "unit": "hp",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "estimated",
+      "notes": "525 PS European homologation rating The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    },
+    "peakPowerRPM": {
+      "value": 8500,
+      "unit": "rpm",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "estimated",
+      "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    },
+    "peakTorqueNM": {
+      "value": 465,
+      "unit": "Nm",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "estimated",
+      "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    },
+    "peakTorqueRPM": {
+      "value": 6300,
+      "unit": "rpm",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "estimated",
+      "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    }
+  },
+  "electricDrive": null,
+  "transmission": {
+    "type": "DCT",
+    "designation": "Porsche Doppelkupplung (PDK)",
+    "speeds": 7,
+    "gearRatios": [
+      {
+        "gear": 1,
+        "ratio": 3.75
+      },
+      {
+        "gear": 2,
+        "ratio": 2.38
+      },
+      {
+        "gear": 3,
+        "ratio": 1.72
+      },
+      {
+        "gear": 4,
+        "ratio": 1.34
+      },
+      {
+        "gear": 5,
+        "ratio": 1.11
+      },
+      {
+        "gear": 6,
+        "ratio": 0.96
+      },
+      {
+        "gear": 7,
+        "ratio": 0.84
+      }
+    ],
+    "finalDriveRatio": {
+      "value": 4.19,
+      "unit": ":1",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "estimated",
+      "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    },
+    "reverseRatio": {
+      "value": 3.42,
+      "unit": ":1",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "estimated",
+      "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    },
+    "differential": "Electronically regulated rear differential lock with fully variable torque distribution (Porsche Torque Vectoring Plus / PTV Plus)"
+  },
+  "chassis": {
+    "frontSuspension": "Double-wishbone front axle with aerodynamically profiled teardrop-section wishbones (40 kg downforce at top speed), ball joints on all pivot points",
+    "rearSuspension": "Multi-link rear axle with helper springs and integrated rear-axle steering",
+    "damperType": "PASM electronic 4-valve dampers with independent rebound and compression adjustment from cockpit dials",
+    "antiRollBarFront": "Tubular 3-hole adjustable anti-roll bar with uniball drop links",
+    "antiRollBarRear": "Tubular 3-hole adjustable anti-roll bar with uniball drop links",
+    "steeringType": "Electromechanical power steering with variable steering ratio and speed-sensitive assist",
+    "steeringRatio": {
+      "value": 14.2,
+      "unit": ":1",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "estimated",
+      "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    },
+    "rearAxleSteering": true,
+    "brakesFront": {
+      "material": "Porsche Ceramic Composite Brake (PCCB) ventilated cross-drilled carbon-ceramic discs",
+      "discDiameterMM": {
+        "value": 410,
+        "unit": "mm",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "published",
+        "notes": "Optional Porsche Ceramic Composite Brake (PCCB); standard cast-iron discs are 408 mm.",
+        "sourceStatus": "live",
+        "checkedAt": "2026-12-26",
+        "quote": "The optionally available Porsche Ceramic Composite Brake (PCCB) has 410-mm discs on the front axle and 390-mm discs on the rear axle.",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": true
+      },
+      "discThicknessMM": {
+        "value": 36,
+        "unit": "mm",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "published",
+        "notes": "36 mm applies to the standard 408 mm cast-iron front discs (increased from 34 mm on 911 GT3); PCCB discs are 410 mm.",
+        "sourceStatus": "live",
+        "checkedAt": "2026-12-26",
+        "quote": "In addition, the thickness of the discs has been increased from 34 to 36 mm.",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": true
+      },
+      "caliperPistons": 6
+    },
+    "brakesRear": {
+      "material": "Porsche Ceramic Composite Brake (PCCB) ventilated cross-drilled carbon-ceramic discs",
+      "discDiameterMM": {
+        "value": 390,
+        "unit": "mm",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "published",
+        "notes": "Optional Porsche Ceramic Composite Brake (PCCB); standard rear discs are 380 mm.",
+        "sourceStatus": "live",
+        "checkedAt": "2026-12-26",
+        "quote": "The optionally available Porsche Ceramic Composite Brake (PCCB) has 410-mm discs on the front axle and 390-mm discs on the rear axle.",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": true
+      },
+      "discThicknessMM": {
+        "value": 32,
+        "unit": "mm",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "estimated",
+        "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "caliperPistons": 4
+    },
+    "wheelsFront": "9.5J x 20-inch forged lightweight magnesium (Weissach Package) with center-lock nut",
+    "wheelsRear": "12.0J x 21-inch forged lightweight magnesium (Weissach Package) with center-lock nut",
+    "tyresFront": "275/35 ZR 20 Michelin Pilot Sport Cup 2 R",
+    "tyresRear": "335/30 ZR 21 Michelin Pilot Sport Cup 2 R"
+  },
+  "performance": {
+    "acceleration0to100KMH": {
+      "value": 3.2,
+      "unit": "s",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "quote": "The 911 GT3 RS accelerates from zero to 100 km/h in 3.2 seconds and reaches a top speed of 296 km/h in seventh gear.",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": true
+    },
+    "acceleration0to200KMH": {
+      "value": 10.6,
+      "unit": "s",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "estimated",
+      "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+      "sourceStatus": "reachable",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+    },
+    "topSpeedKMH": {
+      "value": 296,
+      "unit": "km/h",
+      "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2026-12-26",
+      "quote": "The 911 GT3 RS accelerates from zero to 100 km/h in 3.2 seconds and reaches a top speed of 296 km/h in seventh gear.",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": true
+    },
+    "braking100to0M": {
+      "value": 28.2,
+      "unit": "m",
+      "source": "https://www.auto-motor-und-sport.de/test/porsche-911-gt3-rs-992-supertest/",
+      "confidence": "published",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-11-19",
+      "figureFound": "unchecked",
+      "auditStatus": "retired_unresolved"
+    },
+    "nurburgringLapTimeSec": {
+      "value": 409.3,
+      "unit": "s",
+      "source": "https://newsroom.porsche.com/en/2022/motorsports/porsche-911-gt3-rs-nuerburgring-nordschleife-lap-record-30232.html",
+      "confidence": "published",
+      "notes": "6:49.328 on 20.832 km Nordschleife circuit, Jörg Bergmeister",
+      "sourceStatus": "dead",
+      "checkedAt": "2026-12-26",
+      "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+      "figureFound": "unchecked",
+      "auditStatus": "temporarily_unavailable"
+    }
+  },
+  "partsTree": [
+    {
+      "id": "10-10-C-aluminum-hybrid-spaceframe",
+      "systemCode": "10",
+      "subCode": "10",
+      "name": "Aluminum-Steel Composite Spaceframe Tub",
+      "side": "C",
+      "material": "High-Strength Aluminum / Steel Hybrid Sheet",
+      "massKG": {
+        "value": 240,
+        "unit": "kg",
+        "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&language=en&open=&id=992_gt3rs",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Porsche Motorsport / Dr. Ing. h.c. F. Porsche AG",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_10_10_tub"
+    },
+    {
+      "id": "10-20-C-carbon-composite-roof",
+      "systemCode": "10",
+      "subCode": "20",
+      "name": "Lightweight Contoured Carbon Fiber Roof",
+      "side": "C",
+      "material": "Visible Carbon Fiber Reinforced Polymer (CFRP)",
+      "massKG": {
+        "value": 6.5,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "derived",
+        "notes": "Derived from Porsche carbon contour roof mass savings The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "Porsche Motorsport",
+      "explodeVector": [
+        0,
+        1,
+        0
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "mesh_10_20_roof"
+    },
+    {
+      "id": "10-30-FL-carbon-front-fender",
+      "systemCode": "10",
+      "subCode": "30",
+      "name": "Front-Left Carbon Fender with Wheel-Arch Louvres",
+      "side": "FL",
+      "material": "Autoclaved Prepreg Carbon Fiber CFRP",
+      "massKG": {
+        "value": 3.2,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "derived",
+        "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "Porsche Motorsport",
+      "explodeVector": [
+        -0.8,
+        0.2,
+        0.2
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_10_30_fender_fl"
+    },
+    {
+      "id": "10-30-FR-carbon-front-fender",
+      "systemCode": "10",
+      "subCode": "30",
+      "name": "Front-Right Carbon Fender with Wheel-Arch Louvres",
+      "side": "FR",
+      "material": "Autoclaved Prepreg Carbon Fiber CFRP",
+      "massKG": {
+        "value": 3.2,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "derived",
+        "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "Porsche Motorsport",
+      "explodeVector": [
+        0.8,
+        0.2,
+        0.2
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_10_30_fender_fr"
+    },
+    {
+      "id": "10-40-L-carbon-door-shell",
+      "systemCode": "10",
+      "subCode": "40",
+      "name": "Lightweight Carbon Fiber Left Door Assembly",
+      "side": "L",
+      "material": "Prepreg Carbon Fiber with Lightweight Interior Trim",
+      "massKG": {
+        "value": 11.5,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "estimated",
+        "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "Porsche Motorsport",
+      "explodeVector": [
+        -1,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "mesh_10_40_door_l"
+    },
+    {
+      "id": "10-40-R-carbon-door-shell",
+      "systemCode": "10",
+      "subCode": "40",
+      "name": "Lightweight Carbon Fiber Right Door Assembly",
+      "side": "R",
+      "material": "Prepreg Carbon Fiber with Lightweight Interior Trim",
+      "massKG": {
+        "value": 11.5,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "estimated",
+        "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "Porsche Motorsport",
+      "explodeVector": [
+        1,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "mesh_10_40_door_r"
+    },
+    {
+      "id": "10-50-C-carbon-roll-cage-weissach",
+      "systemCode": "10",
+      "subCode": "50",
+      "name": "Carbon-Fiber Reinforced Plastic (CFRP) Roll Cage",
+      "side": "C",
+      "material": "Autoclaved Prepreg Carbon Fiber CFRP",
+      "massKG": {
+        "value": 12,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "estimated",
+        "notes": "Weissach package saves approx 6 kg vs steel cage The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "Porsche Motorsport",
+      "explodeVector": [
+        0,
+        1,
+        0
+      ],
+      "explodeDistanceMM": 250,
+      "meshIdentifier": "mesh_10_50_rollcage"
+    },
+    {
+      "id": "15-10-C-carbon-front-hood",
+      "systemCode": "15",
+      "subCode": "10",
+      "name": "Carbon Front Lid with Dual Radiator Air Nostrils",
+      "side": "C",
+      "material": "Ultra-Lightweight Carbon Fiber Prepreg",
+      "massKG": {
+        "value": 7.8,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "estimated",
+        "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "Porsche Motorsport",
+      "explodeVector": [
+        0,
+        0.7,
+        -0.7
+      ],
+      "explodeDistanceMM": 420,
+      "meshIdentifier": "mesh_15_10_hood"
+    },
+    {
+      "id": "15-20-C-front-bumper-aero",
+      "systemCode": "15",
+      "subCode": "20",
+      "name": "Aerodynamic Front Fascia with Integrated Active Flaps",
+      "side": "C",
+      "material": "High-Impact Polyurethane & Carbon Aero Blades",
+      "massKG": {
+        "value": 8.4,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "estimated",
+        "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "Porsche AG",
+      "explodeVector": [
+        0,
+        0,
+        -1
+      ],
+      "explodeDistanceMM": 500,
+      "meshIdentifier": "mesh_15_20_bumper_front"
+    },
+    {
+      "id": "15-30-C-rear-diffuser-tunnel",
+      "systemCode": "15",
+      "subCode": "30",
+      "name": "Multi-Channel Underbody Rear Aero Diffuser",
+      "side": "C",
+      "material": "Carbon-Composite with Thermal Heat Shielding",
+      "massKG": {
+        "value": 6.2,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "estimated",
+        "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "Porsche Motorsport",
+      "explodeVector": [
+        0,
+        -0.3,
+        0.9
+      ],
+      "explodeDistanceMM": 480,
+      "meshIdentifier": "mesh_15_30_rear_diffuser"
+    },
+    {
+      "id": "15-40-C-lightweight-glazing",
+      "systemCode": "15",
+      "subCode": "40",
+      "name": "Gorilla Glass Hybrid Lightweight Glazing Set",
+      "side": "C",
+      "material": "Chemically Strengthened Thin Acoustic Glass",
+      "massKG": {
+        "value": 14.2,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "estimated",
+        "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "Corning / Saint-Gobain Sekurit",
+      "explodeVector": [
+        0,
+        0.6,
+        0
+      ],
+      "explodeDistanceMM": 300,
+      "meshIdentifier": "mesh_15_40_glazing"
+    },
+    {
+      "id": "20-10-C-boxer6-crankcase",
+      "systemCode": "20",
+      "subCode": "10",
+      "name": "4.0L Boxer Crankcase & Bedplate",
+      "side": "C",
+      "material": "AlSi7Mg0.3 Cast Aluminum Alloy",
+      "massKG": {
+        "value": 45,
+        "unit": "kg",
+        "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&language=en&open=&id=992_gt3rs",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Porsche Werk Zuffenhausen",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.8
+      ],
+      "explodeDistanceMM": 400,
+      "meshIdentifier": "mesh_20_10_crankcase"
+    },
+    {
+      "id": "20-20-C-crankshaft-flat6",
+      "systemCode": "20",
+      "subCode": "20",
+      "name": "Forged Nitrided Lightweight Crankshaft",
+      "side": "C",
+      "material": "Forged 42CrMo4 Micro-Alloy Steel",
+      "massKG": {
+        "value": 13.8,
+        "unit": "kg",
+        "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&language=en&open=&id=992_gt3rs",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Pankl Racing Systems AG",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_20_20_crankshaft"
+    },
+    {
+      "id": "20-20-FL-connecting-rod-ti",
+      "systemCode": "20",
+      "subCode": "20",
+      "name": "Forged Titanium Connecting Rod (Cylinder 1)",
+      "side": "FL",
+      "material": "Ti-6Al-4V Forged Titanium",
+      "massKG": {
+        "value": 0.42,
+        "unit": "kg",
+        "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&language=en&open=&id=992_gt3rs",
+        "confidence": "derived",
+        "notes": "Derived from Porsche 4.0L Motorsport titanium rod spec (420g per rod)",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Pankl Racing Systems AG",
+      "explodeVector": [
+        -0.8,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 120,
+      "meshIdentifier": "mesh_20_20_rod_cyl1"
+    },
+    {
+      "id": "20-25-C-piston-assembly-forged",
+      "systemCode": "20",
+      "subCode": "25",
+      "name": "Forged Slipper Skirt Pistons with DLC Gudgeon Pins",
+      "side": "C",
+      "material": "Forged M142 Aluminum Alloy with DLC Pin",
+      "massKG": {
+        "value": 2.28,
+        "unit": "kg",
+        "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&language=en&open=&id=992_gt3rs",
+        "confidence": "derived",
+        "notes": "Derived from 6 x 380g forged slipper pistons",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Mahle Motorsport",
+      "explodeVector": [
+        0.6,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 150,
+      "meshIdentifier": "mesh_20_25_pistons"
+    },
+    {
+      "id": "20-30-C-cylinder-heads-dohc",
+      "systemCode": "20",
+      "subCode": "30",
+      "name": "DOHC 24V Cylinder Heads with Rigid Rocker Valvetrain",
+      "side": "C",
+      "material": "Cast Aluminum Cylinder Head with DLC Finger Followers",
+      "massKG": {
+        "value": 28.5,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "estimated",
+        "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "Porsche Motorsport",
+      "explodeVector": [
+        0,
+        0.3,
+        0.4
+      ],
+      "explodeDistanceMM": 280,
+      "meshIdentifier": "mesh_20_30_cylinder_heads"
+    },
+    {
+      "id": "20-40-C-carbon-intake-plenum",
+      "systemCode": "20",
+      "subCode": "40",
+      "name": "Carbon-Fiber Resonance Intake Plenum (Individual Throttle Valves)",
+      "side": "C",
+      "material": "Autoclaved Prepreg Carbon Fiber",
+      "massKG": {
+        "value": 5.5,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "estimated",
+        "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "Porsche Motorsport",
+      "explodeVector": [
+        0,
+        0.6,
+        0
+      ],
+      "explodeDistanceMM": 320,
+      "meshIdentifier": "mesh_20_40_intake_plenum"
+    },
+    {
+      "id": "30-10-C-pdk-transmission-7speed",
+      "systemCode": "30",
+      "subCode": "10",
+      "name": "7-Speed Dual-Clutch PDK Transaxle Gearbox",
+      "side": "C",
+      "material": "Die-Cast Aluminum Casing with Case-Hardened Steel Gearsets",
+      "massKG": {
+        "value": 118,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "estimated",
+        "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "ZF Friedrichshafen AG",
+      "explodeVector": [
+        0,
+        -0.2,
+        -0.4
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_30_10_pdk_box"
+    },
+    {
+      "id": "30-20-C-ptv-differential-lock",
+      "systemCode": "30",
+      "subCode": "20",
+      "name": "Electronically Regulated Rear Differential Lock (PTV Plus)",
+      "side": "C",
+      "material": "High-Strength Alloy Steel Clutch Pack & Actuator",
+      "massKG": {
+        "value": 19.5,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "estimated",
+        "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "GKN Driveline",
+      "explodeVector": [
+        0,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 0,
+      "meshIdentifier": "mesh_30_20_diff_lock"
+    },
+    {
+      "id": "35-10-C-titanium-exhaust-system",
+      "systemCode": "35",
+      "subCode": "10",
+      "name": "Lightweight Stainless Headers & Central Twin Titanium Tailpipes",
+      "side": "C",
+      "material": "Thin-Walled Titanium & Hydroformed Stainless Steel",
+      "massKG": {
+        "value": 12.8,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "estimated",
+        "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "Akrapovič / Eberspächer",
+      "explodeVector": [
+        0,
+        -0.2,
+        0.9
+      ],
+      "explodeDistanceMM": 500,
+      "meshIdentifier": "mesh_35_10_exhaust_system"
+    },
+    {
+      "id": "40-10-FL-aero-double-wishbone-lower",
+      "systemCode": "40",
+      "subCode": "10",
+      "name": "Front-Left Lower Wishbone (Teardrop Aero Profile)",
+      "side": "FL",
+      "material": "Forged 6082-T6 Aluminum",
+      "massKG": {
+        "value": 3.8,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "estimated",
+        "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "Porsche Motorsport",
+      "explodeVector": [
+        -1,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_40_10_wishbone_fl"
+    },
+    {
+      "id": "40-10-FR-aero-double-wishbone-lower",
+      "systemCode": "40",
+      "subCode": "10",
+      "name": "Front-Right Lower Wishbone (Teardrop Aero Profile)",
+      "side": "FR",
+      "material": "Forged 6082-T6 Aluminum",
+      "massKG": {
+        "value": 3.8,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "estimated",
+        "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "Porsche Motorsport",
+      "explodeVector": [
+        1,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 350,
+      "meshIdentifier": "mesh_40_10_wishbone_fr"
+    },
+    {
+      "id": "40-20-C-rear-multilink-suspension",
+      "systemCode": "40",
+      "subCode": "20",
+      "name": "Rear 5-Link Axle with Active Rear-Axle Steering Actuators",
+      "side": "C",
+      "material": "Forged Aluminum Links with Uniball Ball Joints",
+      "massKG": {
+        "value": 42,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "estimated",
+        "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "Porsche Motorsport",
+      "explodeVector": [
+        0,
+        -0.1,
+        0.4
+      ],
+      "explodeDistanceMM": 250,
+      "meshIdentifier": "mesh_40_20_rear_multilink"
+    },
+    {
+      "id": "45-10-C-steering-rack",
+      "systemCode": "45",
+      "subCode": "10",
+      "name": "Electric Power-Assisted Rack-and-Pinion Steering",
+      "side": "C",
+      "material": "Aluminium housing, steel rack",
+      "massKG": {
+        "value": null,
+        "unit": "kg",
+        "source": null,
+        "confidence": "estimated",
+        "notes": "Mass not published; shown as a dash.",
+        "figureFound": "unchecked"
+      },
+      "explodeVector": [
+        0,
+        -1,
+        0
+      ],
+      "explodeDistanceMM": 250,
+      "meshIdentifier": "mesh_45_10_steering_rack",
+      "supplierOEM": null
+    },
+    {
+      "id": "50-10-FL-rotor-pccb",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "Front-Left 410mm PCCB Carbon-Ceramic Disc",
+      "side": "FL",
+      "material": "Carbon-Silicon-Carbide (C/SiC) Composite",
+      "massKG": {
+        "value": 6.8,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "estimated",
+        "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "Brembo S.p.A. / SGL Carbon",
+      "explodeVector": [
+        -1,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "mesh_50_10_pccb_fl"
+    },
+    {
+      "id": "50-10-FR-rotor-pccb",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "Front-Right 410mm PCCB Carbon-Ceramic Disc",
+      "side": "FR",
+      "material": "Carbon-Silicon-Carbide (C/SiC) Composite",
+      "massKG": {
+        "value": 6.8,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "derived",
+        "notes": "Taken from the left-side part; the source does not list right-side parts separately. The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "Brembo S.p.A. / SGL Carbon",
+      "explodeVector": [
+        1,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "mesh_50_10_pccb_fr",
+      "notes": "Mirror of 50-10-FL-rotor-pccb; left and right parts share the same published specification."
+    },
+    {
+      "id": "50-10-RL-rotor-pccb",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "Rear-Left 390mm PCCB Carbon-Ceramic Disc",
+      "side": "RL",
+      "material": "Carbon-Silicon-Carbide (C/SiC) Composite",
+      "massKG": {
+        "value": 5.9,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "estimated",
+        "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "Brembo S.p.A. / SGL Carbon",
+      "explodeVector": [
+        -1,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "mesh_50_10_pccb_rl"
+    },
+    {
+      "id": "50-10-RR-rotor-pccb",
+      "systemCode": "50",
+      "subCode": "10",
+      "name": "Rear-Right 390mm PCCB Carbon-Ceramic Disc",
+      "side": "RR",
+      "material": "Carbon-Silicon-Carbide (C/SiC) Composite",
+      "massKG": {
+        "value": 5.9,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "derived",
+        "notes": "Taken from the left-side part; the source does not list right-side parts separately. The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "Brembo S.p.A. / SGL Carbon",
+      "explodeVector": [
+        1,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 450,
+      "meshIdentifier": "mesh_50_10_pccb_rr",
+      "notes": "Mirror of 50-10-RL-rotor-pccb; left and right parts share the same published specification."
+    },
+    {
+      "id": "55-10-FL-magnesium-wheel-tire",
+      "systemCode": "55",
+      "subCode": "10",
+      "name": "Front-Left 20\" Forged Magnesium Wheel & Cup 2 R Tyre",
+      "side": "FL",
+      "material": "Forged Magnesium Alloy with Michelin Semi-Slick Rubber",
+      "massKG": {
+        "value": 19.2,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "estimated",
+        "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "BBS Kraftfahrzeugtechnik / Michelin",
+      "explodeVector": [
+        -1.2,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 600,
+      "meshIdentifier": "mesh_55_10_wheel_fl"
+    },
+    {
+      "id": "55-10-FR-magnesium-wheel-tire",
+      "systemCode": "55",
+      "subCode": "10",
+      "name": "Front-Right 20\" Forged Magnesium Wheel & Cup 2 R Tyre",
+      "side": "FR",
+      "material": "Forged Magnesium Alloy with Michelin Semi-Slick Rubber",
+      "massKG": {
+        "value": 19.2,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "derived",
+        "notes": "Taken from the left-side part; the source does not list right-side parts separately. The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "BBS Kraftfahrzeugtechnik / Michelin",
+      "explodeVector": [
+        1.2,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 600,
+      "meshIdentifier": "mesh_55_10_wheel_fr",
+      "notes": "Mirror of 55-10-FL-magnesium-wheel-tire; left and right parts share the same published specification."
+    },
+    {
+      "id": "55-10-RL-magnesium-wheel-tire",
+      "systemCode": "55",
+      "subCode": "10",
+      "name": "Rear-Left 21\" Forged Magnesium Wheel & Cup 2 R Tyre",
+      "side": "RL",
+      "material": "Forged Magnesium Alloy with Michelin Semi-Slick Rubber",
+      "massKG": {
+        "value": 24.1,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "estimated",
+        "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "BBS Kraftfahrzeugtechnik / Michelin",
+      "explodeVector": [
+        -1.2,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 600,
+      "meshIdentifier": "mesh_55_10_wheel_rl"
+    },
+    {
+      "id": "55-10-RR-magnesium-wheel-tire",
+      "systemCode": "55",
+      "subCode": "10",
+      "name": "Rear-Right 21\" Forged Magnesium Wheel & Cup 2 R Tyre",
+      "side": "RR",
+      "material": "Forged Magnesium Alloy with Michelin Semi-Slick Rubber",
+      "massKG": {
+        "value": 24.1,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "derived",
+        "notes": "Taken from the left-side part; the source does not list right-side parts separately. The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "BBS Kraftfahrzeugtechnik / Michelin",
+      "explodeVector": [
+        1.2,
+        0,
+        0
+      ],
+      "explodeDistanceMM": 600,
+      "meshIdentifier": "mesh_55_10_wheel_rr",
+      "notes": "Mirror of 55-10-RL-magnesium-wheel-tire; left and right parts share the same published specification."
+    },
+    {
+      "id": "60-10-C-central-racing-radiator",
+      "systemCode": "60",
+      "subCode": "10",
+      "name": "Centrally Mounted Single High-Performance Radiator Core",
+      "side": "C",
+      "material": "Brazed Aluminum Core with Composite Air Shroud",
+      "massKG": {
+        "value": 11.2,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "estimated",
+        "notes": "Single central radiator derived from 911 RSR replaces 3-radiator setup The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "Behr Hella Service / Porsche Motorsport",
+      "explodeVector": [
+        0,
+        -0.4,
+        -0.6
+      ],
+      "explodeDistanceMM": 380,
+      "meshIdentifier": "mesh_60_10_central_radiator"
+    },
+    {
+      "id": "65-30-C-rear-wing-drs-assembly",
+      "systemCode": "65",
+      "subCode": "30",
+      "name": "Swan-Neck DRS Dual-Element Active Rear Wing",
+      "side": "C",
+      "material": "High-Modulus Carbon Fiber Prepreg",
+      "massKG": {
+        "value": 14.5,
+        "unit": "kg",
+        "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&language=en&open=&id=992_gt3rs",
+        "confidence": "estimated",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-11-19",
+        "figureFound": "unchecked"
+      },
+      "supplierOEM": "Porsche Motorsport",
+      "explodeVector": [
+        0,
+        0.8,
+        0.5
+      ],
+      "explodeDistanceMM": 500,
+      "meshIdentifier": "mesh_65_30_rear_wing"
+    },
+    {
+      "id": "80-10-L-carbon-bucket-seat",
+      "systemCode": "80",
+      "subCode": "10",
+      "name": "Full Carbon Fiber Racing Bucket Seat (Left)",
+      "side": "L",
+      "material": "Visible Weave Carbon Fiber Shell with Race-Tex Upholstery",
+      "massKG": {
+        "value": 7.4,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "estimated",
+        "notes": "The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "Recaro Automotive Seating",
+      "explodeVector": [
+        -0.3,
+        0.5,
+        0
+      ],
+      "explodeDistanceMM": 280,
+      "meshIdentifier": "mesh_80_10_seat_l"
+    },
+    {
+      "id": "80-20-C-steering-wheel-4dials",
+      "systemCode": "80",
+      "subCode": "20",
+      "name": "GT3 RS Sports Steering Wheel with 4 Rotary Mode Dials",
+      "side": "C",
+      "material": "Magnesium Skeleton with Race-Tex Rim and Anodized Aluminum Rotary Dials",
+      "massKG": {
+        "value": 1.9,
+        "unit": "kg",
+        "source": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html",
+        "confidence": "estimated",
+        "notes": "Controls DRS, Drive Mode, PASM damping (compression/rebound), and PTV+ differential The cited press-kit page returns 404 (checked 2026-11-19) and the live Porsche release does not state this figure, so it is not confirmed against a primary source.",
+        "sourceStatus": "reachable",
+        "checkedAt": "2026-12-26",
+        "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
+        "figureFound": "unchecked",
+        "previousSource": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-press-kit.html"
+      },
+      "supplierOEM": "ZF Lifetec / Porsche AG",
+      "explodeVector": [
+        0,
+        0.4,
+        -0.2
+      ],
+      "explodeDistanceMM": 200,
+      "meshIdentifier": "mesh_80_20_steering_wheel"
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "checkedAt": null,
+    "checkedBy": null,
+    "notes": "Awaiting primary source quote verification"
+  }
+}

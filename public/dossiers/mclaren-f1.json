@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "mclaren-f1",
+  "classification": "Educational approximation",
+  "assetSource": "Shared parametric fleet shell + architecture-conditioned procedural assemblies (illustrative only)",
+  "identity": {
+    "make": "McLaren",
+    "model": "F1",
+    "generation": "XP / Base Road Car",
+    "productionStart": 1992,
+    "productionEnd": 1998,
+    "category": "hypercar",
+    "layout": "Mid-RWD",
+    "structureType": "carbon_monocoque",
+    "assemblyLocation": "Woking, Surrey, England",
+    "torsionalRigidityNMPerDeg": 13500
+  },
+  "exterior": {
+    "lengthMM": 4287,
+    "widthMM": 1820,
+    "heightMM": 1140,
+    "wheelbaseMM": 2718,
+    "trackFrontMM": 1568,
+    "trackRearMM": 1472,
+    "overhangFrontMM": 810,
+    "groundClearanceMM": 120,
+    "dragCoefficient": null,
+    "downforceKG": null,
+    "recordedPartEntries": 10
+  },
+  "mechanical": {
+    "powertrainType": "ice",
+    "engine": {
+      "architecture": "V12",
+      "bankAngleDeg": 60,
+      "aspiration": "Naturally Aspirated",
+      "turboCount": 0,
+      "displacementCC": 6064,
+      "boreMM": 86,
+      "strokeMM": 87,
+      "firingOrder": "1-7-5-11-3-9-6-12-2-8-4-10",
+      "valvetrain": "DOHC 4 valves per cylinder (48 valves total) with continuously variable intake timing (VANOS)",
+      "redlineRPM": 7500,
+      "peakPowerKW": 461,
+      "peakPowerHP": 618,
+      "maxTorqueNM": 650
+    },
+    "performance": {
+      "acceleration0to100KMH": 3.2,
+      "acceleration0to200KMH": 9.4,
+      "topSpeedKMH": 386.4
+    },
+    "electricDrive": null,
+    "transmission": {
+      "type": "Manual",
+      "designation": "McLaren Transverse 6-Speed Manual Transaxle",
+      "speeds": 6,
+      "finalDriveRatio": 2.37,
+      "differential": "Salisbury 40% locking limited-slip differential",
+      "rearTransaxlePlacement": false
+    },
+    "chassis": {
+      "frontSuspension": "Double wishbones, ground-plane shear control (GPS), Bilstein coil-over dampers",
+      "rearSuspension": "Double wishbones with inclined subframe mounting, coil springs, coaxial Bilstein dampers",
+      "pushrodInboardMentioned": false,
+      "damperType": "Bilstein monotube motorsport dampers",
+      "steeringType": "Unassisted rack and pinion (2.8 turns lock-to-lock)",
+      "steeringRatio": null,
+      "rearAxleSteering": null,
+      "brakesFront": {
+        "material": "Cast Iron Ventilated Rotor with Billet Aluminum Brembo Caliper",
+        "discDiameterMM": 332,
+        "caliperPistons": 4
+      },
+      "brakesRear": {
+        "material": "Cast Iron Ventilated Rotor with Billet Aluminum Brembo Caliper",
+        "discDiameterMM": 305,
+        "caliperPistons": 4
+      },
+      "tyresFront": "Goodyear Eagle F1 / Michelin Pilot SX MXX3 235/45 ZR17",
+      "tyresRear": "Goodyear Eagle F1 / Michelin Pilot SX MXX3 315/45 ZR17",
+      "wheelsFront": "17 x 9.0J O.Z. Racing 5-spoke forged magnesium alloy with central locking nut",
+      "wheelsRear": "17 x 11.5J O.Z. Racing 5-spoke forged magnesium alloy with central locking nut"
+    }
+  },
+  "templateAudit": {
+    "synthesizedPartsCount": 261,
+    "usesSharedFleetShell": true,
+    "defaultsUsed": [],
+    "bespokeSubsystems": [],
+    "limitations": [
+      "Exterior shell generated from shared parametric lofted body envelope",
+      "Mechanical subassemblies are dimension-scaled procedural proxies, not manufacturer CAD"
+    ]
+  },
+  "provenance": {
+    "published": 0,
+    "derived": 0,
+    "estimated": 50,
+    "deadLinks": 0,
+    "nullFields": 0,
+    "sourceHosts": [
+      "cars.mclaren.com"
+    ]
+  },
+  "qualityGates": [
+    {
+      "id": "exterior-cad",
+      "dimension": "Exterior silhouette & OEM CAD",
+      "status": "gap",
+      "note": "Lofted parametric silhouette driven by record dimensions; no licensed OEM exterior CAD."
+    },
+    {
+      "id": "proportions",
+      "dimension": "Dimensions & wheelbase envelope",
+      "status": "pass",
+      "note": "L=4287 mm, WB=2718 mm, W=1820 mm, H=1140 mm."
+    },
+    {
+      "id": "wheels-tyres",
+      "dimension": "Wheels, rims & tyre assemblies",
+      "status": "partial",
+      "note": "Procedural forged anthracite rims & tread-bumped tyres sized to Goodyear Eagle F1 / Michelin Pilot SX MXX3 235/45 ZR17 / Goodyear Eagle F1 / Michelin Pilot SX MXX3 315/45 ZR17."
+    },
+    {
+      "id": "materials",
+      "dimension": "PBR materials & surface response",
+      "status": "partial",
+      "note": "Canvas2D carbon/tyre/brushed/cast bump maps + dedicated carbon aero & metal batches; factory OEM paint codes not confirmed."
+    },
+    {
+      "id": "chassis",
+      "dimension": "Chassis & structural frame",
+      "status": "partial",
+      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+    },
+    {
+      "id": "powertrain",
+      "dimension": "Engine & induction architecture",
+      "status": "partial",
+      "note": "V12 6064 cc, Naturally Aspirated."
+    },
+    {
+      "id": "transmission",
+      "dimension": "Transmission & drivetrain layout",
+      "status": "partial",
+      "note": "Manual · McLaren Transverse 6-Speed Manual Transaxle."
+    },
+    {
+      "id": "suspension",
+      "dimension": "Suspension & steering geometry",
+      "status": "partial",
+      "note": "Double wishbones, ground-plane shear control (GPS), Bilstein coil-over dampers front / Double wishbones with inclined subframe mounting, coil springs, coaxial Bilstein dampers rear."
+    },
+    {
+      "id": "brakes",
+      "dimension": "Braking system & hoses",
+      "status": "partial",
+      "note": "Front 332 mm / Rear 305 mm ventilated discs + calipers & hoses."
+    },
+    {
+      "id": "cooling",
+      "dimension": "Cooling & thermal routing",
+      "status": "partial",
+      "note": "Layout-appropriate nose radiator(s), cooling fan(s), and tunnel pipes (illustrative)."
+    },
+    {
+      "id": "aerodynamics",
+      "dimension": "Aerodynamic surfaces",
+      "status": "partial",
+      "note": "Wing/splitter/diffuser generated only when named in partsTree (no-wing, no-splitter, diffuser)."
+    },
+    {
+      "id": "interior",
+      "dimension": "Interior & cockpit",
+      "status": "partial",
+      "note": "Procedural dash/console/wheel/gauges/seats (centre-drive aware)."
+    },
+    {
+      "id": "dissection",
+      "dimension": "Exploded assembly & separation",
+      "status": "pass",
+      "note": "261 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+    },
+    {
+      "id": "intelligence",
+      "dimension": "Contextual encyclopedia & Power Flow",
+      "status": "pass",
+      "note": "Architecture-specific Power Flow sequence + vehicle-contextualized \"On this vehicle\" inspector notes."
+    },
+    {
+      "id": "provenance",
+      "dimension": "Primary-source data provenance",
+      "status": "partial",
+      "note": "0 published, 0 derived, 50 estimated, 0 dead source links, 0 null fields."
+    }
+  ],
+  "gateCounts": {
+    "pass": 3,
+    "partial": 11,
+    "gap": 1
+  }
+}
