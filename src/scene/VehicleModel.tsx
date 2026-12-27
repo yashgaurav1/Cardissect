@@ -27,7 +27,10 @@ interface NodeRecord {
 }
 
 // Roles that turn see-through when the body is ghosted (level 1 and up).
-const GHOSTED_ROLES = new Set(['paint', 'glass', 'carbon', 'trim', 'badge', 'lightLens', 'lightEmissive', 'underbody']);
+const GHOSTED_ROLES = new Set([
+  'paint', 'glass', 'carbon', 'trim', 'badge', 'lightLens',
+  'lightEmissive', 'headlightEmissive', 'taillightEmissive', 'signalLens', 'underbody',
+]);
 
 // Stand-in nodes replaced by procedural mechanical systems when level >= 1
 const STANDIN_REPLACED_NODES = new Set([
@@ -61,8 +64,13 @@ function isReplacedStandIn(obj: THREE.Object3D): boolean {
 function isHiddenByManifest(obj: THREE.Object3D, hideSet: Set<string>): boolean {
   let cur: THREE.Object3D | null = obj;
   while (cur) {
-    if (cur.name && hideSet.has(cur.name)) return true;
+    if (cur.name && (hideSet.has(cur.name) || hideSet.has(cur.name.replace(/_/g, ' ')))) return true;
     cur = cur.parent;
+  }
+  const mesh = obj as THREE.Mesh;
+  if (mesh.isMesh) {
+    const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    if (mats.some((m) => m?.name && hideSet.has(m.name))) return true;
   }
   return false;
 }
@@ -109,17 +117,22 @@ export function VehicleModel({ slug, manifest, lowTier = false }: VehicleModelPr
 
   const lib = MaterialLibrary.getInstance();
   const roleMaterials = useMemo<Record<string, THREE.Material>>(() => {
-    const paint = manifest.paint ?? { hex: '#5a1c19', type: 'metallic' as const };
+    const paint = manifest.paint ?? { hex: '#8b231e', type: 'metallic' as const };
     return {
       paint: lib.createCarPaint(new THREE.Color(paint.hex).getHex(), paint.type),
       glass: lib.createAutomotiveGlass(),
       carbon: lib.createCarbonFiber(),
       trim: lib.createBrushedAluminum(),
       rubber: lib.createTyreRubber(),
-      brakeDisc: lib.createBrakeDisc(),
-      caliper: lib.createBrakeCaliper(0x3a3631),
-      lightLens: lib.createAutomotiveGlass(0x2a2a2a),
-      lightEmissive: lib.createHeadlightEmissive(0xfff3e0, 2.0),
+      brakeDisc: lib.createCarbonCeramicRotor(),
+      caliper: lib.createBrakeCaliper(0x4a453e),
+      rimAlloy: lib.createForgedRim(0x8e887f),
+      rimDark: lib.createForgedRim(0x282623),
+      lightLens: lib.createAutomotiveGlass(0x202226),
+      lightEmissive: lib.createHeadlightEmissive(0xf2f6ff, 1.8),
+      headlightEmissive: lib.createHeadlightEmissive(0xf2f6ff, 1.8),
+      taillightEmissive: lib.createTaillightEmissive(2.2),
+      signalLens: lib.createAutomotiveGlass(0x3a2512),
       interior: lib.createAlcantara(0x1e1913),
       underbody: lib.createCarbonFiber(),
       badge: lib.createPolishedChrome(),
@@ -208,7 +221,7 @@ export function VehicleModel({ slug, manifest, lowTier = false }: VehicleModelPr
       }
     });
     for (const name of manifest.hide || []) {
-      const rec = nodes.get(name);
+      const rec = nodes.get(name) ?? nodes.get(name.replace(/\s+/g, '_'));
       if (rec) rec.node.visible = false;
     }
     return { nodes, meshes };
@@ -239,7 +252,7 @@ export function VehicleModel({ slug, manifest, lowTier = false }: VehicleModelPr
       }
 
       // Hide light units from Body off upwards (level >= 1) to eliminate glare blobs floating above chassis
-      if (isLevel1OrHigher && (role === 'lightEmissive' || role === 'lightLens')) {
+      if (isLevel1OrHigher && (role === 'lightEmissive' || role === 'headlightEmissive' || role === 'taillightEmissive' || role === 'signalLens' || role === 'lightLens')) {
         mesh.visible = false;
         continue;
       }

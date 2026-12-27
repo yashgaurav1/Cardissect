@@ -25,12 +25,12 @@ export const ENGINE_FOCUS_PRESETS: { preset: SmartFocusPreset; label: string }[]
 
 /** Flat-6 engine bay focus views anchored to the 911 GT3 RS 20.glb coordinate origin [0, 0.45, 1.35]. */
 const FLAT6_POSES: Record<Exclude<SmartFocusPreset, 'wheel_brake'>, SmartFocusPose> = {
-  engine_bay: { pos: [0.98, 0.96, 2.02], target: [0, 0.49, 1.36] },
-  engine_crankshaft: { pos: [-0.30, 0.36, 1.72], target: [0, 0.45, 1.35] },
-  engine_pistons: { pos: [0.46, 0.74, 1.62], target: [0.13, 0.45, 1.36] },
-  engine_head: { pos: [0.68, 0.62, 1.72], target: [0.30, 0.45, 1.35] },
-  engine_valvetrain: { pos: [0.58, 0.60, 1.56], target: [0.28, 0.48, 1.35] },
-  engine_intake: { pos: [0.58, 0.98, 1.92], target: [0, 0.72, 1.38] },
+  engine_bay: { pos: [1.34, 1.06, 1.88], target: [0, 0.34, 1.38] },
+  engine_crankshaft: { pos: [-0.30, 0.36, 1.72], target: [0, 0.36, 1.35] },
+  engine_pistons: { pos: [0.46, 0.74, 1.62], target: [0.13, 0.36, 1.36] },
+  engine_head: { pos: [0.68, 0.62, 1.72], target: [0.30, 0.38, 1.35] },
+  engine_valvetrain: { pos: [0.58, 0.60, 1.56], target: [0.28, 0.40, 1.35] },
+  engine_intake: { pos: [0.58, 0.98, 1.92], target: [0, 0.62, 1.38] },
 };
 
 /**
@@ -53,7 +53,7 @@ export function resolveSmartFocus(
 
   if (preset === 'wheel_brake') {
     if (isHeroStandIn) {
-      return { pos: [1.92, 0.54, -1.78], target: [0.80, 0.33, -1.437] };
+      return { pos: [2.42, 0.48, -1.68], target: [0.96, 0.36, -1.45] };
     }
     const rim = parts.find((p) => p.system === '55' && p.side === 'FR' && p.shape.kind === 'rim');
     if (!rim) return null;

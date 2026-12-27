@@ -22,39 +22,28 @@ import {
 } from '../batchedSystemUtils';
 
 const TONES: [RegExp, THREE.Color][] = [
-  [/cam-cover|plenum|air-|timing-chain-cover|ignition-coil/, new THREE.Color('#2A2927')],
-  [/piston-cyl/, new THREE.Color('#D4D0C7')],
-  [/valve-cyl|spring-/, new THREE.Color('#B5B1A8')],
-  [/crankcase|cylinder-head|oil-tank|carrier/, new THREE.Color('#B7B3AA')],
+  [/cam-cover|plenum|air-|timing-chain-cover|ignition-coil/, new THREE.Color('#272624')],
+  [/piston-cyl/, new THREE.Color('#DFDBD2')],
+  [/valve-cyl|spring-/, new THREE.Color('#C4C0B7')],
+  [/crankshaft|flywheel|damper|rod-cyl/, new THREE.Color('#95989B')],
+  [/chain|sprocket|bearing/, new THREE.Color('#6D6C69')],
+  [/crankcase|cylinder-head|oil-tank|carrier/, new THREE.Color('#B9B4AA')],
 ];
 const SELECTED_COLOR = new THREE.Color('#F2EDE4');
 const HOVER_COLOR = new THREE.Color('#D8D3CA');
-const STEEL = new THREE.Color('#8C8D8D');
+const STEEL = new THREE.Color('#989A9B');
 const baseColor = (id: string) => TONES.find(([re]) => re.test(id))?.[1] ?? STEEL;
 
-/** Outer static housings that become translucent at Level 4 Moving so the 24-valve valvetrain is visible. */
 const CASING_RE = /crankcase|cylinder-head|cam-cover|timing-chain-cover|intake-plenum|air-cleaner|air-filter/;
+const POLYMER_RE = /cam-cover|intake-plenum|air-cleaner|air-filter|ignition-coil/;
 
-function createBatch(
-  root: THREE.Object3D,
-  items: { id: string; mesh: THREE.Mesh }[],
-  transparent: boolean
-) {
+function createBatch(root: THREE.Object3D, items: { id: string; mesh: THREE.Mesh }[], mat: THREE.Material) {
   let maxVerts = 0;
   let maxIdx = 0;
   for (const m of items) {
     maxVerts += m.mesh.geometry.attributes.position.count;
     maxIdx += m.mesh.geometry.index ? m.mesh.geometry.index.count : m.mesh.geometry.attributes.position.count;
   }
-  const mat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color(0xffffff),
-    roughness: transparent ? 0.52 : 0.38,
-    metalness: transparent ? 0.42 : 0.68,
-    transparent,
-    opacity: transparent ? 0.16 : 1.0,
-    depthWrite: !transparent,
-    side: THREE.DoubleSide,
-  });
   const bm = new THREE.BatchedMesh(Math.max(1, items.length), Math.max(1, maxVerts), Math.max(1, maxIdx), mat);
   const toBatch: Record<string, number> = {};
   const fromBatch: Record<number, string> = {};
@@ -94,71 +83,56 @@ export function BatchedEngine() {
 
   const gltf = useGLTF(anatomyUrl('/models/porsche-911-gt3-rs-992/systems/20.glb'), false, true);
 
-  const { internals, casings, allIds, proxies } = useMemo(() => {
+  // Split into 3 authentic PBR finishes: forged steel/titanium internals, cast aluminium casings, satin carbon/polymer covers & plenum.
+  const { internals, casings, polymers, allIds, proxies } = useMemo(() => {
     const intItems: { id: string; mesh: THREE.Mesh }[] = [];
     const casItems: { id: string; mesh: THREE.Mesh }[] = [];
+    const polItems: { id: string; mesh: THREE.Mesh }[] = [];
     gltf.scene.traverse((o) => {
-      if ((o as THREE.Mesh).isMesh && o.name) {
-        (CASING_RE.test(o.name) ? casItems : intItems).push({ id: o.name, mesh: o as THREE.Mesh });
-      }
+      if (!(o as THREE.Mesh).isMesh || !o.name) return;
+      const item = { id: o.name, mesh: o as THREE.Mesh };
+      if (POLYMER_RE.test(o.name)) polItems.push(item);
+      else if (CASING_RE.test(o.name)) casItems.push(item);
+      else intItems.push(item);
     });
-    const iB = createBatch(gltf.scene, intItems, false);
-    const cB = createBatch(gltf.scene, casItems, false);
+    const iB = createBatch(gltf.scene, intItems, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.25, metalness: 0.88, envMapIntensity: 1.05, side: THREE.DoubleSide }));
+    const cB = createBatch(gltf.scene, casItems, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.48, metalness: 0.56, envMapIntensity: 0.85, side: THREE.DoubleSide }));
+    const pB = createBatch(gltf.scene, polItems, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.64, metalness: 0.08, envMapIntensity: 0.42, side: THREE.DoubleSide }));
     return {
       internals: iB,
       casings: cB,
-      allIds: [...Object.keys(iB.toBatch), ...Object.keys(cB.toBatch)],
-      proxies: [...iB.proxies, ...cB.proxies],
+      polymers: pB,
+      allIds: [...Object.keys(iB.toBatch), ...Object.keys(cB.toBatch), ...Object.keys(pB.toBatch)],
+      proxies: [...iB.proxies, ...cB.proxies, ...pB.proxies],
     };
   }, [gltf.scene]);
 
   useEffect(() => () => {
     disposeBatchedMesh(internals.bm);
     disposeBatchedMesh(casings.bm);
-  }, [internals.bm, casings.bm]);
+    disposeBatchedMesh(polymers.bm);
+  }, [internals.bm, casings.bm, polymers.bm]);
 
   const relatedSet = useMemo(() => buildDependencySet(selectedPartId, allIds, indexData), [selectedPartId, allIds, indexData]);
 
-  // Style internals & casings independently so casings turn translucent at Level 4 while moving internals remain crisp opaque metal.
   useEffect(() => {
-    applyBatchedVisibilityAndStyle({
-      bm: internals.bm,
-      toBatch: internals.toBatch,
-      colorOf: baseColor,
-      selectedPartId,
-      hoveredPartId: g.hoveredPartId,
-      isolatedPartId,
-      hiddenPartIds,
-      relatedSet,
-      selectedColor: SELECTED_COLOR,
-      hoverColor: HOVER_COLOR,
-      wireframe: inspectionMode,
-    });
-    const casMat = casings.bm.material as THREE.MeshStandardMaterial;
+    const common = { colorOf: baseColor, selectedPartId, hoveredPartId: g.hoveredPartId, isolatedPartId, hiddenPartIds, relatedSet, selectedColor: SELECTED_COLOR, hoverColor: HOVER_COLOR, wireframe: inspectionMode };
+    applyBatchedVisibilityAndStyle({ bm: internals.bm, toBatch: internals.toBatch, ...common });
+    applyBatchedVisibilityAndStyle({ bm: casings.bm, toBatch: casings.toBatch, ...common });
+    applyBatchedVisibilityAndStyle({ bm: polymers.bm, toBatch: polymers.toBatch, ...common });
     const isMoving = dissectionLevel === 4 && !isolatedPartId && !selectedPartId;
-    applyBatchedVisibilityAndStyle({
-      bm: casings.bm,
-      toBatch: casings.toBatch,
-      colorOf: baseColor,
-      selectedPartId,
-      hoveredPartId: g.hoveredPartId,
-      isolatedPartId,
-      hiddenPartIds,
-      relatedSet,
-      selectedColor: SELECTED_COLOR,
-      hoverColor: HOVER_COLOR,
-      wireframe: inspectionMode,
-    });
-    if (isMoving && casMat) {
-      casMat.transparent = true;
-      casMat.opacity = 0.14;
-      casMat.depthWrite = false;
-      casMat.envMapIntensity = 0.2;
-      casMat.needsUpdate = true;
+    if (isMoving) {
+      for (const bm of [casings.bm, polymers.bm]) {
+        const m = bm.material as THREE.MeshStandardMaterial;
+        m.transparent = true;
+        m.opacity = 0.14;
+        m.depthWrite = false;
+        m.envMapIntensity = 0.18;
+        m.needsUpdate = true;
+      }
     }
-  }, [internals.bm, internals.toBatch, casings.bm, casings.toBatch, selectedPartId, g.hoveredPartId, isolatedPartId, hiddenPartIds, relatedSet, inspectionMode, dissectionLevel]);
+  }, [internals, casings, polymers, selectedPartId, g.hoveredPartId, isolatedPartId, hiddenPartIds, relatedSet, inspectionMode, dissectionLevel]);
 
-  // Shared matrix updater so both static explode AND live Level 4 kinematics compose accurately.
   const scratchMat = useMemo(() => new THREE.Matrix4(), []);
   const scratchPos = useMemo(() => new THREE.Vector3(), []);
   const scratchQuat = useMemo(() => new THREE.Quaternion(), []);
@@ -183,8 +157,6 @@ export function BatchedEngine() {
 
       if (rodMatch && cyl) {
         if (moving) {
-          // Exact pivot-compensated rigid transform: v' = pinPos + R(dTheta)*(v - restPinPos)
-          // Keeps the small end locked on the wrist pin AND the big end locked on the crankpin (zero drift).
           const pose = evaluateFlat6Cylinder(cyl, crankDeg);
           const restPinX = bankSign * (FLAT6_THROW_R + FLAT6_ROD_LEN);
           const curPinX = bankSign * pose.wristPinOutwardM;
@@ -212,9 +184,14 @@ export function BatchedEngine() {
           const lift = id.includes('exhaust') ? pose.exhaustLiftM : pose.intakeLiftM;
           scratchPos.x -= bankSign * lift;
         } else if (cyl && id.includes('spring-')) {
+          // Anchor outer spring seat end flush on cylinder head while retainer end compresses inward with valve.
           const pose = evaluateFlat6Cylinder(cyl, crankDeg);
           const lift = id.includes('exhaust') ? pose.exhaustLiftM : pose.intakeLiftM;
-          scratchScale.set(Math.max(0.7, 1 - lift * 18), 1, 1);
+          const bb = indexData?.[id]?.bbox;
+          const halfLen = bb ? Math.max(0.014, (bb.max[0] - bb.min[0]) * 0.5) : 0.025;
+          const sX = Math.max(0.65, 1 - lift / (2 * halfLen));
+          scratchScale.set(sX, 1, 1);
+          scratchPos.x += bankSign * (1 - sX) * halfLen;
         }
       }
 
@@ -233,8 +210,9 @@ export function BatchedEngine() {
   useEffect(() => {
     writePose(internals.bm, internals.toBatch, crankDegRef.current);
     writePose(casings.bm, casings.toBatch, crankDegRef.current);
+    writePose(polymers.bm, polymers.toBatch, crankDegRef.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- writePose uses refs/latest props
-  }, [internals.bm, internals.toBatch, casings.bm, casings.toBatch, indexData, explodeAmount, dissectionLevel]);
+  }, [internals, casings, polymers, indexData, explodeAmount, dissectionLevel]);
 
   useFrame((state, delta) => {
     if (dissectionLevel !== 4) return;
@@ -245,6 +223,7 @@ export function BatchedEngine() {
     crankDegRef.current = advanceCrank(crankDegRef.current, rpm * spd, Math.min(delta, 0.05));
     writePose(internals.bm, internals.toBatch, crankDegRef.current);
     writePose(casings.bm, casings.toBatch, crankDegRef.current);
+    writePose(polymers.bm, polymers.toBatch, crankDegRef.current);
     state.invalidate();
   });
 
@@ -263,18 +242,9 @@ export function BatchedEngine() {
     <group name="System_20_Engine_Group">
       <primitive object={internals.bm} onClick={(e: ThreeEvent<MouseEvent>) => handleClick(e, internals.fromBatch)} onPointerOver={(e: ThreeEvent<PointerEvent>) => handleHover(e, internals.fromBatch)} onPointerOut={() => g.hover(null)} />
       <primitive object={casings.bm} onClick={(e: ThreeEvent<MouseEvent>) => handleClick(e, casings.fromBatch)} onPointerOver={(e: ThreeEvent<PointerEvent>) => handleHover(e, casings.fromBatch)} onPointerOut={() => g.hover(null)} />
+      <primitive object={polymers.bm} onClick={(e: ThreeEvent<MouseEvent>) => handleClick(e, polymers.fromBatch)} onPointerOver={(e: ThreeEvent<PointerEvent>) => handleHover(e, polymers.fromBatch)} onPointerOut={() => g.hover(null)} />
       {proxies.map((m) => (
-        <mesh
-          key={m.id}
-          name={m.id}
-          userData={{ partId: m.id }}
-          geometry={m.mesh.geometry}
-          visible={false}
-          ref={(el) => {
-            if (el) objectRefs.current.set(m.id, el);
-            else objectRefs.current.delete(m.id);
-          }}
-        />
+        <mesh key={m.id} name={m.id} userData={{ partId: m.id }} geometry={m.mesh.geometry} visible={false} ref={(el) => { if (el) objectRefs.current.set(m.id, el); else objectRefs.current.delete(m.id); }} />
       ))}
     </group>
   );

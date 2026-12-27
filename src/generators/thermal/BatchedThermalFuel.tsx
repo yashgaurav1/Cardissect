@@ -14,181 +14,79 @@ import { anatomyUrl } from '../anatomyVersion';
 import {
   applyBatchedVisibilityAndStyle,
   buildDependencySet,
+  computeExplodeOffset,
   disposeBatchedMesh,
   type SystemIndexEntry,
 } from '../batchedSystemUtils';
 
-const BASE_COLOR_60 = new THREE.Color('#5A5956'); // Coated core and hoses
-const DUCT_COLOR = new THREE.Color('#1C1A17'); // CFRP Carbon weave
-const TANK_COLOR = new THREE.Color('#C8C2B8'); // Composite translucent coolant tank
-const FUEL_CELL_COLOR = new THREE.Color('#1C1A17'); // Composite fuel tank black
-const EVAP_COLOR = new THREE.Color('#141312'); // Matte carbon canister
-const METAL_COLOR = new THREE.Color('#8C867B'); // Titanium/aluminum fittings
+const METAL_60 = new THREE.Color('#A8A49B');
+const DUCT_60 = new THREE.Color('#1F1E1C');
+const TANK_60 = new THREE.Color('#CFC8BC');
+const FUEL_CELL = new THREE.Color('#1E1D1B');
+const METAL_70 = new THREE.Color('#B0ABA2');
+const SELECTED_COLOR = new THREE.Color('#F2EDE4');
+const HOVER_COLOR = new THREE.Color('#D8D3CA');
 
-const SELECTED_COLOR = new THREE.Color('#F2EDE4'); // Museum Ivory lighter tone highlight
-const HOVER_COLOR = new THREE.Color('#D8D3CA'); // Subtle ivory hover
-
-interface IndexEntry {
-  id: string;
-  name: string;
-  systemCode: string;
-  parentId: string | null;
-  batchId?: number;
-  bbox: { min: [number, number, number]; max: [number, number, number] };
-  centroid: [number, number, number];
-  explode: { axis: [number, number, number]; distance: number; order: number };
-  isKinematic: boolean;
+interface BatchGroup {
+  batchedMesh: THREE.BatchedMesh;
+  idToBatchId: Record<string, number>;
+  batchIdToId: Record<number, string>;
+  partMeshes: { id: string; mesh: THREE.Mesh }[];
+  colorOf: (id: string) => THREE.Color;
 }
 
-function useSystemBatchedMesh(
-  glbPath: string,
-  defaultColor: THREE.Color,
-  roughness = 0.50,
-  metalness = 0.60
-) {
-  const gltf = useGLTF(glbPath, false, true);
-
-  return useMemo(() => {
-    const meshes: { id: string; mesh: THREE.Mesh }[] = [];
-    gltf.scene.traverse((o) => {
-      if ((o as THREE.Mesh).isMesh && o.name) {
-        meshes.push({ id: o.name, mesh: o as THREE.Mesh });
-      }
-    });
-
-    let maxVertices = 0;
-    let maxIndices = 0;
-    for (const m of meshes) {
-      const geom = m.mesh.geometry;
-      maxVertices += geom.attributes.position.count;
-      maxIndices += geom.index ? geom.index.count : geom.attributes.position.count;
-    }
-
-    const material = new THREE.MeshStandardMaterial({
-      color: new THREE.Color(0xffffff),
-      roughness,
-      metalness,
-      side: THREE.DoubleSide,
-    });
-
-    const bm = new THREE.BatchedMesh(
-      Math.max(1, meshes.length),
-      Math.max(1, maxVertices),
-      Math.max(1, maxIndices),
-      material
-    );
-    const toBatch: Record<string, number> = {};
-    const fromBatch: Record<number, string> = {};
-
-    const identity = new THREE.Matrix4();
-    for (const m of meshes) {
-      const geomId = bm.addGeometry(m.mesh.geometry);
-      const instanceId = bm.addInstance(geomId);
-      toBatch[m.id] = instanceId;
-      fromBatch[instanceId] = m.id;
-      bm.setMatrixAt(instanceId, identity);
-
-      // Determine part base color
-      let col = defaultColor;
-      if (m.id.includes('air-duct') || m.id.includes('hood-air-guide')) col = DUCT_COLOR;
-      else if (m.id.includes('expansion-tank')) col = TANK_COLOR;
-      else if (m.id.includes('fuel-tank')) col = FUEL_CELL_COLOR;
-      else if (m.id.includes('evap-canister')) col = EVAP_COLOR;
-      else if (m.id.includes('pump') || m.id.includes('filter') || m.id.includes('neck')) col = METAL_COLOR;
-
-      bm.setColorAt(instanceId, col);
-    }
-
-    // Put back each part's real size and placement (dropped by quantize at build time).
-    const proxies = restorePartBases(bm, gltf.scene, meshes, toBatch);
-    return { batchedMesh: bm, idToBatchId: toBatch, batchIdToId: fromBatch, partMeshes: proxies };
-  }, [gltf.scene, defaultColor, roughness, metalness]);
-}
-
-function getPartBaseColor(id: string, sysDefault: THREE.Color): THREE.Color {
-  if (id.includes('air-duct') || id.includes('hood-air-guide')) return DUCT_COLOR;
-  if (id.includes('expansion-tank')) return TANK_COLOR;
-  if (id.includes('fuel-tank')) return FUEL_CELL_COLOR;
-  if (id.includes('evap-canister')) return EVAP_COLOR;
-  if (id.includes('pump') || id.includes('filter') || id.includes('neck')) return METAL_COLOR;
-  return sysDefault;
-}
-
-function applySystemStyling(
-  bm: THREE.BatchedMesh | null,
-  toBatch: Record<string, number>,
-  defaultCol: THREE.Color,
-  selectedPartId: string | null,
-  hoveredPartId: string | null,
-  isolatedPartId: string | null
-) {
-  if (!bm) return;
-  const seeThrough = selectedPartId !== null && !isolatedPartId; // all but the selection turn see-through
-  const mat = bm.material as THREE.MeshStandardMaterial;
-  if (mat) {
-    if (mat.transparent !== seeThrough || mat.opacity !== (seeThrough ? 0.15 : 1.0)) {
-      mat.transparent = seeThrough;
-      mat.opacity = seeThrough ? 0.15 : 1.0;
-      mat.depthWrite = !seeThrough;
-      mat.envMapIntensity = seeThrough ? 0.2 : 1; // no bright studio reflections on see-through parts
-      mat.needsUpdate = true;
-    }
+function makeBatch(
+  root: THREE.Object3D,
+  items: { id: string; mesh: THREE.Mesh }[],
+  mat: THREE.Material,
+  colorOf: (id: string) => THREE.Color
+): BatchGroup {
+  let maxV = 0;
+  let maxI = 0;
+  for (const m of items) {
+    maxV += m.mesh.geometry.attributes.position.count;
+    maxI += m.mesh.geometry.index ? m.mesh.geometry.index.count : m.mesh.geometry.attributes.position.count;
   }
-
-  for (const [id, batchId] of Object.entries(toBatch)) {
-    const baseCol = getPartBaseColor(id, defaultCol);
-    if (selectedPartId === id) {
-      bm.setColorAt(batchId, SELECTED_COLOR);
-    } else if (hoveredPartId === id) {
-      bm.setColorAt(batchId, HOVER_COLOR);
-    } else {
-      bm.setColorAt(batchId, baseCol);
-    }
-
-    const visible = (!isolatedPartId || isolatedPartId === id) && selectedPartId !== id; // the selection is drawn by SelectedPart
-    bm.setVisibleAt(batchId, visible);
+  const bm = new THREE.BatchedMesh(Math.max(1, items.length), Math.max(1, maxV), Math.max(1, maxI), mat);
+  const toBatch: Record<string, number> = {};
+  const fromBatch: Record<number, string> = {};
+  const idMat = new THREE.Matrix4();
+  for (const m of items) {
+    const gId = bm.addGeometry(m.mesh.geometry);
+    const iId = bm.addInstance(gId);
+    toBatch[m.id] = iId;
+    fromBatch[iId] = m.id;
+    bm.setMatrixAt(iId, idMat);
+    bm.setColorAt(iId, colorOf(m.id));
   }
-  if ((bm as any).instanceColor) {
-    (bm as any).instanceColor.needsUpdate = true;
-  }
+  return { batchedMesh: bm, idToBatchId: toBatch, batchIdToId: fromBatch, partMeshes: restorePartBases(bm, root, items, toBatch), colorOf };
 }
 
-function applyExplodeTransforms(
-  bm: THREE.BatchedMesh | null,
-  toBatch: Record<string, number>,
-  indexData: Record<string, IndexEntry> | null,
+function splitMeshes(root: THREE.Object3D) {
+  const out: { id: string; mesh: THREE.Mesh }[] = [];
+  root.traverse((o) => {
+    if ((o as THREE.Mesh).isMesh && o.name) out.push({ id: o.name, mesh: o as THREE.Mesh });
+  });
+  return out;
+}
+
+function applyTransforms(
+  grp: BatchGroup,
+  indexData: Record<string, SystemIndexEntry> | null,
   explodeAmount: number,
   dissectionLevel: number,
   proxies: Map<string, THREE.Object3D>,
-  kinematicRotations?: Record<string, { center: [number, number, number]; angle: number; axis: [number, number, number] }>
+  kinMap?: Record<string, { angle: number; axis: [number, number, number] }>
 ) {
-  if (!bm) return;
   const mat = new THREE.Matrix4();
   const rotMat = new THREE.Matrix4();
-
-  for (const [id, batchId] of Object.entries(toBatch)) {
+  for (const [id, bId] of Object.entries(grp.idToBatchId)) {
     mat.identity();
-
-    // Check kinematic fan / water pump spin
-    const kin = kinematicRotations?.[id];
-    if (kin && dissectionLevel === 4) {
-      rotMat.makeRotationAxis(new THREE.Vector3(...kin.axis), kin.angle);
-      mat.multiply(rotMat); // spins about the part centre (see batchedPartBases)
-    }
-
-    // Apply explosion offset
-    if (explodeAmount > 0 && indexData?.[id]) {
-      const entry = indexData[id];
-      const ex = entry.explode;
-      const dist = ex.distance * explodeAmount * (1 + ex.order * 0.4);
-      mat.setPosition(
-        mat.elements[12] + ex.axis[0] * dist,
-        mat.elements[13] + ex.axis[1] * dist,
-        mat.elements[14] + ex.axis[2] * dist
-      );
-    }
-
-    bm.setMatrixAt(batchId, mat);
+    const kin = kinMap?.[id];
+    if (kin && dissectionLevel === 4) mat.multiply(rotMat.makeRotationAxis(new THREE.Vector3(...kin.axis), kin.angle));
+    const [ox, oy, oz] = computeExplodeOffset(indexData?.[id], id, explodeAmount, true);
+    mat.setPosition(mat.elements[12] + ox, mat.elements[13] + oy, mat.elements[14] + oz);
+    grp.batchedMesh.setMatrixAt(bId, mat);
     const proxy = proxies.get(id);
     if (proxy) {
       proxy.position.setFromMatrixPosition(mat);
@@ -210,48 +108,71 @@ export function BatchedThermalFuel() {
       .then((res) => res.json())
       .then((data) => {
         setIndexData(data);
-        if (typeof window !== 'undefined') {
-          (window as any).__cardissect_anatomy_index = data;
-        }
+        if (typeof window !== 'undefined') (window as any).__cardissect_anatomy_index = data;
       })
       .catch((err) => console.error('[BatchedThermalFuel] failed to load index:', err));
   }, []);
 
-  const cooling = useSystemBatchedMesh(anatomyUrl('/models/porsche-911-gt3-rs-992/systems/60.glb'), BASE_COLOR_60, 0.45, 0.70);
-  const fuel = useSystemBatchedMesh(anatomyUrl('/models/porsche-911-gt3-rs-992/systems/70.glb'), FUEL_CELL_COLOR, 0.55, 0.45);
+  const gltf60 = useGLTF(anatomyUrl('/models/porsche-911-gt3-rs-992/systems/60.glb'), false, true);
+  const gltf70 = useGLTF(anatomyUrl('/models/porsche-911-gt3-rs-992/systems/70.glb'), false, true);
+
+  // Distinct cooling & fuel PBR batches: carbon ducts, translucent polymer expansion tank, brushed aluminium cores/pipes.
+  const batches60 = useMemo(() => {
+    const items = splitMeshes(gltf60.scene);
+    const isDuct = (id: string) => id.includes('air-duct') || id.includes('hood-air-guide');
+    const isTank = (id: string) => id.includes('expansion-tank');
+    const ductMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.68, metalness: 0.08, envMapIntensity: 0.38, side: THREE.DoubleSide });
+    const tankMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.44, metalness: 0.02, transparent: true, opacity: 0.86, envMapIntensity: 0.55, side: THREE.DoubleSide });
+    tankMat.userData.baseOpacity = 0.86;
+    const metalMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.32, metalness: 0.84, envMapIntensity: 0.98, side: THREE.DoubleSide });
+    return [
+      makeBatch(gltf60.scene, items.filter((m) => isDuct(m.id)), ductMat, () => DUCT_60),
+      makeBatch(gltf60.scene, items.filter((m) => isTank(m.id)), tankMat, () => TANK_60),
+      makeBatch(gltf60.scene, items.filter((m) => !isDuct(m.id) && !isTank(m.id)), metalMat, () => METAL_60),
+    ];
+  }, [gltf60.scene]);
+
+  const batches70 = useMemo(() => {
+    const items = splitMeshes(gltf70.scene);
+    const isMetal = (id: string) => id.includes('pump') || id.includes('filter') || id.includes('neck') || id.includes('rail');
+    const compMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.66, metalness: 0.06, envMapIntensity: 0.4, side: THREE.DoubleSide });
+    const metalMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.28, metalness: 0.84, envMapIntensity: 0.98, side: THREE.DoubleSide });
+    return [
+      makeBatch(gltf70.scene, items.filter((m) => !isMetal(m.id)), compMat, () => FUEL_CELL),
+      makeBatch(gltf70.scene, items.filter((m) => isMetal(m.id)), metalMat, () => METAL_70),
+    ];
+  }, [gltf70.scene]);
 
   const proxyRefs = useRef<Map<string, THREE.Object3D>>(new Map());
   const fanAngleRef = useRef(0);
   const pumpAngleRef = useRef(0);
 
   useEffect(() => () => {
-    disposeBatchedMesh(cooling.batchedMesh);
-    disposeBatchedMesh(fuel.batchedMesh);
-  }, [cooling.batchedMesh, fuel.batchedMesh]);
+    batches60.forEach((b) => disposeBatchedMesh(b.batchedMesh));
+    batches70.forEach((b) => disposeBatchedMesh(b.batchedMesh));
+  }, [batches60, batches70]);
 
-  const allIds = useMemo(() => [...Object.keys(cooling.idToBatchId), ...Object.keys(fuel.idToBatchId)], [cooling.idToBatchId, fuel.idToBatchId]);
+  const allIds = useMemo(() => [...batches60, ...batches70].flatMap((b) => Object.keys(b.idToBatchId)), [batches60, batches70]);
   const relatedSet = useMemo(() => buildDependencySet(g.selectedPartId, allIds, indexData), [g.selectedPartId, allIds, indexData]);
 
-  // Apply styling whenever selection, hover, isolation, hide, or wireframe changes
   useEffect(() => {
-    // In Moving (level 4), the body roof is hidden so roof-mounted air-guide fins should hide unless selected/isolated
-    const autoHidden = g.level === 4 && !g.isolatedPartId
-      ? Object.keys(cooling.idToBatchId).filter((id) => id.includes('hood-air-guide-fins') && id !== g.selectedPartId)
+    // Hide roof-mounted hood-air-guide-fins in Body off (level 1, ghosted roof) and Moving (level 4, roof off) so they never float in mid-air.
+    const autoHidden = (g.level === 1 || g.level === 4) && !g.isolatedPartId
+      ? allIds.filter((id) => id.includes('hood-air-guide-fins') && id !== g.selectedPartId)
       : [];
     const mergedHidden = autoHidden.length ? [...hiddenPartIds, ...autoHidden] : hiddenPartIds;
-    applyBatchedVisibilityAndStyle({ bm: cooling.batchedMesh, toBatch: cooling.idToBatchId, colorOf: (id) => getPartBaseColor(id, BASE_COLOR_60), selectedPartId: g.selectedPartId, hoveredPartId: g.hoveredPartId, isolatedPartId: g.isolatedPartId, hiddenPartIds: mergedHidden, relatedSet, selectedColor: SELECTED_COLOR, hoverColor: HOVER_COLOR, wireframe: inspectionMode });
-    applyBatchedVisibilityAndStyle({ bm: fuel.batchedMesh, toBatch: fuel.idToBatchId, colorOf: (id) => getPartBaseColor(id, FUEL_CELL_COLOR), selectedPartId: g.selectedPartId, hoveredPartId: g.hoveredPartId, isolatedPartId: g.isolatedPartId, hiddenPartIds, relatedSet, selectedColor: SELECTED_COLOR, hoverColor: HOVER_COLOR, wireframe: inspectionMode });
-  }, [g.level, g.selectedPartId, g.hoveredPartId, g.isolatedPartId, hiddenPartIds, relatedSet, inspectionMode, cooling, fuel]);
-
-  // Apply explode transforms whenever level or explodeAmount changes
-  useEffect(() => {
-    if (g.level !== 4) {
-      applyExplodeTransforms(cooling.batchedMesh, cooling.idToBatchId, indexData, g.explode, g.level, proxyRefs.current);
-      applyExplodeTransforms(fuel.batchedMesh, fuel.idToBatchId, indexData, g.explode, g.level, proxyRefs.current);
+    for (const b of batches60) {
+      applyBatchedVisibilityAndStyle({ bm: b.batchedMesh, toBatch: b.idToBatchId, colorOf: b.colorOf, selectedPartId: g.selectedPartId, hoveredPartId: g.hoveredPartId, isolatedPartId: g.isolatedPartId, hiddenPartIds: mergedHidden, relatedSet, selectedColor: SELECTED_COLOR, hoverColor: HOVER_COLOR, wireframe: inspectionMode });
     }
-  }, [g.level, g.explode, indexData, cooling, fuel]);
+    for (const b of batches70) {
+      applyBatchedVisibilityAndStyle({ bm: b.batchedMesh, toBatch: b.idToBatchId, colorOf: b.colorOf, selectedPartId: g.selectedPartId, hoveredPartId: g.hoveredPartId, isolatedPartId: g.isolatedPartId, hiddenPartIds, relatedSet, selectedColor: SELECTED_COLOR, hoverColor: HOVER_COLOR, wireframe: inspectionMode });
+    }
+  }, [g.level, g.selectedPartId, g.hoveredPartId, g.isolatedPartId, hiddenPartIds, relatedSet, inspectionMode, batches60, batches70, allIds]);
 
-  // Kinematic animation in Level 4 (Moving Level) — honors playbackSpeed
+  useEffect(() => {
+    for (const b of [...batches60, ...batches70]) applyTransforms(b, indexData, g.explode, g.level, proxyRefs.current);
+  }, [g.level, g.explode, indexData, batches60, batches70]);
+
   useFrame((state, delta) => {
     if (g.level !== 4) return;
     const sim = useSimulationStore.getState() as any;
@@ -259,56 +180,25 @@ export function BatchedThermalFuel() {
     const rpm = sim.manualRPM ?? (sim.telemetry.engineRPM || 850);
     const spd = sim.playbackSpeed || 1;
     const dTheta = ((rpm * 2 * Math.PI) / 60) * Math.min(delta, 0.05) * DISPLAY_TIME_SCALE * 0.8 * spd;
-
     fanAngleRef.current = (fanAngleRef.current + dTheta) % (Math.PI * 2);
     pumpAngleRef.current = (pumpAngleRef.current + dTheta * 1.2) % (Math.PI * 2);
-
-    // Fan axis: angled forward/upwards with radiator rake
     const fanAxis: [number, number, number] = [0, Math.cos(-0.45 + Math.PI / 2), Math.sin(-0.45 + Math.PI / 2)];
-
-    const kinematicRotations: Record<string, { center: [number, number, number]; angle: number; axis: [number, number, number] }> = {
-      '60-30-L-electric-cooling-fan': {
-        center: indexData?.['60-30-L-electric-cooling-fan']?.centroid ?? [-0.16, 0.44, -1.63],
-        angle: fanAngleRef.current,
-        axis: fanAxis,
-      },
-      '60-30-R-electric-cooling-fan': {
-        center: indexData?.['60-30-R-electric-cooling-fan']?.centroid ?? [0.16, 0.44, -1.63],
-        angle: -fanAngleRef.current,
-        axis: fanAxis,
-      },
-      '60-60-C-water-pump-mechanical': {
-        center: indexData?.['60-60-C-water-pump-mechanical']?.centroid ?? [0, 0.40, 1.71],
-        angle: pumpAngleRef.current,
-        axis: [0, 0, 1],
-      },
+    const kin = {
+      '60-30-L-electric-cooling-fan': { angle: fanAngleRef.current, axis: fanAxis },
+      '60-30-R-electric-cooling-fan': { angle: -fanAngleRef.current, axis: fanAxis },
+      '60-60-C-water-pump-mechanical': { angle: pumpAngleRef.current, axis: [0, 0, 1] as [number, number, number] },
     };
-
-    applyExplodeTransforms(cooling.batchedMesh, cooling.idToBatchId, indexData, g.explode, g.level, proxyRefs.current, kinematicRotations);
+    for (const b of batches60) applyTransforms(b, indexData, g.explode, g.level, proxyRefs.current, kin);
     state.invalidate();
   });
 
-  const handleClick = (e: ThreeEvent<MouseEvent>, system: '60' | '70') => {
+  const handleClick = (e: ThreeEvent<MouseEvent>, map: Record<number, string>) => {
     e.stopPropagation();
-    const batchId = e.batchId;
-    if (batchId === undefined) return;
-    const toId = system === '60' ? cooling.batchIdToId : fuel.batchIdToId;
-    const partId = toId[batchId];
-    if (partId) selectPart(partId);
+    if (e.batchId !== undefined && map[e.batchId]) selectPart(map[e.batchId]);
   };
-
-  const handlePointerMove = (e: ThreeEvent<PointerEvent>, system: '60' | '70') => {
+  const handleHover = (e: ThreeEvent<PointerEvent>, map: Record<number, string>) => {
     e.stopPropagation();
-    const batchId = e.batchId;
-    if (batchId === undefined) return;
-    const toId = system === '60' ? cooling.batchIdToId : fuel.batchIdToId;
-    const partId = toId[batchId];
-    if (partId && g.hover) g.hover(partId);
-  };
-
-  const handlePointerOut = (e: ThreeEvent<PointerEvent>) => {
-    e.stopPropagation();
-    if (g.hover) g.hover(null);
+    if (e.batchId !== undefined && map[e.batchId]) g.hover?.(map[e.batchId]);
   };
 
   const show60 = activeSystemFilters.length === 0 || activeSystemFilters.includes('60');
@@ -316,32 +206,14 @@ export function BatchedThermalFuel() {
 
   return (
     <group name="Batched_Thermal_Fuel_Systems">
-      {show60 && cooling.batchedMesh && (
-        <primitive
-          object={cooling.batchedMesh}
-          onClick={(e: ThreeEvent<MouseEvent>) => handleClick(e, '60')}
-          onPointerMove={(e: ThreeEvent<PointerEvent>) => handlePointerMove(e, '60')}
-          onPointerOut={handlePointerOut}
-        />
-      )}
-      {show70 && fuel.batchedMesh && (
-        <primitive
-          object={fuel.batchedMesh}
-          onClick={(e: ThreeEvent<MouseEvent>) => handleClick(e, '70')}
-          onPointerMove={(e: ThreeEvent<PointerEvent>) => handlePointerMove(e, '70')}
-          onPointerOut={handlePointerOut}
-        />
-      )}
-      {/* Hidden stand-ins: the highlight, framing and labels take each part's shape and place from these */}
-      {cooling.partMeshes.concat(fuel.partMeshes).map((m) => (
-        <mesh
-          key={m.id}
-          name={m.id}
-          userData={{ partId: m.id }}
-          geometry={m.mesh.geometry}
-          visible={false}
-          ref={(el) => { if (el) proxyRefs.current.set(m.id, el); else proxyRefs.current.delete(m.id); }}
-        />
+      {show60 && batches60.map((b, i) => (
+        <primitive key={`b60-${i}`} object={b.batchedMesh} onClick={(e: ThreeEvent<MouseEvent>) => handleClick(e, b.batchIdToId)} onPointerMove={(e: ThreeEvent<PointerEvent>) => handleHover(e, b.batchIdToId)} onPointerOut={() => g.hover?.(null)} />
+      ))}
+      {show70 && batches70.map((b, i) => (
+        <primitive key={`b70-${i}`} object={b.batchedMesh} onClick={(e: ThreeEvent<MouseEvent>) => handleClick(e, b.batchIdToId)} onPointerMove={(e: ThreeEvent<PointerEvent>) => handleHover(e, b.batchIdToId)} onPointerOut={() => g.hover?.(null)} />
+      ))}
+      {[...batches60, ...batches70].flatMap((b) => b.partMeshes).map((m) => (
+        <mesh key={m.id} name={m.id} userData={{ partId: m.id }} geometry={m.mesh.geometry} visible={false} ref={(el) => { if (el) proxyRefs.current.set(m.id, el); else proxyRefs.current.delete(m.id); }} />
       ))}
     </group>
   );

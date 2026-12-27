@@ -15,175 +15,115 @@ import { GT3_RS_FINAL_DRIVE, GT3_RS_GEAR_RATIOS } from '../driveline/pdkRatios';
 import {
   applyBatchedVisibilityAndStyle,
   buildDependencySet,
+  computeExplodeOffset,
   disposeBatchedMesh,
   type SystemIndexEntry,
 } from '../batchedSystemUtils';
 
-const BASE_COLOR_50 = new THREE.Color('#8C8984'); // Machined steel
-const CALIPER_COLOR = new THREE.Color('#48443F'); // Muted technical anthracite PCCB caliper
-const ROTOR_COLOR = new THREE.Color('#2A2825'); // PCCB Carbon-Ceramic Graphite
-const TYRE_COLOR = new THREE.Color('#121110'); // Near-black matte rubber
-const RIM_COLOR = new THREE.Color('#8C867B'); // Forged Magnesium Satin
-const NUT_COLOR = new THREE.Color('#77726B'); // Muted technical center-lock nut
-
-const SELECTED_COLOR = new THREE.Color('#F2EDE4'); // Museum Ivory lighter tone highlight
-const HOVER_COLOR = new THREE.Color('#D8D3CA'); // Subtle ivory hover
-
-interface IndexEntry {
-  id: string;
-  name: string;
-  systemCode: string;
-  parentId: string | null;
-  batchId?: number;
-  bbox: { min: [number, number, number]; max: [number, number, number] };
-  centroid: [number, number, number];
-  explode: { axis: [number, number, number]; distance: number; order: number };
-  isKinematic: boolean;
-}
+const STEEL_COLOR = new THREE.Color('#9C9890');
+const CALIPER_COLOR = new THREE.Color('#4B453E');
+const ROTOR_COLOR = new THREE.Color('#2E2C29');
+const TYRE_COLOR = new THREE.Color('#161618');
+const RIM_COLOR = new THREE.Color('#9A9387');
+const NUT_COLOR = new THREE.Color('#6F685E');
+const SELECTED_COLOR = new THREE.Color('#F2EDE4');
+const HOVER_COLOR = new THREE.Color('#D8D3CA');
 
 const GEAR_RATIOS = GT3_RS_GEAR_RATIOS;
 const FINAL_DRIVE = GT3_RS_FINAL_DRIVE;
 
-function useSystemBatchedMesh(
-  glbPath: string,
-  defaultColor: THREE.Color,
-  roughness = 0.50,
-  metalness = 0.60
-) {
-  const gltf = useGLTF(glbPath, false, true);
-
-  return useMemo(() => {
-    const meshes: { id: string; mesh: THREE.Mesh }[] = [];
-    gltf.scene.traverse((o) => {
-      if ((o as THREE.Mesh).isMesh && o.name) {
-        meshes.push({ id: o.name, mesh: o as THREE.Mesh });
-      }
-    });
-
-    let maxVertices = 0;
-    let maxIndices = 0;
-    for (const m of meshes) {
-      const geom = m.mesh.geometry;
-      maxVertices += geom.attributes.position.count;
-      maxIndices += geom.index ? geom.index.count : geom.attributes.position.count;
-    }
-
-    const material = new THREE.MeshStandardMaterial({
-      color: new THREE.Color(0xffffff),
-      roughness,
-      metalness,
-      side: THREE.DoubleSide,
-    });
-
-    const bm = new THREE.BatchedMesh(
-      Math.max(1, meshes.length),
-      Math.max(1, maxVertices),
-      Math.max(1, maxIndices),
-      material
-    );
-    const toBatch: Record<string, number> = {};
-    const fromBatch: Record<number, string> = {};
-
-    const identity = new THREE.Matrix4();
-    for (const m of meshes) {
-      const geomId = bm.addGeometry(m.mesh.geometry);
-      const instanceId = bm.addInstance(geomId);
-      toBatch[m.id] = instanceId;
-      fromBatch[instanceId] = m.id;
-      bm.setMatrixAt(instanceId, identity);
-
-      // Determine part base color
-      let col = defaultColor;
-      if (m.id.startsWith('50-20-')) col = CALIPER_COLOR;
-      else if (m.id.startsWith('50-10-')) col = ROTOR_COLOR;
-      else if (m.id.startsWith('55-20-')) col = TYRE_COLOR;
-      else if (m.id.startsWith('55-10-')) col = RIM_COLOR;
-      else if (m.id.startsWith('55-30-')) col = NUT_COLOR;
-
-      bm.setColorAt(instanceId, col);
-    }
-
-    // Put back each part's real size and placement (dropped by quantize at build time).
-    const proxies = restorePartBases(bm, gltf.scene, meshes, toBatch);
-    proxies.forEach((p) => {
-      p.mesh.name = p.id;
-      p.mesh.userData = {
-        partId: p.id,
-        systemCode: p.id.slice(0, 2),
-        aliasId: p.id.replace('wheel-rim-forged', 'magnesium-wheel-tire'),
-      };
-    });
-    return { batchedMesh: bm, idToBatchId: toBatch, batchIdToId: fromBatch, partMeshes: proxies };
-  }, [gltf.scene, defaultColor, roughness, metalness]);
+interface BatchGroup {
+  batchedMesh: THREE.BatchedMesh;
+  idToBatchId: Record<string, number>;
+  batchIdToId: Record<number, string>;
+  partMeshes: { id: string; mesh: THREE.Mesh }[];
+  colorOf: (id: string) => THREE.Color;
 }
 
-function getPartBaseColor(id: string, sysDefault: THREE.Color): THREE.Color {
-  if (id.startsWith('50-20-')) return CALIPER_COLOR;
-  if (id.startsWith('50-10-')) return ROTOR_COLOR;
-  if (id.startsWith('55-20-')) return TYRE_COLOR;
-  if (id.startsWith('55-10-')) return RIM_COLOR;
-  if (id.startsWith('55-30-')) return NUT_COLOR;
-  return sysDefault;
+function makeBatch(
+  root: THREE.Object3D,
+  items: { id: string; mesh: THREE.Mesh }[],
+  mat: THREE.Material,
+  colorOf: (id: string) => THREE.Color
+): BatchGroup {
+  let maxV = 0;
+  let maxI = 0;
+  for (const m of items) {
+    maxV += m.mesh.geometry.attributes.position.count;
+    maxI += m.mesh.geometry.index ? m.mesh.geometry.index.count : m.mesh.geometry.attributes.position.count;
+  }
+  const bm = new THREE.BatchedMesh(Math.max(1, items.length), Math.max(1, maxV), Math.max(1, maxI), mat);
+  const toBatch: Record<string, number> = {};
+  const fromBatch: Record<number, string> = {};
+  const idMat = new THREE.Matrix4();
+  for (const m of items) {
+    const gId = bm.addGeometry(m.mesh.geometry);
+    const iId = bm.addInstance(gId);
+    toBatch[m.id] = iId;
+    fromBatch[iId] = m.id;
+    bm.setMatrixAt(iId, idMat);
+    bm.setColorAt(iId, colorOf(m.id));
+  }
+  const partMeshes = restorePartBases(bm, root, items, toBatch);
+  partMeshes.forEach((p) => {
+    p.mesh.name = p.id;
+    p.mesh.userData = {
+      partId: p.id,
+      systemCode: p.id.slice(0, 2),
+      aliasId: p.id.replace('wheel-rim-forged', 'magnesium-wheel-tire'),
+    };
+  });
+  return { batchedMesh: bm, idToBatchId: toBatch, batchIdToId: fromBatch, partMeshes, colorOf };
+}
+
+function splitMeshes(root: THREE.Object3D) {
+  const out: { id: string; mesh: THREE.Mesh }[] = [];
+  root.traverse((o) => {
+    if ((o as THREE.Mesh).isMesh && o.name) out.push({ id: o.name, mesh: o as THREE.Mesh });
+  });
+  return out;
 }
 
 function matchesPart(id: string, targetId: string | null): boolean {
   if (!targetId) return false;
   if (id === targetId) return true;
-  const pA = id.split('-').slice(0, 3).join('-');
-  const pB = targetId.split('-').slice(0, 3).join('-');
-  return pA === pB;
+  return id.split('-').slice(0, 3).join('-') === targetId.split('-').slice(0, 3).join('-');
 }
 
-function applyExplodeTransforms(
-  bm: THREE.BatchedMesh | null,
-  toBatch: Record<string, number>,
-  indexData: Record<string, IndexEntry> | null,
+interface KinPose {
+  angle: number;
+  axis: [number, number, number];
+  steerRad?: number;
+  offsetY?: number;
+  offsetX?: number;
+}
+
+function applyBatchTransforms(
+  grp: BatchGroup,
+  indexData: Record<string, SystemIndexEntry> | null,
   explodeAmount: number,
   dissectionLevel: number,
-  kinematicRotations?: Record<string, { center: [number, number, number]; angle: number; axis: [number, number, number]; steerRad?: number; offsetY?: number; offsetX?: number }>,
-  proxies?: { id: string; mesh: THREE.Mesh }[]
+  kinMap?: Record<string, KinPose>
 ) {
-  if (!bm) return;
   const mat = new THREE.Matrix4();
   const rotMat = new THREE.Matrix4();
   const steerMat = new THREE.Matrix4();
-  const proxyMap = proxies ? new Map(proxies.map((p) => [p.id, p.mesh])) : null;
-
-  for (const [id, batchId] of Object.entries(toBatch)) {
+  const proxyMap = new Map(grp.partMeshes.map((p) => [p.id, p.mesh]));
+  for (const [id, bId] of Object.entries(grp.idToBatchId)) {
     mat.identity();
-
-    // Check kinematic wheel/disc spin + front steering yaw + vertical jounce
-    const kin = kinematicRotations?.[id];
+    const kin = kinMap?.[id];
     if (kin && dissectionLevel === 4) {
-      if (kin.steerRad) {
-        steerMat.makeRotationY(kin.steerRad);
-        mat.multiply(steerMat);
-      }
-      if (kin.angle) {
-        rotMat.makeRotationAxis(new THREE.Vector3(...kin.axis), kin.angle);
-        mat.multiply(rotMat); // spins about the part centre (see batchedPartBases)
-      }
+      if (kin.steerRad) mat.multiply(steerMat.makeRotationY(kin.steerRad));
+      if (kin.angle) mat.multiply(rotMat.makeRotationAxis(new THREE.Vector3(...kin.axis), kin.angle));
     }
-
-    // Apply explosion offset (left side parts explode outward to negative X)
-    let px = mat.elements[12] + (kin && dissectionLevel === 4 ? kin.offsetX ?? 0 : 0);
-    let py = mat.elements[13] + (kin && dissectionLevel === 4 ? kin.offsetY ?? 0 : 0);
-    let pz = mat.elements[14];
-    if (explodeAmount > 0 && indexData?.[id]) {
-      const entry = indexData[id];
-      const ex = entry.explode;
-      const isLeft = /-(FL|RL|L)-/.test(id);
-      const axisX = isLeft && ex.axis[0] > 0 ? -ex.axis[0] : ex.axis[0];
-      const dist = ex.distance * explodeAmount * (1 + ex.order * 0.4);
-      px += axisX * dist;
-      py += ex.axis[1] * dist;
-      pz += ex.axis[2] * dist;
-    }
-    mat.setPosition(px, py, pz);
-
-    bm.setMatrixAt(batchId, mat);
-
-    const pm = proxyMap?.get(id);
+    const [ox, oy, oz] = computeExplodeOffset(indexData?.[id], id, explodeAmount, true);
+    mat.setPosition(
+      mat.elements[12] + ox + (kin && dissectionLevel === 4 ? kin.offsetX ?? 0 : 0),
+      mat.elements[13] + oy + (kin && dissectionLevel === 4 ? kin.offsetY ?? 0 : 0),
+      mat.elements[14] + oz
+    );
+    grp.batchedMesh.setMatrixAt(bId, mat);
+    const pm = proxyMap.get(id);
     if (pm) {
       pm.position.set(mat.elements[12], mat.elements[13], mat.elements[14]);
       pm.updateMatrixWorld(true);
@@ -204,55 +144,84 @@ export function BatchedBrakes() {
       .then((res) => res.json())
       .then((data) => {
         setIndexData(data);
-        if (typeof window !== 'undefined') {
-          (window as any).__cardissect_anatomy_index = data;
-        }
+        if (typeof window !== 'undefined') (window as any).__cardissect_anatomy_index = data;
       })
       .catch((err) => console.error('Failed to load anatomy index in BatchedBrakes:', err));
   }, []);
 
-  const s50 = useSystemBatchedMesh(anatomyUrl('/models/porsche-911-gt3-rs-992/systems/50.glb'), BASE_COLOR_50, 0.45, 0.65);
-  const s55 = useSystemBatchedMesh(anatomyUrl('/models/porsche-911-gt3-rs-992/systems/55.glb'), RIM_COLOR, 0.35, 0.75);
+  const gltf50 = useGLTF(anatomyUrl('/models/porsche-911-gt3-rs-992/systems/50.glb'), false, true);
+  const gltf55 = useGLTF(anatomyUrl('/models/porsche-911-gt3-rs-992/systems/55.glb'), false, true);
+
+  // Separate PBR material batches: carbon-ceramic rotors, lacquered calipers, steel hardware, matte rubber tyres, forged rims & center-lock nuts.
+  const batches50 = useMemo(() => {
+    const items = splitMeshes(gltf50.scene);
+    const rotorMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.62, metalness: 0.24, envMapIntensity: 0.52, side: THREE.DoubleSide });
+    const caliperMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.22, metalness: 0.26, clearcoat: 0.9, clearcoatRoughness: 0.05, envMapIntensity: 1.05, side: THREE.DoubleSide });
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4, metalness: 0.72, envMapIntensity: 0.95, side: THREE.DoubleSide });
+    return [
+      makeBatch(gltf50.scene, items.filter((m) => m.id.startsWith('50-10-')), rotorMat, () => ROTOR_COLOR),
+      makeBatch(gltf50.scene, items.filter((m) => m.id.startsWith('50-20-')), caliperMat, () => CALIPER_COLOR),
+      makeBatch(gltf50.scene, items.filter((m) => !m.id.startsWith('50-10-') && !m.id.startsWith('50-20-')), steelMat, () => STEEL_COLOR),
+    ];
+  }, [gltf50.scene]);
+
+  const batches55 = useMemo(() => {
+    const items = splitMeshes(gltf55.scene);
+    const tyreMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92, metalness: 0.0, envMapIntensity: 0.3, side: THREE.DoubleSide });
+    const rimMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.28, metalness: 0.84, envMapIntensity: 0.95, side: THREE.DoubleSide });
+    const nutMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.26, metalness: 0.88, envMapIntensity: 0.95, side: THREE.DoubleSide });
+    return [
+      makeBatch(gltf55.scene, items.filter((m) => m.id.startsWith('55-20-')), tyreMat, () => TYRE_COLOR),
+      makeBatch(gltf55.scene, items.filter((m) => m.id.startsWith('55-10-')), rimMat, () => RIM_COLOR),
+      makeBatch(gltf55.scene, items.filter((m) => !m.id.startsWith('55-20-') && !m.id.startsWith('55-10-')), nutMat, () => NUT_COLOR),
+    ];
+  }, [gltf55.scene]);
 
   useEffect(() => () => {
-    disposeBatchedMesh(s50.batchedMesh);
-    disposeBatchedMesh(s55.batchedMesh);
-  }, [s50.batchedMesh, s55.batchedMesh]);
+    batches50.forEach((b) => disposeBatchedMesh(b.batchedMesh));
+    batches55.forEach((b) => disposeBatchedMesh(b.batchedMesh));
+  }, [batches50, batches55]);
 
-  const allIds = useMemo(() => [...Object.keys(s50.idToBatchId), ...Object.keys(s55.idToBatchId)], [s50.idToBatchId, s55.idToBatchId]);
+  const allIds = useMemo(
+    () => [...batches50, ...batches55].flatMap((b) => Object.keys(b.idToBatchId)),
+    [batches50, batches55]
+  );
   const relatedSet = useMemo(() => buildDependencySet(g.selectedPartId, allIds, indexData), [g.selectedPartId, allIds, indexData]);
 
   useEffect(() => {
-    applyBatchedVisibilityAndStyle({ bm: s50.batchedMesh, toBatch: s50.idToBatchId, colorOf: (id) => getPartBaseColor(id, BASE_COLOR_50), selectedPartId: g.selectedPartId, hoveredPartId: g.hoveredPartId, isolatedPartId: g.isolatedPartId, hiddenPartIds, relatedSet, selectedColor: SELECTED_COLOR, hoverColor: HOVER_COLOR, wireframe: inspectionMode, matches: matchesPart });
-    applyBatchedVisibilityAndStyle({ bm: s55.batchedMesh, toBatch: s55.idToBatchId, colorOf: (id) => getPartBaseColor(id, RIM_COLOR), selectedPartId: g.selectedPartId, hoveredPartId: g.hoveredPartId, isolatedPartId: g.isolatedPartId, hiddenPartIds, relatedSet, selectedColor: SELECTED_COLOR, hoverColor: HOVER_COLOR, wireframe: inspectionMode, matches: matchesPart });
-  }, [s50, s55, g.selectedPartId, g.hoveredPartId, g.isolatedPartId, hiddenPartIds, relatedSet, inspectionMode]);
+    for (const b of [...batches50, ...batches55]) {
+      applyBatchedVisibilityAndStyle({
+        bm: b.batchedMesh, toBatch: b.idToBatchId, colorOf: b.colorOf,
+        selectedPartId: g.selectedPartId, hoveredPartId: g.hoveredPartId, isolatedPartId: g.isolatedPartId,
+        hiddenPartIds, relatedSet, selectedColor: SELECTED_COLOR, hoverColor: HOVER_COLOR,
+        wireframe: inspectionMode, matches: matchesPart,
+      });
+    }
+  }, [batches50, batches55, g.selectedPartId, g.hoveredPartId, g.isolatedPartId, hiddenPartIds, relatedSet, inspectionMode]);
 
   useEffect(() => {
-    applyExplodeTransforms(s50.batchedMesh, s50.idToBatchId, indexData, g.explode, g.level, undefined, s50.partMeshes);
-    applyExplodeTransforms(s55.batchedMesh, s55.idToBatchId, indexData, g.explode, g.level, undefined, s55.partMeshes);
-  }, [s50.batchedMesh, s50.idToBatchId, s50.partMeshes, s55.batchedMesh, s55.idToBatchId, s55.partMeshes, indexData, g.explode, g.level]);
+    for (const b of [...batches50, ...batches55]) applyBatchTransforms(b, indexData, g.explode, g.level);
+  }, [batches50, batches55, indexData, g.explode, g.level]);
 
   const wheelAngle = useRef(0);
   const lastCtrlSigRef = useRef('');
 
   useFrame((state, delta) => {
-    if (g.level !== 4 || !s50.batchedMesh || !s55.batchedMesh) return;
-    const simState = useSimulationStore.getState();
-    const steerDeg = simState.steeringAngleDeg || 0;
-    const compMM = simState.suspensionCompressionMM || 0;
-    const brake = simState.brakeApplication || 0;
-    const running = simState.isPlaying || simState.isDraggingRPM || simState.manualRPM !== null;
-    const ctrlSig = `${steerDeg.toFixed(2)}|${compMM.toFixed(2)}|${brake.toFixed(2)}|${g.explode.toFixed(2)}`;
-    if (!running && ctrlSig === lastCtrlSigRef.current) return;
-    lastCtrlSigRef.current = ctrlSig;
+    if (g.level !== 4) return;
+    const sim = useSimulationStore.getState();
+    const steerDeg = sim.steeringAngleDeg || 0;
+    const compMM = sim.suspensionCompressionMM || 0;
+    const brake = sim.brakeApplication || 0;
+    const running = sim.isPlaying || sim.isDraggingRPM || sim.manualRPM !== null;
+    const sig = `${steerDeg.toFixed(2)}|${compMM.toFixed(2)}|${brake.toFixed(2)}|${g.explode.toFixed(2)}`;
+    if (!running && sig === lastCtrlSigRef.current) return;
+    lastCtrlSigRef.current = sig;
 
-    const rpm = simState.manualRPM ?? (simState.telemetry.engineRPM || 850);
-    const spd = simState.playbackSpeed || 1;
-    const activeGear = simState.manualGear ?? (simState.telemetry.activeGear || 1);
-    const gear = Math.max(1, Math.min(GEAR_RATIOS.length, activeGear));
-    const ratio = GEAR_RATIOS[gear - 1] ?? 1;
+    const rpm = sim.manualRPM ?? (sim.telemetry.engineRPM || 850);
+    const spd = sim.playbackSpeed || 1;
+    const activeGear = sim.manualGear ?? (sim.telemetry.activeGear || 1);
+    const ratio = GEAR_RATIOS[Math.max(1, Math.min(GEAR_RATIOS.length, activeGear)) - 1] ?? 1;
     const brakeScale = Math.max(0.05, 1 - brake * 0.95);
-
     if (running) {
       const step = ((shaftRpm(rpm, ratio, FINAL_DRIVE) * brakeScale * 2 * Math.PI) / 60) * Math.min(delta, 0.05) * DISPLAY_TIME_SCALE * spd;
       wheelAngle.current = (wheelAngle.current + step) % (2 * Math.PI);
@@ -261,68 +230,41 @@ export function BatchedBrakes() {
     const steerRad = THREE.MathUtils.degToRad(steerDeg);
     const compM = compMM / 1000;
     const clampM = brake * 0.004;
-
-    const kinMap: Record<string, { center: [number, number, number]; angle: number; axis: [number, number, number]; steerRad?: number; offsetY?: number; offsetX?: number }> = {};
-    const angle = wheelAngle.current;
-
-    const corners: Record<string, [number, number, number]> = {
-      FL: [-0.815, 0.33, -1.437],
-      FR: [0.815, 0.33, -1.437],
-      RL: [-0.791, 0.34, 1.02],
-      RR: [0.791, 0.34, 1.02],
-    };
-
-    for (const [k, c] of Object.entries(corners)) {
-      const isFront = k.startsWith('F');
-      const isLeft = k.endsWith('L');
-      const s = isLeft ? -1 : 1;
-      const ySteer = isFront ? steerRad : 0;
-      const spinAxis: [number, number, number] = [1, 0, 0];
-      kinMap[`50-10-${k}-rotor-pccb`] = { center: c, angle, axis: spinAxis, steerRad: ySteer, offsetY: compM };
-      kinMap[`50-20-${k}-${isFront ? 'caliper-6piston-monobloc' : 'caliper-4piston-monobloc'}`] = { center: c, angle: 0, axis: spinAxis, steerRad: ySteer, offsetY: compM };
-      kinMap[`50-25-${k}-pad-inner`] = { center: c, angle: 0, axis: spinAxis, steerRad: ySteer, offsetY: compM, offsetX: s * clampM };
-      kinMap[`50-25-${k}-pad-outer`] = { center: c, angle: 0, axis: spinAxis, steerRad: ySteer, offsetY: compM, offsetX: -s * clampM };
-      kinMap[`55-10-${k}-wheel-rim-forged`] = { center: c, angle, axis: spinAxis, steerRad: ySteer, offsetY: compM };
-      kinMap[`55-20-${k}-tyre-cup2r`] = { center: c, angle, axis: spinAxis, steerRad: ySteer, offsetY: compM };
-      kinMap[`55-30-${k}-centrelock-nut-anodized`] = { center: c, angle, axis: spinAxis, steerRad: ySteer, offsetY: compM };
-      kinMap[`55-35-${k}-hub-drive-pins`] = { center: c, angle, axis: spinAxis, steerRad: ySteer, offsetY: compM };
-    }
-
-    // Distinct warm thermal friction cue on PCCB rotors while braking
-    const rotorHeat = running ? brake * 0.72 : brake * 0.28;
-    const warmRotor = ROTOR_COLOR.clone().lerp(new THREE.Color('#D46838'), rotorHeat);
+    const kinMap: Record<string, KinPose> = {};
     for (const k of ['FL', 'FR', 'RL', 'RR']) {
-      const bId = s50.idToBatchId[`50-10-${k}-rotor-pccb`];
-      if (bId !== undefined && g.selectedPartId !== `50-10-${k}-rotor-pccb`) {
-        s50.batchedMesh.setColorAt(bId, warmRotor);
+      const s = k.endsWith('L') ? -1 : 1;
+      const ySteer = k.startsWith('F') ? steerRad : 0;
+      const spinAxis: [number, number, number] = [1, 0, 0];
+      kinMap[`50-10-${k}-rotor-pccb`] = { angle: wheelAngle.current, axis: spinAxis, steerRad: ySteer, offsetY: compM };
+      kinMap[`50-20-${k}-${k.startsWith('F') ? 'caliper-6piston-monobloc' : 'caliper-4piston-monobloc'}`] = { angle: 0, axis: spinAxis, steerRad: ySteer, offsetY: compM };
+      kinMap[`50-25-${k}-pad-inner`] = { angle: 0, axis: spinAxis, steerRad: ySteer, offsetY: compM, offsetX: s * clampM };
+      kinMap[`50-25-${k}-pad-outer`] = { angle: 0, axis: spinAxis, steerRad: ySteer, offsetY: compM, offsetX: -s * clampM };
+      for (const id of [`55-10-${k}-wheel-rim-forged`, `55-20-${k}-tyre-cup2r`, `55-30-${k}-centrelock-nut-anodized`, `55-35-${k}-hub-drive-pins`]) {
+        kinMap[id] = { angle: wheelAngle.current, axis: spinAxis, steerRad: ySteer, offsetY: compM };
       }
     }
-    if ((s50.batchedMesh as any).instanceColor) (s50.batchedMesh as any).instanceColor.needsUpdate = true;
 
-    applyExplodeTransforms(s50.batchedMesh, s50.idToBatchId, indexData, g.explode, g.level, kinMap, s50.partMeshes);
-    applyExplodeTransforms(s55.batchedMesh, s55.idToBatchId, indexData, g.explode, g.level, kinMap, s55.partMeshes);
+    const rotorBatch = batches50[0];
+    const warmRotor = ROTOR_COLOR.clone().lerp(new THREE.Color('#D46838'), running ? brake * 0.72 : brake * 0.28);
+    for (const k of ['FL', 'FR', 'RL', 'RR']) {
+      const bId = rotorBatch.idToBatchId[`50-10-${k}-rotor-pccb`];
+      if (bId !== undefined && g.selectedPartId !== `50-10-${k}-rotor-pccb`) rotorBatch.batchedMesh.setColorAt(bId, warmRotor);
+    }
+    if ((rotorBatch.batchedMesh as any).instanceColor) (rotorBatch.batchedMesh as any).instanceColor.needsUpdate = true;
+
+    for (const b of [...batches50, ...batches55]) applyBatchTransforms(b, indexData, g.explode, g.level, kinMap);
     state.invalidate();
   });
 
-  const handleClick = (e: ThreeEvent<MouseEvent>, fromBatch: Record<number, string>) => {
+  const handleClick = (e: ThreeEvent<MouseEvent>, map: Record<number, string>) => {
     e.stopPropagation();
-    const batchId = (e as any).batchId;
-    if (batchId !== undefined && fromBatch[batchId]) {
-      selectPart(fromBatch[batchId]);
-    }
+    const bid = (e as any).batchId;
+    if (bid !== undefined && map[bid]) selectPart(map[bid]);
   };
-
-  const handlePointerOver = (e: ThreeEvent<PointerEvent>, fromBatch: Record<number, string>) => {
+  const handleHover = (e: ThreeEvent<PointerEvent>, map: Record<number, string>) => {
     e.stopPropagation();
-    const batchId = (e as any).batchId;
-    if (batchId !== undefined && fromBatch[batchId]) {
-      g.hover(fromBatch[batchId]);
-    }
-  };
-
-  const handlePointerOut = (e: ThreeEvent<PointerEvent>) => {
-    e.stopPropagation();
-    g.hover(null);
+    const bid = (e as any).batchId;
+    if (bid !== undefined && map[bid]) g.hover(map[bid]);
   };
 
   const show50 = activeSystemFilters.length === 0 || activeSystemFilters.includes('50');
@@ -330,34 +272,15 @@ export function BatchedBrakes() {
 
   return (
     <group name="BatchedBrakes_Assembly">
-      {show50 && (
-        <primitive
-          object={s50.batchedMesh}
-          onClick={(e: ThreeEvent<MouseEvent>) => handleClick(e, s50.batchIdToId)}
-          onPointerOver={(e: ThreeEvent<PointerEvent>) => handlePointerOver(e, s50.batchIdToId)}
-          onPointerOut={handlePointerOut}
-        />
-      )}
-      {show55 && (
-        <primitive
-          object={s55.batchedMesh}
-          onClick={(e: ThreeEvent<MouseEvent>) => handleClick(e, s55.batchIdToId)}
-          onPointerOver={(e: ThreeEvent<PointerEvent>) => handlePointerOver(e, s55.batchIdToId)}
-          onPointerOut={handlePointerOut}
-        />
-      )}
+      {show50 && batches50.map((b, i) => (
+        <primitive key={`b50-${i}`} object={b.batchedMesh} onClick={(e: ThreeEvent<MouseEvent>) => handleClick(e, b.batchIdToId)} onPointerOver={(e: ThreeEvent<PointerEvent>) => handleHover(e, b.batchIdToId)} onPointerOut={() => g.hover(null)} />
+      ))}
+      {show55 && batches55.map((b, i) => (
+        <primitive key={`b55-${i}`} object={b.batchedMesh} onClick={(e: ThreeEvent<MouseEvent>) => handleClick(e, b.batchIdToId)} onPointerOver={(e: ThreeEvent<PointerEvent>) => handleHover(e, b.batchIdToId)} onPointerOut={() => g.hover(null)} />
+      ))}
       <group name="BatchedBrakes_Proxies" visible={false}>
-        {s50.partMeshes.concat(s55.partMeshes).map((p) => (
-          <primitive
-            key={p.id}
-            object={p.mesh}
-            name={p.id}
-            userData={{
-              partId: p.id,
-              systemCode: p.id.slice(0, 2),
-              aliasId: p.id.replace('wheel-rim-forged', 'magnesium-wheel-tire'),
-            }}
-          />
+        {[...batches50, ...batches55].flatMap((b) => b.partMeshes).map((p) => (
+          <primitive key={p.id} object={p.mesh} name={p.id} userData={{ partId: p.id, systemCode: p.id.slice(0, 2), aliasId: p.id.replace('wheel-rim-forged', 'magnesium-wheel-tire') }} />
         ))}
       </group>
     </group>

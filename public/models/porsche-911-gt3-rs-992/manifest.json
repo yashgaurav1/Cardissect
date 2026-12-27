@@ -112,13 +112,16 @@
       "WheelRearRBrakePad"
     ],
     "lightLens": [
-      "BodyHeadlights",
-      "BodyTaillights",
       "BodyTurnsignalsRear"
     ],
     "lightEmissive": [
-      "BodyTaillights",
       "BodyHeadlights"
+    ],
+    "taillightEmissive": [
+      "BodyTaillights"
+    ],
+    "signalLens": [
+      "BodyTurnsignalsRear"
     ],
     "interior": [
       "InteriorSeatsColor1_LF",
@@ -499,6 +502,8 @@
   ],
   "hide": [
     "License Plate",
+    "License_Plate",
+    "License",
     "Engine",
     "InteriorSeatsColor1_CF",
     "InteriorSeatsColor2_CF",
@@ -517,7 +522,7 @@
   ],
   "standIn": true,
   "paint": {
-    "hex": "#5a1c19",
+    "hex": "#8b231e",
     "type": "metallic"
   },
   "poseCorrections": [
@@ -553,6 +558,13 @@
   "materialRoles": {
     "Paint 1 Carmine": "paint",
     "Paint 2 Carmine": "carbon",
-    "Interior 3 Carmine": "interior"
+    "Interior 3 Carmine": "interior",
+    "Headlight": "headlightEmissive",
+    "Brakelight": "taillightEmissive",
+    "Signallight": "signalLens",
+    "Rim2": "rimAlloy",
+    "Rim1": "rimDark",
+    "Brake": "caliper",
+    "Disc": "brakeDisc"
   }
 }

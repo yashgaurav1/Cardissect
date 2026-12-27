@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { ThreeEvent } from '@react-three/fiber';
 import { isLightStudio, useUIStore } from '../stores/uiStore';
 import { selectedLook } from '../scene/selectedLook';
+import { MaterialLibrary } from '../scene/materials/MaterialLibrary';
 
 /**
  * Muted system palette for the technical-illustration view, defined once here.
@@ -46,10 +47,16 @@ export function useGenerator() {
   return v;
 }
 
+export type PartSurfaceRole = 'carbon' | 'metal' | 'darkMetal';
+
 const materialCache = new Map<string, THREE.Material>();
-function systemMaterial(system: string, variant: 'base' | 'selected' | 'hover' | 'ghost'): THREE.Material {
+function systemMaterial(
+  system: string,
+  variant: 'base' | 'selected' | 'hover' | 'ghost',
+  role?: PartSurfaceRole
+): THREE.Material {
   const isWhite = isLightStudio(useUIStore.getState().studioBackdrop);
-  const key = `${system}:${variant}:${variant === 'selected' && isWhite}`;
+  const key = `${system}:${variant}:${role ?? 'default'}:${variant === 'selected' && isWhite}`;
   const hit = materialCache.get(key);
   if (hit) return hit;
   let m: THREE.Material;
@@ -65,11 +72,33 @@ function systemMaterial(system: string, variant: 'base' | 'selected' | 'hover' |
     });
   } else if (variant === 'selected') {
     m = new THREE.MeshStandardMaterial(selectedLook(isWhite));
+  } else if (role === 'carbon') {
+    const tex = typeof document !== 'undefined' ? MaterialLibrary.getInstance().getCarbonTexture() : null;
+    const c = new THREE.Color(variant === 'hover' ? '#4a4d52' : '#ffffff');
+    m = new THREE.MeshPhysicalMaterial({
+      color: c,
+      map: tex,
+      bumpMap: tex,
+      bumpScale: 0.015,
+      metalness: 0.08,
+      roughness: 0.64,
+      clearcoat: 0.16,
+      clearcoatRoughness: 0.38,
+      envMapIntensity: 0.42,
+    });
+  } else if (role === 'metal') {
+    const c = new THREE.Color('#9A958B');
+    if (variant === 'hover') c.lerp(new THREE.Color('#F2EDE4'), 0.25);
+    m = new THREE.MeshStandardMaterial({ color: c, roughness: 0.28, metalness: 0.86, envMapIntensity: 0.95 });
+  } else if (role === 'darkMetal') {
+    const c = new THREE.Color('#3B3935');
+    if (variant === 'hover') c.lerp(new THREE.Color('#F2EDE4'), 0.25);
+    m = new THREE.MeshStandardMaterial({ color: c, roughness: 0.34, metalness: 0.82, envMapIntensity: 0.78 });
   } else {
     const c = new THREE.Color(SYSTEM_TONES[system] ?? '#7b7366');
     if (variant === 'hover') c.lerp(new THREE.Color('#F2EDE4'), 0.25);
     // aero is matte carbon: as metal its flat planes mirrored the ceiling lights and read as pale slabs
-    m = new THREE.MeshStandardMaterial(system === '15' ? { color: c, roughness: 0.85, metalness: 0, envMapIntensity: 0.5 } : { color: c, roughness: 0.5, metalness: 0.4 });
+    m = new THREE.MeshStandardMaterial(system === '15' ? { color: c, roughness: 0.85, metalness: 0, envMapIntensity: 0.42 } : { color: c, roughness: 0.48, metalness: 0.46 });
   }
   materialCache.set(key, m);
   return m;
@@ -113,6 +142,7 @@ export function explodeOffset(
 interface PartMeshProps {
   partId: string;
   system: string;
+  role?: PartSurfaceRole;
   geometry: THREE.BufferGeometry;
   position?: [number, number, number];
   rotation?: [number, number, number];
@@ -127,6 +157,7 @@ interface PartMeshProps {
 export function PartMesh({
   partId,
   system,
+  role,
   geometry,
   position,
   rotation,
@@ -145,7 +176,7 @@ export function PartMesh({
       : g.hoveredPartId === partId
       ? 'hover'
       : 'base';
-  const material = useMemo(() => systemMaterial(system, variant), [system, variant]);
+  const material = useMemo(() => systemMaterial(system, variant, role), [system, variant, role]);
 
   if (g.isolatedPartId && g.isolatedPartId !== partId) {
     return null;

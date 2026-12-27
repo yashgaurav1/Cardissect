@@ -1,357 +1,283 @@
 import * as THREE from 'three';
 
-/**
- * MaterialLibrary
- * Precision Automotive PBR & Metrology Shader Suite
- * Meets the studio standard for clearcoat paint, carbon composite, and optical glass.
- */
+function mulberry32(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
 
-// Procedural high-frequency normal canvas generator for metallic flake & orange peel
 function generateFlakeNormalTexture(): THREE.CanvasTexture {
-  if (typeof document === 'undefined') {
-    return new THREE.CanvasTexture(null as any);
-  }
+  if (typeof document === 'undefined') return new THREE.CanvasTexture(null as any);
   const size = 256;
+  const rand = mulberry32(992911);
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext('2d')!;
-  const imgData = ctx.createImageData(size, size);
-
+  const img = ctx.createImageData(size, size);
   for (let i = 0; i < size * size * 4; i += 4) {
-    // Subtle normal displacement with blue-up bias (0.5, 0.5, 1.0)
-    const nx = 128 + Math.floor((Math.random() - 0.5) * 35);
-    const ny = 128 + Math.floor((Math.random() - 0.5) * 35);
-    imgData.data[i] = nx;
-    imgData.data[i + 1] = ny;
-    imgData.data[i + 2] = 255;
-    imgData.data[i + 3] = 255;
+    img.data[i] = 128 + Math.floor((rand() - 0.5) * 22);
+    img.data[i + 1] = 128 + Math.floor((rand() - 0.5) * 22);
+    img.data[i + 2] = 255;
+    img.data[i + 3] = 255;
   }
-  ctx.putImageData(imgData, 0, 0);
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.wrapS = THREE.RepeatWrapping;
-  texture.wrapT = THREE.RepeatWrapping;
-  texture.repeat.set(32, 32);
-  return texture;
+  ctx.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(28, 28);
+  return tex;
 }
 
-// Procedural 2x2 Twill Carbon Weave Canvas Texture
 function generateCarbonWeaveTexture(): THREE.CanvasTexture {
-  if (typeof document === 'undefined') {
-    return new THREE.CanvasTexture(null as any);
-  }
+  if (typeof document === 'undefined') return new THREE.CanvasTexture(null as any);
   const size = 64;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext('2d')!;
-
-  ctx.fillStyle = '#111317';
+  ctx.fillStyle = '#1b1c1f';
   ctx.fillRect(0, 0, size, size);
-
-  // Draw 2x2 twill diagonal bands
-  ctx.strokeStyle = '#282d36';
-  ctx.lineWidth = 4;
-  for (let i = -size; i < size * 2; i += 8) {
-    ctx.beginPath();
-    ctx.moveTo(i, 0);
-    ctx.lineTo(i + size, size);
-    ctx.stroke();
+  const cell = 8;
+  for (let y = 0; y < size; y += cell) {
+    for (let x = 0; x < size; x += cell) {
+      const phase = ((x / cell) + (y / cell)) % 4;
+      ctx.fillStyle = phase < 2 ? '#24262a' : '#161719';
+      ctx.fillRect(x, y, cell - 1, cell - 1);
+      ctx.fillStyle = phase < 2 ? '#2a2d32' : '#1b1d20';
+      ctx.fillRect(x + 1, y + 1, cell - 3, Math.floor((cell - 2) / 2));
+    }
   }
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.wrapS = THREE.RepeatWrapping;
-  texture.wrapT = THREE.RepeatWrapping;
-  texture.repeat.set(16, 16);
-  return texture;
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(96, 96);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
 }
 
+function generateRotorTexture(): THREE.CanvasTexture {
+  if (typeof document === 'undefined') return new THREE.CanvasTexture(null as any);
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d')!;
+  const c = size / 2;
+  ctx.fillStyle = '#2d2c29';
+  ctx.fillRect(0, 0, size, size);
+  for (let r = 36; r < 124; r += 3) {
+    ctx.strokeStyle = r % 6 === 0 ? '#3a3834' : '#252421';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(c, c, r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.fillStyle = '#11100e';
+  for (let i = 0; i < 12; i++) {
+    const base = (i * Math.PI * 2) / 12;
+    for (let j = 0; j < 4; j++) {
+      const rr = 58 + j * 16;
+      const a = base + j * 0.08;
+      ctx.beginPath();
+      ctx.arc(c + Math.cos(a) * rr, c + Math.sin(a) * rr, 2.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+/** Precision Automotive PBR Material Suite — rich clearcoat, satin CFRP, brushed alloys, optical glass. */
 export class MaterialLibrary {
   private static instance: MaterialLibrary;
   private flakeTexture?: THREE.CanvasTexture;
   private carbonTexture?: THREE.CanvasTexture;
-
+  private rotorTexture?: THREE.CanvasTexture;
   private constructor() {}
 
   public static getInstance(): MaterialLibrary {
-    if (!MaterialLibrary.instance) {
-      MaterialLibrary.instance = new MaterialLibrary();
-    }
+    if (!MaterialLibrary.instance) MaterialLibrary.instance = new MaterialLibrary();
     return MaterialLibrary.instance;
   }
 
-  private getFlakeTexture(): THREE.CanvasTexture {
-    if (!this.flakeTexture && typeof document !== 'undefined') {
-      this.flakeTexture = generateFlakeNormalTexture();
-    }
+  private getFlakeTexture() {
+    if (!this.flakeTexture && typeof document !== 'undefined') this.flakeTexture = generateFlakeNormalTexture();
     return this.flakeTexture!;
   }
 
-  private getCarbonTexture(): THREE.CanvasTexture {
-    if (!this.carbonTexture && typeof document !== 'undefined') {
-      this.carbonTexture = generateCarbonWeaveTexture();
-    }
+  public getCarbonTexture() {
+    if (!this.carbonTexture && typeof document !== 'undefined') this.carbonTexture = generateCarbonWeaveTexture();
     return this.carbonTexture!;
   }
 
-  /**
-   * Multi-layer PBR Automotive Clearcoat Paint
-   * Solid: non-metallic, smooth mirror clearcoat.
-   * Metallic: high metalness, micro-flake normal perturbation.
-   * Pearl: hybrid metalness, dual-tone sheen reflection.
-   */
-  public createCarPaint(
-    colorHex: number = 0xe0241b,
-    paintType: 'solid' | 'metallic' | 'pearl' = 'metallic'
-  ): THREE.MeshPhysicalMaterial {
+  private getRotorTexture() {
+    if (!this.rotorTexture && typeof document !== 'undefined') this.rotorTexture = generateRotorTexture();
+    return this.rotorTexture!;
+  }
+
+  public createCarPaint(colorHex = 0x8b231e, paintType: 'solid' | 'metallic' | 'pearl' = 'metallic'): THREE.MeshPhysicalMaterial {
     const isSolid = paintType === 'solid';
     const isPearl = paintType === 'pearl';
-
     return new THREE.MeshPhysicalMaterial({
       color: new THREE.Color(colorHex),
-      metalness: isSolid ? 0.0 : isPearl ? 0.45 : 0.85,
-      roughness: isSolid ? 0.14 : isPearl ? 0.18 : 0.2,
+      metalness: isSolid ? 0.0 : isPearl ? 0.36 : 0.48,
+      roughness: isSolid ? 0.16 : isPearl ? 0.22 : 0.26,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.03,
-      reflectivity: isSolid ? 0.5 : 1.0,
-      envMapIntensity: 1.8,
+      clearcoatRoughness: 0.048,
+      reflectivity: isSolid ? 0.55 : 0.85,
+      envMapIntensity: 1.22,
       normalMap: isSolid ? null : typeof document !== 'undefined' ? this.getFlakeTexture() : null,
-      normalScale: new THREE.Vector2(0.04, 0.04),
-      sheen: isPearl ? 0.6 : 0.0,
+      normalScale: new THREE.Vector2(0.022, 0.022),
+      sheen: isPearl ? 0.5 : 0.0,
       sheenRoughness: isPearl ? 0.25 : 0.0,
       ...(isPearl ? { sheenColor: new THREE.Color(0xf5d996) } : {}),
     });
   }
 
-  /**
-   * Tinted automotive glass. Alpha-blended rather than physical transmission: transmission
-   * re-renders the scene every frame and halved the frame rate on integrated GPUs
-   * (measured 29 -> 57 fps at 1440x900 on Intel UHD), for little visible gain on dark tints.
-   */
-  public createAutomotiveGlass(tintHex: number = 0x141a22): THREE.MeshPhysicalMaterial {
+  public createAutomotiveGlass(tintHex = 0x18212b): THREE.MeshPhysicalMaterial {
     return new THREE.MeshPhysicalMaterial({
       color: new THREE.Color(tintHex),
       transparent: true,
-      opacity: 0.55,
-      roughness: 0.03,
-      metalness: 0,
+      opacity: 0.48,
+      roughness: 0.04,
+      metalness: 0.0,
+      clearcoat: 0.9,
+      clearcoatRoughness: 0.04,
       ior: 1.52,
-      reflectivity: 0.9,
-      envMapIntensity: 1.6,
+      reflectivity: 0.88,
+      envMapIntensity: 1.15,
       depthWrite: false,
     });
   }
 
-  /**
-   * Autoclaved Pre-Preg Carbon Fiber with Anisotropic Finish
-   */
   public createCarbonFiber(): THREE.MeshPhysicalMaterial {
+    const tex = typeof document !== 'undefined' ? this.getCarbonTexture() : null;
     return new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(0x0e1115),
-      metalness: 0.4,
-      roughness: 0.35,
-      clearcoat: 0.9,
-      clearcoatRoughness: 0.12,
-      map: typeof document !== 'undefined' ? this.getCarbonTexture() : null,
-      bumpMap: typeof document !== 'undefined' ? this.getCarbonTexture() : null,
-      bumpScale: 0.02,
-      envMapIntensity: 1.2,
+      color: new THREE.Color(0xffffff),
+      metalness: 0.1,
+      roughness: 0.62,
+      clearcoat: 0.18,
+      clearcoatRoughness: 0.38,
+      map: tex,
+      bumpMap: tex,
+      bumpScale: 0.015,
+      envMapIntensity: 0.42,
     });
   }
 
-  /**
-   * Brushed Aerospace Aluminum (6061-T6 / 7075-T6)
-   */
-  public createBrushedAluminum(): THREE.MeshStandardMaterial {
-    return new THREE.MeshStandardMaterial({
-      color: new THREE.Color(0xd2d9e0),
-      metalness: 0.94,
-      roughness: 0.22,
-      envMapIntensity: 1.6,
-    });
+  public createBrushedAluminum() {
+    return new THREE.MeshStandardMaterial({ color: 0xd2d9e0, metalness: 0.9, roughness: 0.24, envMapIntensity: 1.25 });
   }
 
-  /**
-   * Forged Crankshaft Steel (42CrMo4 Nitrided)
-   */
-  public createForgedSteel(): THREE.MeshStandardMaterial {
-    return new THREE.MeshStandardMaterial({
-      color: new THREE.Color(0x6e7682),
-      metalness: 0.9,
-      roughness: 0.28,
-      envMapIntensity: 1.4,
-    });
+  public createForgedSteel() {
+    return new THREE.MeshStandardMaterial({ color: 0x6e7682, metalness: 0.9, roughness: 0.28, envMapIntensity: 1.15 });
   }
 
-  /**
-   * High-Conductivity Brushed Copper for EV Stator Windings & Busbars
-   */
-  public createBrushedCopper(): THREE.MeshStandardMaterial {
-    return new THREE.MeshStandardMaterial({
-      color: new THREE.Color(0xb87333),
-      metalness: 0.85,
-      roughness: 0.32,
-      envMapIntensity: 1.5,
-    });
+  public createBrushedCopper() {
+    return new THREE.MeshStandardMaterial({ color: 0xb87333, metalness: 0.85, roughness: 0.32, envMapIntensity: 1.2 });
   }
 
-  /**
-   * Titanium Alloy (Ti-6Al-4V) with subtle heat-bluing gradient
-   */
-  public createTitanium(): THREE.MeshStandardMaterial {
-    return new THREE.MeshStandardMaterial({
-      color: new THREE.Color(0x9aa6b6),
-      metalness: 0.88,
-      roughness: 0.25,
-      envMapIntensity: 1.5,
-    });
+  public createTitanium() {
+    return new THREE.MeshStandardMaterial({ color: 0x9aa6b6, metalness: 0.88, roughness: 0.25, envMapIntensity: 1.2 });
   }
 
-  /**
-   * Brushed Titanium for acoustic exhaust components
-   */
-  public createBrushedTitanium(): THREE.MeshStandardMaterial {
+  public createBrushedTitanium() {
     return this.createTitanium();
   }
 
-  /**
-   * Mirror-Polished Chrome / High-Lustre Metallics
-   */
-  public createPolishedChrome(): THREE.MeshStandardMaterial {
-    return new THREE.MeshStandardMaterial({
-      color: new THREE.Color(0xf1f5f9),
-      metalness: 0.98,
-      roughness: 0.05,
-      envMapIntensity: 2.0,
-    });
+  public createPolishedChrome() {
+    return new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.96, roughness: 0.08, envMapIntensity: 1.6 });
   }
 
-  /**
-   * Carbon-Ceramic Matrix Brake Rotor (CCM-R / PCCB)
-   */
   public createCarbonCeramicRotor(): THREE.MeshStandardMaterial {
+    const tex = typeof document !== 'undefined' ? this.getRotorTexture() : null;
     return new THREE.MeshStandardMaterial({
-      color: new THREE.Color(0x282b30),
-      metalness: 0.3,
-      roughness: 0.55,
-      bumpScale: 0.03,
-      envMapIntensity: 0.8,
+      color: 0xffffff,
+      metalness: 0.24,
+      roughness: 0.62,
+      map: tex,
+      bumpMap: tex,
+      bumpScale: 0.022,
+      envMapIntensity: 0.55,
     });
   }
 
-  /**
-   * Satin Turned Cast-Iron or Steel Brake Disc
-   */
-  public createBrakeDisc(): THREE.MeshStandardMaterial {
-    return new THREE.MeshStandardMaterial({
-      color: new THREE.Color(0x828892),
-      metalness: 0.88,
-      roughness: 0.28,
-      envMapIntensity: 1.4,
-    });
+  public createBrakeDisc() {
+    return new THREE.MeshStandardMaterial({ color: 0x828892, metalness: 0.85, roughness: 0.32, envMapIntensity: 1.15 });
   }
 
-  /**
-   * High-Gloss Lacquered Brake Caliper
-   */
-  public createBrakeCaliper(colorHex: number = 0xeab308): THREE.MeshPhysicalMaterial {
+  public createForgedRim(colorHex = 0x8e887f) {
+    return new THREE.MeshStandardMaterial({ color: colorHex, metalness: 0.84, roughness: 0.3, envMapIntensity: 0.95 });
+  }
+
+  public createBrakeCaliper(colorHex = 0xeab308): THREE.MeshPhysicalMaterial {
     return new THREE.MeshPhysicalMaterial({
       color: new THREE.Color(colorHex),
-      metalness: 0.1,
-      roughness: 0.18,
+      metalness: 0.22,
+      roughness: 0.2,
       clearcoat: 0.9,
       clearcoatRoughness: 0.04,
-      envMapIntensity: 1.4,
+      envMapIntensity: 1.1,
     });
   }
 
-  /**
-   * High-Performance Matte Tyre Rubber Compound
-   */
-  public createTyreRubber(): THREE.MeshStandardMaterial {
-    return new THREE.MeshStandardMaterial({
-      color: new THREE.Color(0x151618),
-      metalness: 0.0,
-      roughness: 0.92,
-    });
+  public createTyreRubber() {
+    return new THREE.MeshStandardMaterial({ color: 0x161618, metalness: 0.0, roughness: 0.92, envMapIntensity: 0.32 });
   }
 
-  /**
-   * High-Luminance Optical Headlight Emissive Core (for Bloom thresholding)
-   */
-  public createHeadlightEmissive(colorHex: number = 0xffffff, intensity: number = 2.5): THREE.MeshStandardMaterial {
+  public createHeadlightEmissive(colorHex = 0xffffff, intensity = 2.0) {
     return new THREE.MeshStandardMaterial({
-      color: new THREE.Color(colorHex),
-      emissive: new THREE.Color(colorHex),
+      color: colorHex,
+      emissive: colorHex,
       emissiveIntensity: intensity,
       roughness: 0.1,
       toneMapped: false,
     });
   }
 
-  /**
-   * Saturated Rear Taillight LED Optical Element
-   */
-  public createTaillightEmissive(intensity: number = 3.0): THREE.MeshStandardMaterial {
+  public createTaillightEmissive(intensity = 2.2) {
     return new THREE.MeshStandardMaterial({
-      color: new THREE.Color(0x880505),
-      emissive: new THREE.Color(0xff1212),
+      color: 0x880808,
+      emissive: 0xff1414,
       emissiveIntensity: intensity,
-      roughness: 0.1,
+      roughness: 0.12,
       toneMapped: false,
     });
   }
 
-  /**
-   * Translucent Ghost Material for Cutaways & CAD Isolation
-   */
-  public createGhostGlass(opacity: number = 0.15): THREE.MeshPhysicalMaterial {
+  public createGhostGlass(opacity = 0.15): THREE.MeshPhysicalMaterial {
     return new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(0xa2b0c2),
+      color: 0xa2b0c2,
       transparent: true,
-      opacity: opacity,
+      opacity,
       roughness: 0.1,
       metalness: 0.1,
       depthWrite: false,
-      wireframe: false,
     });
   }
 
-  /**
-   * Selected Part Highlight: Museum Ivory lighter tone (#F2EDE4)
-   * Restrained technical illumination, never bronze and never red.
-   */
-  public createSelected(): THREE.MeshStandardMaterial {
+  public createSelected() {
     return new THREE.MeshStandardMaterial({
-      color: new THREE.Color(0xF2EDE4),
+      color: 0xf2ede4,
       metalness: 0.25,
       roughness: 0.35,
-      emissive: new THREE.Color(0x4A4640),
+      emissive: 0x4a4640,
       emissiveIntensity: 0.3,
     });
   }
 
-  /**
-   * Matte Alcantara / Microfibre Suede (Interior cockpit trim)
-   */
-  public createAlcantara(colorHex: number = 0x222226): THREE.MeshStandardMaterial {
-    return new THREE.MeshStandardMaterial({
-      color: new THREE.Color(colorHex),
-      metalness: 0.0,
-      roughness: 0.94,
-    });
+  public createAlcantara(colorHex = 0x222226) {
+    return new THREE.MeshStandardMaterial({ color: colorHex, metalness: 0.0, roughness: 0.94, envMapIntensity: 0.3 });
   }
 
-  /**
-   * Metrology Wireframe Overlay
-   */
-  public createMetrologyWireframe(): THREE.MeshBasicMaterial {
-    return new THREE.MeshBasicMaterial({
-      color: new THREE.Color(0xd4dde8),
-      wireframe: true,
-      transparent: true,
-      opacity: 0.25,
-    });
+  public createMetrologyWireframe() {
+    return new THREE.MeshBasicMaterial({ color: 0xd4dde8, wireframe: true, transparent: true, opacity: 0.25 });
   }
 }

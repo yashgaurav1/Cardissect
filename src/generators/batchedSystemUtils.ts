@@ -105,12 +105,16 @@ export function applyBatchedVisibilityAndStyle(opts: {
   const hasSelectionDim = anyDimmed && !isolatedPartId;
   if (mat) {
     mat.wireframe = wireframe;
-    const targetOpacity = hasSelectionDim ? 0.16 : 1.0;
-    if (mat.transparent !== hasSelectionDim || mat.opacity !== targetOpacity) {
-      mat.transparent = hasSelectionDim;
+    if (mat.userData.baseEnv === undefined) mat.userData.baseEnv = mat.envMapIntensity ?? 1.0;
+    const baseOpacity = mat.userData.baseOpacity ?? 1.0;
+    const baseTransparent = baseOpacity < 0.99;
+    const targetTransparent = hasSelectionDim || baseTransparent;
+    const targetOpacity = hasSelectionDim ? 0.16 : baseOpacity;
+    if (mat.transparent !== targetTransparent || mat.opacity !== targetOpacity) {
+      mat.transparent = targetTransparent;
       mat.opacity = targetOpacity;
-      mat.depthWrite = !hasSelectionDim;
-      mat.envMapIntensity = hasSelectionDim ? 0.2 : 1.0;
+      mat.depthWrite = !targetTransparent;
+      mat.envMapIntensity = hasSelectionDim ? 0.18 : mat.userData.baseEnv;
       mat.needsUpdate = true;
     }
   }

@@ -7,6 +7,7 @@ import { Bvh, CameraControls, Grid } from '@react-three/drei';
 import CameraControlsImpl from 'camera-controls';
 import { StudioLighting } from './StudioLighting';
 import { STUDIO_BG_HEX, useUIStore } from '../stores/uiStore';
+import { useVehicleStore } from '../stores/vehicleStore';
 import { MeasurementOverlay } from './MeasurementOverlay';
 import { Hotspots } from './Hotspots';
 import { SectionCutPlaneVisualizer } from './SectionCutPlaneVisualizer';
@@ -39,6 +40,7 @@ export function StudioCanvas({ children, modelSlug = null, framing = 'workbench'
   const studioBackdrop = useUIStore((s) => s.studioBackdrop);
   const activeOverlays = useUIStore((s) => s.activeOverlays);
   const turntableActive = useUIStore((s) => s.turntableActive);
+  const allowUnderside = useVehicleStore((s) => s.dissectionLevel >= 1);
   const controlsRef = useRef<CameraControlsImpl>(null);
 
   const stage = useRef<HTMLDivElement>(null);
@@ -148,7 +150,7 @@ export function StudioCanvas({ children, modelSlug = null, framing = 'workbench'
               makeDefault
               minDistance={0.15}
               maxDistance={20.0}
-              maxPolarAngle={Math.PI / 2 - 0.02}
+              maxPolarAngle={allowUnderside ? Math.PI - 0.08 : Math.PI / 2 + 0.14}
               smoothTime={0.36}
               draggingSmoothTime={0.1}
             />

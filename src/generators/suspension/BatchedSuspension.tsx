@@ -21,148 +21,56 @@ import {
   type SystemIndexEntry,
 } from '../batchedSystemUtils';
 
-const BASE_COLOR_40 = new THREE.Color('#8A8781'); // Forged aluminium
-const BASE_COLOR_45 = new THREE.Color('#5C5C5B'); // Steering cast alloy
-const SELECTED_COLOR = new THREE.Color('#F2EDE4'); // Museum Ivory lighter tone highlight
-const HOVER_COLOR = new THREE.Color('#D8D3CA'); // Subtle ivory hover
+const ARMS_ALU_40 = new THREE.Color('#9A958C');
+const SPRING_COAT_40 = new THREE.Color('#3A3732');
+const STEER_45 = new THREE.Color('#666460');
+const SELECTED_COLOR = new THREE.Color('#F2EDE4');
+const HOVER_COLOR = new THREE.Color('#D8D3CA');
 
-interface IndexEntry {
-  id: string;
-  name: string;
-  systemCode: string;
-  parentId: string | null;
-  batchId?: number;
-  bbox: { min: [number, number, number]; max: [number, number, number] };
-  centroid: [number, number, number];
-  explode: { axis: [number, number, number]; distance: number; order: number };
-  isKinematic: boolean;
+interface BatchGroup {
+  batchedMesh: THREE.BatchedMesh;
+  idToBatchId: Record<string, number>;
+  batchIdToId: Record<number, string>;
+  partMeshes: { id: string; mesh: THREE.Mesh }[];
+  colorOf: (id: string) => THREE.Color;
 }
 
-const GEAR_RATIOS = GT3_RS_GEAR_RATIOS;
-const FINAL_DRIVE = GT3_RS_FINAL_DRIVE;
-
-function useSystemBatchedMesh(
-  glbPath: string,
-  baseColor: THREE.Color,
-  roughness = 0.50,
-  metalness = 0.60
-) {
-  const gltf = useGLTF(glbPath, false, true);
-
-  return useMemo(() => {
-    const meshes: { id: string; mesh: THREE.Mesh }[] = [];
-    gltf.scene.traverse((o) => {
-      if ((o as THREE.Mesh).isMesh && o.name) {
-        meshes.push({ id: o.name, mesh: o as THREE.Mesh });
-      }
-    });
-
-    let maxVertices = 0;
-    let maxIndices = 0;
-    for (const m of meshes) {
-      const geom = m.mesh.geometry;
-      maxVertices += geom.attributes.position.count;
-      maxIndices += geom.index ? geom.index.count : geom.attributes.position.count;
-    }
-
-    const material = new THREE.MeshStandardMaterial({
-      color: new THREE.Color(0xffffff),
-      roughness,
-      metalness,
-      side: THREE.DoubleSide,
-    });
-
-    const bm = new THREE.BatchedMesh(
-      Math.max(1, meshes.length),
-      Math.max(1, maxVertices),
-      Math.max(1, maxIndices),
-      material
-    );
-    const toBatch: Record<string, number> = {};
-    const fromBatch: Record<number, string> = {};
-
-    const identity = new THREE.Matrix4();
-    for (const m of meshes) {
-      const geomId = bm.addGeometry(m.mesh.geometry);
-      const instanceId = bm.addInstance(geomId);
-      toBatch[m.id] = instanceId;
-      fromBatch[instanceId] = m.id;
-      bm.setMatrixAt(instanceId, identity);
-      bm.setColorAt(instanceId, baseColor);
-    }
-
-    // Put back each part's real size and placement (dropped by quantize at build time).
-    const proxies = restorePartBases(bm, gltf.scene, meshes, toBatch);
-    return { batchedMesh: bm, idToBatchId: toBatch, batchIdToId: fromBatch, partMeshes: proxies };
-  }, [gltf.scene, baseColor, roughness, metalness]);
+function makeBatch(root: THREE.Object3D, items: { id: string; mesh: THREE.Mesh }[], mat: THREE.Material, colorOf: (id: string) => THREE.Color): BatchGroup {
+  let maxV = 0;
+  let maxI = 0;
+  for (const m of items) {
+    maxV += m.mesh.geometry.attributes.position.count;
+    maxI += m.mesh.geometry.index ? m.mesh.geometry.index.count : m.mesh.geometry.attributes.position.count;
+  }
+  const bm = new THREE.BatchedMesh(Math.max(1, items.length), Math.max(1, maxV), Math.max(1, maxI), mat);
+  const toBatch: Record<string, number> = {};
+  const fromBatch: Record<number, string> = {};
+  const idMat = new THREE.Matrix4();
+  for (const m of items) {
+    const gId = bm.addGeometry(m.mesh.geometry);
+    const iId = bm.addInstance(gId);
+    toBatch[m.id] = iId;
+    fromBatch[iId] = m.id;
+    bm.setMatrixAt(iId, idMat);
+    bm.setColorAt(iId, colorOf(m.id));
+  }
+  return { batchedMesh: bm, idToBatchId: toBatch, batchIdToId: fromBatch, partMeshes: restorePartBases(bm, root, items, toBatch), colorOf };
 }
 
-function applySystemStyling(
-  bm: THREE.BatchedMesh | null,
-  toBatch: Record<string, number>,
-  baseCol: THREE.Color,
-  selectedPartId: string | null,
-  hoveredPartId: string | null,
-  isolatedPartId: string | null
-) {
-  if (!bm) return;
-  const seeThrough = selectedPartId !== null && !isolatedPartId; // all but the selection turn see-through
-  const mat = bm.material as THREE.MeshStandardMaterial;
-  if (mat) {
-    if (mat.transparent !== seeThrough || mat.opacity !== (seeThrough ? 0.15 : 1.0)) {
-      mat.transparent = seeThrough;
-      mat.opacity = seeThrough ? 0.15 : 1.0;
-      mat.depthWrite = !seeThrough;
-      mat.envMapIntensity = seeThrough ? 0.2 : 1; // no bright studio reflections on see-through parts
-      mat.needsUpdate = true;
-    }
-  }
-
-  for (const [id, batchId] of Object.entries(toBatch)) {
-    if (selectedPartId === id) {
-      bm.setColorAt(batchId, SELECTED_COLOR);
-    } else if (hoveredPartId === id) {
-      bm.setColorAt(batchId, HOVER_COLOR);
-    } else {
-      bm.setColorAt(batchId, baseCol);
-    }
-
-    const visible = (!isolatedPartId || isolatedPartId === id) && selectedPartId !== id; // the selection is drawn by SelectedPart
-    bm.setVisibleAt(batchId, visible);
-  }
-  if ((bm as any).instanceColor) {
-    (bm as any).instanceColor.needsUpdate = true;
-  }
+function splitMeshes(root: THREE.Object3D) {
+  const out: { id: string; mesh: THREE.Mesh }[] = [];
+  root.traverse((o) => { if ((o as THREE.Mesh).isMesh && o.name) out.push({ id: o.name, mesh: o as THREE.Mesh }); });
+  return out;
 }
 
-function applyExplodeTransforms(
-  bm: THREE.BatchedMesh | null,
-  toBatch: Record<string, number>,
-  indexData: Record<string, IndexEntry> | null,
-  explodeAmount: number,
-  dissectionLevel: number,
-  objectRefs: Map<string, THREE.Object3D>
-) {
-  if (!bm || !indexData || (dissectionLevel === 4 && explodeAmount <= 0)) return;
+function applyExplode(grp: BatchGroup, indexData: Record<string, SystemIndexEntry> | null, explodeAmount: number, objectRefs: Map<string, THREE.Object3D>) {
   const mat = new THREE.Matrix4();
-
-  for (const [id, batchId] of Object.entries(toBatch)) {
-    const entry = indexData[id];
-    if (entry && entry.explode && explodeAmount > 0) {
-      const offX = entry.explode.axis[0] * entry.explode.distance * explodeAmount;
-      const offY = entry.explode.axis[1] * entry.explode.distance * explodeAmount;
-      const offZ = entry.explode.axis[2] * entry.explode.distance * explodeAmount;
-      mat.makeTranslation(offX, offY, offZ);
-    } else {
-      mat.identity();
-    }
-    bm.setMatrixAt(batchId, mat);
-
+  for (const [id, bId] of Object.entries(grp.idToBatchId)) {
+    const [ox, oy, oz] = computeExplodeOffset(indexData?.[id], id, explodeAmount, true);
+    mat.makeTranslation(ox, oy, oz);
+    grp.batchedMesh.setMatrixAt(bId, mat);
     const proxy = objectRefs.get(id);
-    if (proxy) {
-      proxy.position.set(mat.elements[12], mat.elements[13], mat.elements[14]);
-      proxy.updateMatrixWorld(true);
-    }
+    if (proxy) { proxy.position.set(ox, oy, oz); proxy.updateMatrixWorld(true); }
   }
 }
 
@@ -178,31 +86,30 @@ export function BatchedSuspension() {
   const dissectionLevel = useVehicleStore((s) => s.dissectionLevel);
 
   const [indexData, setIndexData] = useState<Record<string, SystemIndexEntry> | null>(null);
-
   useEffect(() => {
     fetch(anatomyUrl('/models/porsche-911-gt3-rs-992/anatomy.index.json'))
       .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (data) setIndexData(data);
-      })
+      .then((data) => { if (data) setIndexData(data); })
       .catch(() => {});
   }, []);
 
-  // System 40: Suspension & Rear-Axle Steer
-  const susp = useSystemBatchedMesh(
-    anatomyUrl('/models/porsche-911-gt3-rs-992/systems/40.glb'),
-    BASE_COLOR_40,
-    0.48,
-    0.62
-  );
+  const gltf40 = useGLTF(anatomyUrl('/models/porsche-911-gt3-rs-992/systems/40.glb'), false, true);
+  const gltf45 = useGLTF(anatomyUrl('/models/porsche-911-gt3-rs-992/systems/45.glb'), false, true);
 
-  // System 45: Steering System
-  const steer = useSystemBatchedMesh(
-    anatomyUrl('/models/porsche-911-gt3-rs-992/systems/45.glb'),
-    BASE_COLOR_45,
-    0.44,
-    0.68
-  );
+  // Differentiate forged aluminium control arms/uprights vs powder-coated coilover springs & damper bodies.
+  const batches40 = useMemo(() => {
+    const items = splitMeshes(gltf40.scene);
+    const isSpringOrDamper = (id: string) => /spring|damper|coil|bush|boot/.test(id);
+    return [
+      makeBatch(gltf40.scene, items.filter((m) => isSpringOrDamper(m.id)), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.34, metalness: 0.42, envMapIntensity: 0.72, side: THREE.DoubleSide }), () => SPRING_COAT_40),
+      makeBatch(gltf40.scene, items.filter((m) => !isSpringOrDamper(m.id)), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.36, metalness: 0.78, envMapIntensity: 0.95, side: THREE.DoubleSide }), () => ARMS_ALU_40),
+    ];
+  }, [gltf40.scene]);
+
+  const steer = useMemo(() => {
+    const items = splitMeshes(gltf45.scene);
+    return makeBatch(gltf45.scene, items, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.42, metalness: 0.68, envMapIntensity: 0.85, side: THREE.DoubleSide }), () => STEER_45);
+  }, [gltf45.scene]);
 
   const objectRefs = useRef<Map<string, THREE.Object3D>>(new Map());
   const wheelAngleRef = useRef(0);
@@ -210,26 +117,25 @@ export function BatchedSuspension() {
   const lastCtrlSigRef = useRef('');
 
   useEffect(() => () => {
-    disposeBatchedMesh(susp.batchedMesh);
+    batches40.forEach((b) => disposeBatchedMesh(b.batchedMesh));
     disposeBatchedMesh(steer.batchedMesh);
-  }, [susp.batchedMesh, steer.batchedMesh]);
+  }, [batches40, steer.batchedMesh]);
 
-  const allIds = useMemo(() => [...Object.keys(susp.idToBatchId), ...Object.keys(steer.idToBatchId)], [susp.idToBatchId, steer.idToBatchId]);
+  const allIds = useMemo(() => [...batches40, steer].flatMap((b) => Object.keys(b.idToBatchId)), [batches40, steer]);
   const relatedSet = useMemo(() => buildDependencySet(selectedPartId, allIds, indexData), [selectedPartId, allIds, indexData]);
 
   useEffect(() => {
-    applyBatchedVisibilityAndStyle({ bm: susp.batchedMesh, toBatch: susp.idToBatchId, colorOf: () => BASE_COLOR_40, selectedPartId, hoveredPartId: g.hoveredPartId, isolatedPartId, hiddenPartIds, relatedSet, selectedColor: SELECTED_COLOR, hoverColor: HOVER_COLOR, wireframe: inspectionMode });
-    applyBatchedVisibilityAndStyle({ bm: steer.batchedMesh, toBatch: steer.idToBatchId, colorOf: () => BASE_COLOR_45, selectedPartId, hoveredPartId: g.hoveredPartId, isolatedPartId, hiddenPartIds, relatedSet, selectedColor: SELECTED_COLOR, hoverColor: HOVER_COLOR, wireframe: inspectionMode });
-  }, [susp.batchedMesh, susp.idToBatchId, steer.batchedMesh, steer.idToBatchId, selectedPartId, g.hoveredPartId, isolatedPartId, hiddenPartIds, relatedSet, inspectionMode]);
+    for (const b of [...batches40, steer]) {
+      applyBatchedVisibilityAndStyle({ bm: b.batchedMesh, toBatch: b.idToBatchId, colorOf: b.colorOf, selectedPartId, hoveredPartId: g.hoveredPartId, isolatedPartId, hiddenPartIds, relatedSet, selectedColor: SELECTED_COLOR, hoverColor: HOVER_COLOR, wireframe: inspectionMode });
+    }
+  }, [batches40, steer, selectedPartId, g.hoveredPartId, isolatedPartId, hiddenPartIds, relatedSet, inspectionMode]);
 
   useEffect(() => {
-    applyExplodeTransforms(susp.batchedMesh, susp.idToBatchId, indexData, explodeAmount, dissectionLevel, objectRefs.current);
-    applyExplodeTransforms(steer.batchedMesh, steer.idToBatchId, indexData, explodeAmount, dissectionLevel, objectRefs.current);
-  }, [susp.batchedMesh, susp.idToBatchId, steer.batchedMesh, steer.idToBatchId, indexData, explodeAmount, dissectionLevel]);
+    for (const b of [...batches40, steer]) applyExplode(b, indexData, explodeAmount, objectRefs.current);
+  }, [batches40, steer, indexData, explodeAmount, dissectionLevel]);
 
-  // Level 4: Suspension & Steering Kinematics — reacts to real RPM, gear, steering angle, compression & brake
   useFrame((state, delta) => {
-    if (dissectionLevel !== 4 || !susp.batchedMesh || !susp.idToBatchId) return;
+    if (dissectionLevel !== 4) return;
     const simState = useSimulationStore.getState();
     const steerDeg = simState.steeringAngleDeg || 0;
     const compMM = simState.suspensionCompressionMM || 0;
@@ -241,14 +147,12 @@ export function BatchedSuspension() {
 
     const rpm = simState.manualRPM ?? (simState.telemetry.engineRPM || 850);
     const spd = simState.playbackSpeed || 1;
-    const activeGear = simState.manualGear ?? (simState.telemetry.activeGear || 1);
-    const gear = Math.max(1, Math.min(GEAR_RATIOS.length, activeGear));
-    const ratio = GEAR_RATIOS[gear - 1] ?? 1;
-
+    const gear = Math.max(1, Math.min(GT3_RS_GEAR_RATIOS.length, simState.manualGear ?? (simState.telemetry.activeGear || 1)));
+    const ratio = GT3_RS_GEAR_RATIOS[gear - 1] ?? 1;
     const dt = Math.min(delta, 0.05) * spd;
     const brakeScale = Math.max(0.05, 1 - brake * 0.95);
     if (running) {
-      wheelAngleRef.current += ((shaftRpm(rpm, ratio, FINAL_DRIVE) * brakeScale * 2 * Math.PI) / 60) * dt * DISPLAY_TIME_SCALE;
+      wheelAngleRef.current += ((shaftRpm(rpm, ratio, GT3_RS_FINAL_DRIVE) * brakeScale * 2 * Math.PI) / 60) * dt * DISPLAY_TIME_SCALE;
       steerTimeRef.current += dt;
     }
 
@@ -263,72 +167,53 @@ export function BatchedSuspension() {
     const yAxis = new THREE.Vector3(0, 1, 0);
     const xAxis = new THREE.Vector3(1, 0, 0);
 
+    const set40 = (id: string, fn: (ox: number, oy: number, oz: number) => void) => {
+      for (const b of batches40) {
+        const bId = b.idToBatchId[id];
+        if (bId === undefined) continue;
+        const [ox, oy, oz] = computeExplodeOffset(indexData?.[id], id, explodeAmount, true);
+        fn(ox, oy, oz);
+        b.batchedMesh.setMatrixAt(bId, scratch);
+      }
+    };
+
     for (const spId of ['40-19-FL-spring-helper-set', '40-19-FR-spring-helper-set', '40-36-RL-progressive-spring', '40-36-RR-progressive-spring']) {
-      const bId = susp.idToBatchId[spId];
-      if (bId !== undefined) {
-        const [ox, oy, oz] = computeExplodeOffset(indexData?.[spId], spId, explodeAmount);
-        scratch.compose(tmpPos.set(ox, oy + compM * 0.5, oz), tmpQuat.identity(), tmpScale.set(1, springScaleY, 1));
-        susp.batchedMesh.setMatrixAt(bId, scratch);
-      }
+      set40(spId, (ox, oy, oz) => scratch.compose(tmpPos.set(ox, oy + compM * 0.5, oz), tmpQuat.identity(), tmpScale.set(1, springScaleY, 1)));
     }
-
     for (const upId of ['40-14-FL-wheel-upright-knuckle', '40-14-FR-wheel-upright-knuckle']) {
-      const bId = susp.idToBatchId[upId];
-      if (bId !== undefined) {
-        const [ox, oy, oz] = computeExplodeOffset(indexData?.[upId], upId, explodeAmount);
-        scratch.compose(tmpPos.set(ox, oy + compM, oz), tmpQuat.setFromAxisAngle(yAxis, steerRad), tmpScale.set(1, 1, 1));
-        susp.batchedMesh.setMatrixAt(bId, scratch);
-      }
+      set40(upId, (ox, oy, oz) => scratch.compose(tmpPos.set(ox, oy + compM, oz), tmpQuat.setFromAxisAngle(yAxis, steerRad), tmpScale.set(1, 1, 1)));
     }
-
     for (const hId of ['40-16-FL-wheel-bearing-hub', '40-16-FR-wheel-bearing-hub', '40-32-RL-wheel-bearing-hub', '40-32-RR-wheel-bearing-hub']) {
-      const bId = susp.idToBatchId[hId];
-      if (bId !== undefined) {
-        const [ox, oy, oz] = computeExplodeOffset(indexData?.[hId], hId, explodeAmount);
-        const isFront = hId.includes('-F');
+      set40(hId, (ox, oy, oz) => {
         tmpQuat.setFromAxisAngle(xAxis, wheelAngleRef.current);
-        if (isFront) tmpQuat.premultiply(new THREE.Quaternion().setFromAxisAngle(yAxis, steerRad));
+        if (hId.includes('-F')) tmpQuat.premultiply(new THREE.Quaternion().setFromAxisAngle(yAxis, steerRad));
         scratch.compose(tmpPos.set(ox, oy + compM, oz), tmpQuat, tmpScale.set(1, 1, 1));
-        susp.batchedMesh.setMatrixAt(bId, scratch);
-      }
+      });
     }
 
-    if (steer.batchedMesh && steer.idToBatchId) {
-      const colId = '45-40-C-steering-column-intermediate';
-      if (steer.idToBatchId[colId] !== undefined) {
-        const [ox, oy, oz] = computeExplodeOffset(indexData?.[colId], colId, explodeAmount);
-        steer.batchedMesh.setMatrixAt(steer.idToBatchId[colId], new THREE.Matrix4().makeRotationZ(steerRad * 3.2).setPosition(ox, oy, oz));
-      }
-      for (const tieId of ['45-30-L-tie-rod-inner-outer', '45-30-R-tie-rod-inner-outer']) {
-        if (steer.idToBatchId[tieId] !== undefined) {
-          const [ox, oy, oz] = computeExplodeOffset(indexData?.[tieId], tieId, explodeAmount);
-          steer.batchedMesh.setMatrixAt(steer.idToBatchId[tieId], new THREE.Matrix4().makeTranslation(ox + steerRad * 0.045, oy + compM * 0.3, oz));
-        }
+    const colId = '45-40-C-steering-column-intermediate';
+    if (steer.idToBatchId[colId] !== undefined) {
+      const [ox, oy, oz] = computeExplodeOffset(indexData?.[colId], colId, explodeAmount, true);
+      steer.batchedMesh.setMatrixAt(steer.idToBatchId[colId], new THREE.Matrix4().makeRotationZ(steerRad * 3.2).setPosition(ox, oy, oz));
+    }
+    for (const tieId of ['45-30-L-tie-rod-inner-outer', '45-30-R-tie-rod-inner-outer']) {
+      if (steer.idToBatchId[tieId] !== undefined) {
+        const [ox, oy, oz] = computeExplodeOffset(indexData?.[tieId], tieId, explodeAmount, true);
+        steer.batchedMesh.setMatrixAt(steer.idToBatchId[tieId], new THREE.Matrix4().makeTranslation(ox + steerRad * 0.045, oy + compM * 0.3, oz));
       }
     }
     state.invalidate();
   });
 
-  const handlePointerDown = (
-    e: ThreeEvent<MouseEvent>,
-    fromBatch: Record<number, string>
-  ) => {
+  const handleClick = (e: ThreeEvent<MouseEvent>, map: Record<number, string>) => {
     e.stopPropagation();
-    const batchId = (e as any).batchId;
-    if (batchId !== undefined && fromBatch[batchId]) {
-      selectPart(fromBatch[batchId]);
-    }
+    const bid = (e as any).batchId;
+    if (bid !== undefined && map[bid]) selectPart(map[bid]);
   };
-
-  const handlePointerOver = (
-    e: ThreeEvent<PointerEvent>,
-    fromBatch: Record<number, string>
-  ) => {
+  const handleHover = (e: ThreeEvent<PointerEvent>, map: Record<number, string>) => {
     e.stopPropagation();
-    const batchId = (e as any).batchId;
-    if (batchId !== undefined && fromBatch[batchId]) {
-      g.hover(fromBatch[batchId]);
-    }
+    const bid = (e as any).batchId;
+    if (bid !== undefined && map[bid]) g.hover(map[bid]);
   };
 
   const show40 = activeSystemFilters.length === 0 || activeSystemFilters.includes('40');
@@ -336,39 +221,14 @@ export function BatchedSuspension() {
 
   return (
     <group name="Suspension_Steering_Group">
-      {/* 1. System 40: Suspension BatchedMesh */}
-      {show40 && (
-        <primitive
-          object={susp.batchedMesh}
-          onClick={(e: ThreeEvent<MouseEvent>) => handlePointerDown(e, susp.batchIdToId)}
-          onPointerOver={(e: ThreeEvent<PointerEvent>) => handlePointerOver(e, susp.batchIdToId)}
-          onPointerOut={() => g.hover(null)}
-        />
-      )}
-
-      {/* 2. System 45: Steering BatchedMesh */}
+      {show40 && batches40.map((b, i) => (
+        <primitive key={`b40-${i}`} object={b.batchedMesh} onClick={(e: ThreeEvent<MouseEvent>) => handleClick(e, b.batchIdToId)} onPointerOver={(e: ThreeEvent<PointerEvent>) => handleHover(e, b.batchIdToId)} onPointerOut={() => g.hover(null)} />
+      ))}
       {show45 && (
-        <primitive
-          object={steer.batchedMesh}
-          onClick={(e: ThreeEvent<MouseEvent>) => handlePointerDown(e, steer.batchIdToId)}
-          onPointerOver={(e: ThreeEvent<PointerEvent>) => handlePointerOver(e, steer.batchIdToId)}
-          onPointerOut={() => g.hover(null)}
-        />
+        <primitive object={steer.batchedMesh} onClick={(e: ThreeEvent<MouseEvent>) => handleClick(e, steer.batchIdToId)} onPointerOver={(e: ThreeEvent<PointerEvent>) => handleHover(e, steer.batchIdToId)} onPointerOut={() => g.hover(null)} />
       )}
-
-      {/* 3. Lightweight proxy objects for Three.js raycasting and Box3 projections */}
-      {susp.partMeshes.concat(steer.partMeshes).map((m) => (
-        <mesh
-          key={m.id}
-          name={m.id}
-          userData={{ partId: m.id }}
-          geometry={m.mesh.geometry}
-          visible={false}
-          ref={(el) => {
-            if (el) objectRefs.current.set(m.id, el);
-            else objectRefs.current.delete(m.id);
-          }}
-        />
+      {[...batches40, steer].flatMap((b) => b.partMeshes).map((m) => (
+        <mesh key={m.id} name={m.id} userData={{ partId: m.id }} geometry={m.mesh.geometry} visible={false} ref={(el) => { if (el) objectRefs.current.set(m.id, el); else objectRefs.current.delete(m.id); }} />
       ))}
     </group>
   );

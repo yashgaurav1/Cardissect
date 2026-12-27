@@ -228,8 +228,8 @@ export function CameraRig({ controlsRef, framing, modelSlug }: CameraRigProps) {
       rear_three_quarter: [4.2, 2.1, 5.2],
       front: [0, 1.15, -6.5],
       rear: [0, 1.25, 6.5],
-      top: [0.01, 8.5, 0.01],
-      underside: [0.01, 0.25, 4.2],
+      top: [0, 8.8, 0.06],
+      underside: [2.4, 0.24, 5.1],
       left: [-7.0, 1.2, 0],
       right: [7.0, 1.2, 0],
     };

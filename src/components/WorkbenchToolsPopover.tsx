@@ -236,7 +236,10 @@ export function WorkbenchToolsPopover({
         />
         <div className="grid grid-cols-2 gap-1.5 pt-0.5">
           <button
-            onClick={() => setDissectionLevel(3)}
+            onClick={() => {
+              if (dissectionLevel < 2) setDissectionLevel(2);
+              setExplodeAmount(1);
+            }}
             className="border border-surface-border py-1 text-[11px] text-ivory hover:border-ivory transition-colors"
           >
             Explode all

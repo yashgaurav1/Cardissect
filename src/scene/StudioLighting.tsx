@@ -27,24 +27,24 @@ const ENV_CONFIG: Record<StudioBackdrop, {
   shadowBoost: number;
 }> = {
   white: {
-    exposure: 1.02, ambient: 0.42, key: 1.65, fill: 0.72, rim: 1.7, bounce: 0.28,
-    keyColor: '#fffaf2', fillColor: '#e4ecf5', rimColor: '#f8f4ee',
-    topStrip: 3.1, sideStrip: 1.9, ringColor: '#d8d3c9', ringOpacity: 0.32, shadowBoost: 1.0,
+    exposure: 1.0, ambient: 0.44, key: 1.55, fill: 0.78, rim: 1.55, bounce: 0.3,
+    keyColor: '#fffaf3', fillColor: '#e4ecf5', rimColor: '#f7f3ec',
+    topStrip: 2.55, sideStrip: 1.65, ringColor: '#d4cfc4', ringOpacity: 0.36, shadowBoost: 1.0,
   },
   neutral: {
-    exposure: 1.06, ambient: 0.36, key: 1.75, fill: 0.68, rim: 1.95, bounce: 0.24,
+    exposure: 1.04, ambient: 0.38, key: 1.65, fill: 0.74, rim: 1.85, bounce: 0.26,
     keyColor: '#fff8ee', fillColor: '#dde6f0', rimColor: '#f4ebe0',
-    topStrip: 3.4, sideStrip: 2.1, ringColor: '#b5b0a6', ringOpacity: 0.38, shadowBoost: 1.18,
+    topStrip: 2.95, sideStrip: 1.85, ringColor: '#a7a298', ringOpacity: 0.42, shadowBoost: 1.12,
   },
   dark: {
-    exposure: 1.12, ambient: 0.28, key: 1.55, fill: 0.52, rim: 2.25, bounce: 0.16,
-    keyColor: '#fff5e6', fillColor: '#d0dcea', rimColor: '#f2dec0',
-    topStrip: 2.8, sideStrip: 1.7, ringColor: '#3a352e', ringOpacity: 0.52, shadowBoost: 1.0,
+    exposure: 1.14, ambient: 0.36, key: 1.6, fill: 0.74, rim: 2.65, bounce: 0.26,
+    keyColor: '#fff5e6', fillColor: '#d4e0ef', rimColor: '#f4dfc4',
+    topStrip: 2.65, sideStrip: 1.8, ringColor: '#524b42', ringOpacity: 0.62, shadowBoost: 1.05,
   },
   dramatic: {
-    exposure: 1.08, ambient: 0.18, key: 1.45, fill: 0.34, rim: 2.85, bounce: 0.1,
+    exposure: 1.1, ambient: 0.22, key: 1.5, fill: 0.42, rim: 3.0, bounce: 0.14,
     keyColor: '#fff0d8', fillColor: '#bfd2eb', rimColor: '#f5d9b0',
-    topStrip: 2.4, sideStrip: 1.35, ringColor: '#574e41', ringOpacity: 0.48, shadowBoost: 1.12,
+    topStrip: 2.35, sideStrip: 1.45, ringColor: '#665c4e', ringOpacity: 0.56, shadowBoost: 1.14,
   },
 };
 
@@ -106,6 +106,24 @@ interface StudioLightingProps {
   showReflectiveFloor?: boolean;
 }
 
+/** Subtle dark-stage floor glow disc so tyres & carbon sills separate cleanly from Atelier/Rim backdrops. */
+function buildDarkStageTexture(): THREE.CanvasTexture {
+  const s = 512;
+  const c = document.createElement('canvas');
+  c.width = s;
+  c.height = s;
+  const ctx = c.getContext('2d')!;
+  const g = ctx.createRadialGradient(s / 2, s / 2, 16, s / 2, s / 2, s / 2);
+  g.addColorStop(0, 'rgba(66,60,52,0.52)');
+  g.addColorStop(0.55, 'rgba(34,31,27,0.34)');
+  g.addColorStop(1, 'rgba(14,13,11,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, s, s);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
 export function StudioLighting({ showReflectiveFloor = false }: StudioLightingProps) {
   const studioBackdrop = useUIStore((s) => s.studioBackdrop);
   const level = useVehicleStore((s) => s.dissectionLevel);
@@ -132,7 +150,12 @@ export function StudioLighting({ showReflectiveFloor = false }: StudioLightingPr
     () => (typeof document !== 'undefined' ? buildContactShadowTexture(length, width, wb, tF, tR, isLight, cfg.shadowBoost) : null),
     [length, width, wb, tF, tR, isLight, cfg.shadowBoost]
   );
+  const darkStageTex = useMemo(
+    () => (!isLight && typeof document !== 'undefined' ? buildDarkStageTexture() : null),
+    [isLight]
+  );
   useEffect(() => () => shadowTex?.dispose(), [shadowTex]);
+  useEffect(() => () => darkStageTex?.dispose(), [darkStageTex]);
 
   return (
     <>
@@ -142,7 +165,13 @@ export function StudioLighting({ showReflectiveFloor = false }: StudioLightingPr
       <directionalLight position={[0, 3.4, -7.2]} intensity={cfg.rim} color={cfg.rimColor} />
       <directionalLight position={[0, -2, 0]} intensity={cfg.bounce} color="#ffffff" />
 
-      {/* Grounded Studio Floor Contact Shadow & Architectural Turntable Ring */}
+      {/* Grounded Studio Floor Stage Glow (dark modes), Contact Shadow & Architectural Turntable Ring */}
+      {level < 2 && darkStageTex && (
+        <mesh position={[0, -0.003, 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={-3} raycast={() => null}>
+          <planeGeometry args={[ringRadius * 2.5, ringRadius * 2.5]} />
+          <meshBasicMaterial map={darkStageTex} transparent depthWrite={false} toneMapped={false} />
+        </mesh>
+      )}
       {level < 2 && shadowTex && (
         <mesh position={[0, -0.001, 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={-1} raycast={() => null}>
           <planeGeometry args={[SHADOW_W, SHADOW_D]} />
