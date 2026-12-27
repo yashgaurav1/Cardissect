@@ -17,6 +17,7 @@ interface SimulationStoreState {
   telemetry: TelemetrySnapshot;
   activeVehicleData: any | null;
   manualRPM: number | null; // null when following run model; number when manual override
+  manualCrankDeg: number | null; // 0..720 deg manual crank-angle scrub (null when running)
   isDraggingRPM: boolean;
   /** Manual mechanical inspection overrides (driven directly into 3D kinematics). */
   manualGear: number | null; // 1..7 when overridden, null follows run model
@@ -34,6 +35,7 @@ interface SimulationStoreState {
   updateTelemetry: (snapshot: Partial<TelemetrySnapshot>) => void;
   setActiveVehicleData: (vehicle: any) => void;
   setManualRPM: (rpm: number | null) => void;
+  setManualCrankDeg: (deg: number | null) => void;
   setIsDraggingRPM: (dragging: boolean) => void;
   setManualGear: (gear: number | null) => void;
   setSteeringAngleDeg: (deg: number) => void;
@@ -51,6 +53,7 @@ export const useSimulationStore = create<SimulationStoreState>((set) => ({
   telemetry: computeTelemetryAtT('standing_start', 0.0),
   activeVehicleData: null,
   manualRPM: null,
+  manualCrankDeg: null,
   isDraggingRPM: false,
   manualGear: null,
   steeringAngleDeg: 0,
@@ -81,6 +84,7 @@ export const useSimulationStore = create<SimulationStoreState>((set) => ({
       return {
         isPlaying: nextPlaying,
         manualRPM: nextPlaying ? null : state.manualRPM,
+        manualCrankDeg: nextPlaying ? null : state.manualCrankDeg,
       };
     }),
 
@@ -88,6 +92,7 @@ export const useSimulationStore = create<SimulationStoreState>((set) => ({
     set((state) => ({
       isPlaying: playing,
       manualRPM: playing ? null : state.manualRPM,
+      manualCrankDeg: playing ? null : state.manualCrankDeg,
     })),
 
   setPlaybackSpeed: (speed) => set({ playbackSpeed: speed }),
@@ -119,6 +124,12 @@ export const useSimulationStore = create<SimulationStoreState>((set) => ({
       };
     }),
 
+  setManualCrankDeg: (deg) =>
+    set({
+      manualCrankDeg: deg === null ? null : ((deg % 720) + 720) % 720,
+      isPlaying: false,
+    }),
+
   setIsDraggingRPM: (dragging) => set({ isDraggingRPM: dragging }),
 
   setManualGear: (gear) =>
@@ -142,6 +153,7 @@ export const useSimulationStore = create<SimulationStoreState>((set) => ({
   resetMechanicalControls: () =>
     set((state) => ({
       manualRPM: null,
+      manualCrankDeg: null,
       manualGear: null,
       steeringAngleDeg: 0,
       suspensionCompressionMM: 0,

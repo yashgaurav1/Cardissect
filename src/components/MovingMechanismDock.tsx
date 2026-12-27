@@ -7,6 +7,15 @@ import { useUIStore } from '../stores/uiStore';
 import { useVehicleStore } from '../stores/vehicleStore';
 import { EngineFocusStrip } from './EngineFocusStrip';
 import { computeWheelSpeed, GT3_RS_GEAR_RATIOS } from '../generators/driveline/pdkRatios';
+import { firingPhases, parseFiringOrder } from '../generators/engineKinematics';
+
+function strokeAt(crankDeg: number, firingTdcDeg: number): 'PWR' | 'EXH' | 'INT' | 'CMP' {
+  const rel = ((crankDeg - firingTdcDeg) % 720 + 720) % 720;
+  if (rel < 180) return 'PWR';
+  if (rel < 360) return 'EXH';
+  if (rel < 540) return 'INT';
+  return 'CMP';
+}
 
 interface MovingMechanismDockProps {
   redlineRPM?: number;
@@ -25,6 +34,9 @@ export function MovingMechanismDock({ redlineRPM = 9000 }: MovingMechanismDockPr
   const setTimelineT = useSimulationStore((s) => s.setTimelineT);
   const manualRPM = useSimulationStore((s) => s.manualRPM);
   const setManualRPM = useSimulationStore((s) => s.setManualRPM);
+  const manualCrankDeg = useSimulationStore((s) => s.manualCrankDeg);
+  const setManualCrankDeg = useSimulationStore((s) => s.setManualCrankDeg);
+  const activeVehicleData = useSimulationStore((s) => s.activeVehicleData);
   const setIsDraggingRPM = useSimulationStore((s) => s.setIsDraggingRPM);
   const manualGear = useSimulationStore((s) => s.manualGear);
   const setManualGear = useSimulationStore((s) => s.setManualGear);
@@ -45,8 +57,13 @@ export function MovingMechanismDock({ redlineRPM = 9000 }: MovingMechanismDockPr
   const selectedPartId = useVehicleStore((s) => s.selectedPartId);
   const tourOpen = !!guidedTourId;
 
-  const isManual = manualRPM !== null || manualGear !== null;
+  const isManual = manualRPM !== null || manualGear !== null || manualCrankDeg !== null;
   const currentRPM = manualRPM ?? engineRPM ?? 850;
+  const eng = activeVehicleData?.engine;
+  const hasEngine = !!eng;
+  const firingList = parseFiringOrder(eng?.firingOrder?.value) ?? Array.from({ length: eng?.cylinders?.value || 6 }, (_, i) => i + 1);
+  const phases = firingPhases(firingList);
+  const activeCrank = manualCrankDeg ?? 0;
   const displayGear = manualGear ?? Math.max(1, activeGear || 1);
   const kin = computeWheelSpeed(currentRPM, displayGear);
   const displaySpeed = manualRPM !== null || manualGear !== null
@@ -297,6 +314,41 @@ export function MovingMechanismDock({ redlineRPM = 9000 }: MovingMechanismDockPr
               />
             </label>
           </div>
+          {hasEngine && (
+            <div className="pt-1.5 border-t border-surface-border space-y-1.5">
+              <div className="flex items-center justify-between gap-2 text-[10px]">
+                <span className="text-stone">Crank angle (4-stroke cycle)</span>
+                <span className="font-mono text-ivory">{Math.round(activeCrank)}° / 720°</span>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="720"
+                step="2"
+                value={activeCrank}
+                onChange={(e) => setManualCrankDeg(parseFloat(e.target.value))}
+                className="w-full"
+                aria-label="Crankshaft angle degrees"
+              />
+              <div className="flex flex-wrap gap-1">
+                {firingList.slice(0, 12).map((cyl) => {
+                  const st = strokeAt(activeCrank, phases[cyl] ?? 0);
+                  return (
+                    <span
+                      key={cyl}
+                      className={`px-1 py-0.5 font-mono text-[9px] border ${
+                        st === 'PWR'
+                          ? 'border-titanium bg-surface-elevated text-ivory'
+                          : 'border-surface-border text-stone'
+                      }`}
+                    >
+                      C{cyl}:{st}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+          )}
           <p className="text-[10px] text-stone">Illustrative kinematic model — not manufacturer dynamic FEA.</p>
         </div>
       ))}

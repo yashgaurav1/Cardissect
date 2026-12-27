@@ -2,6 +2,8 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert';
 import { VEHICLE_REGISTRY } from '../data/vehicleRegistry';
 import { getVehicleAudioConfig } from '../audio/EngineAudio';
+import { useSimulationStore } from '../stores/simulationStore';
+import { firingPhases, parseFiringOrder } from '../generators/engineKinematics';
 
 describe('Technical debt elimination: specs, source audit statuses & audio mapping', () => {
   it('populates distinct peakPowerKW (ICE/EV) and acceleration0to200KMH cleanly across all 60 records', () => {
@@ -88,5 +90,37 @@ describe('Technical debt elimination: specs, source audit statuses & audio mappi
     const vanquish = getVehicleAudioConfig('aston-martin-vanquish-2025', (VEHICLE_REGISTRY as any)['aston-martin-vanquish-2025']);
     assert.strictEqual(vanquish.cylinders, 12);
     assert.strictEqual(vanquish.turboCount, 2);
+  });
+
+  it('wraps manualCrankDeg within 0..720 and clears on playback or reset', () => {
+    const store = useSimulationStore.getState();
+    store.setPlaying(true);
+    store.setManualCrankDeg(750);
+    assert.strictEqual(useSimulationStore.getState().manualCrankDeg, 30);
+    assert.strictEqual(useSimulationStore.getState().isPlaying, false);
+
+    store.setManualCrankDeg(-90);
+    assert.strictEqual(useSimulationStore.getState().manualCrankDeg, 630);
+
+    store.setPlaying(true);
+    assert.strictEqual(useSimulationStore.getState().manualCrankDeg, null);
+
+    store.setManualCrankDeg(240);
+    store.resetMechanicalControls();
+    assert.strictEqual(useSimulationStore.getState().manualCrankDeg, null);
+  });
+
+  it('computes even 4-stroke firing phases for Flat-6 and V10 firing orders', () => {
+    const flat6 = parseFiringOrder('1-6-2-4-3-5')!;
+    const f6Phases = firingPhases(flat6);
+    assert.strictEqual(f6Phases[1], 0);
+    assert.strictEqual(f6Phases[6], 120);
+    assert.strictEqual(f6Phases[5], 600);
+
+    const v10 = parseFiringOrder('1-6-5-10-2-7-3-8-4-9')!;
+    const v10Phases = firingPhases(v10);
+    assert.strictEqual(v10Phases[1], 0);
+    assert.strictEqual(v10Phases[10], 216);
+    assert.strictEqual(v10Phases[9], 648);
   });
 });

@@ -7,26 +7,49 @@ import { useVehicleStore } from '../stores/vehicleStore';
 
 export function SectionController() {
   const sectionPlanes = useVehicleStore((s) => s.sectionPlanes);
-  const { gl, scene } = useThree();
+  const dissectionLevel = useVehicleStore((s) => s.dissectionLevel);
+  const { gl, scene, invalidate } = useThree();
   const lastUpdateRef = useRef<number>(0);
-  const planesRef = useRef<THREE.Plane[]>([]);
 
-  // Clip only the car (local clipping on its materials), preserving floor and ground shadows
-  useFrame(() => {
-    const car = scene.getObjectByName('Vehicle_Assembly') || scene.getObjectByName('Porsche_911_GT3_RS_Assembly');
-    if (!car) return;
-    const planes = planesRef.current;
-    car.traverse((o) => {
-      const mesh = o as THREE.Mesh;
-      if (!mesh.isMesh) return;
-      const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-      for (const m of mats) {
-        if (m && m.clippingPlanes !== planes) {
-          m.clippingPlanes = planes;
-        }
+  // Build clipping plane AND assign to car meshes in a single effect so plane state is never 1 render behind.
+  useEffect(() => {
+    gl.localClippingEnabled = true;
+    gl.clippingPlanes = [];
+
+    let planes: THREE.Plane[] = [];
+    if (sectionPlanes.enabled) {
+      const axis = sectionPlanes.axis || 'y';
+      const offset = sectionPlanes.offset ?? 0;
+      const inverted = sectionPlanes.inverted || false;
+
+      let plane: THREE.Plane;
+      if (axis === 'x') {
+        const normal = inverted ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(-1, 0, 0);
+        plane = new THREE.Plane(normal, inverted ? -offset : offset);
+      } else if (axis === 'z') {
+        const normal = inverted ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(0, 0, -1);
+        plane = new THREE.Plane(normal, inverted ? -offset : offset);
+      } else {
+        const coord = 0.95 + offset;
+        const normal = inverted ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, -1, 0);
+        plane = new THREE.Plane(normal, inverted ? -coord : coord);
       }
-    });
-  });
+      planes = [plane];
+    }
+
+    const car = scene.getObjectByName('Vehicle_Assembly') || scene.getObjectByName('Porsche_911_GT3_RS_Assembly');
+    if (car) {
+      car.traverse((o) => {
+        const mesh = o as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        for (const m of mats) {
+          if (m) m.clippingPlanes = planes;
+        }
+      });
+    }
+    invalidate();
+  }, [sectionPlanes.enabled, sectionPlanes.axis, sectionPlanes.offset, sectionPlanes.inverted, dissectionLevel, gl, scene, invalidate]);
 
   // Motorized Tomography Auto-Scan Sweep
   useFrame((state) => {
@@ -36,52 +59,18 @@ export function SectionController() {
         lastUpdateRef.current = now;
         const t = now * (sectionPlanes.scanSpeed || 1.0) * 1.5;
         const sweep = Math.sin(t);
-        let offset = 0;
-        if (sectionPlanes.axis === 'x') {
-          offset = Number((sweep * 0.95).toFixed(3));
-        } else if (sectionPlanes.axis === 'z') {
-          offset = Number((sweep * 1.85).toFixed(3));
-        } else {
-          offset = Number((sweep * 0.55).toFixed(3));
-        }
+        const offset =
+          sectionPlanes.axis === 'x'
+            ? Number((sweep * 0.95).toFixed(3))
+            : sectionPlanes.axis === 'z'
+            ? Number((sweep * 1.85).toFixed(3))
+            : Number((sweep * 0.55).toFixed(3));
         useVehicleStore.setState((s) => ({
           sectionPlanes: { ...s.sectionPlanes, offset },
         }));
       }
     }
   });
-
-  useEffect(() => {
-    gl.localClippingEnabled = true;
-    if (sectionPlanes.enabled) {
-      const axis = sectionPlanes.axis || 'y';
-      const offset = sectionPlanes.offset ?? 0;
-      const inverted = sectionPlanes.inverted || false;
-
-      let plane: THREE.Plane;
-      if (axis === 'x') {
-        const coord = offset;
-        const normal = inverted ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(-1, 0, 0);
-        const constant = inverted ? -coord : coord;
-        plane = new THREE.Plane(normal, constant);
-      } else if (axis === 'z') {
-        const coord = offset;
-        const normal = inverted ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(0, 0, -1);
-        const constant = inverted ? -coord : coord;
-        plane = new THREE.Plane(normal, constant);
-      } else {
-        const coord = 0.95 + offset;
-        const normal = inverted ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, -1, 0);
-        const constant = inverted ? -coord : coord;
-        plane = new THREE.Plane(normal, constant);
-      }
-
-      planesRef.current = [plane];
-    } else {
-      planesRef.current = [];
-    }
-    gl.clippingPlanes = [];
-  }, [sectionPlanes.enabled, sectionPlanes.axis, sectionPlanes.offset, sectionPlanes.inverted, gl]);
 
   return null;
 }

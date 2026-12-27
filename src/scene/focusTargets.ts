@@ -25,7 +25,7 @@ export const ENGINE_FOCUS_PRESETS: { preset: SmartFocusPreset; label: string }[]
 
 /** Flat-6 engine bay focus views anchored to the 911 GT3 RS 20.glb coordinate origin [0, 0.45, 1.35]. */
 const FLAT6_POSES: Record<Exclude<SmartFocusPreset, 'wheel_brake'>, SmartFocusPose> = {
-  engine_bay: { pos: [1.34, 1.06, 1.88], target: [0, 0.34, 1.38] },
+  engine_bay: { pos: [1.38, 1.16, 1.94], target: [0, 0.28, 1.38] },
   engine_crankshaft: { pos: [-0.30, 0.36, 1.72], target: [0, 0.36, 1.35] },
   engine_pistons: { pos: [0.46, 0.74, 1.62], target: [0.13, 0.36, 1.36] },
   engine_head: { pos: [0.68, 0.62, 1.72], target: [0.30, 0.38, 1.35] },

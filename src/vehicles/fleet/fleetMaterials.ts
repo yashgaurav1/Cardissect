@@ -34,24 +34,24 @@ export function createFleetMaterials(paintColor: string, isWhite = true): FleetM
   const brushedBump = createBrushedMetalTexture();
   const castBump = createCastMetalTexture();
 
-  const solid = new THREE.MeshStandardMaterial({ roughness: 0.44, metalness: 0.44, envMapIntensity: 0.78, bumpMap: castBump ?? undefined, bumpScale: 0.0024 });
+  const solid = new THREE.MeshStandardMaterial({ roughness: 0.4, metalness: 0.54, envMapIntensity: 0.88, bumpMap: castBump ?? undefined, bumpScale: 0.0024 });
   // Matte, or the studio lights turn see-through parts white
   const dim = new THREE.MeshStandardMaterial({ color: isWhite ? '#8a8780' : '#ffffff', roughness: 1, metalness: 0, envMapIntensity: 0.3, transparent: true, opacity: 0.17, depthWrite: false });
 
-  const tyre = new THREE.MeshStandardMaterial({ color: '#1b1a18', roughness: 0.9, metalness: 0.04, bumpMap: tyreBump ?? undefined, bumpScale: 0.013 });
+  const tyre = new THREE.MeshStandardMaterial({ color: '#171615', roughness: 0.92, metalness: 0.0, envMapIntensity: 0.3, bumpMap: tyreBump ?? undefined, bumpScale: 0.013 });
   const tyreDim = tyre.clone();
   tyreDim.transparent = true;
   tyreDim.opacity = 0.12;
   tyreDim.depthWrite = false;
 
-  // Metallic clearcoat lacquer: deep studio reflections + subtle micro-flake sheen
+  // Metallic clearcoat lacquer: deep studio reflections without Lab-mode highlight blowout
   const paint = new THREE.MeshPhysicalMaterial({
     color: paintColor,
-    roughness: 0.13,
-    metalness: 0.56,
+    roughness: 0.16,
+    metalness: 0.48,
     clearcoat: 1.0,
-    clearcoatRoughness: 0.036,
-    envMapIntensity: 1.65,
+    clearcoatRoughness: 0.042,
+    envMapIntensity: 1.28,
     bumpMap: flakeBump ?? undefined,
     bumpScale: 0.0018,
   });

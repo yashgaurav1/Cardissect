@@ -144,9 +144,11 @@ function FleetAssembly({ model, paint, displayOnly }: { model: FleetModel; paint
     const sysK = Math.min(1, e / 0.45);
     const partK = Math.max(0, (e - 0.45) / 0.55);
     const sim = useSimulationStore.getState() as any;
-    const running = v.dissectionLevel === 4 && (sim.isPlaying || sim.isDraggingRPM || sim.manualRPM !== null);
+    const running = v.dissectionLevel === 4 && sim.manualCrankDeg === null && (sim.isPlaying || sim.isDraggingRPM || sim.manualRPM !== null);
 
-    if (running) {
+    if (v.dissectionLevel === 4 && sim.manualCrankDeg !== null) {
+      crank.current = THREE.MathUtils.degToRad(sim.manualCrankDeg);
+    } else if (running) {
       const spd = sim.playbackSpeed || 1;
       crank.current += displayCrankSpeed(sim.manualRPM ?? sim.telemetry?.engineRPM ?? 900) * dt * spd;
       wheel.current -= (0.3 + 1.2 * Math.min(1, (sim.telemetry?.speedKMH ?? 40) / 320)) * Math.PI * 2 * dt * spd;

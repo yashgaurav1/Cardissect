@@ -35,7 +35,7 @@ export function createCarbonBumpTexture(): THREE.CanvasTexture | null {
   const tex = new THREE.CanvasTexture(c);
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(10, 10);
+  tex.repeat.set(22, 22);
   tex.needsUpdate = true;
   return tex;
 }

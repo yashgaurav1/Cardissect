@@ -36,6 +36,10 @@ export class PowertrainSynthEngine {
   private exhaustFilter: BiquadFilterNode;
   private mufflerFilter: BiquadFilterNode;
 
+  // 1.5 Low-RPM firing-order pulse envelope (gives idle distinct cylinder-by-cylinder throb)
+  private pulseLfo: OscillatorNode | null = null;
+  private pulseDepth: GainNode | null = null;
+
   // 2. Throttle induction / intake noise
   private intakeNoiseNode: AudioBufferSourceNode | null = null;
   private intakeGain: GainNode;
@@ -117,6 +121,16 @@ export class PowertrainSynthEngine {
     this.harmonic2Osc.connect(this.combustionGain);
     this.harmonic3Osc.connect(this.combustionGain);
     this.harmonic4Osc.connect(this.combustionGain);
+
+    if (!params.isElectric) {
+      this.pulseLfo = ctx.createOscillator();
+      this.pulseLfo.type = 'sine';
+      this.pulseLfo.frequency.setValueAtTime(22.5, t);
+      this.pulseDepth = ctx.createGain();
+      this.pulseDepth.gain.setValueAtTime(0.08, t);
+      this.pulseLfo.connect(this.pulseDepth);
+      this.pulseDepth.connect(this.combustionGain.gain);
+    }
 
     this.combustionGain.connect(this.exhaustFilter);
     this.exhaustFilter.connect(this.mufflerFilter);
@@ -205,6 +219,7 @@ export class PowertrainSynthEngine {
     this.harmonic2Osc.start(t);
     this.harmonic3Osc.start(t);
     this.harmonic4Osc.start(t);
+    if (this.pulseLfo) this.pulseLfo.start(t);
     if (this.intakeNoiseNode) this.intakeNoiseNode.start(t);
     if (this.turboOsc) this.turboOsc.start(t);
     if (this.evInverterOsc) this.evInverterOsc.start(t);
@@ -242,10 +257,15 @@ export class PowertrainSynthEngine {
       const exhaustFreq = 350 + (effectiveRpm / this.params.redlineRpm) * 280;
       this.exhaustFilter.frequency.setTargetAtTime(exhaustFreq, t, tc);
 
-      // Combustion gain scales with load & RPM
+      // Combustion gain scales with load & RPM; low-RPM pulse LFO emphasizes firing cadence at idle
       const loadFactor = 0.35 + clampedThrottle * 0.65;
       const rpmFactor = Math.min(1.0, effectiveRpm / (this.params.idleRpm || 900));
       this.combustionGain.gain.setTargetAtTime(0.5 * loadFactor * rpmFactor, t, tc);
+      if (this.pulseLfo && this.pulseDepth) {
+        const pulseFade = Math.max(0, 1 - Math.max(0, effectiveRpm - 900) / 1400);
+        this.pulseLfo.frequency.setTargetAtTime(Math.max(4, f0 * 0.5), t, tc);
+        this.pulseDepth.gain.setTargetAtTime(0.14 * loadFactor * pulseFade, t, tc);
+      }
 
       // Intake roar increases dramatically under throttle
       this.intakeGain.gain.setTargetAtTime(0.25 * clampedThrottle * rpmFactor, t, tc);

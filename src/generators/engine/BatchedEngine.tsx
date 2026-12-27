@@ -69,6 +69,7 @@ export function BatchedEngine() {
   const inspectionMode = useUIStore((s) => s.inspectionMode);
   const explodeAmount = useExplodeTween((s) => s.value);
   const dissectionLevel = useVehicleStore((s) => s.dissectionLevel);
+  const manualCrankDeg = useSimulationStore((s) => s.manualCrankDeg);
 
   const [indexData, setIndexData] = useState<Record<string, SystemIndexEntry> | null>(null);
   const crankDegRef = useRef(0);
@@ -208,15 +209,17 @@ export function BatchedEngine() {
   };
 
   useEffect(() => {
+    if (manualCrankDeg !== null) crankDegRef.current = manualCrankDeg;
     writePose(internals.bm, internals.toBatch, crankDegRef.current);
     writePose(casings.bm, casings.toBatch, crankDegRef.current);
     writePose(polymers.bm, polymers.toBatch, crankDegRef.current);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- writePose uses refs/latest props
-  }, [internals, casings, polymers, indexData, explodeAmount, dissectionLevel]);
+  }, [internals, casings, polymers, indexData, explodeAmount, dissectionLevel, manualCrankDeg]);
 
   useFrame((state, delta) => {
     if (dissectionLevel !== 4) return;
     const sim = useSimulationStore.getState() as any;
+    if (sim.manualCrankDeg !== null) return;
     if (!sim.isPlaying && !sim.isDraggingRPM && sim.manualRPM === null) return;
     const rpm = sim.manualRPM ?? (sim.telemetry?.engineRPM || 900);
     const spd = sim.playbackSpeed || 1;
