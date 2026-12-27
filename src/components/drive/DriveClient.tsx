@@ -9,10 +9,11 @@ import { createInitialVehicleState, type VehicleControlInput, type VehicleDynami
 import type { AIDifficulty } from '../../driving/aiDriver';
 import { EngineAudio, type VehicleAudioConfig } from '../../audio/EngineAudio';
 import { DrivingFoleyEngine } from '../../audio/drivingFoley';
-import { CircuitCanvas, type DriveCameraMode, type OpponentRuntime } from './CircuitCanvas';
+import { CircuitCanvas, type DriveCameraMode, type DriveQualityTier, type OpponentRuntime } from './CircuitCanvas';
 import { DrivingHud } from './DrivingHud';
 
 const CAM_ORDER: DriveCameraMode[] = ['chase', 'cockpit', 'close', 'hood', 'cinematic'];
+const QUALITY_ORDER: DriveQualityTier[] = ['high', 'balanced', 'performance'];
 
 interface DriveClientProps {
   slug: string;
@@ -42,6 +43,7 @@ export function DriveClient({
   const [difficulty, setDifficulty] = useState<AIDifficulty>('intermediate');
   const [totalLaps, setTotalLaps] = useState(2);
   const [cameraMode, setCameraMode] = useState<DriveCameraMode>(initialCockpit ? 'cockpit' : 'chase');
+  const [qualityTier, setQualityTier] = useState<DriveQualityTier>('high');
   const [paused, setPaused] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
   const [countdownSec, setCountdownSec] = useState<number | null>(initialMode === 'race' ? 3 : null);
@@ -195,6 +197,7 @@ export function DriveClient({
         inputRef={inputRef}
         opponents={opponents}
         cameraMode={cameraMode}
+        qualityTier={qualityTier}
         paused={paused}
         countdownActive={countdownSec !== null && countdownSec > 0}
         totalLaps={totalLaps}
@@ -208,6 +211,7 @@ export function DriveClient({
         cfg={playerCfg}
         snap={hudSnap}
         cameraMode={cameraMode}
+        qualityTier={qualityTier}
         paused={paused}
         soundOn={soundOn}
         countdownSec={countdownSec}
@@ -217,6 +221,7 @@ export function DriveClient({
         isRace={mode === 'race'}
         raceTimeSec={raceClock}
         onCycleCamera={() => setCameraMode((m) => CAM_ORDER[(CAM_ORDER.indexOf(m) + 1) % CAM_ORDER.length])}
+        onCycleQuality={() => setQualityTier((q) => QUALITY_ORDER[(QUALITY_ORDER.indexOf(q) + 1) % QUALITY_ORDER.length])}
         onTogglePause={() => setPaused((p) => !p)}
         onReset={() => resetSession()}
         onToggleIgnition={() => {

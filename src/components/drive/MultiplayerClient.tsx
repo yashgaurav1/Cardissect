@@ -6,6 +6,7 @@ import { ArrowLeft, ShieldAlert, Trophy, Wifi, WifiOff } from 'lucide-react';
 import type { DrivingVehicleConfig } from '../../driving/vehicleConfig';
 import { PROVING_CIRCUIT, gridSpawnPose } from '../../driving/trackModel';
 import { createInitialVehicleState, type VehicleControlInput, type VehicleDynamicState } from '../../driving/vehicleDynamics';
+import type { Silhouette } from '../../vehicles/fleet/silhouette';
 import { CircuitCanvas, type DriveCameraMode, type OpponentRuntime } from './CircuitCanvas';
 import { DrivingHud } from './DrivingHud';
 import { MultiplayerEntryForms, MultiplayerRoomLobby, type RoomStateDTO } from './MultiplayerLobby';
@@ -25,10 +26,11 @@ function getWsUrl(): string {
 
 interface MultiplayerClientProps {
   vehicleConfigs: DrivingVehicleConfig[];
+  silhouettesBySlug: Record<string, Silhouette>;
   fleetSummary: { total: number; multiplayerReady: number; driveReady: number };
 }
 
-export function MultiplayerClient({ vehicleConfigs, fleetSummary }: MultiplayerClientProps) {
+export function MultiplayerClient({ vehicleConfigs, silhouettesBySlug, fleetSummary }: MultiplayerClientProps) {
   const cfgMap = useMemo(() => {
     const m = new Map<string, DrivingVehicleConfig>();
     for (const c of vehicleConfigs) m.set(c.slug, c);
@@ -292,33 +294,35 @@ export function MultiplayerClient({ vehicleConfigs, fleetSummary }: MultiplayerC
   }
 
   return (
-    <main className="min-h-screen bg-neutral-950 text-neutral-100 px-6 py-8 pointer-events-auto">
-      <div className="max-w-5xl mx-auto space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-800 pb-5">
+    <main className="flex-1 bg-background text-ivory px-4 sm:px-8 py-10 pointer-events-auto">
+      <div className="max-w-6xl mx-auto space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-surface-border pb-5">
           <div>
-            <div className="flex items-center gap-3 text-xs uppercase tracking-widest text-neutral-400">
-              <Link href="/garage" className="inline-flex items-center gap-1 hover:text-neutral-100">
+            <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-widest text-stone">
+              <Link href="/garage" className="inline-flex items-center gap-1 hover:text-ivory">
                 <ArrowLeft className="w-3.5 h-3.5" /> Garage
               </Link>
               <span>/</span>
               <span>Private Multiplayer Paddock</span>
             </div>
-            <h1 className="mt-2 text-3xl font-serif text-neutral-100">2–8 Player Authoritative Track Sessions</h1>
-            <p className="mt-1 text-sm text-neutral-400">
-              Create a private <code className="text-neutral-200">CAR-XXXXXX</code> room or join a friend. Server-authoritative 20 Hz dynamics.
+            <h1 className="mt-2 text-3xl sm:text-4xl font-serif text-ivory">
+              Private <span className="italic">Track Sessions</span>
+            </h1>
+            <p className="mt-1 text-sm text-ivory-muted">
+              2–8 drivers on the Proving Circuit. Server-authoritative 20 Hz dynamics via <code className="text-ivory">CAR-XXXXXX</code> room codes.
             </p>
           </div>
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded border border-neutral-800 bg-neutral-900 text-xs">
+          <div className="flex items-center gap-2 px-3 py-1.5 border border-surface-border bg-surface text-xs">
             {connStatus === 'open' ? (
               <>
-                <Wifi className="w-3.5 h-3.5 text-neutral-200" />
+                <Wifi className="w-3.5 h-3.5 text-ivory" />
                 <span>Server Connected</span>
               </>
             ) : (
               <>
-                <WifiOff className="w-3.5 h-3.5 text-neutral-400" />
+                <WifiOff className="w-3.5 h-3.5 text-stone" />
                 <span>{connStatus === 'connecting' ? 'Connecting...' : 'Server Offline'}</span>
-                <button type="button" onClick={connect} className="ml-2 underline text-neutral-200 hover:text-white">
+                <button type="button" onClick={connect} className="ml-2 underline text-ivory hover:text-white">
                   Retry
                 </button>
               </>
@@ -327,19 +331,19 @@ export function MultiplayerClient({ vehicleConfigs, fleetSummary }: MultiplayerC
         </div>
 
         {connStatus === 'offline' && (
-          <div className="rounded border border-neutral-800 bg-neutral-900 p-4 text-xs text-neutral-300 flex items-start gap-3">
-            <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-neutral-200" />
+          <div className="border border-surface-border bg-surface p-4 text-xs text-ivory-muted flex items-start gap-3">
+            <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-ivory" />
             <div>
-              <div className="font-medium text-neutral-100">Multiplayer WebSocket server not detected on port 3101</div>
-              <p className="mt-1 text-neutral-400">
-                Start the authoritative room server in the project root with <code className="text-neutral-200">npm run start:mp</code>, then click Retry.
+              <div className="font-medium text-ivory">Multiplayer WebSocket server not detected on port 3101</div>
+              <p className="mt-1 text-stone">
+                Start the authoritative room server with <code className="text-ivory">npm run start:mp</code>, then click Retry.
               </p>
             </div>
           </div>
         )}
 
         {errorMsg && (
-          <div className="rounded border border-neutral-700 bg-neutral-900 px-4 py-3 text-xs text-neutral-100">
+          <div className="border border-titanium bg-surface px-4 py-3 text-xs text-ivory">
             {errorMsg}
           </div>
         )}
@@ -353,6 +357,7 @@ export function MultiplayerClient({ vehicleConfigs, fleetSummary }: MultiplayerC
             laps={laps}
             joinCode={joinCode}
             vehicleConfigs={vehicleConfigs}
+            silhouettesBySlug={silhouettesBySlug}
             fleetSummary={fleetSummary}
             onDriverName={setDriverName}
             onSelectedSlug={setSelectedSlug}
@@ -368,6 +373,7 @@ export function MultiplayerClient({ vehicleConfigs, fleetSummary }: MultiplayerC
             clientId={clientId}
             isHost={isHost}
             meReady={!!me?.ready}
+            silhouettesBySlug={silhouettesBySlug}
             onSend={sendMsg}
           />
         )}

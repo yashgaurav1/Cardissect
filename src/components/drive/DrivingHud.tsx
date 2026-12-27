@@ -4,12 +4,13 @@ import React from 'react';
 import { Camera, Flame, Lightbulb, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import type { VehicleDynamicState } from '../../driving/vehicleDynamics';
 import type { DrivingVehicleConfig } from '../../driving/vehicleConfig';
-import type { DriveCameraMode } from './CircuitCanvas';
+import type { DriveCameraMode, DriveQualityTier } from './CircuitCanvas';
 
 interface DrivingHudProps {
   cfg: DrivingVehicleConfig;
   snap: VehicleDynamicState;
   cameraMode: DriveCameraMode;
+  qualityTier?: DriveQualityTier;
   paused: boolean;
   soundOn: boolean;
   countdownSec: number | null;
@@ -19,6 +20,7 @@ interface DrivingHudProps {
   isRace: boolean;
   raceTimeSec: number;
   onCycleCamera: () => void;
+  onCycleQuality?: () => void;
   onTogglePause: () => void;
   onReset: () => void;
   onToggleIgnition: () => void;
@@ -45,6 +47,7 @@ export function DrivingHud({
   cfg,
   snap,
   cameraMode,
+  qualityTier = 'high',
   paused,
   soundOn,
   countdownSec,
@@ -54,6 +57,7 @@ export function DrivingHud({
   isRace,
   raceTimeSec,
   onCycleCamera,
+  onCycleQuality,
   onTogglePause,
   onReset,
   onToggleIgnition,
@@ -96,6 +100,15 @@ export function DrivingHud({
             <Camera size={13} aria-hidden />
             <span>{CAM_LABELS[cameraMode]} (C)</span>
           </button>
+          {onCycleQuality && (
+            <button
+              onClick={onCycleQuality}
+              className="hidden sm:inline-flex items-center gap-1 border border-surface-border bg-surface px-2.5 py-1.5 text-xs hover:border-titanium transition-colors"
+              title="Cycle visual quality preset"
+            >
+              <span>{qualityTier === 'high' ? 'High' : qualityTier === 'balanced' ? 'Balanced' : 'Perf'}</span>
+            </button>
+          )}
           <button
             onClick={onToggleSound}
             className="inline-flex items-center gap-1 border border-surface-border bg-surface px-2.5 py-1.5 text-xs hover:border-titanium transition-colors"
@@ -173,10 +186,14 @@ export function DrivingHud({
           </div>
         </div>
 
-        <div className="hidden sm:block pointer-events-auto border border-surface-border bg-surface px-3 py-2 text-[11px] text-stone space-y-1">
-          <div className="text-ivory font-medium">Controls</div>
-          <div className="font-mono">WASD / Arrows · Space Handbrake · C Camera · R Reset · Esc Pause</div>
-        </div>
+        {cameraMode !== 'cockpit' ? (
+          <div className="hidden sm:block pointer-events-auto border border-surface-border bg-surface px-3 py-2 text-[11px] text-stone space-y-1">
+            <div className="text-ivory font-medium">Controls</div>
+            <div className="font-mono">WASD / Arrows · Space Handbrake · C Camera · R Reset · Esc Pause</div>
+          </div>
+        ) : (
+          <div className="hidden sm:block" />
+        )}
 
         {/* Driver Instruments Cluster */}
         <div className="pointer-events-auto border border-surface-border bg-surface px-4 py-3 w-full sm:w-80 space-y-2">
@@ -194,7 +211,10 @@ export function DrivingHud({
           </div>
 
           <div className="h-1.5 w-full bg-surface-elevated border border-surface-border overflow-hidden">
-            <div className="h-full bg-titanium transition-all duration-75" style={{ width: `${rpmPct}%` }} />
+            <div
+              className={`h-full transition-all duration-75 ${rpmPct >= 88 ? 'bg-ivory' : 'bg-titanium'}`}
+              style={{ width: `${rpmPct}%` }}
+            />
           </div>
 
           <div className="flex items-center justify-between gap-2 pt-0.5 text-[11px]">

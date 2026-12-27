@@ -1,17 +1,19 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { Suspense, useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Environment, Lightformer } from '@react-three/drei';
+import { Environment, Lightformer, Sky } from '@react-three/drei';
 import { PROVING_CIRCUIT } from '../../driving/trackModel';
-import { buildTrackGeometryBundle } from '../../driving/trackMaterials';
+import { buildTrackGeometryBundle, ENV_COLORS } from '../../driving/trackMaterials';
 import { stepVehicleDynamics, type VehicleControlInput, type VehicleDynamicState } from '../../driving/vehicleDynamics';
 import { computeAIControl, type AIDifficulty } from '../../driving/aiDriver';
 import type { DrivingVehicleConfig } from '../../driving/vehicleConfig';
 import { DriveVehicleMesh } from './DriveVehicleMesh';
+import { CircuitScenery } from './CircuitScenery';
 
 export type DriveCameraMode = 'chase' | 'cockpit' | 'close' | 'hood' | 'cinematic';
+export type DriveQualityTier = 'high' | 'balanced' | 'performance';
 
 export interface OpponentRuntime {
   id: string;
@@ -31,6 +33,7 @@ interface CircuitWorldProps {
   inputRef: React.MutableRefObject<VehicleControlInput>;
   opponents: OpponentRuntime[];
   cameraMode: DriveCameraMode;
+  qualityTier?: DriveQualityTier;
   paused: boolean;
   countdownActive: boolean;
   totalLaps: number;
@@ -38,6 +41,54 @@ interface CircuitWorldProps {
   raceTimeRef: React.MutableRefObject<number>;
   isMultiplayer: boolean;
   onSyncHud: () => void;
+}
+
+const MAX_SKIDS = 240;
+
+function SkidMarks({ playerStateRef }: { playerStateRef: React.MutableRefObject<VehicleDynamicState> }) {
+  const meshRef = useRef<THREE.InstancedMesh>(null);
+  const idxRef = useRef(0);
+  const lastPosRef = useRef<{ x: number; z: number } | null>(null);
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+
+  useEffect(() => {
+    if (!meshRef.current) return;
+    dummy.scale.set(0, 0, 0);
+    dummy.updateMatrix();
+    for (let i = 0; i < MAX_SKIDS; i++) meshRef.current.setMatrixAt(i, dummy.matrix);
+    meshRef.current.instanceMatrix.needsUpdate = true;
+  }, [dummy]);
+
+  useFrame(() => {
+    const m = meshRef.current;
+    if (!m) return;
+    const s = playerStateRef.current;
+    const slip = Math.abs(s.yawRate * s.speedMS) > 9.5 || (s.handbrake && s.speedMS > 6) || (s.brake > 0.78 && s.speedMS > 14);
+    if (!slip) return;
+    const lp = lastPosRef.current;
+    if (lp && Math.hypot(s.x - lp.x, s.z - lp.z) < 0.75) return;
+    lastPosRef.current = { x: s.x, z: s.z };
+
+    const rightX = Math.cos(s.yaw);
+    const rightZ = -Math.sin(s.yaw);
+    for (const side of [-0.78, 0.78]) {
+      const slot = idxRef.current % MAX_SKIDS;
+      idxRef.current += 1;
+      dummy.position.set(s.x + rightX * side, 0.084, s.z + rightZ * side);
+      dummy.rotation.set(-Math.PI / 2, 0, -s.yaw);
+      dummy.scale.set(0.26, 0.88, 1);
+      dummy.updateMatrix();
+      m.setMatrixAt(slot, dummy.matrix);
+    }
+    m.instanceMatrix.needsUpdate = true;
+  });
+
+  return (
+    <instancedMesh ref={meshRef} args={[undefined, undefined, MAX_SKIDS]}>
+      <planeGeometry args={[1, 1]} />
+      <meshBasicMaterial color={ENV_COLORS.tyreStack} transparent opacity={0.42} depthWrite={false} />
+    </instancedMesh>
+  );
 }
 
 function DriveCameraController({
@@ -69,26 +120,31 @@ function DriveCameraController({
     if (mode === 'cockpit') {
       const [ex, ey, ez] = cockpitEye;
       desiredPos.set(s.x + rightX * ex + fwdX * (-ez), ey, s.z + rightZ * ex + fwdZ * (-ez));
-      desiredLook.set(s.x + fwdX * 18, ey - 0.15, s.z + fwdZ * 18);
-      targetFov = 68;
+      desiredLook.set(s.x + rightX * (ex * 0.55) + fwdX * 20, ey - 0.08, s.z + rightZ * (ex * 0.55) + fwdZ * 20);
+      targetFov = 58;
     } else if (mode === 'hood') {
-      desiredPos.set(s.x + fwdX * 0.9, 1.05, s.z + fwdZ * 0.9);
-      desiredLook.set(s.x + fwdX * 22, 0.68, s.z + fwdZ * 22);
-      targetFov = 60;
+      desiredPos.set(s.x + fwdX * 0.95, 1.06, s.z + fwdZ * 0.95);
+      desiredLook.set(s.x + fwdX * 24, 0.72, s.z + fwdZ * 24);
+      targetFov = 58;
     } else if (mode === 'close') {
-      desiredPos.set(s.x - fwdX * 4.4, 1.65, s.z - fwdZ * 4.4);
-      desiredLook.set(s.x + fwdX * 4, 0.72, s.z + fwdZ * 4);
-      targetFov = 50;
+      desiredPos.set(s.x - fwdX * 4.3, 1.58, s.z - fwdZ * 4.3);
+      desiredLook.set(s.x + fwdX * 4.5, 0.76, s.z + fwdZ * 4.5);
+      targetFov = 48;
     } else if (mode === 'cinematic') {
-      const t = state.clock.getElapsedTime() * 0.35;
-      desiredPos.set(s.x + Math.cos(t) * 6.8, 2.2, s.z + Math.sin(t) * 6.8);
-      desiredLook.set(s.x, 0.75, s.z);
-      targetFov = 42;
+      const t = state.clock.getElapsedTime() * 0.32;
+      desiredPos.set(s.x + Math.cos(t) * 6.5, 2.05, s.z + Math.sin(t) * 6.5);
+      desiredLook.set(s.x + fwdX * 1.2, 0.78, s.z + fwdZ * 1.2);
+      targetFov = 40;
     } else {
-      const speedPull = Math.min(1.6, s.speedMS * 0.025);
-      desiredPos.set(s.x - fwdX * (6.2 + speedPull), 2.15, s.z - fwdZ * (6.2 + speedPull));
-      desiredLook.set(s.x + fwdX * 6.0, 0.85, s.z + fwdZ * 6.0);
-      targetFov = 54 + Math.min(8, s.speedMS * 0.12);
+      const speedPull = Math.min(1.8, s.speedMS * 0.026);
+      const steerLead = s.steerAngleRad * 0.85;
+      desiredPos.set(
+        s.x - fwdX * (5.9 + speedPull) - rightX * steerLead * 0.5,
+        2.05,
+        s.z - fwdZ * (5.9 + speedPull) - rightZ * steerLead * 0.5
+      );
+      desiredLook.set(s.x + fwdX * 6.8 + rightX * steerLead, 0.88, s.z + fwdZ * 6.8 + rightZ * steerLead);
+      targetFov = 52 + Math.min(9, s.speedMS * 0.14);
     }
 
     if (!initRef.current || mode === 'cockpit' || mode === 'hood') {
@@ -96,7 +152,7 @@ function DriveCameraController({
       smoothLook.current.copy(desiredLook);
       initRef.current = true;
     } else {
-      const alpha = 1 - Math.exp(-9 * dt);
+      const alpha = 1 - Math.exp(-10 * dt);
       smoothPos.current.lerp(desiredPos, alpha);
       smoothLook.current.lerp(desiredLook, alpha);
     }
@@ -121,6 +177,7 @@ function CircuitWorld({
   inputRef,
   opponents,
   cameraMode,
+  qualityTier = 'high',
   paused,
   countdownActive,
   totalLaps,
@@ -129,82 +186,95 @@ function CircuitWorld({
   isMultiplayer,
   onSyncHud,
 }: CircuitWorldProps) {
-  const track = PROVING_CIRCUIT;
-  const trackBundle = useMemo(() => buildTrackGeometryBundle(track), [track]);
-  const hudTimer = useRef(0);
+  const trackBundle = useMemo(() => buildTrackGeometryBundle(PROVING_CIRCUIT), []);
+  useEffect(() => () => trackBundle.dispose(), [trackBundle]);
 
-  useEffect(() => () => {
-    trackBundle.roadGeo.dispose();
-    trackBundle.kerbGeo.dispose();
-    trackBundle.barrierLGeo.dispose();
-    trackBundle.barrierRGeo.dispose();
-    trackBundle.startLineGeo.dispose();
-    trackBundle.roadMat.dispose();
-    trackBundle.kerbMat.dispose();
-    trackBundle.barrierMat.dispose();
-    trackBundle.startMat.dispose();
-    trackBundle.groundMat.dispose();
-  }, [trackBundle]);
-
+  const hudAccRef = useRef(0);
   useFrame((_, delta) => {
-    const dt = Math.min(delta, 0.05);
-    if (!paused && !countdownActive) {
+    if (!paused && !countdownActive && !isMultiplayer) {
+      const dt = Math.min(delta, 0.05);
       raceTimeRef.current += dt;
-      if (!isMultiplayer) {
-        playerStateRef.current = stepVehicleDynamics(
-          playerStateRef.current,
-          inputRef.current,
-          playerCfg,
-          track,
+      playerStateRef.current = stepVehicleDynamics(
+        playerStateRef.current,
+        inputRef.current,
+        playerCfg,
+        PROVING_CIRCUIT,
+        dt,
+        raceTimeRef.current,
+        totalLaps
+      );
+      for (const opp of opponents) {
+        const aiCtrl = computeAIControl(
+          opp.stateRef.current,
+          opp.cfg,
+          PROVING_CIRCUIT,
+          difficulty,
+          [playerStateRef.current],
+          opp.laneOffsetM
+        );
+        opp.stateRef.current = stepVehicleDynamics(
+          opp.stateRef.current,
+          aiCtrl,
+          opp.cfg,
+          PROVING_CIRCUIT,
           dt,
           raceTimeRef.current,
           totalLaps
         );
-        const allStates = [playerStateRef.current, ...opponents.map((o) => o.stateRef.current)];
-        for (const opp of opponents) {
-          const aiInput = computeAIControl(opp.stateRef.current, opp.cfg, track, difficulty, allStates, opp.laneOffsetM);
-          opp.stateRef.current = stepVehicleDynamics(
-            opp.stateRef.current,
-            aiInput,
-            opp.cfg,
-            track,
-            dt,
-            raceTimeRef.current,
-            totalLaps
-          );
-        }
       }
     }
-    hudTimer.current += dt;
-    if (hudTimer.current >= 0.05) {
-      hudTimer.current = 0;
+
+    hudAccRef.current += delta;
+    if (hudAccRef.current >= 1 / 20) {
+      hudAccRef.current = 0;
       onSyncHud();
     }
   });
 
+  const shadowSize = qualityTier === 'high' ? 2048 : 1024;
+  const castShadows = qualityTier !== 'performance';
+
   return (
     <>
-      <color attach="background" args={['#141517']} />
-      <fog attach="fog" args={['#141517', 120, 440]} />
-      <ambientLight intensity={0.42} />
-      <directionalLight position={[80, 120, 60]} intensity={1.85} color="#fff6ea" />
-      <directionalLight position={[-60, 45, -80]} intensity={0.55} color="#c8daf0" />
+      <color attach="background" args={[ENV_COLORS.skyBg]} />
+      <fog attach="fog" args={[ENV_COLORS.fogColor, 180, 740]} />
+      <Sky sunPosition={[120, 62, -90]} turbidity={4.2} rayleigh={1.15} mieCoefficient={0.005} mieDirectionalG={0.82} />
+
+      <hemisphereLight args={[ENV_COLORS.hemiSky, ENV_COLORS.hemiGround, 0.85]} />
+      <directionalLight
+        position={[110, 95, -75]}
+        intensity={2.25}
+        color={ENV_COLORS.sunColor}
+        castShadow={castShadows}
+        shadow-mapSize={[shadowSize, shadowSize]}
+        shadow-camera-left={-180}
+        shadow-camera-right={180}
+        shadow-camera-top={180}
+        shadow-camera-bottom={-180}
+        shadow-camera-near={10}
+        shadow-camera-far={420}
+        shadow-bias={-0.0005}
+      />
 
       <Environment resolution={256} frames={1}>
-        <Lightformer form="rect" intensity={2.4} color="#ffffff" position={[0, 18, 0]} scale={[20, 60, 1]} rotation-x={Math.PI / 2} />
-        <Lightformer form="rect" intensity={1.2} color="#dbe8f8" position={[-25, 8, 0]} scale={[8, 40, 1]} rotation-y={Math.PI / 2} />
-        <Lightformer form="rect" intensity={1.2} color="#ffeede" position={[25, 8, 0]} scale={[8, 40, 1]} rotation-y={-Math.PI / 2} />
+        <Lightformer form="rect" intensity={2.1} color={ENV_COLORS.envTop} position={[0, 22, 0]} scale={[32, 80, 1]} rotation-x={Math.PI / 2} />
+        <Lightformer form="rect" intensity={1.1} color={ENV_COLORS.envSideL} position={[-30, 9, 0]} scale={[12, 50, 1]} rotation-y={Math.PI / 2} />
+        <Lightformer form="rect" intensity={1.1} color={ENV_COLORS.envSideR} position={[30, 9, 0]} scale={[12, 50, 1]} rotation-y={-Math.PI / 2} />
+        <Lightformer form="rect" intensity={0.45} color={ENV_COLORS.envGround} position={[0, -6, 0]} scale={[60, 60, 1]} rotation-x={-Math.PI / 2} />
       </Environment>
 
-      {/* Track surface, kerbs, barriers & start stripe */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]} material={trackBundle.groundMat}>
-        <planeGeometry args={[1200, 1200]} />
-      </mesh>
-      <mesh geometry={trackBundle.kerbGeo} material={trackBundle.kerbMat} />
-      <mesh geometry={trackBundle.roadGeo} material={trackBundle.roadMat} />
+      {/* Rolling countryside terrain, runoff apron, asphalt, kerbs, edge lines & guardrails */}
+      <mesh geometry={trackBundle.terrainGeo} material={trackBundle.terrainMat} receiveShadow={castShadows} />
+      <mesh geometry={trackBundle.runoffGeo} material={trackBundle.runoffMat} receiveShadow={castShadows} />
+      <mesh geometry={trackBundle.kerbGeo} material={trackBundle.kerbMat} receiveShadow={castShadows} />
+      <mesh geometry={trackBundle.roadGeo} material={trackBundle.roadMat} receiveShadow={castShadows} />
+      <mesh geometry={trackBundle.edgeLinesGeo} material={trackBundle.lineMat} />
       <mesh geometry={trackBundle.startLineGeo} material={trackBundle.startMat} />
-      <mesh geometry={trackBundle.barrierLGeo} material={trackBundle.barrierMat} />
-      <mesh geometry={trackBundle.barrierRGeo} material={trackBundle.barrierMat} />
+      <mesh geometry={trackBundle.barrierLGeo} material={trackBundle.barrierMat} castShadow={castShadows} />
+      <mesh geometry={trackBundle.barrierRGeo} material={trackBundle.barrierMat} castShadow={castShadows} />
+
+      <CircuitScenery countdownActive={countdownActive} />
+      <SkidMarks playerStateRef={playerStateRef} />
 
       <DriveVehicleMesh slug={playerSlug} cfg={playerCfg} record={playerRecord} stateRef={playerStateRef} />
       {opponents.map((o) => (
@@ -217,14 +287,19 @@ function CircuitWorld({
 }
 
 export function CircuitCanvas(props: CircuitWorldProps) {
+  const tier = props.qualityTier ?? 'high';
+  const dpr: [number, number] = tier === 'high' ? [1, 1.75] : tier === 'balanced' ? [1, 1.25] : [0.85, 1];
   return (
     <div className="absolute inset-0 w-full h-full pointer-events-auto">
       <Canvas
-        dpr={[1, 1.75]}
-        gl={{ antialias: true, powerPreference: 'high-performance', toneMapping: THREE.AgXToneMapping }}
-        camera={{ fov: 54, near: 0.15, far: 650 }}
+        shadows={tier !== 'performance'}
+        dpr={dpr}
+        gl={{ antialias: tier !== 'performance', powerPreference: 'high-performance', toneMapping: THREE.AgXToneMapping, toneMappingExposure: 1.04 }}
+        camera={{ fov: 54, near: 0.12, far: 850 }}
       >
-        <CircuitWorld {...props} />
+        <Suspense fallback={null}>
+          <CircuitWorld {...props} />
+        </Suspense>
       </Canvas>
     </div>
   );

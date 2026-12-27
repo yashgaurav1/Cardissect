@@ -39,6 +39,12 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
   const [layoutFilter, setLayoutFilter] = useState('all');
   const [sortBy, setSortBy] = useState<SortKey>('name');
   const [comparedIds, setComparedIds] = useState<string[]>([]);
+  const [spotlightId, setSpotlightId] = useState<string>('porsche-911-gt3-rs-992');
+
+  const spotlight = useMemo(
+    () => initialRows.find((r) => r.id === spotlightId) ?? initialRows[0],
+    [initialRows, spotlightId]
+  );
 
   const makes = useMemo(() => Array.from(new Set(initialRows.map((r) => r.make))).sort(), [initialRows]);
 
@@ -99,6 +105,50 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
 
   return (
     <div className="space-y-8">
+      {/* Showroom Featured Spotlight */}
+      {spotlight && (
+        <div className="border border-surface-border bg-surface p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-5">
+            <CarSilhouette s={spotlight.silhouette} label={`${spotlight.make} ${spotlight.model}, showroom spotlight`} />
+          </div>
+          <div className="lg:col-span-7 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-stone">
+                Showroom Spotlight · {spotlight.standIn ? 'Stand-in GLB' : 'Illustrative'}
+              </span>
+              {spotlight.readinessTier && (
+                <span className="border border-titanium bg-surface-elevated px-2 py-0.5 font-mono text-[10px] text-ivory">
+                  {spotlight.readinessTier}
+                </span>
+              )}
+            </div>
+            <div>
+              <div className="font-sans text-xs text-ivory-muted">{spotlight.make}</div>
+              <h2 className="font-serif italic text-3xl text-ivory leading-tight">{spotlight.model}</h2>
+              <p className="mt-1 font-mono text-xs text-ivory-muted">
+                {spotlight.year ?? '—'} · {spotlight.layout} · {spotlight.powertrain}
+                {spotlight.powerKW ? ` · ${spotlight.powerKW} kW` : ''}
+                {spotlight.accel0to100 ? ` · 0–100 ${spotlight.accel0to100}s` : ''}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
+              <Link href={`/car/${spotlight.id}`} className="px-3.5 py-2 bg-ivory text-background font-semibold hover:bg-white transition-colors">
+                Dissect 3D
+              </Link>
+              <Link href={`/drive/${spotlight.id}?cockpit=1`} className="px-3.5 py-2 border border-titanium bg-surface-elevated text-ivory hover:border-ivory transition-colors">
+                Sit Inside
+              </Link>
+              <Link href={`/drive/${spotlight.id}`} className="px-3.5 py-2 border border-surface-border text-ivory hover:border-titanium transition-colors">
+                Drive
+              </Link>
+              <Link href={`/drive/${spotlight.id}?mode=race`} className="px-3.5 py-2 border border-surface-border text-ivory-muted hover:text-ivory transition-colors">
+                AI Race
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Search, Filters & Sort Toolbar */}
       <div className="border border-surface-border bg-surface p-4 sm:p-5 space-y-4">
         <div className="flex flex-col md:flex-row gap-3">
@@ -108,7 +158,7 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by marque, model, engine or year..."
+              placeholder="Search marque, model, year..."
               aria-label="Search vehicles"
               className="w-full bg-background border border-surface-border pl-10 pr-4 py-2.5 font-sans text-sm text-ivory placeholder:text-ivory-muted outline-none focus:border-ivory transition-colors"
             />
@@ -319,7 +369,13 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
                   </Link>
                 </div>
                 <div className="flex items-center justify-between px-5 py-3 border-t border-surface-border font-sans text-xs text-ivory-muted">
-                  <span className="font-mono">{r.lengthMM ? `${r.lengthMM} mm` : '—'}</span>
+                  <button
+                    type="button"
+                    onClick={() => setSpotlightId(r.id)}
+                    className={`text-[11px] hover:text-ivory ${spotlightId === r.id ? 'text-ivory underline' : 'text-stone'}`}
+                  >
+                    {spotlightId === r.id ? 'Spotlit' : 'Spotlight'}
+                  </button>
                   <span className="text-[11px] text-stone">{r.standIn ? 'Stand-in GLB' : 'Illustrative'}</span>
                   <label className="inline-flex items-center gap-2 cursor-pointer hover:text-ivory">
                     <input type="checkbox" checked={compared} onChange={() => toggleCompare(r.id)} className="accent-ivory cursor-pointer" aria-label={`Compare ${r.make} ${r.model}`} />

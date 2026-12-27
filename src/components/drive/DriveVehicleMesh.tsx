@@ -10,6 +10,7 @@ import { getFleetModel } from '../../vehicles/fleet/fleetModel';
 import { buildShape } from '../../vehicles/fleet/fleetGeometry';
 import { createFleetMaterials } from '../../vehicles/fleet/fleetMaterials';
 import { fleetPaint } from '../../vehicles/fleet/fleetPaint';
+import { makeContactShadowTexture } from '../../driving/trackMaterials';
 import type { DrivingVehicleConfig } from '../../driving/vehicleConfig';
 import type { VehicleDynamicState } from '../../driving/vehicleDynamics';
 
@@ -26,7 +27,7 @@ function PorscheStandInDriveMesh({ stateRef }: { stateRef: React.MutableRefObjec
   const rootRef = useRef<THREE.Group>(null);
   const bodyTiltRef = useRef<THREE.Group>(null);
 
-  const { scene, wheelsF, wheelsR, steerWheels, brakeMats } = useMemo(() => {
+  const { scene, wheelsF, wheelsR, steerWheels, brakeMats, shadowTex } = useMemo(() => {
     const clone = gltf.scene.clone(true);
     const lib = MaterialLibrary.getInstance();
     const paintMat = lib.createCarPaint(0x8b231e, 'metallic');
@@ -38,6 +39,7 @@ function PorscheStandInDriveMesh({ stateRef }: { stateRef: React.MutableRefObjec
     const tailMat = lib.createTaillightEmissive(2.4);
     const interiorMat = lib.createAlcantara(0x1e1913);
 
+    const shadowTex = makeContactShadowTexture();
     const wF: THREE.Object3D[] = [];
     const wR: THREE.Object3D[] = [];
     const st: THREE.Object3D[] = [];
@@ -48,6 +50,8 @@ function PorscheStandInDriveMesh({ stateRef }: { stateRef: React.MutableRefObjec
       if (o.name.startsWith('InteriorSteeringWheel')) st.push(o);
       if ((o as THREE.Mesh).isMesh) {
         const mesh = o as THREE.Mesh;
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
         const mName = Array.isArray(mesh.material) ? mesh.material[0]?.name : mesh.material?.name;
         if (mName === 'License') mesh.visible = false;
         else if (mName === 'Paint 1 Carmine') mesh.material = paintMat;
@@ -61,8 +65,10 @@ function PorscheStandInDriveMesh({ stateRef }: { stateRef: React.MutableRefObjec
         } else if (o.name.startsWith('Interior')) mesh.material = interiorMat;
       }
     });
-    return { scene: clone, wheelsF: wF, wheelsR: wR, steerWheels: st, brakeMats: { tailMat, headMat } };
+    return { scene: clone, wheelsF: wF, wheelsR: wR, steerWheels: st, brakeMats: { tailMat, headMat }, shadowTex };
   }, [gltf.scene]);
+
+  useEffect(() => () => shadowTex.dispose(), [shadowTex]);
 
   useFrame(() => {
     const s = stateRef.current;
@@ -94,6 +100,10 @@ function PorscheStandInDriveMesh({ stateRef }: { stateRef: React.MutableRefObjec
   const tf = rawManifest.transform;
   return (
     <group ref={rootRef}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.085, 0]}>
+        <planeGeometry args={[2.55, 5.15]} />
+        <meshBasicMaterial map={shadowTex} transparent depthWrite={false} />
+      </mesh>
       <group ref={bodyTiltRef}>
         <group position={tf.offset as [number, number, number]} rotation={tf.rotation as [number, number, number]} scale={tf.scale}>
           <primitive object={scene} />
@@ -128,6 +138,7 @@ function FleetDriveMesh({ slug, cfg, record, stateRef, tintHex }: DriveVehicleMe
   const model = useMemo(() => getFleetModel(effectiveRecord), [effectiveRecord]);
   const paintColor = tintHex ?? fleetPaint(effectiveRecord?.make ?? '');
   const materials = useMemo(() => createFleetMaterials(paintColor, false), [paintColor]);
+  const shadowTex = useMemo(() => makeContactShadowTexture(), []);
 
   const parts = useMemo(() => {
     const visible = model.parts.filter(
@@ -139,7 +150,8 @@ function FleetDriveMesh({ slug, cfg, record, stateRef, tintHex }: DriveVehicleMe
   useEffect(() => () => {
     parts.forEach((p) => p.geo.dispose());
     Object.values(materials).forEach((m) => m.dispose());
-  }, [parts, materials]);
+    shadowTex.dispose();
+  }, [parts, materials, shadowTex]);
 
   const wheelRefs = useRef<(THREE.Mesh | null)[]>([]);
   const steerRefs = useRef<(THREE.Mesh | null)[]>([]);
@@ -170,6 +182,10 @@ function FleetDriveMesh({ slug, cfg, record, stateRef, tintHex }: DriveVehicleMe
 
   return (
     <group ref={rootRef}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.085, 0]}>
+        <planeGeometry args={[2.45, 5.0]} />
+        <meshBasicMaterial map={shadowTex} transparent depthWrite={false} />
+      </mesh>
       <group ref={bodyTiltRef}>
         {parts.map((item, idx) => {
           const p = item.part;

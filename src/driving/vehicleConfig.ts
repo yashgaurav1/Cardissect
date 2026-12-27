@@ -100,14 +100,14 @@ export function buildDrivingConfig(vehicle: any): DrivingVehicleConfig {
   const tyreMu = isTrack ? 1.44 : isEV ? 1.32 : 1.26;
   const brakeForceN = Math.round(massKG * 9.81 * (isTrack ? 1.45 : 1.22));
   const cockpitEye: [number, number, number] = slug === 'porsche-911-gt3-rs-992'
-    ? [-0.30, 1.06, -0.44]
-    : [-0.34, 1.04, -0.40];
+    ? [-0.40, 1.00, -0.42]
+    : [-0.38, 1.00, -0.40];
 
   return {
     slug,
     make: String(vehicle?.make ?? ''),
     model: String(vehicle?.model ?? ''),
-    year: vehicle?.year ?? null,
+    year: vehicle?.productionStart ?? vehicle?.year ?? null,
     massKG,
     frontWeightPct,
     wheelbaseM,
