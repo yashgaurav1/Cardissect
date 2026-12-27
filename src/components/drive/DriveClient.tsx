@@ -234,6 +234,11 @@ export function DriveClient({
           playerStateRef.current = { ...playerStateRef.current, headlightsOn: !playerStateRef.current.headlightsOn };
           setHudSnap(playerStateRef.current);
         }}
+        onToggleIndicator={(dir) => {
+          const next = playerStateRef.current.indicators === dir ? 0 : dir;
+          playerStateRef.current = { ...playerStateRef.current, indicators: next };
+          setHudSnap(playerStateRef.current);
+        }}
         onToggleSound={toggleSound}
         onTouchInput={(patch) => {
           touchRef.current = { ...touchRef.current, ...patch };

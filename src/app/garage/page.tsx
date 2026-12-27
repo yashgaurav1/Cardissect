@@ -5,7 +5,8 @@ import { GarageCatalogue, GarageRowItem } from '../../components/GarageCatalogue
 import { VEHICLE_REGISTRY } from '../../data/vehicleRegistry';
 import { getApprovedModel } from '../../data/approvedModels';
 import { silhouetteOf } from '../../vehicles/fleet/silhouette';
-import { getVehicleReadiness } from '../../driving/readinessRegistry';
+import { getVehicleReadiness, getFleetReadinessSummary } from '../../driving/readinessRegistry';
+import { FleetReadinessPanel } from '../../components/FleetReadinessPanel';
 
 export const metadata: Metadata = {
   title: 'Garage · Car Dissect',
@@ -62,6 +63,8 @@ const rows: GarageRowItem[] = Object.entries(VEHICLE_REGISTRY)
   })
   .sort((a, b) => `${a.make} ${a.model}`.localeCompare(`${b.make} ${b.model}`));
 
+const readinessSummary = getFleetReadinessSummary();
+
 export default function GaragePage() {
   return (
     <div className="min-h-screen flex flex-col bg-background text-ivory pointer-events-auto">
@@ -76,6 +79,8 @@ export default function GaragePage() {
             in the traditional racing colour of its marque&apos;s country, not a factory colour. Open a car to take it apart, or tick two to compare.
           </p>
         </header>
+
+        <FleetReadinessPanel summary={readinessSummary} />
 
         <GarageCatalogue initialRows={rows} />
       </main>

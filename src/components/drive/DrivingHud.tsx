@@ -25,6 +25,7 @@ interface DrivingHudProps {
   onReset: () => void;
   onToggleIgnition: () => void;
   onToggleHeadlights: () => void;
+  onToggleIndicator?: (dir: -1 | 1) => void;
   onToggleSound: () => void;
   onTouchInput: (patch: Partial<{ throttle: number; brake: number; steer: number; handbrake: boolean }>) => void;
 }
@@ -62,6 +63,7 @@ export function DrivingHud({
   onReset,
   onToggleIgnition,
   onToggleHeadlights,
+  onToggleIndicator,
   onToggleSound,
   onTouchInput,
 }: DrivingHudProps) {
@@ -236,6 +238,28 @@ export function DrivingHud({
               <Lightbulb size={11} aria-hidden />
               <span>Lights</span>
             </button>
+            {onToggleIndicator && (
+              <div className="inline-flex items-center gap-1">
+                <button
+                  onClick={() => onToggleIndicator(-1)}
+                  title="Left indicator (Q)"
+                  className={`border px-1.5 py-0.5 font-mono transition-colors ${
+                    snap.indicators === -1 ? 'border-ivory bg-surface-elevated text-ivory' : 'border-surface-border text-stone'
+                  }`}
+                >
+                  ◀
+                </button>
+                <button
+                  onClick={() => onToggleIndicator(1)}
+                  title="Right indicator (E)"
+                  className={`border px-1.5 py-0.5 font-mono transition-colors ${
+                    snap.indicators === 1 ? 'border-ivory bg-surface-elevated text-ivory' : 'border-surface-border text-stone'
+                  }`}
+                >
+                  ▶
+                </button>
+              </div>
+            )}
             <span className={`font-mono text-[10px] ${snap.handbrake ? 'text-ivory' : 'text-stone'}`}>
               {snap.handbrake ? 'PARK BRAKE' : snap.bestLapSec ? `Best ${fmtTime(snap.bestLapSec)}` : 'Ready'}
             </span>
