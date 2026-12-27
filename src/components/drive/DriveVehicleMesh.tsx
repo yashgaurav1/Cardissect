@@ -13,6 +13,7 @@ import { fleetPaint } from '../../vehicles/fleet/fleetPaint';
 import { makeContactShadowTexture } from '../../driving/trackMaterials';
 import type { DrivingVehicleConfig } from '../../driving/vehicleConfig';
 import type { VehicleDynamicState } from '../../driving/vehicleDynamics';
+import { CockpitAssembly } from './CockpitAssembly';
 
 interface DriveVehicleMeshProps {
   slug: string;
@@ -20,14 +21,26 @@ interface DriveVehicleMeshProps {
   record?: any;
   stateRef: React.MutableRefObject<VehicleDynamicState>;
   tintHex?: string;
+  cockpitActive?: boolean;
+  speedUnit?: 'kmh' | 'mph';
 }
 
-function PorscheStandInDriveMesh({ stateRef }: { stateRef: React.MutableRefObject<VehicleDynamicState> }) {
+function PorscheStandInDriveMesh({
+  cfg,
+  stateRef,
+  cockpitActive = false,
+  speedUnit = 'kmh',
+}: {
+  cfg?: DrivingVehicleConfig;
+  stateRef: React.MutableRefObject<VehicleDynamicState>;
+  cockpitActive?: boolean;
+  speedUnit?: 'kmh' | 'mph';
+}) {
   const gltf = useGLTF('/models/porsche-911-gt3-rs-992/model.glb', false, true);
   const rootRef = useRef<THREE.Group>(null);
   const bodyTiltRef = useRef<THREE.Group>(null);
 
-  const { scene, wheelsF, wheelsR, steerWheels, brakeMats, shadowTex } = useMemo(() => {
+  const { scene, wheelsF, wheelsR, steerWheels, brakeMats, shadowTex, cockpitHide } = useMemo(() => {
     const clone = gltf.scene.clone(true);
     const lib = MaterialLibrary.getInstance();
     const paintMat = lib.createCarPaint(0x8b231e, 'metallic');
@@ -43,8 +56,10 @@ function PorscheStandInDriveMesh({ stateRef }: { stateRef: React.MutableRefObjec
     const wF: THREE.Object3D[] = [];
     const wR: THREE.Object3D[] = [];
     const st: THREE.Object3D[] = [];
+    const cockpitHide: THREE.Object3D[] = [];
     clone.traverse((o) => {
       if (o.name === 'License_Plate' || o.name === 'License Plate' || o.name === 'Engine') o.visible = false;
+      if (o.name.startsWith('Interior') || o.name.toLowerCase().includes('wiper') || o.name === 'WheelFrontL' || o.name === 'WheelFrontR') cockpitHide.push(o);
       if (o.name === 'WheelFrontL' || o.name === 'WheelFrontR') wF.push(o);
       if (o.name === 'WheelRearL' || o.name === 'WheelRearR') wR.push(o);
       if (o.name.startsWith('InteriorSteeringWheel')) st.push(o);
@@ -65,8 +80,12 @@ function PorscheStandInDriveMesh({ stateRef }: { stateRef: React.MutableRefObjec
         } else if (o.name.startsWith('Interior')) mesh.material = interiorMat;
       }
     });
-    return { scene: clone, wheelsF: wF, wheelsR: wR, steerWheels: st, brakeMats: { tailMat, headMat }, shadowTex };
+    return { scene: clone, wheelsF: wF, wheelsR: wR, steerWheels: st, brakeMats: { tailMat, headMat }, shadowTex, cockpitHide };
   }, [gltf.scene]);
+
+  useEffect(() => {
+    for (const o of cockpitHide) o.visible = !cockpitActive;
+  }, [cockpitActive, cockpitHide]);
 
   useEffect(() => () => shadowTex.dispose(), [shadowTex]);
 
@@ -108,12 +127,13 @@ function PorscheStandInDriveMesh({ stateRef }: { stateRef: React.MutableRefObjec
         <group position={tf.offset as [number, number, number]} rotation={tf.rotation as [number, number, number]} scale={tf.scale}>
           <primitive object={scene} />
         </group>
+        {cockpitActive && cfg && <CockpitAssembly cfg={cfg} stateRef={stateRef} unit={speedUnit} />}
       </group>
     </group>
   );
 }
 
-function FleetDriveMesh({ slug, cfg, record, stateRef, tintHex }: DriveVehicleMeshProps) {
+function FleetDriveMesh({ slug, cfg, record, stateRef, tintHex, cockpitActive = false, speedUnit = 'kmh' }: DriveVehicleMeshProps) {
   const effectiveRecord = useMemo(() => {
     if (record) return record;
     return {
@@ -189,6 +209,7 @@ function FleetDriveMesh({ slug, cfg, record, stateRef, tintHex }: DriveVehicleMe
       <group ref={bodyTiltRef}>
         {parts.map((item, idx) => {
           const p = item.part;
+          if (cockpitActive && p.system === '80') return null;
           const pid = p.id.toLowerCase();
           const mat =
             p.system === '55'
@@ -220,14 +241,15 @@ function FleetDriveMesh({ slug, cfg, record, stateRef, tintHex }: DriveVehicleMe
             />
           );
         })}
+        {cockpitActive && cfg && <CockpitAssembly cfg={cfg} stateRef={stateRef} unit={speedUnit} />}
       </group>
     </group>
   );
 }
 
-export function DriveVehicleMesh({ slug, cfg, record, stateRef, tintHex }: DriveVehicleMeshProps) {
+export function DriveVehicleMesh({ slug, cfg, record, stateRef, tintHex, cockpitActive = false, speedUnit = 'kmh' }: DriveVehicleMeshProps) {
   if (slug === 'porsche-911-gt3-rs-992') {
-    return <PorscheStandInDriveMesh stateRef={stateRef} />;
+    return <PorscheStandInDriveMesh cfg={cfg} stateRef={stateRef} cockpitActive={cockpitActive} speedUnit={speedUnit} />;
   }
-  return <FleetDriveMesh slug={slug} cfg={cfg} record={record} stateRef={stateRef} tintHex={tintHex} />;
+  return <FleetDriveMesh slug={slug} cfg={cfg} record={record} stateRef={stateRef} tintHex={tintHex} cockpitActive={cockpitActive} speedUnit={speedUnit} />;
 }

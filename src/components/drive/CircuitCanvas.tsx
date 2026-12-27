@@ -6,7 +6,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment, Lightformer, Sky } from '@react-three/drei';
 import { PROVING_CIRCUIT } from '../../driving/trackModel';
 import { buildTrackGeometryBundle, ENV_COLORS } from '../../driving/trackMaterials';
-import { stepVehicleDynamics, type VehicleControlInput, type VehicleDynamicState } from '../../driving/vehicleDynamics';
+import { resolveCarCollision, stepVehicleDynamics, type VehicleControlInput, type VehicleDynamicState } from '../../driving/vehicleDynamics';
 import { computeAIControl, type AIDifficulty } from '../../driving/aiDriver';
 import type { DrivingVehicleConfig } from '../../driving/vehicleConfig';
 import { DriveVehicleMesh } from './DriveVehicleMesh';
@@ -34,6 +34,7 @@ interface CircuitWorldProps {
   opponents: OpponentRuntime[];
   cameraMode: DriveCameraMode;
   qualityTier?: DriveQualityTier;
+  speedUnit?: 'kmh' | 'mph';
   paused: boolean;
   countdownActive: boolean;
   totalLaps: number;
@@ -106,11 +107,17 @@ function DriveCameraController({
   const smoothLook = useRef(new THREE.Vector3());
   const desiredPosRef = useRef(new THREE.Vector3());
   const desiredLookRef = useRef(new THREE.Vector3());
+  const shakeRef = useRef(0);
   const initRef = useRef(false);
 
   useFrame((state, delta) => {
     const s = playerStateRef.current;
     const dt = Math.min(delta, 0.05);
+    if (s.damage.lastImpactMS > 2.0) {
+      shakeRef.current = Math.min(0.28, s.damage.lastImpactMS * 0.014);
+    } else {
+      shakeRef.current *= Math.exp(-9 * dt);
+    }
     const fwdX = Math.sin(s.yaw);
     const fwdZ = Math.cos(s.yaw);
     const leftX = Math.cos(s.yaw);
@@ -123,8 +130,8 @@ function DriveCameraController({
     if (mode === 'cockpit') {
       const [ex, ey, ez] = cockpitEye;
       desiredPos.set(s.x + leftX * ex + fwdX * (-ez), ey, s.z + leftZ * ex + fwdZ * (-ez));
-      desiredLook.set(s.x + leftX * (ex * 0.92) + fwdX * 24, ey - 0.05, s.z + leftZ * (ex * 0.92) + fwdZ * 24);
-      targetFov = 56;
+      desiredLook.set(s.x + leftX * (ex * 0.94) + fwdX * 22, ey - 0.11, s.z + leftZ * (ex * 0.94) + fwdZ * 22);
+      targetFov = 58;
     } else if (mode === 'hood') {
       desiredPos.set(s.x + fwdX * 0.95, 1.06, s.z + fwdZ * 0.95);
       desiredLook.set(s.x + fwdX * 24, 0.72, s.z + fwdZ * 24);
@@ -161,6 +168,10 @@ function DriveCameraController({
     }
 
     camera.position.copy(smoothPos.current);
+    if (shakeRef.current > 0.002) {
+      camera.position.x += Math.sin(state.clock.elapsedTime * 55) * shakeRef.current;
+      camera.position.y += Math.cos(state.clock.elapsedTime * 47) * shakeRef.current * 0.65;
+    }
     camera.lookAt(smoothLook.current);
     const pCam = camera as THREE.PerspectiveCamera;
     if (pCam.isPerspectiveCamera && Math.abs(pCam.fov - targetFov) > 0.1) {
@@ -181,6 +192,7 @@ function CircuitWorld({
   opponents,
   cameraMode,
   qualityTier = 'high',
+  speedUnit = 'kmh',
   paused,
   countdownActive,
   totalLaps,
@@ -234,6 +246,7 @@ function CircuitWorld({
           raceTimeRef.current,
           totalLaps
         );
+        resolveCarCollision(playerStateRef.current, opp.stateRef.current, playerCfg.massKG, opp.cfg.massKG);
       }
     }
 
@@ -289,7 +302,14 @@ function CircuitWorld({
       <CircuitScenery countdownActive={countdownActive} />
       <SkidMarks playerStateRef={playerStateRef} />
 
-      <DriveVehicleMesh slug={playerSlug} cfg={playerCfg} record={playerRecord} stateRef={playerStateRef} />
+      <DriveVehicleMesh
+        slug={playerSlug}
+        cfg={playerCfg}
+        record={playerRecord}
+        stateRef={playerStateRef}
+        cockpitActive={cameraMode === 'cockpit'}
+        speedUnit={speedUnit}
+      />
       {opponents.map((o) => (
         <DriveVehicleMesh key={o.id} slug={o.slug} cfg={o.cfg} record={o.record} stateRef={o.stateRef} />
       ))}

@@ -11,6 +11,7 @@ interface DrivingHudProps {
   snap: VehicleDynamicState;
   cameraMode: DriveCameraMode;
   qualityTier?: DriveQualityTier;
+  speedUnit?: 'kmh' | 'mph';
   fps?: number | null;
   paused: boolean;
   soundOn: boolean;
@@ -22,6 +23,7 @@ interface DrivingHudProps {
   raceTimeSec: number;
   onCycleCamera: () => void;
   onCycleQuality?: () => void;
+  onToggleUnit?: () => void;
   onTogglePause: () => void;
   onReset: () => void;
   onToggleIgnition: () => void;
@@ -50,6 +52,7 @@ export function DrivingHud({
   snap,
   cameraMode,
   qualityTier = 'high',
+  speedUnit = 'kmh',
   fps = null,
   paused,
   soundOn,
@@ -61,6 +64,7 @@ export function DrivingHud({
   raceTimeSec,
   onCycleCamera,
   onCycleQuality,
+  onToggleUnit,
   onTogglePause,
   onReset,
   onToggleIgnition,
@@ -71,6 +75,8 @@ export function DrivingHud({
 }: DrivingHudProps) {
   const rpmPct = Math.min(100, Math.round((snap.rpm / Math.max(1, cfg.redlineRPM)) * 100));
   const gearLabel = snap.speedKMH > 1 && snap.throttle < 0.05 && snap.brake > 0.2 ? 'R' : String(snap.gear);
+  const displaySpeed = speedUnit === 'mph' ? Math.round(snap.speedKMH * 0.621371) : Math.round(snap.speedKMH);
+  const maxDmg = Math.max(snap.damage.front, snap.damage.rear, snap.damage.left, snap.damage.right, snap.damage.suspension);
 
   return (
     <div className="pointer-events-none fixed inset-0 z-30 flex flex-col justify-between p-4 sm:p-6 font-sans text-ivory">
@@ -203,8 +209,15 @@ export function DrivingHud({
         <div className="pointer-events-auto border border-surface-border bg-surface px-4 py-3 w-full sm:w-80 space-y-2">
           <div className="flex items-baseline justify-between">
             <div className="flex items-baseline gap-1.5">
-              <span className="font-mono text-3xl text-ivory">{Math.round(snap.speedKMH)}</span>
-              <span className="font-mono text-[11px] text-stone">km/h</span>
+              <span className="font-mono text-3xl text-ivory">{displaySpeed}</span>
+              <button
+                type="button"
+                onClick={onToggleUnit}
+                className="font-mono text-[11px] text-stone hover:text-ivory"
+                title="Toggle km/h / mph (U)"
+              >
+                {speedUnit === 'mph' ? 'mph' : 'km/h'}
+              </button>
             </div>
             <div className="flex items-center gap-2">
               <span className="border border-titanium bg-surface-elevated px-2 py-0.5 font-mono text-sm text-ivory">
@@ -263,9 +276,17 @@ export function DrivingHud({
               </div>
             )}
             <span className={`font-mono text-[10px] ${snap.handbrake ? 'text-ivory' : 'text-stone'}`}>
-              {snap.handbrake ? 'PARK BRAKE' : snap.bestLapSec ? `Best ${fmtTime(snap.bestLapSec)}` : 'Ready'}
+              {snap.handbrake ? 'PARK BRAKE' : snap.bestLapSec ? `Best ${fmtTime(snap.bestLapSec)}` : `${(snap.distanceM / 1000).toFixed(2)} km`}
             </span>
           </div>
+          {maxDmg > 0.05 && (
+            <div className="flex items-center justify-between gap-2 pt-1 border-t border-surface-border font-mono text-[10px] text-stone">
+              <span>DMG</span>
+              <span>F:{Math.round(snap.damage.front * 100)}%</span>
+              <span>R:{Math.round(snap.damage.rear * 100)}%</span>
+              <span>S:{Math.round(snap.damage.suspension * 100)}%</span>
+            </div>
+          )}
         </div>
       </div>
     </div>

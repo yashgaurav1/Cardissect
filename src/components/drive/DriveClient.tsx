@@ -44,7 +44,9 @@ export function DriveClient({
   const [totalLaps, setTotalLaps] = useState(2);
   const [cameraMode, setCameraMode] = useState<DriveCameraMode>(initialCockpit ? 'cockpit' : 'chase');
   const [qualityTier, setQualityTier] = useState<DriveQualityTier>('high');
+  const [speedUnit, setSpeedUnit] = useState<'kmh' | 'mph'>('kmh');
   const [fps, setFps] = useState<number | null>(null);
+  const lastGearRef = useRef<number>(1);
   const [paused, setPaused] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
   const [countdownSec, setCountdownSec] = useState<number | null>(initialMode === 'race' ? 3 : null);
@@ -138,7 +140,13 @@ export function DriveClient({
       const k = e.key.toLowerCase();
       keysRef.current.add(k);
       if (k === 'c') setCameraMode((m) => CAM_ORDER[(CAM_ORDER.indexOf(m) + 1) % CAM_ORDER.length]);
-      else if (k === 'r') resetSession();
+      else if (k === 'q') {
+        playerStateRef.current = { ...playerStateRef.current, indicators: playerStateRef.current.indicators === -1 ? 0 : -1 };
+      } else if (k === 'e') {
+        playerStateRef.current = { ...playerStateRef.current, indicators: playerStateRef.current.indicators === 1 ? 0 : 1 };
+      } else if (k === 'u') {
+        setSpeedUnit((u) => (u === 'kmh' ? 'mph' : 'kmh'));
+      } else if (k === 'r') resetSession();
       else if (k === 'escape') setPaused((p) => !p);
     };
     const onUp = (e: KeyboardEvent) => keysRef.current.delete(e.key.toLowerCase());
@@ -179,9 +187,16 @@ export function DriveClient({
     if (soundOn && audioRef.current) {
       const persp = cameraMode === 'cockpit' ? 'interior' : 'exterior';
       audioRef.current.update(snap.engineRunning ? snap.rpm : 0, snap.throttle, snap.speedKMH, persp);
-      foleyRef.current?.update(snap.speedKMH, Math.abs(snap.rollDeg) / 5, 0.55, false);
+      if (snap.gear !== lastGearRef.current) {
+        foleyRef.current?.playGearShift(lastGearRef.current, snap.gear, playerCfg.powertrain === 'EV');
+      }
+      if (snap.damage.lastImpactMS > 1.8) {
+        foleyRef.current?.playCollisionImpact(snap.damage.lastImpactMS);
+      }
+      foleyRef.current?.update(snap.speedKMH, Math.abs(snap.rollDeg) / 5, 0.55, false, snap.surface, cameraMode === 'cockpit');
     }
-  }, [soundOn, cameraMode]);
+    lastGearRef.current = snap.gear;
+  }, [soundOn, cameraMode, playerCfg.powertrain]);
 
   const position = useMemo(() => {
     if (opponents.length === 0) return 1;
@@ -199,6 +214,7 @@ export function DriveClient({
         opponents={opponents}
         cameraMode={cameraMode}
         qualityTier={qualityTier}
+        speedUnit={speedUnit}
         paused={paused}
         countdownActive={countdownSec !== null && countdownSec > 0}
         totalLaps={totalLaps}
@@ -214,6 +230,7 @@ export function DriveClient({
         snap={hudSnap}
         cameraMode={cameraMode}
         qualityTier={qualityTier}
+        speedUnit={speedUnit}
         fps={fps}
         paused={paused}
         soundOn={soundOn}
@@ -225,6 +242,7 @@ export function DriveClient({
         raceTimeSec={raceClock}
         onCycleCamera={() => setCameraMode((m) => CAM_ORDER[(CAM_ORDER.indexOf(m) + 1) % CAM_ORDER.length])}
         onCycleQuality={() => setQualityTier((q) => QUALITY_ORDER[(QUALITY_ORDER.indexOf(q) + 1) % QUALITY_ORDER.length])}
+        onToggleUnit={() => setSpeedUnit((u) => (u === 'kmh' ? 'mph' : 'kmh'))}
         onTogglePause={() => setPaused((p) => !p)}
         onReset={() => resetSession()}
         onToggleIgnition={() => {
