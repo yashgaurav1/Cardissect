@@ -60,15 +60,15 @@ export function buildTrackScenery(track: TrackDefinition): TrackSceneryBundle {
       Math.sin(x * 0.019 - z * 0.014) * 9;
     const groundY = Math.max(-0.1, ramp * ramp * (14 + hill));
 
-    const scale = 0.85 + rand() * 0.85;
-    dummy.position.set(x, groundY + 1.8 * scale, z);
+    const scale = 0.9 + rand() * 0.95;
+    dummy.position.set(x, groundY + 1.6 * scale, z);
     dummy.rotation.set(0, rand() * Math.PI * 2, 0);
     dummy.scale.set(scale, scale, scale);
     dummy.updateMatrix();
     treeTrunks.push(dummy.matrix.clone());
 
-    dummy.position.set(x, groundY + 5.2 * scale, z);
-    dummy.scale.set(scale * 1.15, scale * 1.45, scale * 1.15);
+    dummy.position.set(x, groundY + 4.4 * scale, z);
+    dummy.scale.set(scale * 1.25, scale * 1.05, scale * 1.2);
     dummy.updateMatrix();
     treeCanopies.push(dummy.matrix.clone());
   }

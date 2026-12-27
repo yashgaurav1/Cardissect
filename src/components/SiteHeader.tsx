@@ -55,19 +55,19 @@ export function SiteHeader({ make, model, standIn = false, illustrative = false,
         )}
       </div>
 
-      {/* Centre: Car Name in Serif with Italic Emphasis per Section 6 */}
+      {/* Centre: Car Name in Serif with Italic Emphasis per Section 6 (never overlaps nav) */}
       {vehicleTitle && (
-        <div className="hidden md:flex items-center justify-center lg:absolute lg:left-1/2 lg:-translate-x-1/2 pointer-events-none select-none">
-          <span className="font-serif text-base text-ivory tracking-normal">
+        <div className="hidden xl:flex flex-1 min-w-0 items-center justify-center px-3 pointer-events-none select-none">
+          <span className="font-serif text-base text-ivory tracking-normal truncate">
             {make} <em className="italic font-serif">{model}</em>
           </span>
           {standIn && (
-            <span className="ml-3 hidden xl:inline font-sans text-[13px] text-ivory-muted border border-surface-border px-2 py-0.5">
+            <span className="ml-2.5 hidden 2xl:inline shrink-0 font-sans text-[12px] text-ivory-muted border border-surface-border px-2 py-0.5">
               Stand-in model
             </span>
           )}
           {illustrative && (
-            <span className="ml-3 hidden xl:inline font-sans text-[13px] text-ivory-muted border border-surface-border px-2 py-0.5">
+            <span className="ml-2.5 hidden 2xl:inline shrink-0 font-sans text-[12px] text-ivory-muted border border-surface-border px-2 py-0.5">
               Illustrative layout
             </span>
           )}
@@ -75,8 +75,8 @@ export function SiteHeader({ make, model, standIn = false, illustrative = false,
       )}
 
       {/* Right: Route Links & Command Palette Trigger */}
-      <div className="flex items-center gap-2">
-        <nav aria-label="Main" className="hidden md:flex items-center gap-3 font-sans text-[14px] shrink-0">
+      <div className="flex items-center gap-2 shrink-0">
+        <nav aria-label="Main" className="hidden md:flex items-center gap-1.5 xl:gap-2.5 font-sans text-[13px] shrink-0">
           {links.map((link) => {
             const isActive =
               link.href === '/'
@@ -86,7 +86,7 @@ export function SiteHeader({ make, model, standIn = false, illustrative = false,
               <Link
                 key={link.href}
                 href={link.href}
-                className={`px-2.5 py-1 transition-colors ${
+                className={`px-2 py-1 whitespace-nowrap transition-colors ${
                   isActive
                     ? 'text-ivory border-b border-ivory font-medium'
                     : 'text-ivory-muted hover:text-ivory'

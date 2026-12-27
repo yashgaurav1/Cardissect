@@ -11,6 +11,7 @@ interface DrivingHudProps {
   snap: VehicleDynamicState;
   cameraMode: DriveCameraMode;
   qualityTier?: DriveQualityTier;
+  fps?: number | null;
   paused: boolean;
   soundOn: boolean;
   countdownSec: number | null;
@@ -49,6 +50,7 @@ export function DrivingHud({
   snap,
   cameraMode,
   qualityTier = 'high',
+  fps = null,
   paused,
   soundOn,
   countdownSec,
@@ -105,10 +107,11 @@ export function DrivingHud({
           {onCycleQuality && (
             <button
               onClick={onCycleQuality}
-              className="hidden sm:inline-flex items-center gap-1 border border-surface-border bg-surface px-2.5 py-1.5 text-xs hover:border-titanium transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 border border-surface-border bg-surface px-2.5 py-1.5 text-xs hover:border-titanium transition-colors"
               title="Cycle visual quality preset"
             >
               <span>{qualityTier === 'high' ? 'High' : qualityTier === 'balanced' ? 'Balanced' : 'Perf'}</span>
+              {fps !== null && <span className="font-mono text-[10px] text-stone">{fps} fps</span>}
             </button>
           )}
           <button
@@ -189,9 +192,8 @@ export function DrivingHud({
         </div>
 
         {cameraMode !== 'cockpit' ? (
-          <div className="hidden sm:block pointer-events-auto border border-surface-border bg-surface px-3 py-2 text-[11px] text-stone space-y-1">
-            <div className="text-ivory font-medium">Controls</div>
-            <div className="font-mono">WASD / Arrows · Space Handbrake · C Camera · R Reset · Esc Pause</div>
+          <div className="hidden sm:block pointer-events-auto border border-surface-border/70 bg-surface/85 px-2.5 py-1 font-mono text-[10px] text-stone">
+            WASD · Space · C · R · Esc
           </div>
         ) : (
           <div className="hidden sm:block" />

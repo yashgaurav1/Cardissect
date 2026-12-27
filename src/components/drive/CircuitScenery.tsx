@@ -100,7 +100,7 @@ export function CircuitScenery({ countdownActive }: CircuitSceneryProps) {
         </mesh>
       </group>
 
-      {/* Covered Spectator Grandstand (right of main straight) */}
+      {/* Covered Spectator Grandstand with Steel Support Columns (right of main straight) */}
       <group position={[22, 0, -30]}>
         <mesh position={[0, 2.2, 0]} castShadow receiveShadow>
           <boxGeometry args={[8.5, 4.4, 72]} />
@@ -111,9 +111,15 @@ export function CircuitScenery({ countdownActive }: CircuitSceneryProps) {
           <meshStandardMaterial color={ENV_COLORS.grandstandSeats} roughness={0.75} />
         </mesh>
         <mesh position={[-1.2, 7.6, 0]} rotation={[0, 0, -0.14]} castShadow>
-          <boxGeometry args={[10.5, 0.3, 73]} />
+          <boxGeometry args={[10.5, 0.32, 73]} />
           <meshStandardMaterial color={ENV_COLORS.pitCanopy} roughness={0.45} metalness={0.5} />
         </mesh>
+        {[-32, -16, 0, 16, 32].map((cz) => (
+          <mesh key={cz} position={[3.2, 4.0, cz]} castShadow>
+            <boxGeometry args={[0.35, 8.0, 0.35]} />
+            <meshStandardMaterial color={ENV_COLORS.gantrySteel} roughness={0.45} metalness={0.6} />
+          </mesh>
+        ))}
       </group>
 
       {/* Braking Distance Marker Boards */}
@@ -130,14 +136,14 @@ export function CircuitScenery({ countdownActive }: CircuitSceneryProps) {
         </group>
       ))}
 
-      {/* Instanced Perimeter Trees */}
+      {/* Instanced Perimeter Trees (organic broadleaf icosahedron canopies) */}
       <instancedMesh ref={trunkRef} args={[undefined, undefined, scenery.treeTrunks.length]} castShadow>
-        <cylinderGeometry args={[0.25, 0.42, 3.6, 7]} />
+        <cylinderGeometry args={[0.22, 0.38, 3.2, 7]} />
         <meshStandardMaterial color={ENV_COLORS.trunk} roughness={0.92} />
       </instancedMesh>
       <instancedMesh ref={canopyRef} args={[undefined, undefined, scenery.treeCanopies.length]} castShadow>
-        <coneGeometry args={[2.3, 5.2, 8]} />
-        <meshStandardMaterial color={ENV_COLORS.canopy} roughness={0.88} />
+        <icosahedronGeometry args={[2.25, 1]} />
+        <meshStandardMaterial color={ENV_COLORS.canopy} roughness={0.88} flatShading />
       </instancedMesh>
 
       {/* Instanced Corner Tyre Stacks */}

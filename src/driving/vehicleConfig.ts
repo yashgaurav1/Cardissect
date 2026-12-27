@@ -99,9 +99,10 @@ export function buildDrivingConfig(vehicle: any): DrivingVehicleConfig {
   const isTrack = slug.includes('gt3') || slug.includes('sto') || slug.includes('valkyrie') || slug.includes('jesko') || slug.includes('t50');
   const tyreMu = isTrack ? 1.44 : isEV ? 1.32 : 1.26;
   const brakeForceN = Math.round(massKG * 9.81 * (isTrack ? 1.45 : 1.22));
+  // +X is driver-left in world frame when facing +Z (yaw = 0); ez=-0.66 clears seat headrest/bolster
   const cockpitEye: [number, number, number] = slug === 'porsche-911-gt3-rs-992'
-    ? [-0.40, 1.00, -0.42]
-    : [-0.38, 1.00, -0.40];
+    ? [0.36, 1.09, -0.66]
+    : [0.34, 1.06, -0.52];
 
   return {
     slug,

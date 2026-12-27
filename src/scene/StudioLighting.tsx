@@ -184,7 +184,18 @@ export function StudioLighting({ showReflectiveFloor = false }: StudioLightingPr
           <meshBasicMaterial color={cfg.ringColor} transparent opacity={cfg.ringOpacity} depthWrite={false} toneMapped={false} />
         </mesh>
       )}
-      {showReflectiveFloor && null}
+      {showReflectiveFloor && level < 2 && (
+        <mesh position={[0, -0.004, 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={-4} raycast={() => null}>
+          <circleGeometry args={[ringRadius * 1.45, 72]} />
+          <meshStandardMaterial
+            color={isLight ? '#eeece6' : '#141311'}
+            roughness={isLight ? 0.78 : 0.26}
+            metalness={isLight ? 0.04 : 0.26}
+            transparent
+            opacity={isLight ? 0.35 : 0.72}
+          />
+        </mesh>
+      )}
 
       {/* Procedural automotive softbox rig + negative-fill horizon blades — zero remote HDR downloads */}
       <Environment key={studioBackdrop} resolution={512} frames={1}>

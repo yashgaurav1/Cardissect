@@ -41,6 +41,7 @@ interface CircuitWorldProps {
   raceTimeRef: React.MutableRefObject<number>;
   isMultiplayer: boolean;
   onSyncHud: () => void;
+  onFpsSample?: (fps: number) => void;
 }
 
 const MAX_SKIDS = 240;
@@ -103,6 +104,8 @@ function DriveCameraController({
   const { camera } = useThree();
   const smoothPos = useRef(new THREE.Vector3());
   const smoothLook = useRef(new THREE.Vector3());
+  const desiredPosRef = useRef(new THREE.Vector3());
+  const desiredLookRef = useRef(new THREE.Vector3());
   const initRef = useRef(false);
 
   useFrame((state, delta) => {
@@ -110,18 +113,18 @@ function DriveCameraController({
     const dt = Math.min(delta, 0.05);
     const fwdX = Math.sin(s.yaw);
     const fwdZ = Math.cos(s.yaw);
-    const rightX = Math.cos(s.yaw);
-    const rightZ = -Math.sin(s.yaw);
+    const leftX = Math.cos(s.yaw);
+    const leftZ = -Math.sin(s.yaw);
 
-    const desiredPos = new THREE.Vector3();
-    const desiredLook = new THREE.Vector3();
+    const desiredPos = desiredPosRef.current;
+    const desiredLook = desiredLookRef.current;
     let targetFov = 54;
 
     if (mode === 'cockpit') {
       const [ex, ey, ez] = cockpitEye;
-      desiredPos.set(s.x + rightX * ex + fwdX * (-ez), ey, s.z + rightZ * ex + fwdZ * (-ez));
-      desiredLook.set(s.x + rightX * (ex * 0.55) + fwdX * 20, ey - 0.08, s.z + rightZ * (ex * 0.55) + fwdZ * 20);
-      targetFov = 58;
+      desiredPos.set(s.x + leftX * ex + fwdX * (-ez), ey, s.z + leftZ * ex + fwdZ * (-ez));
+      desiredLook.set(s.x + leftX * (ex * 0.92) + fwdX * 24, ey - 0.05, s.z + leftZ * (ex * 0.92) + fwdZ * 24);
+      targetFov = 56;
     } else if (mode === 'hood') {
       desiredPos.set(s.x + fwdX * 0.95, 1.06, s.z + fwdZ * 0.95);
       desiredLook.set(s.x + fwdX * 24, 0.72, s.z + fwdZ * 24);
@@ -139,11 +142,11 @@ function DriveCameraController({
       const speedPull = Math.min(1.8, s.speedMS * 0.026);
       const steerLead = s.steerAngleRad * 0.85;
       desiredPos.set(
-        s.x - fwdX * (5.9 + speedPull) - rightX * steerLead * 0.5,
+        s.x - fwdX * (5.9 + speedPull) - leftX * steerLead * 0.5,
         2.05,
-        s.z - fwdZ * (5.9 + speedPull) - rightZ * steerLead * 0.5
+        s.z - fwdZ * (5.9 + speedPull) - leftZ * steerLead * 0.5
       );
-      desiredLook.set(s.x + fwdX * 6.8 + rightX * steerLead, 0.88, s.z + fwdZ * 6.8 + rightZ * steerLead);
+      desiredLook.set(s.x + fwdX * 6.8 + leftX * steerLead, 0.88, s.z + fwdZ * 6.8 + leftZ * steerLead);
       targetFov = 52 + Math.min(9, s.speedMS * 0.14);
     }
 
@@ -185,12 +188,22 @@ function CircuitWorld({
   raceTimeRef,
   isMultiplayer,
   onSyncHud,
+  onFpsSample,
 }: CircuitWorldProps) {
   const trackBundle = useMemo(() => buildTrackGeometryBundle(PROVING_CIRCUIT), []);
   useEffect(() => () => trackBundle.dispose(), [trackBundle]);
 
   const hudAccRef = useRef(0);
+  const fpsFramesRef = useRef(0);
+  const fpsTimeRef = useRef(0);
   useFrame((_, delta) => {
+    fpsFramesRef.current += 1;
+    fpsTimeRef.current += delta;
+    if (fpsTimeRef.current >= 0.5) {
+      onFpsSample?.(Math.round(fpsFramesRef.current / fpsTimeRef.current));
+      fpsFramesRef.current = 0;
+      fpsTimeRef.current = 0;
+    }
     if (!paused && !countdownActive && !isMultiplayer) {
       const dt = Math.min(delta, 0.05);
       raceTimeRef.current += dt;
@@ -225,7 +238,7 @@ function CircuitWorld({
     }
 
     hudAccRef.current += delta;
-    if (hudAccRef.current >= 1 / 20) {
+    if (hudAccRef.current >= 1 / 15) {
       hudAccRef.current = 0;
       onSyncHud();
     }

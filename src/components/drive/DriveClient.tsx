@@ -44,6 +44,7 @@ export function DriveClient({
   const [totalLaps, setTotalLaps] = useState(2);
   const [cameraMode, setCameraMode] = useState<DriveCameraMode>(initialCockpit ? 'cockpit' : 'chase');
   const [qualityTier, setQualityTier] = useState<DriveQualityTier>('high');
+  const [fps, setFps] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
   const [countdownSec, setCountdownSec] = useState<number | null>(initialMode === 'race' ? 3 : null);
@@ -205,6 +206,7 @@ export function DriveClient({
         raceTimeRef={raceTimeRef}
         isMultiplayer={false}
         onSyncHud={syncHud}
+        onFpsSample={setFps}
       />
 
       <DrivingHud
@@ -212,6 +214,7 @@ export function DriveClient({
         snap={hudSnap}
         cameraMode={cameraMode}
         qualityTier={qualityTier}
+        fps={fps}
         paused={paused}
         soundOn={soundOn}
         countdownSec={countdownSec}

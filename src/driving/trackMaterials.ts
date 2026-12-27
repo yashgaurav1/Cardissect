@@ -79,17 +79,25 @@ function makeAsphaltTextures(): { map: THREE.CanvasTexture; bumpMap: THREE.Canva
   bctx.fillStyle = '#808080';
   bctx.fillRect(0, 0, size, size);
 
-  // Aggregate mineral speckle
-  for (let i = 0; i < 16000; i++) {
-    const x = (i * 73) % size;
-    const y = (i * 197 + Math.floor(i / 7) * 31) % size;
-    const v = 36 + ((i * 29) % 24);
-    ctx.fillStyle = `rgb(${v},${v},${v + 2})`;
-    ctx.fillRect(x, y, 2, 2);
+  // PRNG noise to eliminate repeating lattice dots on tiled asphalt
+  let seed = 424242;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
 
-    const bv = 100 + ((i * 41) % 60);
+  // Multi-scale mineral aggregate speckle
+  for (let i = 0; i < 24000; i++) {
+    const x = Math.floor(rand() * size);
+    const y = Math.floor(rand() * size);
+    const w = rand() > 0.85 ? 2 : 1;
+    const v = 34 + Math.floor(rand() * 28);
+    ctx.fillStyle = `rgb(${v},${v},${v + 2})`;
+    ctx.fillRect(x, y, w, w);
+
+    const bv = 92 + Math.floor(rand() * 72);
     bctx.fillStyle = `rgb(${bv},${bv},${bv})`;
-    bctx.fillRect(x, y, 2, 2);
+    bctx.fillRect(x, y, w, w);
   }
 
   // Subtle dual tyre-rubbered racing groove along U
