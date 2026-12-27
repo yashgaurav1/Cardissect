@@ -14,6 +14,9 @@ export interface GarageRowItem {
   year: number | null;
   layout: string;
   powertrain: string;
+  powerKW?: number | null;
+  accel0to100?: number | null;
+  readinessTier?: string;
   has3D: boolean;
   standIn: boolean;
   lengthMM: number | null;
@@ -27,14 +30,17 @@ interface GarageCatalogueProps {
   initialRows: GarageRowItem[];
 }
 
-type SortKey = 'name' | 'newest' | 'oldest' | 'length' | 'published';
+type SortKey = 'name' | 'power' | 'accel' | 'newest' | 'oldest' | 'length' | 'published';
 
 export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
   const [search, setSearch] = useState('');
+  const [makeFilter, setMakeFilter] = useState('all');
   const [eraFilter, setEraFilter] = useState('all');
   const [layoutFilter, setLayoutFilter] = useState('all');
   const [sortBy, setSortBy] = useState<SortKey>('name');
   const [comparedIds, setComparedIds] = useState<string[]>([]);
+
+  const makes = useMemo(() => Array.from(new Set(initialRows.map((r) => r.make))).sort(), [initialRows]);
 
   const counts = useMemo(() => {
     const ev = initialRows.filter((r) => r.powertrain.toLowerCase().includes('electric') || r.layout.includes('Motor')).length;
@@ -64,6 +70,7 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
         const full = `${r.make} ${r.model} ${r.powertrain} ${r.year ?? ''} ${r.layout}`.toLowerCase();
         if (!full.includes(q)) return false;
       }
+      if (makeFilter !== 'all' && r.make !== makeFilter) return false;
       if (eraFilter !== 'all') {
         const yr = r.year ?? 2000;
         if (eraFilter === 'modern' && yr < 2010) return false;
@@ -80,13 +87,15 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
     });
 
     return [...filtered].sort((a, b) => {
+      if (sortBy === 'power') return (b.powerKW ?? 0) - (a.powerKW ?? 0);
+      if (sortBy === 'accel') return (a.accel0to100 ?? 99) - (b.accel0to100 ?? 99);
       if (sortBy === 'newest') return (b.year ?? 0) - (a.year ?? 0);
       if (sortBy === 'oldest') return (a.year ?? 9999) - (b.year ?? 9999);
       if (sortBy === 'length') return (b.lengthMM ?? 0) - (a.lengthMM ?? 0);
       if (sortBy === 'published') return b.evidence.published - a.evidence.published;
       return `${a.make} ${a.model}`.localeCompare(`${b.make} ${b.model}`);
     });
-  }, [initialRows, search, eraFilter, layoutFilter, sortBy]);
+  }, [initialRows, search, makeFilter, eraFilter, layoutFilter, sortBy]);
 
   return (
     <div className="space-y-8">
@@ -104,6 +113,18 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
               className="w-full bg-background border border-surface-border pl-10 pr-4 py-2.5 font-sans text-sm text-ivory placeholder:text-ivory-muted outline-none focus:border-ivory transition-colors"
             />
           </div>
+
+          <select
+            value={makeFilter}
+            onChange={(e) => setMakeFilter(e.target.value)}
+            aria-label="Filter by manufacturer"
+            className="bg-background border border-surface-border px-3 py-2.5 font-sans text-xs text-ivory outline-none focus:border-ivory cursor-pointer"
+          >
+            <option value="all">All marques</option>
+            {makes.map((m) => (
+              <option key={m} value={m}>{m}</option>
+            ))}
+          </select>
 
           <select
             value={eraFilter}
@@ -137,6 +158,8 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
             className="bg-background border border-surface-border px-3 py-2.5 font-sans text-xs text-ivory outline-none focus:border-ivory cursor-pointer"
           >
             <option value="name">Sort: A–Z</option>
+            <option value="power">Sort: Highest power</option>
+            <option value="accel">Sort: Fastest 0–100</option>
             <option value="newest">Sort: Newest</option>
             <option value="oldest">Sort: Oldest</option>
             <option value="length">Sort: Longest</option>
@@ -154,10 +177,11 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
             </span>
           </div>
           <div className="flex items-center gap-4">
-            {(search || eraFilter !== 'all' || layoutFilter !== 'all' || sortBy !== 'name') && (
+            {(search || makeFilter !== 'all' || eraFilter !== 'all' || layoutFilter !== 'all' || sortBy !== 'name') && (
               <button
                 onClick={() => {
                   setSearch('');
+                  setMakeFilter('all');
                   setEraFilter('all');
                   setLayoutFilter('all');
                   setSortBy('name');
@@ -167,6 +191,10 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
                 Reset
               </button>
             )}
+            <Link href="/multiplayer" className="inline-flex items-center gap-1 text-ivory hover:underline">
+              <span>Multiplayer (2–8)</span>
+              <ArrowUpRight size={12} aria-hidden />
+            </Link>
             <Link href="/compare" className="inline-flex items-center gap-1 text-ivory hover:underline">
               <span>Compare architectures</span>
               <ArrowUpRight size={12} aria-hidden />
@@ -269,8 +297,27 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
                   <span className="block font-serif italic text-2xl leading-tight text-ivory group-hover:underline decoration-1 underline-offset-4">{r.model}</span>
                   <span className="mt-2 block font-mono text-xs text-ivory-muted">
                     {r.year ?? '—'} · {r.powertrain}
+                    {r.powerKW ? ` · ${r.powerKW} kW` : ''}
+                    {r.accel0to100 ? ` · ${r.accel0to100}s` : ''}
+                  </span>
+                  <span className="mt-1.5 inline-block border border-surface-border px-1.5 py-0.5 font-mono text-[10px] text-stone">
+                    {r.readinessTier}
                   </span>
                 </Link>
+                <div className="flex flex-wrap items-center gap-1.5 px-5 py-2.5 border-t border-surface-border font-sans text-[11px]">
+                  <Link href={`/car/${r.id}`} className="px-2 py-1 border border-surface-border text-ivory hover:bg-background transition-colors">
+                    Dissect
+                  </Link>
+                  <Link href={`/drive/${r.id}?cockpit=1`} className="px-2 py-1 border border-surface-border text-ivory-muted hover:text-ivory hover:bg-background transition-colors">
+                    Cockpit
+                  </Link>
+                  <Link href={`/drive/${r.id}`} className="px-2 py-1 border border-surface-border text-ivory-muted hover:text-ivory hover:bg-background transition-colors">
+                    Drive
+                  </Link>
+                  <Link href={`/drive/${r.id}?mode=race`} className="px-2 py-1 border border-surface-border text-ivory-muted hover:text-ivory hover:bg-background transition-colors">
+                    Race
+                  </Link>
+                </div>
                 <div className="flex items-center justify-between px-5 py-3 border-t border-surface-border font-sans text-xs text-ivory-muted">
                   <span className="font-mono">{r.lengthMM ? `${r.lengthMM} mm` : '—'}</span>
                   <span className="text-[11px] text-stone">{r.standIn ? 'Stand-in GLB' : 'Illustrative'}</span>

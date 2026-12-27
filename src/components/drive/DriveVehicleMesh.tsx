@@ -1,0 +1,217 @@
+'use client';
+
+import React, { useEffect, useMemo, useRef } from 'react';
+import * as THREE from 'three';
+import { useFrame } from '@react-three/fiber';
+import { useGLTF } from '@react-three/drei';
+import rawManifest from '../../../public/models/porsche-911-gt3-rs-992/manifest.json';
+import { MaterialLibrary } from '../../scene/materials/MaterialLibrary';
+import { getFleetModel } from '../../vehicles/fleet/fleetModel';
+import { buildShape } from '../../vehicles/fleet/fleetGeometry';
+import { createFleetMaterials } from '../../vehicles/fleet/fleetMaterials';
+import { fleetPaint } from '../../vehicles/fleet/fleetPaint';
+import type { DrivingVehicleConfig } from '../../driving/vehicleConfig';
+import type { VehicleDynamicState } from '../../driving/vehicleDynamics';
+
+interface DriveVehicleMeshProps {
+  slug: string;
+  cfg?: DrivingVehicleConfig;
+  record?: any;
+  stateRef: React.MutableRefObject<VehicleDynamicState>;
+  tintHex?: string;
+}
+
+function PorscheStandInDriveMesh({ stateRef }: { stateRef: React.MutableRefObject<VehicleDynamicState> }) {
+  const gltf = useGLTF('/models/porsche-911-gt3-rs-992/model.glb', false, true);
+  const rootRef = useRef<THREE.Group>(null);
+  const bodyTiltRef = useRef<THREE.Group>(null);
+
+  const { scene, wheelsF, wheelsR, steerWheels, brakeMats } = useMemo(() => {
+    const clone = gltf.scene.clone(true);
+    const lib = MaterialLibrary.getInstance();
+    const paintMat = lib.createCarPaint(0x8b231e, 'metallic');
+    const carbonMat = lib.createCarbonFiber();
+    const glassMat = lib.createAutomotiveGlass();
+    const rubberMat = lib.createTyreRubber();
+    const rimAlloy = lib.createForgedRim(0x8e887f);
+    const headMat = lib.createHeadlightEmissive(0xf2f6ff, 1.8);
+    const tailMat = lib.createTaillightEmissive(2.4);
+    const interiorMat = lib.createAlcantara(0x1e1913);
+
+    const wF: THREE.Object3D[] = [];
+    const wR: THREE.Object3D[] = [];
+    const st: THREE.Object3D[] = [];
+    clone.traverse((o) => {
+      if (o.name === 'License_Plate' || o.name === 'License Plate' || o.name === 'Engine') o.visible = false;
+      if (o.name === 'WheelFrontL' || o.name === 'WheelFrontR') wF.push(o);
+      if (o.name === 'WheelRearL' || o.name === 'WheelRearR') wR.push(o);
+      if (o.name.startsWith('InteriorSteeringWheel')) st.push(o);
+      if ((o as THREE.Mesh).isMesh) {
+        const mesh = o as THREE.Mesh;
+        const mName = Array.isArray(mesh.material) ? mesh.material[0]?.name : mesh.material?.name;
+        if (mName === 'License') mesh.visible = false;
+        else if (mName === 'Paint 1 Carmine') mesh.material = paintMat;
+        else if (mName === 'Paint 2 Carmine' || o.name === 'BodyUnderside') mesh.material = carbonMat;
+        else if (o.name.includes('Window') || o.name.includes('Windshield') || o.name.includes('Rearwindow')) mesh.material = glassMat;
+        else if (mName === 'Headlight') mesh.material = headMat;
+        else if (mName === 'Brakelight') mesh.material = tailMat;
+        else if (mName === 'Rim2') mesh.material = rimAlloy;
+        else if (o.name.startsWith('WheelFrontL') || o.name.startsWith('WheelFrontR') || o.name.startsWith('WheelRear')) {
+          if (o.name.endsWith('L') || o.name.endsWith('R')) mesh.material = rubberMat;
+        } else if (o.name.startsWith('Interior')) mesh.material = interiorMat;
+      }
+    });
+    return { scene: clone, wheelsF: wF, wheelsR: wR, steerWheels: st, brakeMats: { tailMat, headMat } };
+  }, [gltf.scene]);
+
+  useFrame(() => {
+    const s = stateRef.current;
+    const g = rootRef.current;
+    if (!g) return;
+    g.position.set(s.x, s.y, s.z);
+    // Stand-in GLB faces -Z forward; offset yaw by PI so physics forward (+Z at yaw=0) aligns cleanly
+    g.rotation.set(0, s.yaw + Math.PI, 0);
+    if (bodyTiltRef.current) {
+      bodyTiltRef.current.rotation.x = THREE.MathUtils.degToRad(-s.pitchDeg);
+      bodyTiltRef.current.rotation.z = THREE.MathUtils.degToRad(-s.rollDeg);
+    }
+    for (const w of wheelsF) {
+      w.rotation.order = 'YXZ';
+      w.rotation.z = 0;
+      w.rotation.y = s.steerAngleRad * 0.85;
+      w.rotation.x = s.wheelSpinRad;
+    }
+    for (const w of wheelsR) {
+      w.rotation.order = 'YXZ';
+      w.rotation.z = 0;
+      w.rotation.x = s.wheelSpinRad;
+    }
+    for (const sw of steerWheels) sw.rotation.y = s.steerAngleRad * 3.0;
+    brakeMats.tailMat.emissiveIntensity = s.brake > 0.1 || s.handbrake ? 4.2 : 1.4;
+    brakeMats.headMat.emissiveIntensity = s.headlightsOn ? 2.0 : 0.15;
+  });
+
+  const tf = rawManifest.transform;
+  return (
+    <group ref={rootRef}>
+      <group ref={bodyTiltRef}>
+        <group position={tf.offset as [number, number, number]} rotation={tf.rotation as [number, number, number]} scale={tf.scale}>
+          <primitive object={scene} />
+        </group>
+      </group>
+    </group>
+  );
+}
+
+function FleetDriveMesh({ slug, cfg, record, stateRef, tintHex }: DriveVehicleMeshProps) {
+  const effectiveRecord = useMemo(() => {
+    if (record) return record;
+    return {
+      id: slug,
+      make: cfg?.make ?? 'CarDissect',
+      model: cfg?.model ?? slug,
+      layout: cfg?.drivetrain === 'AWD' ? 'Mid-AWD' : cfg?.drivetrain === 'FWD' ? 'FF' : 'Mid-RWD',
+      dimensions: {
+        lengthMM: { value: 4550 },
+        widthMM: { value: Math.round((cfg?.trackRearM ?? 1.64) * 1000 + 280) },
+        heightMM: { value: 1260 },
+        wheelbaseMM: { value: Math.round((cfg?.wheelbaseM ?? 2.6) * 1000) },
+        trackFrontMM: { value: Math.round((cfg?.trackFrontM ?? 1.62) * 1000) },
+        trackRearMM: { value: Math.round((cfg?.trackRearM ?? 1.64) * 1000) },
+      },
+      electricDrive: cfg?.powertrain === 'EV' ? { combinedOutputPowerKW: { value: cfg.peakPowerKW } } : undefined,
+      engine: cfg?.powertrain !== 'EV' ? { peakPowerKW: { value: cfg?.peakPowerKW ?? 400 } } : undefined,
+    };
+  }, [slug, cfg, record]);
+  const rootRef = useRef<THREE.Group>(null);
+  const bodyTiltRef = useRef<THREE.Group>(null);
+  const model = useMemo(() => getFleetModel(effectiveRecord), [effectiveRecord]);
+  const paintColor = tintHex ?? fleetPaint(effectiveRecord?.make ?? '');
+  const materials = useMemo(() => createFleetMaterials(paintColor, false), [paintColor]);
+
+  const parts = useMemo(() => {
+    const visible = model.parts.filter(
+      (p) => p.system === '15' || p.system === '55' || (p.system === '80' && (p.shape.kind === 'ring' || p.shape.kind === 'seat'))
+    );
+    return visible.map((p) => ({ part: p, geo: buildShape(p.shape) }));
+  }, [model]);
+
+  useEffect(() => () => {
+    parts.forEach((p) => p.geo.dispose());
+    Object.values(materials).forEach((m) => m.dispose());
+  }, [parts, materials]);
+
+  const wheelRefs = useRef<(THREE.Mesh | null)[]>([]);
+  const steerRefs = useRef<(THREE.Mesh | null)[]>([]);
+
+  useFrame(() => {
+    const s = stateRef.current;
+    if (!rootRef.current) return;
+    rootRef.current.position.set(s.x, s.y, s.z);
+    // Fleet geometry faces -Z forward; offset yaw by PI so physics forward (+Z at yaw=0) aligns cleanly
+    rootRef.current.rotation.set(0, s.yaw + Math.PI, 0);
+    if (bodyTiltRef.current) {
+      bodyTiltRef.current.rotation.x = THREE.MathUtils.degToRad(-s.pitchDeg);
+      bodyTiltRef.current.rotation.z = THREE.MathUtils.degToRad(-s.rollDeg);
+    }
+    materials.tail.emissiveIntensity = s.brake > 0.1 || s.handbrake ? 3.5 : 0.9;
+    materials.lamp.emissiveIntensity = s.headlightsOn ? 1.0 : 0.08;
+    parts.forEach((item, idx) => {
+      const m = wheelRefs.current[idx];
+      if (m) {
+        m.rotation.order = 'YXZ';
+        m.rotation.y = item.part.side?.startsWith('F') ? s.steerAngleRad : 0;
+        m.rotation.x = s.wheelSpinRad;
+      }
+      const sw = steerRefs.current[idx];
+      if (sw) sw.rotation.z = s.steerAngleRad * 3.0;
+    });
+  });
+
+  return (
+    <group ref={rootRef}>
+      <group ref={bodyTiltRef}>
+        {parts.map((item, idx) => {
+          const p = item.part;
+          const pid = p.id.toLowerCase();
+          const mat =
+            p.system === '55'
+              ? p.shape.kind === 'tyre'
+                ? materials.tyre
+                : materials.metal
+              : pid.includes('glass') || pid.includes('windshield') || pid.includes('window')
+              ? materials.glass
+              : pid.includes('headlight') || pid.includes('lamp')
+              ? materials.lamp
+              : pid.includes('taillight') || pid.includes('tail')
+              ? materials.tail
+              : p.shape.kind === 'seat' || p.shape.kind === 'ring' || pid.includes('carbon') || pid.includes('splitter') || pid.includes('diffuser') || pid.includes('wing')
+              ? materials.trim
+              : materials.paint;
+          const isWheel = p.system === '55';
+          const isSteer = p.system === '80' && p.shape.kind === 'ring';
+          return (
+            <mesh
+              key={p.id}
+              geometry={item.geo}
+              material={mat}
+              position={p.pos}
+              rotation={p.rot ?? [0, 0, 0]}
+              ref={(el) => {
+                if (isWheel) wheelRefs.current[idx] = el;
+                if (isSteer) steerRefs.current[idx] = el;
+              }}
+            />
+          );
+        })}
+      </group>
+    </group>
+  );
+}
+
+export function DriveVehicleMesh({ slug, cfg, record, stateRef, tintHex }: DriveVehicleMeshProps) {
+  if (slug === 'porsche-911-gt3-rs-992') {
+    return <PorscheStandInDriveMesh stateRef={stateRef} />;
+  }
+  return <FleetDriveMesh slug={slug} cfg={cfg} record={record} stateRef={stateRef} tintHex={tintHex} />;
+}

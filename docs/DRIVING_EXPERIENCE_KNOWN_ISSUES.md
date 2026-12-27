@@ -1,0 +1,7 @@
+# CarDissect — Driving & Multiplayer Known Issues & Honest Limitations
+
+1. **Estimated Handling Physics:** Core mass, wheelbase, track, power, torque, redline, gear ratios, and aerodynamics are read from `VEHICLE_REGISTRY` JSON records, while tyre friction (`tyreMu`), suspension spring/damper rates, and lateral cornering stiffness are estimated gameplay physics (`isEstimatedHandling: true`) rather than validated tire-model telemetry.
+2. **Stand-in / Illustrative Vehicle Bodies & Cockpits:** `0/60` vehicles ship with OEM CAD. `porsche-911-gt3-rs-992` uses the licensed CarConcept stand-in GLB plus procedural assemblies; the remaining `59` vehicles use `Educational approximation` procedural bodywork and `Illustrative cockpit` interiors.
+3. **Synthesized Web Audio:** All engine and foley audio (`EngineAudio` + `DrivingFoleyEngine`) is synthesized in Web Audio (`Synthesized Web Audio`), as `0` commercial OEM recordings are bundled.
+4. **Local Multiplayer Server Requirement:** Because `/drive/[slug]` and `/multiplayer` are statically exported (`next build`), live `CAR-XXXXXX` WebSocket rooms require running `npm run start:mp` (default port `3101`). When offline, `/multiplayer` displays an explicit connection status banner rather than simulating fake players.
+5. **Client Input Rate on Multiplayer:** Server physics runs at `20 Hz` (`TICK_MS = 50 ms`) with direct state sync; high-latency internet connections (>150 ms RTT) would benefit from client-side prediction + snapshot interpolation in a future release.

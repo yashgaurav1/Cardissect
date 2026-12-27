@@ -5,6 +5,7 @@ import { GarageCatalogue, GarageRowItem } from '../../components/GarageCatalogue
 import { VEHICLE_REGISTRY } from '../../data/vehicleRegistry';
 import { getApprovedModel } from '../../data/approvedModels';
 import { silhouetteOf } from '../../vehicles/fleet/silhouette';
+import { getVehicleReadiness } from '../../driving/readinessRegistry';
 
 export const metadata: Metadata = {
   title: 'Garage · Car Dissect',
@@ -30,12 +31,16 @@ function countEvidence(rec: unknown) {
 }
 
 const rows: GarageRowItem[] = Object.entries(VEHICLE_REGISTRY)
-  .map(([id, r]) => {
+  .map(([id, rec]) => {
+    const r = rec as any;
     const model = getApprovedModel(id);
     const cc = r.engine?.displacementCC?.value;
     const powertrain = r.electricDrive && !r.engine
       ? 'Electric'
       : [cc ? `${(cc / 1000).toFixed(1)} L` : null, r.engine?.architecture].filter(Boolean).join(' ') || '—';
+    const powerKW = r.electricDrive?.combinedOutputPowerKW?.value ?? r.engine?.peakPowerKW?.value ?? (r.engine?.peakPowerHP?.value ? Math.round(r.engine.peakPowerHP.value * 0.7457) : null);
+    const accel0to100 = r.performance?.acceleration0to100KMH?.value ?? null;
+    const readiness = getVehicleReadiness(id);
     return {
       id,
       make: r.make,
@@ -43,6 +48,9 @@ const rows: GarageRowItem[] = Object.entries(VEHICLE_REGISTRY)
       year: r.productionStart ?? null,
       layout: r.layout,
       powertrain,
+      powerKW,
+      accel0to100,
+      readinessTier: readiness.tier,
       evidence: countEvidence(r),
       has3D: true, // every car opens in the 3D workbench (the 911 with a stand-in body, others illustrative)
       standIn: !!model?.standIn,

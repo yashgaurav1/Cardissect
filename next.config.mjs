@@ -10,7 +10,7 @@ const cspHeader = `
   style-src 'self' 'unsafe-inline';
   img-src 'self' data: blob:;
   font-src 'self' data:;
-  connect-src 'self' blob:;
+  connect-src 'self' blob: ws://127.0.0.1:3101 ws://localhost:3101 wss://127.0.0.1:3101 wss://localhost:3101;
   worker-src 'self' blob:;
   object-src 'none';
   frame-ancestors 'none';

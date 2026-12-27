@@ -30,6 +30,8 @@ export function SiteHeader({ make, model, standIn = false, illustrative = false,
   const links = [
     { href: '/car/porsche-911-gt3-rs-992', label: '911 GT3 RS' },
     { href: '/garage', label: 'Garage' },
+    { href: '/drive/porsche-911-gt3-rs-992', label: 'Drive' },
+    { href: '/multiplayer', label: 'Multiplayer' },
     { href: '/compare', label: 'Compare' },
     { href: '/coding-system', label: 'Systems' },
     { href: '/about', label: 'About' },
