@@ -133,7 +133,7 @@ export function PartInspector({ part, onClose }: PartInspectorProps) {
   return (
     <aside
       data-part-id={part.id}
-      className="w-full sm:w-[360px] shrink-0 h-full border-l border-surface-border bg-surface flex flex-col pointer-events-auto z-30 font-sans text-ivory md:animate-from-right"
+      className="w-full sm:w-[320px] shrink-0 h-full border-l border-surface-border bg-surface flex flex-col pointer-events-auto z-30 font-sans text-ivory md:animate-from-right"
       aria-labelledby="inspector-title"
     >
       {/* Header bar */}
@@ -167,7 +167,7 @@ export function PartInspector({ part, onClose }: PartInspectorProps) {
           <span className="font-mono text-[10px] uppercase tracking-wider text-stone block">
             {part.systemCode} · {SYSTEM_LABELS[part.systemCode] ?? 'Assembly'}
           </span>
-          <h2 id="inspector-title" className="font-serif text-[32px] leading-[1.06] text-ivory font-normal">
+          <h2 id="inspector-title" className="font-serif text-[28px] leading-[1.08] text-ivory font-normal">
             {story?.title ?? part.name}
           </h2>
           {story?.what && (

@@ -21,7 +21,7 @@ export type CameraPreset =
   | 'engine_intake';
 export type UnitSystem = 'metric' | 'us' | 'uk';
 export type ThemePalette = 'direction_b';
-/** Backdrop environment behind the 3D workbench. White is the default: parts read clearly on it. */
+/** Backdrop environment behind the 3D workbench. Warm obsidian dark studio is the Cinematic Showroom default. */
 export type StudioBackdrop = 'white' | 'neutral' | 'dark' | 'dramatic';
 export const STUDIO_BG_HEX: Record<StudioBackdrop, string> = {
   white: '#F7F6F3',
@@ -130,7 +130,7 @@ export const useUIStore = create<UIStoreState>((set) => ({
   guidedTourStep: 0,
   unitSystem: 'metric',
   themePalette: 'direction_b',
-  studioBackdrop: 'white',
+  studioBackdrop: 'dark',
   setStudioBackdrop: (backdrop) => {
     try {
       window.localStorage.setItem('cardissect.backdrop', backdrop);

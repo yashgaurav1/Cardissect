@@ -80,18 +80,18 @@ export function WorkbenchControls({
   };
 
   return (
-    <div className="w-full min-h-14 bg-surface border-t border-surface-border pointer-events-auto px-3 py-2 lg:px-8 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between lg:gap-4 text-sm font-sans z-40 select-none relative">
-      {/* 1. How far the car is taken apart; the marker slides to the chosen step */}
+    <div className="w-full min-h-[56px] bg-surface border-t border-surface-border pointer-events-auto px-3 py-2 lg:px-8 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between lg:gap-4 text-sm font-sans z-40 select-none relative">
+      {/* 1. Direction A Cinematic Showroom 5-tab bar with champagne-gold active underline */}
       <div className="flex flex-col gap-1 sm:flex-row sm:items-center">
         <div className="relative grid w-full grid-cols-5 border border-surface-border bg-surface-elevated sm:w-auto" role="tablist" aria-label="Inspection layers">
-          <span aria-hidden className="absolute inset-y-0 left-0 w-1/5 border border-titanium bg-surface transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" style={{ transform: `translateX(${dissectionLevel * 100}%)` }} />
+          <span aria-hidden className="absolute bottom-0 left-0 h-[2px] w-1/5 bg-titanium transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" style={{ transform: `translateX(${dissectionLevel * 100}%)` }} />
           {levels.map((item) => (
             <button
               key={item.level}
               role="tab"
               aria-selected={dissectionLevel === item.level}
               onClick={() => setDissectionLevel(item.level)}
-              className={`relative whitespace-nowrap px-1 py-2 text-[13px] transition-colors sm:px-4 sm:py-1.5 sm:text-[14px] ${dissectionLevel === item.level ? 'text-ivory' : 'text-ivory-muted hover:text-ivory'}`}
+              className={`relative whitespace-nowrap min-h-[40px] sm:min-h-[36px] px-1 text-[13px] transition-colors sm:px-5 sm:text-[14px] ${dissectionLevel === item.level ? 'text-ivory font-medium' : 'text-ivory-muted hover:text-ivory'}`}
             >
               {item.label}
             </button>
