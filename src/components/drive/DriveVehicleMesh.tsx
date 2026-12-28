@@ -256,9 +256,136 @@ function FleetDriveMesh({ slug, cfg, record, stateRef, tintHex, cockpitActive = 
   );
 }
 
+function BentleyBlenderDriveMesh({
+  cfg,
+  stateRef,
+  cockpitActive = false,
+  speedUnit = 'kmh',
+}: {
+  cfg?: DrivingVehicleConfig;
+  stateRef: React.MutableRefObject<VehicleDynamicState>;
+  cockpitActive?: boolean;
+  speedUnit?: 'kmh' | 'mph';
+}) {
+  const gltf = useGLTF('/models/bentley-continental-gt-speed/model.glb', false, true);
+  const rootRef = useRef<THREE.Group>(null);
+  const bodyTiltRef = useRef<THREE.Group>(null);
+
+  const { scene, wheelsF, wheelsR, tailMats, headMats, shadowTex, cockpitHide } = useMemo(() => {
+    const clone = gltf.scene.clone(true);
+    const shadowTex = makeContactShadowTexture();
+    const wF: THREE.Object3D[] = [];
+    const wR: THREE.Object3D[] = [];
+    const tMats: THREE.MeshStandardMaterial[] = [];
+    const hMats: THREE.MeshStandardMaterial[] = [];
+    const cockpitHide: THREE.Object3D[] = [];
+
+    clone.traverse((o) => {
+      if (o.name === 'WheelFrontL' || o.name === 'WheelFrontR') {
+        wF.push(o);
+        cockpitHide.push(o);
+      } else if (o.name === 'WheelRearL' || o.name === 'WheelRearR') {
+        wR.push(o);
+      } else if (
+        o.name === 'Glasshouse' ||
+        o.name === 'Windscreen' ||
+        o.name === 'RearWindow' ||
+        o.name.startsWith('FrontGrille') ||
+        o.name.startsWith('Grille') ||
+        o.name.startsWith('Headlight') ||
+        o.name === 'FrontSplitter'
+      ) {
+        cockpitHide.push(o);
+      }
+      if ((o as THREE.Mesh).isMesh) {
+        const mesh = o as THREE.Mesh;
+        mesh.castShadow = !o.name.includes('Glass');
+        mesh.receiveShadow = true;
+        if (o.name.startsWith('Taillight') && !o.name.includes('Bezel')) {
+          const mat = (mesh.material as THREE.MeshStandardMaterial).clone();
+          mat.emissive.setHex(0xc41e1a);
+          mat.emissiveIntensity = 1.6;
+          mesh.material = mat;
+          tMats.push(mat);
+        } else if (o.name.startsWith('Headlight') && !o.name.includes('Bezel')) {
+          const mat = (mesh.material as THREE.MeshStandardMaterial).clone();
+          mat.emissive.setHex(0xf2f6ff);
+          mat.emissiveIntensity = 0.2;
+          mesh.material = mat;
+          hMats.push(mat);
+        }
+      }
+    });
+    return { scene: clone, wheelsF: wF, wheelsR: wR, tailMats: tMats, headMats: hMats, shadowTex, cockpitHide };
+  }, [gltf.scene]);
+
+  useEffect(() => {
+    for (const o of cockpitHide) o.visible = !cockpitActive;
+  }, [cockpitActive, cockpitHide]);
+
+  useEffect(() => () => {
+    shadowTex.dispose();
+    tailMats.forEach((m) => m.dispose());
+    headMats.forEach((m) => m.dispose());
+  }, [shadowTex, tailMats, headMats]);
+
+  useFrame(() => {
+    const s = stateRef.current;
+    const g = rootRef.current;
+    if (!g) return;
+    const bumpY =
+      s.speedMS > 3
+        ? s.surface === 'kerb'
+          ? Math.sin(s.distanceM * 18) * 0.012
+          : s.surface === 'grass'
+          ? Math.sin(s.distanceM * 9) * 0.018
+          : 0
+        : 0;
+    g.position.set(s.x, s.y + bumpY, s.z);
+    g.rotation.set(0, s.yaw + Math.PI, 0);
+    if (bodyTiltRef.current) {
+      bodyTiltRef.current.rotation.x = THREE.MathUtils.degToRad(-s.pitchDeg);
+      bodyTiltRef.current.rotation.z = THREE.MathUtils.degToRad(-s.rollDeg);
+    }
+    for (const w of wheelsF) {
+      w.rotation.order = 'YXZ';
+      w.rotation.z = 0;
+      w.rotation.y = s.steerAngleRad * 0.85;
+      w.rotation.x = s.wheelSpinRad;
+    }
+    for (const w of wheelsR) {
+      w.rotation.order = 'YXZ';
+      w.rotation.z = 0;
+      w.rotation.x = s.wheelSpinRad;
+    }
+    const tailPower = s.brake > 0.1 || s.handbrake ? 3.2 : 0.65;
+    for (const m of tailMats) m.emissiveIntensity = tailPower;
+    const headPower = s.headlightsOn ? 2.2 : 0.18;
+    for (const m of headMats) m.emissiveIntensity = headPower;
+  });
+
+  return (
+    <group ref={rootRef}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.085, 0]}>
+        <planeGeometry args={[2.65, 5.45]} />
+        <meshBasicMaterial map={shadowTex} transparent depthWrite={false} />
+      </mesh>
+      <group ref={bodyTiltRef}>
+        <group position={[0, 0.08, 0]}>
+          <primitive object={scene} />
+        </group>
+        {cockpitActive && cfg && <CockpitAssembly cfg={cfg} stateRef={stateRef} unit={speedUnit} />}
+      </group>
+    </group>
+  );
+}
+
 export function DriveVehicleMesh({ slug, cfg, record, stateRef, tintHex, cockpitActive = false, speedUnit = 'kmh' }: DriveVehicleMeshProps) {
   if (slug === 'porsche-911-gt3-rs-992') {
     return <PorscheStandInDriveMesh cfg={cfg} stateRef={stateRef} cockpitActive={cockpitActive} speedUnit={speedUnit} />;
+  }
+  if (slug === 'bentley-continental-gt-speed') {
+    return <BentleyBlenderDriveMesh cfg={cfg} stateRef={stateRef} cockpitActive={cockpitActive} speedUnit={speedUnit} />;
   }
   return <FleetDriveMesh slug={slug} cfg={cfg} record={record} stateRef={stateRef} tintHex={tintHex} cockpitActive={cockpitActive} speedUnit={speedUnit} />;
 }
