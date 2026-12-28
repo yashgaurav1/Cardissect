@@ -11,6 +11,7 @@ import { buildShape } from '../../vehicles/fleet/fleetGeometry';
 import { createFleetMaterials, inferPaintPreset } from '../../vehicles/fleet/fleetMaterials';
 import { fleetPaint } from '../../vehicles/fleet/fleetPaint';
 import { makeContactShadowTexture } from '../../driving/trackMaterials';
+import { getVehicleAssetManifest, getVersionedAssetUrl } from '../../data/vehicleAssetManifest';
 import type { DrivingVehicleConfig } from '../../driving/vehicleConfig';
 import type { VehicleDynamicState } from '../../driving/vehicleDynamics';
 import { CockpitAssembly } from './CockpitAssembly';
@@ -267,7 +268,9 @@ function BentleyBlenderDriveMesh({
   cockpitActive?: boolean;
   speedUnit?: 'kmh' | 'mph';
 }) {
-  const gltf = useGLTF('/models/bentley-continental-gt-speed/model.glb', false, true);
+  const manifest = getVehicleAssetManifest('bentley-continental-gt-speed');
+  const glbUrl = getVersionedAssetUrl(manifest.drivingModelPath, manifest.assetVersion) ?? '/models/bentley-continental-gt-speed/model.glb?v=v3';
+  const gltf = useGLTF(glbUrl, false, true);
   const rootRef = useRef<THREE.Group>(null);
   const bodyTiltRef = useRef<THREE.Group>(null);
 
@@ -283,18 +286,10 @@ function BentleyBlenderDriveMesh({
     clone.traverse((o) => {
       if (o.name === 'WheelFrontL' || o.name === 'WheelFrontR') {
         wF.push(o);
-        cockpitHide.push(o);
       } else if (o.name === 'WheelRearL' || o.name === 'WheelRearR') {
         wR.push(o);
-      } else if (
-        o.name === 'Glasshouse' ||
-        o.name === 'Windscreen' ||
-        o.name === 'RearWindow' ||
-        o.name.startsWith('FrontGrille') ||
-        o.name.startsWith('Grille') ||
-        o.name.startsWith('Headlight') ||
-        o.name === 'FrontSplitter'
-      ) {
+      }
+      if (manifest.cockpitHidePrefixes.some((pfx) => o.name.startsWith(pfx))) {
         cockpitHide.push(o);
       }
       if ((o as THREE.Mesh).isMesh) {
@@ -317,7 +312,7 @@ function BentleyBlenderDriveMesh({
       }
     });
     return { scene: clone, wheelsF: wF, wheelsR: wR, tailMats: tMats, headMats: hMats, shadowTex, cockpitHide };
-  }, [gltf.scene]);
+  }, [gltf.scene, manifest.cockpitHidePrefixes]);
 
   useEffect(() => {
     for (const o of cockpitHide) o.visible = !cockpitActive;
@@ -367,11 +362,11 @@ function BentleyBlenderDriveMesh({
   return (
     <group ref={rootRef}>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.085, 0]}>
-        <planeGeometry args={[2.65, 5.45]} />
+        <planeGeometry args={manifest.shadowFootprintM} />
         <meshBasicMaterial map={shadowTex} transparent depthWrite={false} />
       </mesh>
       <group ref={bodyTiltRef}>
-        <group position={[0, 0.08, 0]}>
+        <group position={[0, manifest.groundLiftM, 0]}>
           <primitive object={scene} />
         </group>
         {cockpitActive && cfg && <CockpitAssembly cfg={cfg} stateRef={stateRef} unit={speedUnit} />}

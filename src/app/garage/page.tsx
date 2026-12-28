@@ -6,6 +6,7 @@ import { VEHICLE_REGISTRY } from '../../data/vehicleRegistry';
 import { getApprovedModel } from '../../data/approvedModels';
 import { silhouetteOf } from '../../vehicles/fleet/silhouette';
 import { getVehicleReadiness, getFleetReadinessSummary } from '../../driving/readinessRegistry';
+import { getVehicleAssetManifest } from '../../data/vehicleAssetManifest';
 import { FleetReadinessPanel } from '../../components/FleetReadinessPanel';
 
 export const metadata: Metadata = {
@@ -42,6 +43,7 @@ const rows: GarageRowItem[] = Object.entries(VEHICLE_REGISTRY)
     const powerKW = r.electricDrive?.combinedOutputPowerKW?.value ?? r.engine?.peakPowerKW?.value ?? (r.engine?.peakPowerHP?.value ? Math.round(r.engine.peakPowerHP.value * 0.7457) : null);
     const accel0to100 = r.performance?.acceleration0to100KMH?.value ?? null;
     const readiness = getVehicleReadiness(id);
+    const asset = getVehicleAssetManifest(id);
     return {
       id,
       make: r.make,
@@ -52,6 +54,7 @@ const rows: GarageRowItem[] = Object.entries(VEHICLE_REGISTRY)
       powerKW,
       accel0to100,
       readinessTier: readiness.tier,
+      assetTierLabel: asset.tierLabel,
       evidence: countEvidence(r),
       has3D: true, // every car opens in the 3D workbench (the 911 with a stand-in body, others illustrative)
       standIn: !!model?.standIn,

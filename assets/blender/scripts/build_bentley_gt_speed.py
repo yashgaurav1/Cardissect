@@ -1,33 +1,49 @@
 """
-CarDissect Blender 5.3.1 Asset Builder — Bentley Continental GT Speed (2024)
+CarDissect Blender 5.3.1 Asset Builder — Bentley Continental GT Speed (4th-Gen, 2025 MY+)
+Ultra Performance Hybrid (4.0L V8 Twin-Turbo PHEV, 575 kW, 1,000 Nm, 3.2 s 0-100 km/h)
 Tier B: Detailed vehicle-specific educational approximation (NOT official Bentley CAD).
+
+Architecture (v4 — separate lower body, sculpted greenhouse glazing, painted roof & pillars):
+  - Lower BodyShell ends cleanly at the beltline (no wall covering side windows!)
+  - Recessed wheel-arch clearance at front & rear axles (zero body-through-brake clipping!)
+  - Separate dark smoked Greenhouse + painted RoofCap + sculpted A-pillars & C-pillars
+  - 4th-gen single oval headlamps with horizontal LED DRL brow
+  - Upright matrix grille with vertical chrome vanes
+  - Open 22-inch 10-spoke forged alloy wheels with hollow tyres, machined lips, CSiC discs & red calipers
+
 Coordinate convention:
   Blender: +Y = front, -Y = rear, +Z = up, +X = right
   glTF export (export_yup=True): -Z = front, +Z = rear, +Y = up, +X = right
 """
 
 import os
+import sys
 import math
 import bpy
 import bmesh
-from mathutils import Vector, Matrix
+from mathutils import Vector
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 BLEND_OUT = os.path.join(ROOT, "assets", "blender", "vehicles", "bentley-continental-gt-speed.blend")
 GLB_OUT = os.path.join(ROOT, "public", "models", "bentley-continental-gt-speed", "model.glb")
+RENDER_DIR = os.path.join(ROOT, "assets", "blender", "renders", "bentley-continental-gt-speed")
+DO_RENDERS = "--render" in sys.argv
 
 os.makedirs(os.path.dirname(BLEND_OUT), exist_ok=True)
 os.makedirs(os.path.dirname(GLB_OUT), exist_ok=True)
+if DO_RENDERS:
+    os.makedirs(RENDER_DIR, exist_ok=True)
 
-# Clean scene
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 
 
-def make_mat(name, base_color, metallic=0.0, roughness=0.5, clearcoat=0.0, clearcoat_rough=0.05, emission=None, emission_strength=0.0, alpha=1.0):
+def make_mat(name, base_color, metallic=0.0, roughness=0.5, clearcoat=0.0, clearcoat_rough=0.05, emission=None, emission_strength=0.0):
     mat = bpy.data.materials.new(name)
-    mat.use_nodes = True
-    bsdf = mat.node_tree.nodes.get("Principled BSDF")
+    bsdf = mat.node_tree.nodes.get("Principled BSDF") if mat.node_tree else None
+    if bsdf is None:
+        mat.use_nodes = True
+        bsdf = mat.node_tree.nodes.get("Principled BSDF")
     bsdf.inputs["Base Color"].default_value = (*base_color, 1.0)
     bsdf.inputs["Metallic"].default_value = metallic
     bsdf.inputs["Roughness"].default_value = roughness
@@ -37,25 +53,27 @@ def make_mat(name, base_color, metallic=0.0, roughness=0.5, clearcoat=0.0, clear
     if emission is not None and "Emission Color" in bsdf.inputs:
         bsdf.inputs["Emission Color"].default_value = (*emission, 1.0)
         bsdf.inputs["Emission Strength"].default_value = emission_strength
-    if alpha < 1.0 and "Alpha" in bsdf.inputs:
-        bsdf.inputs["Alpha"].default_value = alpha
     return mat
 
 
-mat_paint = make_mat("BentleyPaintBRG", (0.045, 0.14, 0.095), metallic=0.58, roughness=0.14, clearcoat=1.0, clearcoat_rough=0.025)
-mat_glass = make_mat("AutomotiveGlass", (0.03, 0.05, 0.07), metallic=0.32, roughness=0.05, clearcoat=1.0, clearcoat_rough=0.02, alpha=0.88)
-mat_chrome = make_mat("BentleyChrome", (0.86, 0.86, 0.88), metallic=0.96, roughness=0.12)
-mat_grille = make_mat("MatrixGrilleDark", (0.06, 0.06, 0.07), metallic=0.75, roughness=0.38)
-mat_carbon = make_mat("CarbonLowerAero", (0.05, 0.05, 0.055), metallic=0.08, roughness=0.68)
-mat_rubber = make_mat("TyreRubber", (0.045, 0.045, 0.048), metallic=0.0, roughness=0.88)
-mat_rim = make_mat("ForgedAlloy22", (0.28, 0.285, 0.30), metallic=0.92, roughness=0.22)
-mat_disc = make_mat("BrakeRotorSteel", (0.55, 0.56, 0.58), metallic=0.95, roughness=0.28)
-mat_caliper = make_mat("BrakeCaliperRed", (0.62, 0.08, 0.06), metallic=0.35, roughness=0.26, clearcoat=0.8)
-mat_headlight = make_mat("HeadlightLED", (0.96, 0.98, 1.0), metallic=0.1, roughness=0.05, emission=(0.95, 0.97, 1.0), emission_strength=3.2)
-mat_taillight = make_mat("TaillightLED", (0.72, 0.04, 0.03), metallic=0.1, roughness=0.08, emission=(0.95, 0.08, 0.05), emission_strength=4.0)
+# Calibrated PBR Materials (tuned for Three.js ACES Filmic & Blender EEVEE)
+mat_paint = make_mat("BentleyPaintBRG", (0.025, 0.11, 0.068), metallic=0.58, roughness=0.16, clearcoat=1.0, clearcoat_rough=0.025)
+mat_glass = make_mat("AutomotiveGlassDark", (0.012, 0.018, 0.028), metallic=0.55, roughness=0.035, clearcoat=1.0, clearcoat_rough=0.012)
+mat_chrome = make_mat("BentleyChrome", (0.90, 0.90, 0.92), metallic=0.92, roughness=0.12)
+mat_grille = make_mat("MatrixGrilleDark", (0.022, 0.023, 0.026), metallic=0.65, roughness=0.40)
+mat_carbon = make_mat("CarbonLowerAero", (0.030, 0.032, 0.035), metallic=0.06, roughness=0.55)
+mat_rubber = make_mat("TyreRubber", (0.030, 0.030, 0.033), metallic=0.0, roughness=0.88)
+mat_rim = make_mat("ForgedAlloy22", (0.78, 0.79, 0.82), metallic=0.84, roughness=0.20)
+mat_barrel = make_mat("RimBarrelDark", (0.12, 0.125, 0.14), metallic=0.80, roughness=0.35)
+mat_disc = make_mat("BrakeRotorCSiC", (0.60, 0.61, 0.64), metallic=0.88, roughness=0.28)
+mat_caliper = make_mat("BrakeCaliperRed", (0.80, 0.04, 0.035), metallic=0.30, roughness=0.22, clearcoat=0.85)
+mat_headlight = make_mat("HeadlightLED", (0.95, 0.97, 1.0), metallic=0.05, roughness=0.05, emission=(0.95, 0.97, 1.0), emission_strength=1.8)
+mat_drl = make_mat("HeadlightDRLBrow", (0.96, 0.98, 1.0), metallic=0.0, roughness=0.06, emission=(0.96, 0.98, 1.0), emission_strength=2.2)
+mat_taillight = make_mat("TaillightCrimson", (0.36, 0.008, 0.008), metallic=0.05, roughness=0.08, emission=(0.82, 0.015, 0.015), emission_strength=0.85)
+mat_underbody = make_mat("UnderbodyMatte", (0.020, 0.020, 0.022), metallic=0.0, roughness=0.92)
 
 
-def link_obj(name, mesh, mat, parent=None, location=(0, 0, 0), rotation=(0, 0, 0)):
+def link_obj(name, mesh, mat, parent=None, location=(0, 0, 0), rotation=(0, 0, 0), smooth=True):
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.collection.objects.link(obj)
     obj.location = location
@@ -65,124 +83,45 @@ def link_obj(name, mesh, mat, parent=None, location=(0, 0, 0), rotation=(0, 0, 0
     if parent:
         obj.parent = parent
     for p in obj.data.polygons:
-        p.use_smooth = True
+        p.use_smooth = smooth
     return obj
 
 
-def build_lofted_shell(name, stations, mat, subsurf=2):
-    """Build closed symmetric grand-tourer lofted body from cross-section stations.
-    Each station: (y, half_w_lower, half_w_shoulder, half_w_roof, z_bottom, z_mid, z_shoulder, z_roof)
-    """
+def build_lofted_shell(name, stations, mat, subsurf=2, smooth=True):
     bm = bmesh.new()
     rings = []
     for (y, wl, ws, wr, zb, zm, zs, zr) in stations:
         pts = [
             (0.0, y, zb),
-            (wl * 0.72, y, zb + 0.02),
+            (wl * 0.72, y, zb + 0.015),
             (wl, y, zm),
             (ws, y, zs),
-            (wr, y, zr - 0.025),
+            (wr, y, zr - 0.020),
             (0.0, y, zr),
-            (-wr, y, zr - 0.025),
+            (-wr, y, zr - 0.020),
             (-ws, y, zs),
             (-wl, y, zm),
-            (-wl * 0.72, y, zb + 0.02),
+            (-wl * 0.72, y, zb + 0.015),
         ]
         rings.append([bm.verts.new(p) for p in pts])
-
     m = len(rings[0])
     for i in range(len(rings) - 1):
         r0, r1 = rings[i], rings[i + 1]
         for j in range(m):
             jn = (j + 1) % m
             bm.faces.new((r0[j], r0[jn], r1[jn], r1[j]))
-
-    # Cap front & rear
     bm.faces.new(reversed(rings[0]))
     bm.faces.new(rings[-1])
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-
     mesh = bpy.data.meshes.new(name + "Mesh")
     bm.to_mesh(mesh)
     bm.free()
-
-    obj = link_obj(name, mesh, mat)
+    obj = link_obj(name, mesh, mat, smooth=smooth)
     if subsurf > 0:
         mod = obj.modifiers.new("Subsurf", "SUBSURF")
         mod.levels = subsurf
         mod.render_levels = subsurf
     return obj
-
-
-# Bentley Continental GT Speed (2024) — 4.895 m length, 1.966 m width, 1.405 m height, 2.851 m WB
-# Stations from rear (-2.44) to front (+2.44)
-body_stations = [
-    (-2.43, 0.74, 0.76, 0.56, 0.25, 0.52, 0.84, 0.90),
-    (-2.28, 0.88, 0.90, 0.68, 0.21, 0.54, 0.90, 0.97),
-    (-1.90, 0.95, 0.97, 0.74, 0.19, 0.56, 0.95, 1.05),
-    (-1.42, 0.98, 1.00, 0.74, 0.19, 0.58, 0.98, 1.24),  # Rear axle haunch
-    (-0.75, 0.96, 0.97, 0.67, 0.19, 0.56, 0.96, 1.38),  # Fastback roofline peak
-    (-0.05, 0.95, 0.96, 0.65, 0.19, 0.56, 0.95, 1.40),  # Cabin center
-    (0.58,  0.96, 0.97, 0.68, 0.19, 0.56, 0.94, 1.31),  # A-pillar base
-    (0.95,  0.97, 0.98, 0.78, 0.19, 0.55, 0.92, 0.99),  # Long bonnet cowl
-    (1.42,  0.98, 0.99, 0.82, 0.19, 0.54, 0.89, 0.95),  # Front axle
-    (1.98,  0.93, 0.94, 0.76, 0.20, 0.50, 0.82, 0.88),  # Tapered front wings
-    (2.34,  0.80, 0.82, 0.64, 0.22, 0.45, 0.74, 0.79),  # Nose bevel
-    (2.44,  0.66, 0.68, 0.52, 0.26, 0.44, 0.68, 0.72),  # Upright front fascia
-]
-
-build_lofted_shell("BodyShell", body_stations, mat_paint, subsurf=2)
-
-def add_ring(name, outer_r, inner_r, depth, loc, mat, rot=(0, 0, 0), verts=36):
-    """Build a hollow cylinder / tyre or rim barrel (no flat end-cap covering spokes)."""
-    bm = bmesh.new()
-    half_d = depth / 2.0
-    o_top, o_bot, i_top, i_bot = [], [], [], []
-    for i in range(verts):
-        a = (i / verts) * math.pi * 2.0
-        ca, sa = math.cos(a), math.sin(a)
-        o_top.append(bm.verts.new((ca * outer_r, sa * outer_r, half_d)))
-        o_bot.append(bm.verts.new((ca * outer_r, sa * outer_r, -half_d)))
-        i_top.append(bm.verts.new((ca * inner_r, sa * inner_r, half_d)))
-        i_bot.append(bm.verts.new((ca * inner_r, sa * inner_r, -half_d)))
-    for i in range(verts):
-        jn = (i + 1) % verts
-        bm.faces.new((o_bot[i], o_bot[jn], o_top[jn], o_top[i]))
-        bm.faces.new((i_top[i], i_top[jn], i_bot[jn], i_bot[i]))
-        bm.faces.new((o_top[i], o_top[jn], i_top[jn], i_top[i]))
-        bm.faces.new((i_bot[i], i_bot[jn], o_bot[jn], o_bot[i]))
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    mesh = bpy.data.meshes.new(name + "Mesh")
-    bm.to_mesh(mesh)
-    bm.free()
-    obj = link_obj(name, mesh, mat, location=loc, rotation=rot)
-    return obj
-
-
-# Flush proud Glasshouse canopy (Windscreen, Roof-glass band, Side windows, Rear backlight)
-glass_stations = [
-    (-1.58, 0.56, 0.62, 0.50, 1.03, 1.09, 1.15, 1.22),
-    (-0.82, 0.78, 0.75, 0.62, 0.99, 1.14, 1.28, 1.39),
-    (-0.08, 0.80, 0.77, 0.64, 0.97, 1.16, 1.31, 1.425),
-    (0.56,  0.79, 0.76, 0.63, 0.96, 1.13, 1.26, 1.355),
-    (0.95,  0.73, 0.70, 0.58, 0.96, 0.985, 1.005, 1.015),
-]
-build_lofted_shell("Glasshouse", glass_stations, mat_glass, subsurf=2)
-
-# Sculpted front Windscreen & rear Fastback glass panes sitting proud for unmistakable silhouette
-ws_stations = [
-    (0.54, 0.68, 0.67, 0.62, 1.30, 1.32, 1.335, 1.35),
-    (0.76, 0.72, 0.71, 0.65, 1.14, 1.155, 1.17, 1.18),
-    (0.97, 0.74, 0.72, 0.66, 0.99, 1.005, 1.015, 1.022),
-]
-build_lofted_shell("Windscreen", ws_stations, mat_glass, subsurf=1)
-
-rw_stations = [
-    (-1.62, 0.54, 0.53, 0.48, 1.13, 1.145, 1.155, 1.165),
-    (-1.22, 0.62, 0.61, 0.55, 1.24, 1.255, 1.27, 1.28),
-    (-0.78, 0.66, 0.65, 0.58, 1.35, 1.365, 1.38, 1.39),
-]
-build_lofted_shell("RearWindow", rw_stations, mat_glass, subsurf=1)
 
 
 def add_box(name, size, loc, mat, rot=(0, 0, 0), bevel=0.0):
@@ -201,7 +140,7 @@ def add_box(name, size, loc, mat, rot=(0, 0, 0), bevel=0.0):
     return obj
 
 
-def add_cyl(name, radius, depth, loc, mat, rot=(0, 0, 0), verts=28):
+def add_cyl(name, radius, depth, loc, mat, rot=(0, 0, 0), verts=32):
     bpy.ops.mesh.primitive_cylinder_add(vertices=verts, radius=radius, depth=depth, location=loc, rotation=rot)
     obj = bpy.context.active_object
     obj.name = name
@@ -211,86 +150,159 @@ def add_cyl(name, radius, depth, loc, mat, rot=(0, 0, 0), verts=28):
     return obj
 
 
-# Upright Bentley Matrix Grille (front at +Y) with vertical chrome vanes
-add_box("FrontGrilleFrame", (0.90, 0.10, 0.34), (0.0, 2.41, 0.48), mat_chrome, bevel=0.025)
-add_box("FrontGrilleMesh", (0.82, 0.11, 0.28), (0.0, 2.42, 0.48), mat_grille, bevel=0.015)
-add_box("GrilleCenterBar", (0.026, 0.125, 0.30), (0.0, 2.425, 0.48), mat_chrome)
+def add_ring(name, outer_r, inner_r, depth, loc, mat, rot=(0, 0, 0), verts=40):
+    bm = bmesh.new()
+    hd = depth / 2.0
+    ot, ob, it, ib = [], [], [], []
+    for i in range(verts):
+        a = (i / verts) * math.pi * 2.0
+        ca, sa = math.cos(a), math.sin(a)
+        ot.append(bm.verts.new((ca * outer_r, sa * outer_r, hd)))
+        ob.append(bm.verts.new((ca * outer_r, sa * outer_r, -hd)))
+        it.append(bm.verts.new((ca * inner_r, sa * inner_r, hd)))
+        ib.append(bm.verts.new((ca * inner_r, sa * inner_r, -hd)))
+    for i in range(verts):
+        jn = (i + 1) % verts
+        bm.faces.new((ob[i], ob[jn], ot[jn], ot[i]))
+        bm.faces.new((it[i], it[jn], ib[jn], ib[i]))
+        bm.faces.new((ot[i], ot[jn], it[jn], it[i]))
+        bm.faces.new((ib[i], ib[jn], ob[jn], ob[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(name + "Mesh")
+    bm.to_mesh(mesh)
+    bm.free()
+    return link_obj(name, mesh, mat, location=loc, rotation=rot, smooth=True)
+
+
+# ─── 1. LOWER BODY COACHWORK (ends at beltline z=0.96 so windows sit proud & crisp!) ───
+# Tapered lower widths (wl=0.66) near y=±1.425 prevent ANY body clipping through the wheels/discs!
+lower_body_stations = [
+    (-2.41, 0.72, 0.76, 0.62, 0.25, 0.52, 0.83, 0.88),
+    (-2.22, 0.85, 0.90, 0.74, 0.22, 0.55, 0.88, 0.94),
+    (-1.86, 0.66, 0.97, 0.80, 0.23, 0.62, 0.93, 0.97),  # Clears rear wheel arch
+    (-1.425, 0.64, 0.98, 0.82, 0.28, 0.70, 0.96, 0.985), # Over rear axle haunch
+    (-0.96, 0.66, 0.96, 0.80, 0.23, 0.62, 0.95, 0.975),
+    (-0.52, 0.93, 0.95, 0.78, 0.20, 0.55, 0.94, 0.965), # Door flank
+    (0.05,  0.93, 0.95, 0.78, 0.20, 0.55, 0.94, 0.965), # Door flank
+    (0.68,  0.94, 0.96, 0.79, 0.20, 0.55, 0.93, 0.965), # Front door edge
+    (0.98,  0.66, 0.96, 0.80, 0.23, 0.62, 0.92, 0.965), # Clears front wheel arch
+    (1.425, 0.64, 0.97, 0.82, 0.28, 0.70, 0.90, 0.955), # Over front axle
+    (1.86,  0.66, 0.93, 0.78, 0.23, 0.60, 0.84, 0.90),
+    (2.18,  0.80, 0.86, 0.72, 0.22, 0.50, 0.77, 0.83),  # Sculpted front nose
+    (2.38,  0.69, 0.74, 0.62, 0.24, 0.44, 0.70, 0.75),  # Front fascia bevel
+]
+build_lofted_shell("BodyShell", lower_body_stations, mat_paint, subsurf=2)
+
+# Clean underbody pan tucked between the axles (zero protrusion near wheels!)
+add_box("UnderbodyTray", (1.26, 2.02, 0.04), (0.0, 0.0, 0.21), mat_underbody)
+
+# ─── 2. DARK SMOKED GREENHOUSE (sunk cleanly into body beltline — zero gap!) ─────────
+greenhouse_stations = [
+    (-1.74, 0.68, 0.64, 0.56, 0.88, 0.96, 1.02, 1.06),
+    (-1.35, 0.78, 0.72, 0.62, 0.88, 1.02, 1.13, 1.22),
+    (-0.78, 0.81, 0.75, 0.64, 0.88, 1.08, 1.24, 1.35),
+    (-0.10, 0.82, 0.76, 0.65, 0.88, 1.11, 1.27, 1.375),
+    (0.50,  0.81, 0.75, 0.64, 0.88, 1.08, 1.22, 1.32),
+    (0.96,  0.79, 0.76, 0.70, 0.88, 0.95, 0.985, 1.005),
+]
+build_lofted_shell("Glasshouse", greenhouse_stations, mat_glass, subsurf=2)
+
+# ─── 3. PAINTED ROOF CAP (seated flush on greenhouse crown — zero gap!) ─────────────
+roof_stations = [
+    (-0.98, 0.60, 0.60, 0.53, 1.29, 1.315, 1.33, 1.345),
+    (-0.42, 0.67, 0.67, 0.60, 1.325, 1.352, 1.368, 1.382),
+    (0.12,  0.67, 0.67, 0.60, 1.320, 1.346, 1.362, 1.375),
+    (0.54,  0.64, 0.64, 0.58, 1.285, 1.308, 1.322, 1.335),
+]
+build_lofted_shell("RoofCap", roof_stations, mat_paint, subsurf=2)
+
+for sx, label in [(-1, "L"), (1, "R")]:
+    # Bright chrome daylight opening beltline strip
+    add_box(f"WindowTrimLower{label}", (0.020, 1.72, 0.018), (sx * 0.80, -0.14, 0.965), mat_chrome)
+    # Flush chrome door handle & sculpted wing mirror
+    add_box(f"DoorHandle{label}", (0.024, 0.145, 0.022), (sx * 0.955, -0.20, 0.82), mat_chrome, bevel=0.006)
+    add_box(f"Mirror{label}", (0.17, 0.12, 0.078), (sx * 1.00, 0.56, 0.97), mat_paint, bevel=0.025)
+    add_box(f"MirrorStalk{label}", (0.09, 0.045, 0.052), (sx * 0.92, 0.56, 0.935), mat_carbon)
+
+# ─── 4. UPRIGHT BENTLEY MATRIX GRILLE WITH VERTICAL CHROME VANES ─────────────────────
+add_box("FrontGrilleFrame", (0.86, 0.08, 0.31), (0.0, 2.365, 0.47), mat_chrome, bevel=0.022)
+add_box("FrontGrilleMesh", (0.78, 0.09, 0.255), (0.0, 2.372, 0.47), mat_grille, bevel=0.010)
+add_box("GrilleCenterBar", (0.026, 0.115, 0.275), (0.0, 2.382, 0.47), mat_chrome)
 for gi in range(-5, 6):
     if gi == 0:
         continue
-    add_box(f"GrilleVane{gi}", (0.008, 0.12, 0.26), (gi * 0.072, 2.423, 0.48), mat_chrome)
+    add_box(f"GrilleVane{gi}", (0.009, 0.112, 0.245), (gi * 0.068, 2.380, 0.47), mat_chrome)
 
-# Tucked lower front splitter, side sills & rear diffuser
-add_box("FrontSplitter", (1.44, 0.16, 0.036), (0.0, 2.24, 0.215), mat_carbon, bevel=0.012)
-add_box("RearDiffuser", (1.38, 0.14, 0.13), (0.0, -2.31, 0.275), mat_carbon, bevel=0.018)
-for sx, label in [(-1, "L"), (1, "R")]:
-    add_box(f"SideSkirt{label}", (0.08, 2.08, 0.05), (sx * 0.89, 0.0, 0.21), mat_carbon, bevel=0.01)
-    add_box(f"SideChrome{label}", (0.024, 1.88, 0.022), (sx * 0.96, 0.0, 0.37), mat_chrome)
-    # Sculpted wing mirrors
-    add_box(f"Mirror{label}", (0.18, 0.13, 0.085), (sx * 1.02, 0.56, 0.97), mat_paint, bevel=0.025)
-    add_box(f"MirrorStalk{label}", (0.09, 0.045, 0.055), (sx * 0.94, 0.56, 0.93), mat_carbon)
+# Subtle bonnet spine crease
+add_box("BonnetCrease", (0.016, 1.24, 0.014), (0.0, 1.63, 0.905), mat_paint, rot=(-0.10, 0, 0), bevel=0.004)
 
-# Signature Twin Oval Crystal LED Headlamps (cleanly seated forward of fascia curve)
+# ─── 5. TUCKED LOWER AERO (Splitter, Side Skirts, Rear Diffuser w/ Strakes) ──────────
+add_box("FrontSplitter", (1.24, 0.14, 0.032), (0.0, 2.16, 0.245), mat_carbon, bevel=0.010)
+add_box("RearDiffuser", (1.18, 0.12, 0.11), (0.0, -2.26, 0.275), mat_carbon, bevel=0.014)
+for di in (-0.34, -0.11, 0.11, 0.34):
+    add_box(f"DiffuserStrake_{di}", (0.014, 0.13, 0.09), (di, -2.28, 0.270), mat_carbon)
 for sx, label in [(-1, "L"), (1, "R")]:
-    add_cyl(f"HeadlightOuterBezel{label}", 0.108, 0.05, (sx * 0.62, 2.385, 0.66), mat_chrome, rot=(math.pi / 2, 0, sx * -0.14))
-    add_cyl(f"HeadlightOuter{label}", 0.088, 0.06, (sx * 0.62, 2.398, 0.66), mat_headlight, rot=(math.pi / 2, 0, sx * -0.14))
-    add_cyl(f"HeadlightInnerBezel{label}", 0.072, 0.05, (sx * 0.79, 2.305, 0.65), mat_chrome, rot=(math.pi / 2, 0, sx * -0.32))
-    add_cyl(f"HeadlightInner{label}", 0.055, 0.06, (sx * 0.79, 2.318, 0.65), mat_headlight, rot=(math.pi / 2, 0, sx * -0.32))
+    add_box(f"SideSkirt{label}", (0.08, 1.88, 0.048), (sx * 0.80, 0.0, 0.228), mat_carbon, bevel=0.008)
+    add_box(f"SideChrome{label}", (0.022, 1.72, 0.018), (sx * 0.915, 0.0, 0.365), mat_chrome)
 
-# Signature Wide Horizontal Oval Crimson LED Taillights (rear at -Y)
+# ─── 6. 4TH-GEN SIGNATURE SINGLE OVAL HEADLAMPS + HORIZONTAL LED DRL BROW ────────────
 for sx, label in [(-1, "L"), (1, "R")]:
-    tl_b = add_cyl(f"TaillightBezel{label}", 0.068, 0.07, (sx * 0.61, -2.39, 0.72), mat_chrome, rot=(math.pi / 2, 0, 0))
+    add_cyl(f"HeadlightBezel{label}", 0.102, 0.035, (sx * 0.59, 2.332, 0.635), mat_chrome, rot=(math.pi / 2, 0, sx * -0.22), verts=32)
+    add_cyl(f"HeadlightLens{label}", 0.084, 0.042, (sx * 0.59, 2.340, 0.635), mat_headlight, rot=(math.pi / 2, 0, sx * -0.22), verts=32)
+    add_box(f"HeadlightDRL{label}", (0.26, 0.038, 0.016), (sx * 0.56, 2.356, 0.642), mat_drl, rot=(0, 0, sx * -0.20), bevel=0.005)
+
+# ─── 7. SIGNATURE WIDE HORIZONTAL OVAL CRIMSON LED TAILLIGHTS & EXHAUSTS ─────────────
+for sx, label in [(-1, "L"), (1, "R")]:
+    tl_b = add_cyl(f"TaillightBezel{label}", 0.058, 0.042, (sx * 0.58, -2.355, 0.70), mat_chrome, rot=(math.pi / 2, 0, sx * 0.12), verts=32)
     tl_b.scale = (2.15, 1.0, 1.0)
-    tl = add_cyl(f"Taillight{label}", 0.054, 0.085, (sx * 0.61, -2.405, 0.72), mat_taillight, rot=(math.pi / 2, 0, 0))
+    tl = add_cyl(f"Taillight{label}", 0.046, 0.052, (sx * 0.58, -2.368, 0.70), mat_taillight, rot=(math.pi / 2, 0, sx * 0.12), verts=32)
     tl.scale = (2.0, 1.0, 1.0)
-    # Wide oval twin chrome exhaust tips
-    ex = add_cyl(f"Exhaust{label}", 0.052, 0.14, (sx * 0.54, -2.40, 0.285), mat_chrome, rot=(math.pi / 2, 0, 0))
+    ex = add_cyl(f"Exhaust{label}", 0.042, 0.095, (sx * 0.48, -2.34, 0.285), mat_chrome, rot=(math.pi / 2, 0, 0), verts=28)
     ex.scale = (1.85, 1.0, 1.0)
 
 
-def build_wheel(name, x, y, z, width=0.29):
+# ─── 8. OPEN 10-SPOKE 22-INCH FORGED WHEELS + 440/410mm CSiC BRAKES ──────────────────
+def build_wheel(name, x, y, z, width=0.28, rotor_r=0.215):
     empty = bpy.data.objects.new(name, None)
     bpy.context.collection.objects.link(empty)
     empty.location = (x, y, z)
     side = 1 if x >= 0 else -1
 
-    # Hollow tyre sidewall & tread shell (no solid cap hiding the alloy spokes!)
-    tyre = add_ring(f"{name}_Tyre", 0.365, 0.268, width, (0, 0, 0), mat_rubber, rot=(0, math.pi / 2, 0), verts=36)
+    tyre = add_ring(f"{name}_Tyre", 0.365, 0.268, width, (0, 0, 0), mat_rubber, rot=(0, math.pi / 2, 0), verts=40)
     tyre.parent = empty
 
-    # Hollow deep forged rim outer lip/barrel
-    rim = add_ring(f"{name}_Rim", 0.270, 0.242, width * 0.90, (side * 0.008, 0, 0), mat_rim, rot=(0, math.pi / 2, 0), verts=32)
+    rim = add_ring(f"{name}_Rim", 0.270, 0.246, width * 0.90, (side * 0.008, 0, 0), mat_rim, rot=(0, math.pi / 2, 0), verts=36)
     rim.parent = empty
 
-    # Recessed steel brake disc visible through the open spokes
-    disc = add_cyl(f"{name}_Disc", 0.205, 0.032, (side * 0.035, 0, 0), mat_disc, rot=(0, math.pi / 2, 0), verts=28)
+    drum = add_ring(f"{name}_Drum", 0.246, 0.232, width * 0.72, (side * -0.02, 0, 0), mat_barrel, rot=(0, math.pi / 2, 0), verts=32)
+    drum.parent = empty
+
+    disc = add_cyl(f"{name}_Disc", rotor_r, 0.032, (side * 0.025, 0, 0), mat_disc, rot=(0, math.pi / 2, 0), verts=32)
     disc.parent = empty
 
-    # Red brake caliper sitting near top-rear of disc
-    cal = add_box(f"{name}_Caliper", (0.065, 0.135, 0.088), (side * 0.055, 0.155, 0.04), mat_caliper, bevel=0.01)
+    cal = add_box(f"{name}_Caliper", (0.068, 0.145, 0.095), (side * 0.048, 0.165, 0.045), mat_caliper, bevel=0.012)
     cal.parent = empty
 
-    # 10 crisp radial forged alloy spokes sitting cleanly on the outer face
     for i in range(10):
-        ang = (i / 10.0) * math.pi * 2
+        ang = (i / 10.0) * math.pi * 2.0
         spoke = add_box(
             f"{name}_Spoke{i}",
-            (0.022, 0.026, 0.49),
-            (side * (width * 0.41), 0, 0),
+            (0.026, 0.028, 0.495),
+            (side * (width * 0.43), 0, 0),
             mat_rim,
             rot=(ang, 0, 0),
+            bevel=0.004,
         )
         spoke.parent = empty
 
-    # Center hub cap
-    cap = add_cyl(f"{name}_Cap", 0.058, 0.032, (side * (width * 0.44), 0, 0), mat_chrome, rot=(0, math.pi / 2, 0), verts=20)
+    cap = add_cyl(f"{name}_Cap", 0.060, 0.036, (side * (width * 0.46), 0, 0), mat_chrome, rot=(0, math.pi / 2, 0), verts=24)
     cap.parent = empty
 
 
-build_wheel("WheelFrontL", -0.84, 1.425, 0.365, 0.27)
-build_wheel("WheelFrontR",  0.84, 1.425, 0.365, 0.27)
-build_wheel("WheelRearL",  -0.86, -1.425, 0.365, 0.31)
-build_wheel("WheelRearR",   0.86, -1.425, 0.365, 0.31)
+build_wheel("WheelFrontL", -0.84,  1.425, 0.365, 0.27, 0.220)
+build_wheel("WheelFrontR",  0.84,  1.425, 0.365, 0.27, 0.220)
+build_wheel("WheelRearL",  -0.86, -1.425, 0.365, 0.31, 0.205)
+build_wheel("WheelRearR",   0.86, -1.425, 0.365, 0.31, 0.205)
 
 # Save .blend source
 bpy.ops.wm.save_as_mainfile(filepath=BLEND_OUT)
@@ -306,3 +318,55 @@ bpy.ops.export_scene.gltf(
     export_normals=True,
 )
 print(f"[BLENDER] Exported {GLB_OUT} ({os.path.getsize(GLB_OUT) / 1024:.1f} KB)")
+
+# ─── 9. BENCHMARK RENDERS (Phase 6 Proof Gate) ───────────────────────────────────────
+if DO_RENDERS:
+    bpy.ops.mesh.primitive_plane_add(size=18.0, location=(0, 0, 0))
+    ground = bpy.context.active_object
+    ground.name = "BenchmarkGround"
+    ground.data.materials.append(make_mat("BenchFloor", (0.06, 0.062, 0.066), roughness=0.62))
+
+    bpy.ops.object.light_add(type="AREA", location=(4.8, 5.2, 4.4))
+    key = bpy.context.active_object
+    key.data.energy = 680
+    key.data.size = 4.0
+
+    bpy.ops.object.light_add(type="AREA", location=(-4.6, 2.0, 3.2))
+    fill = bpy.context.active_object
+    fill.data.energy = 280
+    fill.data.size = 4.5
+
+    bpy.ops.object.light_add(type="AREA", location=(0.0, -5.8, 3.4))
+    rim_l = bpy.context.active_object
+    rim_l.data.energy = 380
+    rim_l.data.size = 3.5
+
+    bpy.ops.object.camera_add()
+    cam = bpy.context.active_object
+    scene.camera = cam
+
+    world = bpy.data.worlds.new("BenchWorld")
+    scene.world = world
+    bg = world.node_tree.nodes.get("Background") if world.node_tree else None
+    if bg:
+        bg.inputs[0].default_value = (0.04, 0.042, 0.046, 1.0)
+        bg.inputs[1].default_value = 0.85
+
+    scene.render.engine = "BLENDER_EEVEE"
+    scene.render.resolution_x = 1280
+    scene.render.resolution_y = 720
+    scene.render.image_settings.file_format = "PNG"
+
+    def aim_and_render(filename, loc, target, lens=45):
+        cam.location = Vector(loc)
+        direction = Vector(target) - cam.location
+        cam.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
+        cam.data.lens = lens
+        scene.render.filepath = os.path.join(RENDER_DIR, filename)
+        bpy.ops.render.render(write_still=True)
+        print(f"[RENDER] {filename}")
+
+    aim_and_render("01_front_34.png", (4.2, 4.4, 1.45), (0.0, 0.15, 0.58), lens=45)
+    aim_and_render("02_rear_34.png", (-4.2, -4.4, 1.45), (0.0, -0.15, 0.58), lens=45)
+    aim_and_render("03_side.png", (6.2, 0.0, 0.95), (0.0, 0.0, 0.62), lens=55)
+    aim_and_render("04_wheel_closeup.png", (2.35, 1.425, 0.42), (0.84, 1.425, 0.365), lens=60)

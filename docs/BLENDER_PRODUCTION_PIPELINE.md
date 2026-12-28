@@ -22,30 +22,32 @@ CarDissect uses **Blender 5.3.1** (Apple Silicon macOS native build) as a headle
 
 All vehicle meshes exported from Blender use `export_yup=True`, `export_format='GLB'`, and `export_apply=False` so parented wheel pivots (`WheelFrontL`, `WheelFrontR`, `WheelRearL`, `WheelRearR`) remain independently rotatable around their local axles.
 
-## Benchmark Build: Bentley Continental GT Speed (2024)
+## Benchmark Build: Bentley Continental GT Speed (4th-Gen, 2025 MY+)
 
 - **Script:** `assets/blender/scripts/build_bentley_gt_speed.py`
 - **Editable Source:** `assets/blender/vehicles/bentley-continental-gt-speed.blend`
-- **Runtime Asset:** `public/models/bentley-continental-gt-speed/model.glb` (`437.2 KB`)
-- **Provenance Classification:** `Tier B — Blender educational approximation` (**not** official Bentley CAD or licensed factory geometry)
+- **Runtime Asset:** `public/models/bentley-continental-gt-speed/model.glb` (`767.9 KB`, versioned `?v=v3` via `src/data/vehicleAssetManifest.ts`)
+- **Benchmark Renders:** `assets/blender/renders/bentley-continental-gt-speed/` (`01_front_34.png`, `02_rear_34.png`, `03_side.png`, `04_wheel_closeup.png`)
+- **Provenance Classification:** `Tier B — Blender 5.3.1 educational approximation` (**not** official Bentley CAD or licensed factory geometry)
 
-### Rebuild Command
+### Rebuild & Render Proof Command
 
 ```bash
 /Applications/Blender.app/Contents/MacOS/Blender \
   --background \
-  --python assets/blender/scripts/build_bentley_gt_speed.py
+  --python assets/blender/scripts/build_bentley_gt_speed.py -- --render
 ```
 
 ### Geometry & Hierarchy
 
-- `BodyShell` — Subdivision-modeled (`subsurf=2`) fastback grand-tourer silhouette scaled to `4.895 m` length, `1.966 m` width, `1.405 m` height, `2.851 m` wheelbase.
-- `Glasshouse`, `Windscreen`, `RearWindow` — proud tinted cabin glazing panes (hidden automatically in driver cockpit camera view).
-- `FrontGrilleFrame`, `FrontGrilleMesh`, `GrilleCenterBar`, `GrilleVane*` — upright Bentley-inspired matrix grille assembly with vertical chrome vanes.
-- `FrontSplitter`, `RearDiffuser`, `SideSkirtL/R`, `SideChromeL/R`, `MirrorL/R`, `ExhaustL/R` — tucked lower aero and trim.
-- `HeadlightOuterL/R`, `HeadlightInnerL/R` (+ bezels) — twin oval headlamp assemblies with runtime emissive control.
-- `TaillightL/R` (+ bezels) — wide horizontal oval rear lamps with dynamic brake emissive brightening (`0.65` running -> `3.2` braking).
-- `WheelFrontL`, `WheelFrontR`, `WheelRearL`, `WheelRearR` — parented wheel groups containing hollow `_Tyre` and `_Rim` barrels, 10 exposed `_Spoke*` meshes, `_Cap`, `_Disc`, and `_Caliper`.
+- `BodyShell` — Subdivision-modeled (`subsurf=2`) lower grand-tourer body stopping cleanly at beltline (`z=0.96`), with recessed wheel-arch width pinch for zero body-through-rotor clipping.
+- `Glasshouse` — dark smoked greenhouse glazing sunk into the beltline (`z=0.88`).
+- `RoofCap` — painted roof crown seated flush on the greenhouse.
+- `FrontGrilleFrame`, `FrontGrilleMesh`, `GrilleCenterBar`, `GrilleVane*` — upright Bentley matrix grille assembly with 10 proud vertical chrome vanes.
+- `FrontSplitter`, `RearDiffuser`, `DiffuserStrake_*`, `SideSkirtL/R`, `SideChromeL/R`, `MirrorL/R`, `ExhaustL/R` — tucked lower aero and trim.
+- `HeadlightBezelL/R`, `HeadlightLensL/R`, `HeadlightDRLL/R` — **4th-gen single oval headlamp with horizontal LED DRL brow** (runtime emissive control).
+- `TaillightL/R` (+ bezels) — wide horizontal oval crimson LED rear lamps with dynamic brake emissive brightening (`0.65` running -> `3.2` braking).
+- `WheelFrontL`, `WheelFrontR`, `WheelRearL`, `WheelRearR` — parented wheel groups containing hollow `_Tyre`, `_Rim` lip, dark inner `_Drum`, 10 exposed `_Spoke*` machined alloy meshes, `_Cap`, brushed CSiC `_Disc`, and red `_Caliper`.
 
 ### Runtime Integration
 

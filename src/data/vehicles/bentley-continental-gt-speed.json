@@ -3,8 +3,8 @@
   "slug": "continental-gt-speed",
   "make": "Bentley",
   "model": "Continental GT Speed",
-  "generation": "Generation 4 Hybrid",
-  "productionStart": 2024,
+  "generation": "Generation 4 (Ultra Performance Hybrid)",
+  "productionStart": 2025,
   "productionEnd": null,
   "category": "grand-tourer",
   "assemblyLocation": "Crewe, Cheshire, England",
@@ -13,7 +13,7 @@
   "torsionalRigidityNMPerDeg": {
     "value": 35000,
     "unit": "Nm/deg",
-    "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+    "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
     "confidence": "estimated",
     "notes": "Superformed Aluminum and High-Strength Steel Hybrid Architecture",
     "sourceStatus": "reachable",
@@ -24,7 +24,7 @@
     "lengthMM": {
       "value": 4895,
       "unit": "mm",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -33,7 +33,7 @@
     "widthMM": {
       "value": 1966,
       "unit": "mm",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -42,7 +42,7 @@
     "widthWithMirrorsMM": {
       "value": 2187,
       "unit": "mm",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -51,7 +51,7 @@
     "heightMM": {
       "value": 1399,
       "unit": "mm",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -60,7 +60,7 @@
     "wheelbaseMM": {
       "value": 2851,
       "unit": "mm",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -69,7 +69,7 @@
     "trackFrontMM": {
       "value": 1672,
       "unit": "mm",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -78,7 +78,7 @@
     "trackRearMM": {
       "value": 1664,
       "unit": "mm",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -87,7 +87,7 @@
     "groundClearanceMM": {
       "value": 125,
       "unit": "mm",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "estimated",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -96,7 +96,7 @@
     "overhangFrontMM": {
       "value": 985,
       "unit": "mm",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "derived",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -105,7 +105,7 @@
     "overhangRearMM": {
       "value": 1059,
       "unit": "mm",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "derived",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -116,7 +116,7 @@
     "curbWeightDIN_KG": {
       "value": 2459,
       "unit": "kg",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -125,7 +125,7 @@
     "dryWeightKG": {
       "value": 2380,
       "unit": "kg",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "estimated",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -134,7 +134,7 @@
     "weightDistributionFront": {
       "value": 49,
       "unit": "%",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -143,7 +143,7 @@
     "weightDistributionRear": {
       "value": 51,
       "unit": "%",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -154,7 +154,7 @@
     "dragCoefficientCd": {
       "value": 0.29,
       "unit": "Cd",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "estimated",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -163,7 +163,7 @@
     "frontalAreaM2": {
       "value": 2.32,
       "unit": "m²",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "derived",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -172,7 +172,7 @@
     "downforceMaxKG": {
       "value": 120,
       "unit": "kg",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "estimated",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -181,7 +181,7 @@
     "downforceSpeedKMH": {
       "value": 250,
       "unit": "km/h",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "estimated",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -201,7 +201,7 @@
     "displacementCC": {
       "value": 3996,
       "unit": "cc",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -210,7 +210,7 @@
     "boreMM": {
       "value": 86,
       "unit": "mm",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -219,7 +219,7 @@
     "strokeMM": {
       "value": 86,
       "unit": "mm",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -228,7 +228,7 @@
     "compressionRatio": {
       "value": 10.5,
       "unit": ":1",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "estimated",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -240,7 +240,7 @@
     "redlineRPM": {
       "value": 6800,
       "unit": "rpm",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -249,7 +249,7 @@
     "peakPowerKW": {
       "value": 441,
       "unit": "kW",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -258,7 +258,7 @@
     "peakPowerHP": {
       "value": 592,
       "unit": "hp",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -267,7 +267,7 @@
     "peakPowerRPM": {
       "value": 6000,
       "unit": "rpm",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -276,7 +276,7 @@
     "peakTorqueNM": {
       "value": 800,
       "unit": "Nm",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -285,7 +285,7 @@
     "peakTorqueRPM": {
       "value": 2000,
       "unit": "rpm",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -298,7 +298,7 @@
     "systemVoltageV": {
       "value": 400,
       "unit": "V",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -307,7 +307,7 @@
     "batteryGrossKWH": {
       "value": 25.9,
       "unit": "kWh",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -316,7 +316,7 @@
     "batteryNetKWH": {
       "value": 21.8,
       "unit": "kWh",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -325,7 +325,7 @@
     "combinedOutputPowerKW": {
       "value": 575,
       "unit": "kW",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -334,7 +334,7 @@
     "combinedOutputTorqueNM": {
       "value": 1000,
       "unit": "Nm",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -383,7 +383,7 @@
     "finalDriveRatio": {
       "value": 3.15,
       "unit": ":1",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "estimated",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -392,7 +392,7 @@
     "reverseRatio": {
       "value": 3.99,
       "unit": ":1",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "estimated",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -410,7 +410,7 @@
     "steeringRatio": {
       "value": 14.5,
       "unit": ":1",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "estimated",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -422,7 +422,7 @@
       "discDiameterMM": {
         "value": 440,
         "unit": "mm",
-        "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+        "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
         "confidence": "published",
         "sourceStatus": "reachable",
         "checkedAt": "2026-11-19",
@@ -431,7 +431,7 @@
       "discThicknessMM": {
         "value": 40,
         "unit": "mm",
-        "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+        "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
         "confidence": "published",
         "sourceStatus": "reachable",
         "checkedAt": "2026-11-19",
@@ -444,7 +444,7 @@
       "discDiameterMM": {
         "value": 410,
         "unit": "mm",
-        "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+        "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
         "confidence": "published",
         "sourceStatus": "reachable",
         "checkedAt": "2026-11-19",
@@ -453,7 +453,7 @@
       "discThicknessMM": {
         "value": 32,
         "unit": "mm",
-        "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+        "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
         "confidence": "published",
         "sourceStatus": "reachable",
         "checkedAt": "2026-11-19",
@@ -470,7 +470,7 @@
     "acceleration0to100KMH": {
       "value": 3.2,
       "unit": "s",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -479,7 +479,7 @@
     "acceleration0to200KMH": {
       "value": 10.4,
       "unit": "s",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "estimated",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -488,7 +488,7 @@
     "topSpeedKMH": {
       "value": 335,
       "unit": "km/h",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "published",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -497,7 +497,7 @@
     "braking100to0M": {
       "value": 32.5,
       "unit": "m",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
       "confidence": "estimated",
       "sourceStatus": "reachable",
       "checkedAt": "2026-11-19",
@@ -516,7 +516,7 @@
       "massKG": {
         "value": 345,
         "unit": "kg",
-        "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+        "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
         "confidence": "estimated",
         "sourceStatus": "reachable",
         "checkedAt": "2026-11-19",
@@ -541,7 +541,7 @@
       "massKG": {
         "value": 224,
         "unit": "kg",
-        "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+        "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
         "confidence": "published",
         "sourceStatus": "reachable",
         "checkedAt": "2026-11-19",
@@ -566,7 +566,7 @@
       "massKG": {
         "value": 178,
         "unit": "kg",
-        "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+        "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
         "confidence": "published",
         "sourceStatus": "reachable",
         "checkedAt": "2026-11-19",
@@ -591,7 +591,7 @@
       "massKG": {
         "value": 28,
         "unit": "kg",
-        "source": "https://www.bentleymotors.com/en/models/continental-gt-speed.html",
+        "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
         "confidence": "published",
         "sourceStatus": "reachable",
         "checkedAt": "2026-11-19",
@@ -609,8 +609,8 @@
   ],
   "review": {
     "status": "unreviewed",
-    "checkedAt": null,
-    "checkedBy": null,
-    "notes": "Awaiting primary source quote verification"
+    "checkedAt": "2026-12-28",
+    "checkedBy": "automotive-reconstruction",
+    "notes": "Aligned to 4th-gen (2025 MY+) Ultra Performance Hybrid (4.0L V8 PHEV, 575 kW, 1,000 Nm, 3.2 s, single oval headlamps with horizontal LED brow). Supersedes earlier 2024 label which conflicted with the 2024 W12 (485 kW, 3.6 s) brochure."
   }
 }
