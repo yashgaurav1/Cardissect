@@ -18,13 +18,19 @@ const cspHeader = `
   form-action 'self';
 `.replace(/\s{2,}/g, ' ').trim();
 
+const isGhPages = process.env.GITHUB_PAGES === 'true';
+
 const nextConfig = {
   // `npm run verify` builds into a separate directory so it can run beside `next dev`.
   distDir: process.env.NEXT_DIST_DIR || '.next',
+  ...(isGhPages ? { output: 'export', basePath: '/Cardissect', images: { unoptimized: true } } : {}),
   env: {
     NEXT_PUBLIC_QA: process.env.NEXT_PUBLIC_QA || '',
   },
-  async headers() {
+  ...(isGhPages
+    ? {}
+    : {
+        async headers() {
     return [
       {
         source: '/models/:path*',
@@ -75,6 +81,7 @@ const nextConfig = {
       },
     ];
   },
+      }),
 };
 
 export default nextConfig;
