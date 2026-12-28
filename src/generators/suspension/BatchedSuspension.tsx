@@ -21,9 +21,9 @@ import {
   type SystemIndexEntry,
 } from '../batchedSystemUtils';
 
-const ARMS_ALU_40 = new THREE.Color('#9A958C');
-const SPRING_COAT_40 = new THREE.Color('#3A3732');
-const STEER_45 = new THREE.Color('#666460');
+const ARMS_ALU_40 = new THREE.Color('#B8B3AA');
+const SPRING_COAT_40 = new THREE.Color('#D4A418');
+const STEER_45 = new THREE.Color('#787570');
 const SELECTED_COLOR = new THREE.Color('#F2EDE4');
 const HOVER_COLOR = new THREE.Color('#D8D3CA');
 
