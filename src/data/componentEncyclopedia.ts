@@ -26,6 +26,17 @@ const ENTRIES: EncyclopediaEntry[] = [
     ],
   },
   {
+    match: /caliper/i,
+    label: 'Brake caliper',
+    beginner: 'Squeezes the brake pads tightly against the spinning disc when you press the pedal, turning speed into heat to slow the car down.',
+    engineering: 'Rigid forged monobloc aluminum body bridges the rotor to resist spreading under high hydraulic pressure. Opposed stepped pistons equalize pad pressure and taper leading/trailing thermal wear across the carbon-ceramic friction track while minimizing fluid heat soak.',
+    related: [
+      { code: '50', keyword: 'rotor', label: 'Brake rotor' },
+      { code: '50', keyword: 'pad', label: 'Brake pad' },
+      { code: '50', keyword: 'line', label: 'Braided brake line' },
+    ],
+  },
+  {
     match: /piston/i,
     label: 'Piston',
     beginner: 'Moves up and down inside the cylinder like a bicycle pump plunger, pushed downward by each fuel burn to turn the engine.',

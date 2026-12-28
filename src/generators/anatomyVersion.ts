@@ -1,5 +1,5 @@
 /** Bump whenever scripts/build-anatomy.ts regenerates systems/*.glb or anatomy.index.json. */
-export const ANATOMY_VERSION = '20261226b';
+export const ANATOMY_VERSION = '20261228a';
 
 export function anatomyUrl(path: string): string {
   return `${path}?v=${ANATOMY_VERSION}`;

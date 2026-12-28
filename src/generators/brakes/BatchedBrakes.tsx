@@ -20,12 +20,12 @@ import {
   type SystemIndexEntry,
 } from '../batchedSystemUtils';
 
-const STEEL_COLOR = new THREE.Color('#9C9890');
-const CALIPER_COLOR = new THREE.Color('#4B453E');
-const ROTOR_COLOR = new THREE.Color('#2E2C29');
-const TYRE_COLOR = new THREE.Color('#161618');
-const RIM_COLOR = new THREE.Color('#9A9387');
-const NUT_COLOR = new THREE.Color('#6F685E');
+const STEEL_COLOR = new THREE.Color('#B5B2AC');
+const CALIPER_COLOR = new THREE.Color('#B81D18');
+const ROTOR_COLOR = new THREE.Color('#4E4B46');
+const TYRE_COLOR = new THREE.Color('#18191B');
+const RIM_COLOR = new THREE.Color('#B8B0A2');
+const NUT_COLOR = new THREE.Color('#9E1F1A');
 const SELECTED_COLOR = new THREE.Color('#F2EDE4');
 const HOVER_COLOR = new THREE.Color('#D8D3CA');
 
