@@ -2,9 +2,11 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Compass, Layers, Route, SlidersHorizontal } from 'lucide-react';
 import { SiteHeader } from '../components/SiteHeader';
+import { CarSilhouette } from '../components/CarSilhouette';
 import { LandingScrollController } from '../components/landing/LandingScrollController';
 import { VEHICLE_REGISTRY } from '../data/vehicleRegistry';
 import { APPROVED_MODELS } from '../data/approvedModels';
+import { silhouetteOf } from '../vehicles/fleet/silhouette';
 
 const WORKBENCH = '/car/porsche-911-gt3-rs-992';
 const total = Object.keys(VEHICLE_REGISTRY).length;
@@ -35,6 +37,7 @@ function featuredSummary(id: string) {
     powertrain: `${arch}${asp}`,
     transmission: tx,
     badge: id === 'porsche-911-gt3-rs-992' ? 'Stand-in + 9 system GLBs' : 'Illustrative layout',
+    silhouette: silhouetteOf(v as never),
   };
 }
 
@@ -77,16 +80,16 @@ export default function HomePage() {
               Inspect the 911 GT3 RS <ArrowRight size={15} aria-hidden />
             </Link>
             <Link
+              href="/drive/porsche-911-gt3-rs-992"
+              className="inline-flex items-center gap-2 px-4 py-3 border border-titanium bg-surface text-ivory font-sans text-[14px] hover:border-ivory transition-colors"
+            >
+              Drive on circuit
+            </Link>
+            <Link
               href="/garage"
               className="inline-flex items-center gap-2 font-sans text-[15px] text-ivory border-b border-stone hover:border-ivory pb-0.5 transition-colors"
             >
               Garage · {total} cars
-            </Link>
-            <Link
-              href="/compare"
-              className="inline-flex items-center gap-1.5 font-sans text-[14px] text-ivory-muted hover:text-ivory transition-colors"
-            >
-              Compare architectures <ArrowUpRight size={13} aria-hidden />
             </Link>
           </div>
         </section>
@@ -169,6 +172,7 @@ export default function HomePage() {
                   href={`/car/${car.id}`}
                   className="bg-surface hover:bg-surface-elevated transition-colors p-5 flex flex-col justify-between gap-4 group"
                 >
+                  <CarSilhouette s={car.silhouette} label={`${car.make} ${car.model}, side silhouette`} />
                   <div>
                     <span className="font-mono text-[10px] uppercase tracking-wider text-stone block">{car.year} · {car.layout}</span>
                     <h3 className="font-serif text-[22px] text-ivory mt-1 group-hover:underline decoration-1 underline-offset-4">
@@ -187,16 +191,53 @@ export default function HomePage() {
             </div>
           </section>
 
+          {/* Driving, 3D Cockpit, AI Racing & Multiplayer Paddock */}
+          <section className="py-16 md:py-20 border-b border-surface-border grid md:grid-cols-[220px_1fr] gap-8">
+            <h2 className="font-serif text-[28px] text-ivory font-normal">Drive &amp; Race</h2>
+            <div className="space-y-6">
+              <p className="text-[16px] leading-[26px] text-ivory max-w-2xl">
+                Take any catalogued machine onto the proving circuit with 120 Hz vehicle dynamics, a 3D driver cockpit with live TFT instrumentation, surface-reactive Web Audio, AI opponents, and 2–8 player private WebSocket rooms.
+              </p>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-surface-border border border-surface-border">
+                {[
+                  { href: '/drive/porsche-911-gt3-rs-992', tag: '120 Hz Dynamics', title: 'Proving Circuit', desc: 'Chase, hood, close, and cinematic camera rigs with impulse collisions.' },
+                  { href: '/drive/porsche-911-gt3-rs-992?cockpit=1', tag: '3D TFT Cluster', title: 'Driver Cockpit', desc: 'Animated steering wheel, 9,000 RPM tach, simulated odo, and cabin acoustics.' },
+                  { href: '/drive/porsche-911-gt3-rs-992?mode=race', tag: '911 vs Huracán STO', title: 'AI Racing', desc: '3-tier curvature-planning AI opponents with anti-skip lap timing.' },
+                  { href: '/multiplayer', tag: 'CAR-XXXXXX Rooms', title: '2–8P Paddock', desc: 'Server-authoritative 20 Hz WebSocket rooms with host transfer.' },
+                ].map((item) => (
+                  <Link key={item.title} href={item.href} className="bg-surface hover:bg-surface-elevated p-4 space-y-1.5 transition-colors group">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-stone block">{item.tag}</span>
+                    <div className="font-serif text-[20px] text-ivory group-hover:underline decoration-1 underline-offset-4 flex items-center justify-between">
+                      <span>{item.title}</span>
+                      <ArrowUpRight size={13} className="text-ivory-muted" aria-hidden />
+                    </div>
+                    <p className="text-[12px] leading-[18px] text-ivory-muted">{item.desc}</p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+
           {/* Evidence & Catalogue */}
           <section className="py-16 md:py-20 grid md:grid-cols-[220px_1fr] gap-8">
             <h2 className="font-serif text-[28px] text-ivory font-normal">Evidence</h2>
-            <div className="space-y-4 max-w-2xl">
+            <div className="space-y-4 max-w-3xl">
               <p className="text-[16px] leading-[26px] text-ivory">
                 All {total} cars open in the 3D workbench. The 911 uses a licensed stand-in shell; the remaining {total - with3D} are illustrative parametric builds scaled from each car&apos;s own dimensions, layout, and drivetrain.
               </p>
-              <div className="p-4 border border-surface-border bg-surface font-sans text-[14px] leading-[22px] text-ivory">
-                <span className="font-mono text-stone mr-2">1.</span>
-                Porsche Newsroom, world premiere release, 17 Aug 2022. Published: <span className="font-mono">860 kg</span> downforce at <span className="font-mono">285 km/h</span>. Checked 19 Nov 2026.
+              <div className="grid sm:grid-cols-3 gap-3 font-sans text-[13px] leading-[20px] text-ivory">
+                <div className="p-4 border border-surface-border bg-surface">
+                  <span className="font-mono text-[10px] uppercase text-stone block mb-1">1 · Porsche Newsroom</span>
+                  Published: <span className="font-mono">860 kg</span> downforce at <span className="font-mono">285 km/h</span> (17 Aug 2022).
+                </div>
+                <div className="p-4 border border-surface-border bg-surface">
+                  <span className="font-mono text-[10px] uppercase text-stone block mb-1">2 · Rimac Automobili</span>
+                  Published: <span className="font-mono">1,408 kW</span> quad-motor combined output (1,914 PS).
+                </div>
+                <div className="p-4 border border-surface-border bg-surface">
+                  <span className="font-mono text-[10px] uppercase text-stone block mb-1">3 · Gordon Murray</span>
+                  Published: <span className="font-mono">986 kg</span> target dry weight, 3.9L V12 to 12,100 rpm.
+                </div>
               </div>
               <div className="pt-2 flex flex-wrap gap-6">
                 <Link
@@ -218,14 +259,27 @@ export default function HomePage() {
       </div>
 
       <footer className="border-t border-surface-border bg-background">
-        <div className="max-w-6xl mx-auto px-4 sm:px-8 py-8 flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center font-sans text-[14px] text-ivory-muted">
-          <span>Car Dissect — Explore beyond the surface.</span>
-          <div className="flex flex-wrap gap-4">
-            <Link href="/compare" className="hover:text-ivory transition-colors">Compare</Link>
-            <span>·</span>
-            <Link href="/about" className="hover:text-ivory transition-colors">Sources and licences</Link>
-            <span>·</span>
-            <Link href="/coding-system" className="hover:text-ivory transition-colors">Part codes</Link>
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 py-10 grid grid-cols-1 sm:grid-cols-4 gap-8 font-sans text-[13px] text-ivory-muted">
+          <div className="space-y-1.5">
+            <div className="font-serif text-base text-ivory">Car Dissect</div>
+            <p className="text-xs text-stone">Explore beyond the surface. {total} machines, ADS-2026 anatomy, and physics-driven track simulation.</p>
+          </div>
+          <div className="space-y-1.5 flex flex-col">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-stone">Explore</span>
+            <Link href={WORKBENCH} className="hover:text-ivory">911 GT3 RS Workbench</Link>
+            <Link href="/garage" className="hover:text-ivory">Virtual Garage</Link>
+            <Link href="/compare" className="hover:text-ivory">Architecture Comparison</Link>
+          </div>
+          <div className="space-y-1.5 flex flex-col">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-stone">Drive &amp; Race</span>
+            <Link href="/drive/porsche-911-gt3-rs-992" className="hover:text-ivory">Proving Circuit</Link>
+            <Link href="/drive/porsche-911-gt3-rs-992?cockpit=1" className="hover:text-ivory">3D Driver Cockpit</Link>
+            <Link href="/multiplayer" className="hover:text-ivory">2–8P Multiplayer</Link>
+          </div>
+          <div className="space-y-1.5 flex flex-col">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-stone">Methodology</span>
+            <Link href="/about" className="hover:text-ivory">Sources &amp; Licences</Link>
+            <Link href="/coding-system" className="hover:text-ivory">ADS-2026 System Codes</Link>
           </div>
         </div>
       </footer>

@@ -76,7 +76,7 @@ export function SiteHeader({ make, model, standIn = false, illustrative = false,
 
       {/* Right: Route Links & Command Palette Trigger */}
       <div className="flex items-center gap-2 shrink-0">
-        <nav aria-label="Main" className="hidden md:flex items-center gap-1.5 xl:gap-2.5 font-sans text-[13px] shrink-0">
+        <nav aria-label="Main" className="hidden md:flex items-center gap-1 lg:gap-2.5 font-sans text-[12px] lg:text-[13px] shrink-0">
           {links.map((link) => {
             const isActive =
               link.href === '/'
@@ -86,7 +86,7 @@ export function SiteHeader({ make, model, standIn = false, illustrative = false,
               <Link
                 key={link.href}
                 href={link.href}
-                className={`px-2 py-1 whitespace-nowrap transition-colors ${
+                className={`px-1.5 lg:px-2 py-1 whitespace-nowrap transition-colors ${
                   isActive
                     ? 'text-ivory border-b border-ivory font-medium'
                     : 'text-ivory-muted hover:text-ivory'
