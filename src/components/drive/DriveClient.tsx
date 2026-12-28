@@ -271,8 +271,8 @@ export function DriveClient({
         }}
       />
 
-      {/* Mode switcher & navigation strip */}
-      <div className="fixed top-32 sm:top-20 left-4 sm:left-6 z-40 flex flex-wrap items-center gap-2 pointer-events-auto">
+      {/* Mode switcher & navigation strip — open sky below top card on mobile, bottom-left on desktop (zero collision) */}
+      <div className="fixed top-44 sm:top-auto sm:bottom-14 left-4 sm:left-6 z-40 flex flex-wrap items-center gap-2 pointer-events-auto max-w-[calc(100vw-2rem)] sm:max-w-lg">
         <Link href={`/car/${slug}`} className="inline-flex items-center gap-1 border border-surface-border bg-surface px-2.5 py-1 text-xs text-ivory-muted hover:text-ivory">
           <ArrowLeft size={12} aria-hidden /> Dissect
         </Link>

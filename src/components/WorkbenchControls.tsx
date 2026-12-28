@@ -101,7 +101,7 @@ export function WorkbenchControls({
           <button
             onClick={() => setCameraPreset(cameraPreset === 'driver' ? 'three_quarter' : 'driver')}
             aria-pressed={cameraPreset === 'driver'}
-            className={`hidden items-center gap-2 border px-3 py-1.5 text-[14px] transition-colors sm:ml-3 sm:inline-flex ${cameraPreset === 'driver' ? 'border-titanium text-ivory' : 'border-surface-border text-ivory-muted hover:text-ivory'}`}
+            className={`hidden items-center gap-2 whitespace-nowrap border px-3 py-1.5 text-[14px] transition-colors sm:ml-3 sm:inline-flex ${cameraPreset === 'driver' ? 'border-titanium text-ivory' : 'border-surface-border text-ivory-muted hover:text-ivory'}`}
           >
             <Armchair size={14} aria-hidden /> {cameraPreset === 'driver' ? 'Step out' : 'Sit inside'}
           </button>

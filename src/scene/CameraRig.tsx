@@ -161,9 +161,9 @@ export function CameraRig({ controlsRef, framing, modelSlug }: CameraRigProps) {
     const cam = controls.camera as THREE.PerspectiveCamera;
 
     if (landingWide) {
-      cam.setViewOffset(size.width, size.height, -size.width * 0.225, -size.height * 0.02, size.width, size.height);
+      cam.setViewOffset(size.width, size.height, -size.width * 0.16, -size.height * 0.02, size.width, size.height);
     } else if (landingNarrow) {
-      cam.setViewOffset(size.width, size.height, 0, size.height * 0.23, size.width, size.height);
+      cam.setViewOffset(size.width, size.height, 0, size.height * 0.20, size.width, size.height);
     } else {
       cam.clearViewOffset();
     }

@@ -55,9 +55,9 @@ export function SiteHeader({ make, model, standIn = false, illustrative = false,
         )}
       </div>
 
-      {/* Centre: Car Name in Serif with Italic Emphasis per Section 6 (never overlaps nav) */}
+      {/* Centre: Car Name in Serif with Italic Emphasis per Section 6 (only at 2xl so nav never collides) */}
       {vehicleTitle && (
-        <div className="hidden xl:flex flex-1 min-w-0 items-center justify-center px-3 pointer-events-none select-none">
+        <div className="hidden 2xl:flex flex-1 min-w-0 items-center justify-center px-3 pointer-events-none select-none">
           <span className="font-serif text-base text-ivory tracking-normal truncate">
             {make} <em className="italic font-serif">{model}</em>
           </span>

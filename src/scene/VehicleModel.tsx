@@ -108,6 +108,7 @@ export function VehicleModel({ slug, manifest, lowTier = false }: VehicleModelPr
   const ghostOpacity = useVehicleStore((s) => s.ghostOpacity);
   const selectedPartId = useVehicleStore((s) => s.selectedPartId);
   const isolatedPartId = useVehicleStore((s) => s.isolatedPartId);
+  const cameraPreset = useUIStore((s) => s.cameraPreset);
   const selectPart = useVehicleStore((s) => s.selectPart);
   const isolatePart = useVehicleStore((s) => s.isolatePart);
   const setDissectionLevel = useVehicleStore((s) => s.setDissectionLevel);
@@ -241,6 +242,12 @@ export function VehicleModel({ slug, manifest, lowTier = false }: VehicleModelPr
         continue;
       }
 
+      // Hide windshield wipers in Sit Inside / driver cockpit view so forward sightline is unobstructed
+      if (cameraPreset === 'driver' && mesh.name.toLowerCase().includes('wiper')) {
+        mesh.visible = false;
+        continue;
+      }
+
       const pid = part?.partId ?? null;
       const isSelected = !!pid && pid === selectedPartId;
       const isIsolated = !!pid && pid === isolatedPartId;
@@ -278,7 +285,7 @@ export function VehicleModel({ slug, manifest, lowTier = false }: VehicleModelPr
       else if (pid && pid === hoveredPartId) mat = hoverMat;
       mesh.material = mat;
     }
-  }, [index, dissectionLevel, isolatedPartId, selectedPartId, hoveredPartId, ghostMat, selectedMat, hoverMat]);
+  }, [index, dissectionLevel, isolatedPartId, selectedPartId, hoveredPartId, ghostMat, selectedMat, hoverMat, cameraPreset]);
 
   // Restore the GLB's original materials when the component unmounts.
   useEffect(() => {
