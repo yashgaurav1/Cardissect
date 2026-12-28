@@ -32,14 +32,13 @@ const GHOSTED_ROLES = new Set([
   'lightEmissive', 'headlightEmissive', 'taillightEmissive', 'signalLens', 'underbody',
 ]);
 
-// Stand-in nodes replaced by procedural mechanical systems when level >= 1
+// Stand-in wheels, brakes & interior replaced by Blender/procedural systems when level >= 1 (true 992 2,457 mm wheelbase).
+// Kept visible on Outside (level 0) because the temporary CarConcept stand-in body has a 2,939 mm wheelbase.
 const STANDIN_REPLACED_NODES = new Set([
-  'WheelFrontL', 'WheelFrontR', 'WheelRearL', 'WheelRearR',
-  'WheelFrontLRim', 'WheelFrontRRim', 'WheelRearLRim', 'WheelRearRRim',
+  'WheelFrontL', 'WheelFrontR', 'WheelRearL', 'WheelRearR', 'WheelFrontLRim', 'WheelFrontRRim', 'WheelRearLRim', 'WheelRearRRim',
   'WheelFrontLBrakeDisc', 'WheelFrontRBrakeDisc', 'WheelRearLBrakeDisc', 'WheelRearRBrakeDisc',
   'WheelFrontLBrakePad', 'WheelFrontRBrakePad', 'WheelRearLBrakePad', 'WheelRearRBrakePad',
-  'Axles',
-  'InteriorCage', 'InteriorSeatsColor1', 'InteriorSeatsColor2', 'InteriorSeatsFrame1', 'InteriorSeatsFrame2',
+  'Axles', 'InteriorCage', 'InteriorSeatsColor1', 'InteriorSeatsColor2', 'InteriorSeatsFrame1', 'InteriorSeatsFrame2',
   'InteriorDashMid', 'InteriorDashSides', 'InteriorFloor', 'InteriorFloormats', 'InteriorMid',
   'InteriorPedalAccel', 'InteriorPedalAccelArm', 'InteriorPedalBrake', 'InteriorPedalBrakeArm',
   'InteriorPillar', 'InteriorSteeringBase', 'InteriorSteeringEmblem',
@@ -49,17 +48,13 @@ const STANDIN_REPLACED_NODES = new Set([
   'InteriorDoorR01', 'InteriorDoorR02', 'InteriorDoorR03', 'InteriorDoorR04', 'InteriorDoorR05', 'InteriorDoorR06',
   'InteriorDoorL01', 'InteriorDoorL02', 'InteriorDoorL03', 'InteriorDoorL04', 'InteriorDoorL05', 'InteriorDoorL06',
 ]);
-
-function isReplacedStandIn(obj: THREE.Object3D): boolean {
-  let cur: THREE.Object3D | null = obj;
-  while (cur) {
-    if (cur.name && (STANDIN_REPLACED_NODES.has(cur.name) || /^InteriorSeats(Color|Frame)[12](_|$)/.test(cur.name))) {
-      return true;
-    }
-    cur = cur.parent;
+function hasAncestorName(obj: THREE.Object3D, set: Set<string>, rx?: RegExp): boolean {
+  for (let cur: THREE.Object3D | null = obj; cur; cur = cur.parent) {
+    if (cur.name && (set.has(cur.name) || rx?.test(cur.name))) return true;
   }
   return false;
 }
+const isReplacedStandIn = (obj: THREE.Object3D) => hasAncestorName(obj, STANDIN_REPLACED_NODES, /^InteriorSeats(Color|Frame)[12](_|$)/);
 
 function isHiddenByManifest(obj: THREE.Object3D, hideSet: Set<string>): boolean {
   let cur: THREE.Object3D | null = obj;
@@ -252,7 +247,7 @@ export function VehicleModel({ slug, manifest, lowTier = false }: VehicleModelPr
       const isSelected = !!pid && pid === selectedPartId;
       const isIsolated = !!pid && pid === isolatedPartId;
 
-      // Stand-in wheels, brakes, and interior are replaced by procedural systems at level >= 1
+      // Stand-in wheels, brakes & interior are replaced by Blender 50.glb / 55.glb & procedural systems at level >= 1
       if (isLevel1OrHigher && isReplaced && !isSelected && !isIsolated) {
         mesh.visible = false;
         continue;
