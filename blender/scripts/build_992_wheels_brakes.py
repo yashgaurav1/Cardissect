@@ -172,46 +172,45 @@ def build_forged_wheel_rim(front, side):
     ]
     lathe_x(bm, hub_prof, segs=36)
 
-    # 7-pair sculpted split Y-spokes (authentic 992 GT3 RS motorsport geometry, concave dish!)
+    # 7-pair continuous forged split Y-spokes (single smooth casting from hub to rim lip!)
     n_pairs = 7
-    outer_r = rim_r - 0.004  # Seats solidly into stepped rim barrel lip (zero gap!)
-    mid_r = (hub_r + outer_r) * 0.44
+    outer_r = rim_r - 0.004
     inner_x = side * (hw - 0.056)
     outer_x = side * (hw - 0.018)
-    mid_x = (inner_x + outer_x) * 0.5 + side * 0.005
 
-    def add_spoke_beam(p0, p1, w0, w1, t0, t1):
-        v_dir = (p1 - p0).normalized()
-        radial_x = Vector((side, 0.0, 0.0))
-        tang = v_dir.cross(radial_x).normalized()
-        norm = tang.cross(v_dir).normalized()
-        pts = []
-        for (p, hw_s, ht_s) in [(p0, w0, t0), (p1, w1, t1)]:
-            ring = [
+    def add_curved_arm(a_start, a_end, r_start, r_end, x_start, x_end, w_start, w_end, t_start, t_end, segs=6):
+        rings = []
+        for s in range(segs + 1):
+            u = s / segs
+            # Smooth ease-out curve so stem flows organically into split Y-arm!
+            u_ang = u ** 1.65
+            a = a_start + (a_end - a_start) * u_ang
+            r = r_start + (r_end - r_start) * u
+            x = x_start + (x_end - x_start) * (u ** 1.15)
+            hw_s = w_start + (w_end - w_start) * u
+            ht_s = t_start + (t_end - t_start) * u
+            p = Vector((x, math.cos(a) * r, math.sin(a) * r))
+            tang = Vector((0.0, -math.sin(a), math.cos(a)))
+            norm = Vector((side, 0.0, 0.0))
+            rings.append([
                 bm.verts.new(p - tang * hw_s - norm * ht_s),
                 bm.verts.new(p + tang * hw_s - norm * ht_s),
                 bm.verts.new(p + tang * (hw_s * 0.72) + norm * ht_s),
                 bm.verts.new(p - tang * (hw_s * 0.72) + norm * ht_s),
-            ]
-            pts.append(ring)
-        r0, r1 = pts
-        for j in range(4):
-            jn = (j + 1) % 4
-            bm.faces.new((r0[j], r0[jn], r1[jn], r1[j]))
-        bm.faces.new(reversed(r0))
-        bm.faces.new(r1)
+            ])
+        for s in range(segs):
+            r0, r1 = rings[s], rings[s + 1]
+            for j in range(4):
+                jn = (j + 1) % 4
+                bm.faces.new((r0[j], r0[jn], r1[jn], r1[j]))
+        bm.faces.new(reversed(rings[0]))
+        bm.faces.new(rings[-1])
 
     for i in range(n_pairs):
         a = (i / n_pairs) * math.pi * 2.0
-        p_hub = Vector((inner_x, math.cos(a) * (hub_r * 0.80), math.sin(a) * (hub_r * 0.80)))
-        p_mid = Vector((mid_x, math.cos(a) * mid_r, math.sin(a) * mid_r))
-        add_spoke_beam(p_hub, p_mid, 0.017, 0.015, 0.012, 0.011)
-        # Small machined junction boss smoothing the Y-fork transition
-        add_cylinder_x(bm, mid_x - 0.011, mid_x + 0.011, 0.014, 0.013, segs=10, cy=p_mid.y, cz=p_mid.z)
-        for s_off in (-0.18, 0.18):
-            ao = a + s_off
-            p_rim = Vector((outer_x, math.cos(ao) * outer_r, math.sin(ao) * outer_r))
-            add_spoke_beam(p_mid, p_rim, 0.011, 0.0095, 0.011, 0.0095)
+        for s_off in (-0.185, 0.185):
+            # Each half-Y sweeps continuously from the hub collar all the way into the outer rim lip!
+            add_curved_arm(a, a + s_off, hub_r * 0.78, outer_r, inner_x, outer_x, 0.0155, 0.0095, 0.012, 0.0095, segs=7)
 
     # Small sculpted valve stem detail
     add_cylinder_x(bm, side * (hw - 0.036), side * (hw - 0.020), 0.0045, 0.0035, segs=10, cy=outer_r - 0.018, cz=0.0)
@@ -374,14 +373,14 @@ def build_monobloc_caliper(front, side):
     bm.faces.new(reversed(rings[0]))
     bm.faces.new(rings[-1])
 
-    # Raised CNC-machined piston bore humps on outboard & inboard cheeks
+    # Blended forged monobloc piston bore humps (subtly arched instead of sharp protruding pucks)
     for k in range(n_pistons):
         ft = ((k + 0.5) / n_pistons - 0.5) * math.radians(arc_deg * 0.72)
         py = math.sin(ft) * r_mid
-        pz = math.cos(ft) * r_mid - r_mid - 0.008
-        pr = 0.020 if front else 0.019
-        add_cylinder_x(bm, hw - 0.008, hw + 0.010, pr, pr * 0.94, segs=18, cy=py, cz=pz)
-        add_cylinder_x(bm, -hw - 0.010, -hw + 0.008, pr * 0.94, pr, segs=18, cy=py, cz=pz)
+        pz = math.cos(ft) * r_mid - r_mid - 0.006
+        pr = 0.022 if front else 0.020
+        add_cylinder_x(bm, hw - 0.008, hw + 0.004, pr, pr * 0.82, segs=18, cy=py, cz=pz)
+        add_cylinder_x(bm, -hw - 0.004, -hw + 0.008, pr * 0.82, pr, segs=18, cy=py, cz=pz)
 
     # Structural cross-bridge bolts & dual bleed nipples SEATED solidly inside caliper casting!
     for off in (-0.042, 0.042):
@@ -455,10 +454,13 @@ for (key, front, side, wheel_loc, rotor_loc, cal_loc, nut_loc, pin_loc, line_loc
     make_obj(f"55-30-{key}-centrelock-nut-anodized", build_centerlock_nut(side), mat_nut, loc=nut_loc, collection=col_55)
     make_obj(f"55-35-{key}-hub-drive-pins", build_hub_drive_pins(side), mat_steel, loc=pin_loc, collection=col_55)
 
-    # System 50 — PCCB Brakes (crisp CNC-machined shading on calipers & rotors)
+    # System 50 — PCCB Brakes (smooth blended monobloc caliper + sharp rotor)
     make_obj(f"50-10-{key}-rotor-pccb", build_pccb_rotor(front, side), mat_rotor, loc=rotor_loc, smooth=False, collection=col_50)
     cal_name = f"50-20-{key}-{'caliper-6piston-monobloc' if front else 'caliper-4piston-monobloc'}"
-    make_obj(cal_name, build_monobloc_caliper(front, side), mat_caliper, loc=cal_loc, rot=(0.25 if front else -0.25, 0.0, 0.0), smooth=False, collection=col_50)
+    cal_obj = make_obj(cal_name, build_monobloc_caliper(front, side), mat_caliper, loc=cal_loc, rot=(0.25 if front else -0.25, 0.0, 0.0), smooth=True, collection=col_50)
+    cal_mod = cal_obj.modifiers.new("Bevel", "BEVEL")
+    cal_mod.width = 0.004
+    cal_mod.segments = 2
     pad_in_x = cal_loc[0] - side * 0.022
     pad_out_x = cal_loc[0] + side * 0.022
     make_obj(f"50-25-{key}-pad-inner", build_brake_pad(front), mat_pad, loc=(pad_in_x, cal_loc[1], cal_loc[2]), smooth=False, collection=col_50)

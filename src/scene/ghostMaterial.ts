@@ -46,9 +46,9 @@ export function createFresnelGhostMaterial(opacity: number, color = '#8C867B', r
       void main() {
         #include <clipping_planes_fragment>
         float ndotv = abs(dot(normalize(vNormal), normalize(vViewDir)));
-        float fresnel = pow(1.0 - ndotv, 3.2);
+        float fresnel = pow(1.0 - ndotv, 4.2);
         vec3 col = mix(uColor, uRimColor, fresnel);
-        gl_FragColor = vec4(col, clamp(fresnel * uOpacity * 1.05 + uOpacity * 0.04, 0.0, 0.48));
+        gl_FragColor = vec4(col, clamp(fresnel * uOpacity * 0.72 + uOpacity * 0.015, 0.0, 0.22));
       }
     `,
     transparent: true,

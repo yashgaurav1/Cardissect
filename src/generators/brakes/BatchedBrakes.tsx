@@ -21,13 +21,54 @@ import {
 } from '../batchedSystemUtils';
 
 const STEEL_COLOR = new THREE.Color('#B5B2AC');
-const CALIPER_COLOR = new THREE.Color('#B81D18');
-const ROTOR_COLOR = new THREE.Color('#4E4B46');
-const TYRE_COLOR = new THREE.Color('#18191B');
+const CALIPER_COLOR = new THREE.Color('#C41E18');
+const ROTOR_COLOR = new THREE.Color('#5A5752');
+const TYRE_COLOR = new THREE.Color('#141416');
 const RIM_COLOR = new THREE.Color('#B8B0A2');
-const NUT_COLOR = new THREE.Color('#9E1F1A');
+const NUT_COLOR = new THREE.Color('#A61E18');
 const SELECTED_COLOR = new THREE.Color('#F2EDE4');
 const HOVER_COLOR = new THREE.Color('#D8D3CA');
+const CALIPER_GLOW = new THREE.Color('#FF3B28');
+
+/** Crisp procedural cross-drilled carbon-ceramic rotor texture for close-up inspection. */
+function buildPccbRotorTexture(): THREE.CanvasTexture | null {
+  if (typeof document === 'undefined') return null;
+  const s = 512;
+  const c = document.createElement('canvas');
+  c.width = s;
+  c.height = s;
+  const ctx = c.getContext('2d')!;
+  const mid = s / 2;
+  ctx.fillStyle = '#4A4742';
+  ctx.fillRect(0, 0, s, s);
+  // Brushed concentric carbon-ceramic lathe grain
+  for (let r = 80; r < 252; r += 3) {
+    ctx.strokeStyle = r % 6 === 0 ? 'rgba(98,94,88,0.45)' : 'rgba(52,49,45,0.45)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.arc(mid, mid, r, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  // 12 curved radial rows × 4 sharp dark perforated cooling bores
+  for (let i = 0; i < 12; i++) {
+    const base = (i * Math.PI * 2) / 12;
+    for (let j = 0; j < 4; j++) {
+      const rr = 148 + j * 25;
+      const a = base + j * 0.085;
+      ctx.fillStyle = '#0D0C0B';
+      ctx.beginPath();
+      ctx.arc(mid + Math.cos(a) * rr, mid + Math.sin(a) * rr, 4.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(130,126,118,0.35)';
+      ctx.lineWidth = 1.0;
+      ctx.stroke();
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
 
 const GEAR_RATIOS = GT3_RS_GEAR_RATIOS;
 const FINAL_DRIVE = GT3_RS_FINAL_DRIVE;
@@ -152,12 +193,13 @@ export function BatchedBrakes() {
   const gltf50 = useGLTF(anatomyUrl('/models/porsche-911-gt3-rs-992/systems/50.glb'), false, true);
   const gltf55 = useGLTF(anatomyUrl('/models/porsche-911-gt3-rs-992/systems/55.glb'), false, true);
 
-  // Separate PBR material batches: carbon-ceramic rotors, lacquered calipers, steel hardware, matte rubber tyres, forged rims & center-lock nuts.
+  // Separate PBR material batches: perforated carbon-ceramic rotors, lacquered red calipers, steel hardware, jet-black tyres, forged rims & red center-lock nuts.
   const batches50 = useMemo(() => {
     const items = splitMeshes(gltf50.scene);
-    const rotorMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.62, metalness: 0.24, envMapIntensity: 0.52, side: THREE.DoubleSide });
-    const caliperMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.22, metalness: 0.26, clearcoat: 0.9, clearcoatRoughness: 0.05, envMapIntensity: 1.05, side: THREE.DoubleSide });
-    const steelMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4, metalness: 0.72, envMapIntensity: 0.95, side: THREE.DoubleSide });
+    const rotorTex = buildPccbRotorTexture();
+    const rotorMat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: rotorTex ?? undefined, roughness: 0.56, metalness: 0.30, envMapIntensity: 0.55, side: THREE.DoubleSide });
+    const caliperMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.20, metalness: 0.20, clearcoat: 1.0, clearcoatRoughness: 0.04, envMapIntensity: 1.15, side: THREE.DoubleSide });
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.36, metalness: 0.78, envMapIntensity: 1.0, side: THREE.DoubleSide });
     return [
       makeBatch(gltf50.scene, items.filter((m) => m.id.startsWith('50-10-')), rotorMat, () => ROTOR_COLOR),
       makeBatch(gltf50.scene, items.filter((m) => m.id.startsWith('50-20-')), caliperMat, () => CALIPER_COLOR),
@@ -167,11 +209,13 @@ export function BatchedBrakes() {
 
   const batches55 = useMemo(() => {
     const items = splitMeshes(gltf55.scene);
-    const tyreMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92, metalness: 0.0, envMapIntensity: 0.3, side: THREE.DoubleSide });
-    const rimMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.28, metalness: 0.84, envMapIntensity: 0.95, side: THREE.DoubleSide });
-    const nutMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.26, metalness: 0.88, envMapIntensity: 0.95, side: THREE.DoubleSide });
+    const tyreMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.90, metalness: 0.0, envMapIntensity: 0.24, side: THREE.DoubleSide });
+    const rimMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.26, metalness: 0.85, envMapIntensity: 1.0, side: THREE.DoubleSide });
+    const nutMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.22, metalness: 0.84, envMapIntensity: 1.0, side: THREE.DoubleSide });
+    const tyreBatch = makeBatch(gltf55.scene, items.filter((m) => m.id.startsWith('55-20-')), tyreMat, () => TYRE_COLOR);
+    tyreBatch.batchedMesh.renderOrder = 2; // Keep jet-black rubber crisp inside Body off ghost shell
     return [
-      makeBatch(gltf55.scene, items.filter((m) => m.id.startsWith('55-20-')), tyreMat, () => TYRE_COLOR),
+      tyreBatch,
       makeBatch(gltf55.scene, items.filter((m) => m.id.startsWith('55-10-')), rimMat, () => RIM_COLOR),
       makeBatch(gltf55.scene, items.filter((m) => !m.id.startsWith('55-20-') && !m.id.startsWith('55-10-')), nutMat, () => NUT_COLOR),
     ];
@@ -189,14 +233,24 @@ export function BatchedBrakes() {
   const relatedSet = useMemo(() => buildDependencySet(g.selectedPartId, allIds, indexData), [g.selectedPartId, allIds, indexData]);
 
   useEffect(() => {
+    const caliperBatch = batches50[1];
     for (const b of [...batches50, ...batches55]) {
+      const isCaliperBatch = b === caliperBatch;
       applyBatchedVisibilityAndStyle({
         bm: b.batchedMesh, toBatch: b.idToBatchId, colorOf: b.colorOf,
         selectedPartId: g.selectedPartId, hoveredPartId: g.hoveredPartId, isolatedPartId: g.isolatedPartId,
-        hiddenPartIds, relatedSet, selectedColor: SELECTED_COLOR, hoverColor: HOVER_COLOR,
+        hiddenPartIds, relatedSet,
+        // Keep caliper Guards Red when selected; show selection with a warm emissive glow instead of tan/beige override!
+        selectedColor: isCaliperBatch ? CALIPER_COLOR : SELECTED_COLOR,
+        hoverColor: isCaliperBatch ? CALIPER_COLOR : HOVER_COLOR,
         wireframe: inspectionMode, matches: matchesPart,
       });
     }
+    const calMat = caliperBatch.batchedMesh.material as THREE.MeshPhysicalMaterial;
+    const calSelected = !!g.selectedPartId && g.selectedPartId.startsWith('50-20-');
+    const calHovered = !!g.hoveredPartId && g.hoveredPartId.startsWith('50-20-');
+    calMat.emissive.copy(CALIPER_GLOW);
+    calMat.emissiveIntensity = calSelected ? 0.42 : calHovered ? 0.22 : 0;
   }, [batches50, batches55, g.selectedPartId, g.hoveredPartId, g.isolatedPartId, hiddenPartIds, relatedSet, inspectionMode]);
 
   useEffect(() => {

@@ -24,6 +24,14 @@ const DEPTH_RULES: { match: RegExp; note: DepthNote }[] = [
     },
   },
   {
+    match: /caliper|brake pad|brake line|braided.*line/i,
+    note: {
+      typicalConstruction: 'Forged monobloc aluminium caliper body with opposed stepped stainless/titanium pistons, ventilated ceramic puck heat insulators, and braided PTFE-lined steel hoses.',
+      failureMode: 'Overheated DOT 4/RBF fluid boils causing a soft pedal; torn dust boots seize pistons unevenly; worn pads score the ceramic friction track.',
+      architectureDiff: 'GT3 RS uses 6-piston front / 4-piston rear fixed monobloc calipers over 408/380 mm PCCB rotors; iron-disc trims trade higher unsprung mass for lower track-day replacement cost.',
+    },
+  },
+  {
     match: /piston|connecting rod|crankshaft/i,
     note: {
       typicalConstruction: 'Forged aluminium pistons with coated skirts; forged titanium or steel H-beam rods; billet/forged chrome-molybdenum crankshaft.',
