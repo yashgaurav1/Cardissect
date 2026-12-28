@@ -5,12 +5,14 @@ import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment, Lightformer, Sky } from '@react-three/drei';
 import { PROVING_CIRCUIT } from '../../driving/trackModel';
-import { buildTrackGeometryBundle, ENV_COLORS } from '../../driving/trackMaterials';
+import { buildTrackGeometryBundle } from '../../driving/trackMaterials';
+import { ENVIRONMENT_PROFILES, type EnvironmentProfileId } from '../../driving/environmentProfiles';
 import { resolveCarCollision, stepVehicleDynamics, type VehicleControlInput, type VehicleDynamicState } from '../../driving/vehicleDynamics';
 import { computeAIControl, type AIDifficulty } from '../../driving/aiDriver';
 import type { DrivingVehicleConfig } from '../../driving/vehicleConfig';
 import { DriveVehicleMesh } from './DriveVehicleMesh';
 import { CircuitScenery } from './CircuitScenery';
+import { TrackParticles } from './TrackParticles';
 
 export type DriveCameraMode = 'chase' | 'cockpit' | 'close' | 'hood' | 'cinematic';
 export type DriveQualityTier = 'high' | 'balanced' | 'performance';
@@ -34,6 +36,7 @@ interface CircuitWorldProps {
   opponents: OpponentRuntime[];
   cameraMode: DriveCameraMode;
   qualityTier?: DriveQualityTier;
+  envProfile?: EnvironmentProfileId;
   speedUnit?: 'kmh' | 'mph';
   paused: boolean;
   countdownActive: boolean;
@@ -47,7 +50,7 @@ interface CircuitWorldProps {
 
 const MAX_SKIDS = 240;
 
-function SkidMarks({ playerStateRef }: { playerStateRef: React.MutableRefObject<VehicleDynamicState> }) {
+function SkidMarks({ playerStateRef, color }: { playerStateRef: React.MutableRefObject<VehicleDynamicState>; color: string }) {
   const meshRef = useRef<THREE.InstancedMesh>(null);
   const idxRef = useRef(0);
   const lastPosRef = useRef<{ x: number; z: number } | null>(null);
@@ -88,7 +91,7 @@ function SkidMarks({ playerStateRef }: { playerStateRef: React.MutableRefObject<
   return (
     <instancedMesh ref={meshRef} args={[undefined, undefined, MAX_SKIDS]}>
       <planeGeometry args={[1, 1]} />
-      <meshBasicMaterial color={ENV_COLORS.tyreStack} transparent opacity={0.42} depthWrite={false} />
+      <meshBasicMaterial color={color} transparent opacity={0.42} depthWrite={false} />
     </instancedMesh>
   );
 }
@@ -192,6 +195,7 @@ function CircuitWorld({
   opponents,
   cameraMode,
   qualityTier = 'high',
+  envProfile = 'proving-ground',
   speedUnit = 'kmh',
   paused,
   countdownActive,
@@ -257,20 +261,29 @@ function CircuitWorld({
     }
   });
 
+  const env = ENVIRONMENT_PROFILES[envProfile] ?? ENVIRONMENT_PROFILES['proving-ground'];
+  const { gl } = useThree();
+  useEffect(() => {
+    gl.toneMappingExposure = env.exposure;
+    trackBundle.roadMat.roughness = env.roadRoughness;
+  }, [env.exposure, env.roadRoughness, gl, trackBundle.roadMat]);
+
   const shadowSize = qualityTier === 'high' ? 2048 : 1024;
   const castShadows = qualityTier !== 'performance';
 
   return (
     <>
-      <color attach="background" args={[ENV_COLORS.skyBg]} />
-      <fog attach="fog" args={[ENV_COLORS.fogColor, 180, 740]} />
-      <Sky sunPosition={[120, 62, -90]} turbidity={4.2} rayleigh={1.15} mieCoefficient={0.005} mieDirectionalG={0.82} />
+      <color attach="background" args={[env.skyBg]} />
+      <fog attach="fog" args={[env.fogColor, env.fogNear, env.fogFar]} />
+      {env.showSky && (
+        <Sky sunPosition={env.sunPos} turbidity={env.turbidity} rayleigh={env.rayleigh} mieCoefficient={env.mieCoeff} mieDirectionalG={0.82} />
+      )}
 
-      <hemisphereLight args={[ENV_COLORS.hemiSky, ENV_COLORS.hemiGround, 0.85]} />
+      <hemisphereLight args={[env.hemiSky, env.hemiGround, env.hemiIntensity]} />
       <directionalLight
-        position={[110, 95, -75]}
-        intensity={2.25}
-        color={ENV_COLORS.sunColor}
+        position={env.sunPos}
+        intensity={env.sunIntensity}
+        color={env.sunColor}
         castShadow={castShadows}
         shadow-mapSize={[shadowSize, shadowSize]}
         shadow-camera-left={-180}
@@ -282,25 +295,25 @@ function CircuitWorld({
         shadow-bias={-0.0005}
       />
 
-      <Environment resolution={256} frames={1}>
-        <Lightformer form="rect" intensity={2.1} color={ENV_COLORS.envTop} position={[0, 22, 0]} scale={[32, 80, 1]} rotation-x={Math.PI / 2} />
-        <Lightformer form="rect" intensity={1.1} color={ENV_COLORS.envSideL} position={[-30, 9, 0]} scale={[12, 50, 1]} rotation-y={Math.PI / 2} />
-        <Lightformer form="rect" intensity={1.1} color={ENV_COLORS.envSideR} position={[30, 9, 0]} scale={[12, 50, 1]} rotation-y={-Math.PI / 2} />
-        <Lightformer form="rect" intensity={0.45} color={ENV_COLORS.envGround} position={[0, -6, 0]} scale={[60, 60, 1]} rotation-x={-Math.PI / 2} />
+      <Environment key={envProfile} resolution={256} frames={1}>
+        <Lightformer form="rect" intensity={env.envIntensity} color={env.envTopColor} position={[0, 22, 0]} scale={[32, 80, 1]} rotation-x={Math.PI / 2} />
+        <Lightformer form="rect" intensity={env.envIntensity * 0.55} color={env.envSideLColor} position={[-30, 9, 0]} scale={[12, 50, 1]} rotation-y={Math.PI / 2} />
+        <Lightformer form="rect" intensity={env.envIntensity * 0.55} color={env.envSideRColor} position={[30, 9, 0]} scale={[12, 50, 1]} rotation-y={-Math.PI / 2} />
       </Environment>
 
       {/* Rolling countryside terrain, runoff apron, asphalt, kerbs, edge lines & guardrails */}
-      <mesh geometry={trackBundle.terrainGeo} material={trackBundle.terrainMat} receiveShadow={castShadows} />
+      <mesh geometry={trackBundle.terrainGeo} material={trackBundle.terrainMat} receiveShadow={castShadows} visible={env.showScenery} />
       <mesh geometry={trackBundle.runoffGeo} material={trackBundle.runoffMat} receiveShadow={castShadows} />
-      <mesh geometry={trackBundle.kerbGeo} material={trackBundle.kerbMat} receiveShadow={castShadows} />
+      <mesh geometry={trackBundle.kerbGeo} material={trackBundle.kerbMat} receiveShadow={castShadows} visible={env.showScenery} />
       <mesh geometry={trackBundle.roadGeo} material={trackBundle.roadMat} receiveShadow={castShadows} />
       <mesh geometry={trackBundle.edgeLinesGeo} material={trackBundle.lineMat} />
-      <mesh geometry={trackBundle.startLineGeo} material={trackBundle.startMat} />
-      <mesh geometry={trackBundle.barrierLGeo} material={trackBundle.barrierMat} castShadow={castShadows} />
-      <mesh geometry={trackBundle.barrierRGeo} material={trackBundle.barrierMat} castShadow={castShadows} />
+      <mesh geometry={trackBundle.startLineGeo} material={trackBundle.startMat} visible={env.showScenery} />
+      <mesh geometry={trackBundle.barrierLGeo} material={trackBundle.barrierMat} castShadow={castShadows} visible={env.showScenery} />
+      <mesh geometry={trackBundle.barrierRGeo} material={trackBundle.barrierMat} castShadow={castShadows} visible={env.showScenery} />
 
-      <CircuitScenery countdownActive={countdownActive} />
-      <SkidMarks playerStateRef={playerStateRef} />
+      {env.showScenery && <CircuitScenery countdownActive={countdownActive} />}
+      <SkidMarks playerStateRef={playerStateRef} color={env.dustColor} />
+      <TrackParticles playerStateRef={playerStateRef} dustColor={env.dustColor} smokeColor={env.smokeColor} />
 
       <DriveVehicleMesh
         slug={playerSlug}

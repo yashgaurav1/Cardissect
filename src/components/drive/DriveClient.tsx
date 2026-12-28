@@ -11,6 +11,7 @@ import { EngineAudio, type VehicleAudioConfig } from '../../audio/EngineAudio';
 import { DrivingFoleyEngine } from '../../audio/drivingFoley';
 import { CircuitCanvas, type DriveCameraMode, type DriveQualityTier, type OpponentRuntime } from './CircuitCanvas';
 import { DrivingHud } from './DrivingHud';
+import { ENVIRONMENT_ORDER, type EnvironmentProfileId } from '../../driving/environmentProfiles';
 
 const CAM_ORDER: DriveCameraMode[] = ['chase', 'cockpit', 'close', 'hood', 'cinematic'];
 const QUALITY_ORDER: DriveQualityTier[] = ['high', 'balanced', 'performance'];
@@ -44,6 +45,7 @@ export function DriveClient({
   const [totalLaps, setTotalLaps] = useState(2);
   const [cameraMode, setCameraMode] = useState<DriveCameraMode>(initialCockpit ? 'cockpit' : 'chase');
   const [qualityTier, setQualityTier] = useState<DriveQualityTier>('high');
+  const [envProfile, setEnvProfile] = useState<EnvironmentProfileId>('proving-ground');
   const [speedUnit, setSpeedUnit] = useState<'kmh' | 'mph'>('kmh');
   const [fps, setFps] = useState<number | null>(null);
   const lastGearRef = useRef<number>(1);
@@ -214,6 +216,7 @@ export function DriveClient({
         opponents={opponents}
         cameraMode={cameraMode}
         qualityTier={qualityTier}
+        envProfile={envProfile}
         speedUnit={speedUnit}
         paused={paused}
         countdownActive={countdownSec !== null && countdownSec > 0}
@@ -230,6 +233,7 @@ export function DriveClient({
         snap={hudSnap}
         cameraMode={cameraMode}
         qualityTier={qualityTier}
+        envProfile={envProfile}
         speedUnit={speedUnit}
         fps={fps}
         paused={paused}
@@ -242,6 +246,7 @@ export function DriveClient({
         raceTimeSec={raceClock}
         onCycleCamera={() => setCameraMode((m) => CAM_ORDER[(CAM_ORDER.indexOf(m) + 1) % CAM_ORDER.length])}
         onCycleQuality={() => setQualityTier((q) => QUALITY_ORDER[(QUALITY_ORDER.indexOf(q) + 1) % QUALITY_ORDER.length])}
+        onCycleEnvironment={() => setEnvProfile((p) => ENVIRONMENT_ORDER[(ENVIRONMENT_ORDER.indexOf(p) + 1) % ENVIRONMENT_ORDER.length])}
         onToggleUnit={() => setSpeedUnit((u) => (u === 'kmh' ? 'mph' : 'kmh'))}
         onTogglePause={() => setPaused((p) => !p)}
         onReset={() => resetSession()}

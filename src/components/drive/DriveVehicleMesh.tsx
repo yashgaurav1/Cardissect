@@ -8,7 +8,7 @@ import rawManifest from '../../../public/models/porsche-911-gt3-rs-992/manifest.
 import { MaterialLibrary } from '../../scene/materials/MaterialLibrary';
 import { getFleetModel } from '../../vehicles/fleet/fleetModel';
 import { buildShape } from '../../vehicles/fleet/fleetGeometry';
-import { createFleetMaterials } from '../../vehicles/fleet/fleetMaterials';
+import { createFleetMaterials, inferPaintPreset } from '../../vehicles/fleet/fleetMaterials';
 import { fleetPaint } from '../../vehicles/fleet/fleetPaint';
 import { makeContactShadowTexture } from '../../driving/trackMaterials';
 import type { DrivingVehicleConfig } from '../../driving/vehicleConfig';
@@ -157,7 +157,8 @@ function FleetDriveMesh({ slug, cfg, record, stateRef, tintHex, cockpitActive = 
   const bodyTiltRef = useRef<THREE.Group>(null);
   const model = useMemo(() => getFleetModel(effectiveRecord), [effectiveRecord]);
   const paintColor = tintHex ?? fleetPaint(effectiveRecord?.make ?? '');
-  const materials = useMemo(() => createFleetMaterials(paintColor, false), [paintColor]);
+  const paintPreset = inferPaintPreset(effectiveRecord?.make, effectiveRecord?.model, effectiveRecord?.productionStart);
+  const materials = useMemo(() => createFleetMaterials(paintColor, false, paintPreset), [paintColor, paintPreset]);
   const shadowTex = useMemo(() => makeContactShadowTexture(), []);
 
   const parts = useMemo(() => {
@@ -179,7 +180,15 @@ function FleetDriveMesh({ slug, cfg, record, stateRef, tintHex, cockpitActive = 
   useFrame(() => {
     const s = stateRef.current;
     if (!rootRef.current) return;
-    rootRef.current.position.set(s.x, s.y, s.z);
+    const bumpY =
+      s.speedMS > 3
+        ? s.surface === 'kerb'
+          ? Math.sin(s.distanceM * 18) * 0.012
+          : s.surface === 'grass'
+          ? Math.sin(s.distanceM * 9) * 0.018
+          : 0
+        : 0;
+    rootRef.current.position.set(s.x, s.y + bumpY, s.z);
     // Fleet geometry faces -Z forward; offset yaw by PI so physics forward (+Z at yaw=0) aligns cleanly
     rootRef.current.rotation.set(0, s.yaw + Math.PI, 0);
     if (bodyTiltRef.current) {
@@ -218,10 +227,10 @@ function FleetDriveMesh({ slug, cfg, record, stateRef, tintHex, cockpitActive = 
                 : materials.metal
               : pid.includes('glass') || pid.includes('windshield') || pid.includes('window')
               ? materials.glass
+              : pid.includes('tail') || pid.includes('rear-lamp') || pid.includes('rear-light') || pid.includes('brake-light')
+              ? materials.tail
               : pid.includes('headlight') || pid.includes('lamp')
               ? materials.lamp
-              : pid.includes('taillight') || pid.includes('tail')
-              ? materials.tail
               : p.shape.kind === 'seat' || p.shape.kind === 'ring' || pid.includes('carbon') || pid.includes('splitter') || pid.includes('diffuser') || pid.includes('wing')
               ? materials.trim
               : materials.paint;

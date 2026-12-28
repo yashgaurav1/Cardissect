@@ -26,7 +26,29 @@ export interface FleetMaterials {
   tail: THREE.MeshPhysicalMaterial;
 }
 
-export function createFleetMaterials(paintColor: string, isWhite = true): FleetMaterials {
+export type PaintFinishPreset = 'lacquer' | 'grand-tourer' | 'track-satin' | 'classic-enamel';
+
+const FINISH_PRESETS: Record<PaintFinishPreset, { roughness: number; metalness: number; clearcoat: number; clearcoatRoughness: number; envMapIntensity: number }> = {
+  lacquer: { roughness: 0.16, metalness: 0.48, clearcoat: 1.0, clearcoatRoughness: 0.042, envMapIntensity: 1.28 },
+  'grand-tourer': { roughness: 0.12, metalness: 0.56, clearcoat: 1.0, clearcoatRoughness: 0.025, envMapIntensity: 1.42 },
+  'track-satin': { roughness: 0.24, metalness: 0.42, clearcoat: 0.85, clearcoatRoughness: 0.11, envMapIntensity: 1.15 },
+  'classic-enamel': { roughness: 0.22, metalness: 0.28, clearcoat: 0.72, clearcoatRoughness: 0.09, envMapIntensity: 1.08 },
+};
+
+export function inferPaintPreset(make = '', model = '', year?: number | null): PaintFinishPreset {
+  const m = `${make} ${model}`.toLowerCase();
+  if (year && year < 1995) return 'classic-enamel';
+  if (m.includes('bentley') || m.includes('rolls-royce') || m.includes('maybach') || m.includes('vanquish')) return 'grand-tourer';
+  if (m.includes('sto') || m.includes('valkyrie') || m.includes('jesko') || m.includes('gt3')) return 'track-satin';
+  return 'lacquer';
+}
+
+export function createFleetMaterials(
+  paintColor: string,
+  isWhite = true,
+  finishPreset: PaintFinishPreset = 'lacquer'
+): FleetMaterials {
+  const preset = FINISH_PRESETS[finishPreset];
   const carbonBump = createCarbonBumpTexture();
   const tyreBump = createTyreBumpTexture();
   const lampBump = createLampBumpTexture();
@@ -44,14 +66,14 @@ export function createFleetMaterials(paintColor: string, isWhite = true): FleetM
   tyreDim.opacity = 0.12;
   tyreDim.depthWrite = false;
 
-  // Metallic clearcoat lacquer: deep studio reflections without Lab-mode highlight blowout
+  // Metallic clearcoat lacquer tuned per vehicle category preset
   const paint = new THREE.MeshPhysicalMaterial({
     color: paintColor,
-    roughness: 0.16,
-    metalness: 0.48,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.042,
-    envMapIntensity: 1.28,
+    roughness: preset.roughness,
+    metalness: preset.metalness,
+    clearcoat: preset.clearcoat,
+    clearcoatRoughness: preset.clearcoatRoughness,
+    envMapIntensity: preset.envMapIntensity,
     bumpMap: flakeBump ?? undefined,
     bumpScale: 0.0018,
   });

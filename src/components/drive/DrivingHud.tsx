@@ -5,12 +5,14 @@ import { Camera, Flame, Lightbulb, Pause, Play, RotateCcw, Volume2, VolumeX } fr
 import type { VehicleDynamicState } from '../../driving/vehicleDynamics';
 import type { DrivingVehicleConfig } from '../../driving/vehicleConfig';
 import type { DriveCameraMode, DriveQualityTier } from './CircuitCanvas';
+import { ENVIRONMENT_PROFILES, type EnvironmentProfileId } from '../../driving/environmentProfiles';
 
 interface DrivingHudProps {
   cfg: DrivingVehicleConfig;
   snap: VehicleDynamicState;
   cameraMode: DriveCameraMode;
   qualityTier?: DriveQualityTier;
+  envProfile?: EnvironmentProfileId;
   speedUnit?: 'kmh' | 'mph';
   fps?: number | null;
   paused: boolean;
@@ -23,6 +25,7 @@ interface DrivingHudProps {
   raceTimeSec: number;
   onCycleCamera: () => void;
   onCycleQuality?: () => void;
+  onCycleEnvironment?: () => void;
   onToggleUnit?: () => void;
   onTogglePause: () => void;
   onReset: () => void;
@@ -52,6 +55,7 @@ export function DrivingHud({
   snap,
   cameraMode,
   qualityTier = 'high',
+  envProfile = 'proving-ground',
   speedUnit = 'kmh',
   fps = null,
   paused,
@@ -64,6 +68,7 @@ export function DrivingHud({
   raceTimeSec,
   onCycleCamera,
   onCycleQuality,
+  onCycleEnvironment,
   onToggleUnit,
   onTogglePause,
   onReset,
@@ -110,6 +115,15 @@ export function DrivingHud({
             <Camera size={13} aria-hidden />
             <span>{CAM_LABELS[cameraMode]} (C)</span>
           </button>
+          {onCycleEnvironment && (
+            <button
+              onClick={onCycleEnvironment}
+              className="hidden sm:inline-flex items-center gap-1 border border-surface-border bg-surface px-2.5 py-1.5 text-xs hover:border-titanium transition-colors"
+              title="Cycle driving environment (Proving / Circuit / Scenic / Studio)"
+            >
+              <span>{ENVIRONMENT_PROFILES[envProfile]?.label ?? 'Proving'}</span>
+            </button>
+          )}
           {onCycleQuality && (
             <button
               onClick={onCycleQuality}
