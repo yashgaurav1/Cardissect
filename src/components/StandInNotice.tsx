@@ -20,7 +20,7 @@ export function StandInNotice({ slug, carName, variant = 'line', className = '' 
   if (variant === 'panel') {
     return (
       <div className={`border border-surface-border rounded-sm p-3 space-y-1 ${className}`}>
-        <p className="font-mono text-[10px] uppercase tracking-widest text-ivory-muted">Stand-in model</p>
+        <p className="font-mono text-[12px] uppercase tracking-widest text-ivory-muted">Stand-in model</p>
         <p className="text-[13px] leading-snug text-ivory">
           The 3D body is not a {carName}. It is CarConcept ({model.licence}, Darmstadt Graphics Group), scaled to the
           car&apos;s published length. Mechanical systems are drawn from the {carName} record.
@@ -31,7 +31,7 @@ export function StandInNotice({ slug, carName, variant = 'line', className = '' 
 
   return (
     <p className={`text-[12px] leading-snug text-ivory-muted ${className}`}>
-      <span className="font-mono text-[10px] uppercase tracking-widest text-ivory mr-2">Stand-in model</span>
+      <span className="font-mono text-[12px] uppercase tracking-widest text-ivory mr-2">Stand-in model</span>
       The 3D body is CarConcept ({model.licence}), not a {carName}.
     </p>
   );

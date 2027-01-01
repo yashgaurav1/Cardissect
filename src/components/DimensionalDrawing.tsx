@@ -74,6 +74,7 @@ export function DimensionalDrawing({ vehicle, silhouette, footnotes = {} }: Dime
               {silhouette.wing && <path d={silhouette.wing} className="stroke-ivory-muted fill-none" strokeWidth="3" />}
               <path d={silhouette.body} fill={silhouette.paint} className="stroke-ivory-muted" strokeWidth="0.8" />
               {silhouette.glass && <path d={silhouette.glass} className="fill-background" />}
+              {silhouette.door && <path d={silhouette.door} className="fill-none" stroke="rgba(14,13,11,0.55)" strokeWidth="0.9" />}
             </g>
           )}
           <line x1={x0 - 40} x2={x1 + 70} y1={GROUND} y2={GROUND} className="stroke-ivory-muted" strokeWidth="1" />
@@ -109,7 +110,7 @@ export function DimensionalDrawing({ vehicle, silhouette, footnotes = {} }: Dime
         <span>
           Tyres: {vehicle.chassis?.tyresFront ?? '—'} front, {vehicle.chassis?.tyresRear ?? '—'} rear
         </span>
-        <span>Measurements are to scale. The outline between them is illustrative.</span>
+        <span>Measurements are to scale. The outline is traced from our 3D model.</span>
       </figcaption>
     </figure>
   );

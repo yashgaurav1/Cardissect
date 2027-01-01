@@ -82,7 +82,7 @@ export function PrivatePhotosModal({ slug, carName, isOpen, onClose }: PrivatePh
           ) : photos.length === 0 ? (
             <div className="py-12 text-center space-y-3 font-mono text-xs text-stone">
               <p>No owner-supplied photos found for this vehicle in personal build.</p>
-              <p className="text-[11px] text-ivory-muted">
+              <p className="text-[12px] text-ivory-muted">
                 Add image files to <code className="text-titanium">private-assets/photos/{slug}/</code> and register them in <code className="text-titanium">private-assets/manifest.json</code>.
               </p>
             </div>

@@ -26,6 +26,8 @@ from car_cuts import cut  # noqa: E402
 from car_shape import ROOT, Shape  # noqa: E402
 from fleet_cars import CARS  # noqa: E402
 from fleet_extras import extras  # noqa: E402
+from fleet_forms import FORMS  # noqa: E402
+from fleet_livery import second_colour, tint  # noqa: E402
 
 FOLD = .016
 
@@ -66,8 +68,10 @@ def one_side(patch, depth):
     return pair(right)
 
 
-def scooped(patch, depth):
-    """A side intake: the panel ramps inwards from the front edge, painted, and ends in a dark mouth."""
+def scooped(patch, rim, depth):
+    """A side intake: the floor ramps inwards from the front edge, painted, and ends in a dark mouth. rim: the same piece, level with the panel round it."""
+    sideways = np.broadcast_to([0., 1., 0.], patch.p.shape)
+    patch, rim = Patch(patch.p, sideways, patch.st, patch.tri), Patch(rim.p, sideways, rim.st, rim.tri)
     k = (patch.d - patch.d.min()) / max(np.ptp(patch.d), 1e-6)
     floor = Patch(patch.p - patch.n * (depth * np.clip(k / .8, 0, 1) ** 1.3)[:, None], patch.n, patch.st, patch.tri)
     face = np.cross(floor.p[floor.tri[:, 1]] - floor.p[floor.tri[:, 0]], floor.p[floor.tri[:, 2]] - floor.p[floor.tri[:, 0]])
@@ -78,8 +82,8 @@ def scooped(patch, depth):
     n = np.where(size > 1e-14, n / np.maximum(size, 1e-14), patch.n)
     n *= np.sign((n * patch.n).sum(1, keepdims=True) + 1e-9)
     ramp, mouth = split(Patch(floor.p, n, patch.st, patch.tri), k - .66)
-    walls = solid(patch, depth)
-    full, half = len(walls[0]) // 2, len(patch.p)
+    walls = solid(rim, depth + .11)
+    full, half = len(walls[0]) // 2, len(rim.p)
     walls = (walls[0], -walls[1], walls[2][~(walls[2] % full < half).all(1)])
     right = (walls[0], walls[1], walls[2][walls[0][walls[2]].mean(1)[:, 1] > 0])
     return halves(ramp, 0), [merge(a, b) for a, b in zip(halves(mouth, 0), pair(right))]
@@ -97,8 +101,9 @@ def lamp_unit(part, c, patch, name, o):
     size = np.ptp(patch.p, axis=0)
     look = np.average(patch.n, axis=0) * [1, .5, .6] + [-.5, 0, 0]
     look /= np.linalg.norm(look)
-    n = o.get("projectors", 2 if max(size[1], size[0] * .6) > .16 else 1)
-    r = float(np.clip(min(size[1] / max(n, 1), size[0], .14) * .30, .014, .045))
+    led = "15-60-L-headlamp-drl-left" in c.ids and o.get("drl", True)  # a recent car: a row of small lights, not round lenses
+    n = 3 if led and o.get("projectors", 1) else o.get("projectors", 2 if max(size[1], size[0] * .6) > .16 else 1)
+    r = .015 if led else float(np.clip(min(size[1] / max(n, 1), size[0], .14) * .30, .014, .045))
     drums, rings = [], []
     for k in range(n):
         f = (k + .5) / n
@@ -122,7 +127,7 @@ def lamp_unit(part, c, patch, name, o):
         if len(line) > 3:
             line = np.array(line)
             line[1:-1] = (line[:-2] + line[1:-1] * 2 + line[2:]) / 4
-            part.sides("15-60-{s}-headlamp-drl-{word}", name + "Light", "lamp", pair(tube(line, .0045, 8)))
+            part.sides("15-60-{s}-headlamp-drl-{word}", name + "Light", "lamp", pair(tube(line, .0075 if led else .0045, 8)))
 
 
 def mesh_wires(patch, back, step=.034):
@@ -144,34 +149,46 @@ def mesh_wires(patch, back, step=.034):
 
 
 def build(slug):
-    o = CARS.get(slug, {})
+    o = {**CARS.get(slug, {}), **FORMS.get(slug, {})}
     c = Shape(slug, o)
     setup(c.nose)
     car_materials()
+    if "second" in o:
+        body_mesh.MAT["second"] = material("BodySecond", tint(o["second"]), 0.0, 0.30, 1.0)
     g = cut(c)
+    two = second_colour(c, o.get("livery"))  # None, or a field that is negative where the second colour goes
     part, ids, HW, L = Parts(c.ids), c.ids, c.HW, c.L
     BODY = "15-10-C-body-envelope"
     c.dark_tail = o.get("dark_tail", c.type == "mid" and o.get("diffuser", (0, 0))[1] >= .26)
     carbon = "trim" if o.get("dark_lower", c.type == "mid") else "paint"
 
     # ── Panels
+    def coats(key, mat="paint"):
+        """The piece in its one or two colours."""
+        if mat != "paint" or two is None:
+            return [("", mat, g[key])]
+        both = split(g[key], two(g[key]))
+        return [(tag, m, q) for tag, m, q in (("Second", "second", both[0]), ("", "paint", both[1])) if len(q.tri) > 12]
     def panel(pid, name, key, mat="paint"):
         if key in g and len(g[key].tri):
-            part.put(pid, name, mat, solid(g[key], FOLD))
+            for tag, m, q in coats(key, mat):
+                part.put(pid, name + tag, m, solid(q, FOLD))
             part.put(pid, name + "Under", "dark", lining(g[key]))
     def simple(pid, name, key, mat="paint"):
         if key in g and len(g[key].tri):
-            part.put(pid, name, mat, solid(g[key], 0))
+            for tag, m, q in coats(key, mat):
+                part.put(pid, name + tag, m, solid(q, 0))
             part.put(BODY, name + "Edge", "dark", merge(edge_only(g[key], FOLD), lining(g[key])))
     simple(BODY, "Shell", "shell")
     simple("15-52-C-roof-panel", "Roof", "roof", o.get("roof_look", "paint"))
-    panel("15-50-C-bonnet", "Bonnet", "bonnet")
-    panel("15-54-C-decklid", "Decklid", "decklid")
+    panel("15-50-C-bonnet", "Bonnet", "bonnet", o.get("bonnet_look", "paint"))
+    panel("15-54-C-decklid", "Decklid", "decklid", o.get("lid_look", "paint"))
     simple("15-14-C-rear-valance", "Valance", "valance", "trim" if c.dark_tail else "paint")
     simple("65-30-C-front-splitter", "Lip", "lip", carbon)
     for key, word in (("door", "15-40-{s}-door-{word}"), ("rear_door", "15-42-R{s}-rear-door-{word}")):
         if key in g:
-            part.sides(word, key, "paint", halves(g[key], FOLD))
+            for tag, m, q in coats(key):
+                part.sides(word, key + tag, m, halves(q, FOLD))
             inner = [merge(a, inside_out(b)) for a, b in zip(halves(inset(g[key], .017), 0), halves(inset(g[key], .0175), 0))]
             part.sides(word, key + "Inner", "dark", inner)
     part.sides("15-66-{s}-side-skirt-{word}", "Skirt", carbon, halves(g["skirt"], FOLD))
@@ -187,8 +204,9 @@ def build(slug):
         part.put(BODY, k, "trim", solid(g[k], 0))
     if "flap" in g:
         p, n, t = solid(g["flap"], FOLD, mirror=False)
-        part.put("15-73-R-charging-port-flap" if "15-73-R-charging-port-flap" in ids else "15-73-R-fuel-filler-flap", "Flap", "paint", (p, n, t))
-        part.put(BODY, "FlapTwin", "paint", flip((p, n, t[(t < len(g["flap"].p)).all(1)])))
+        skin_ = "second" if two is not None and two(g["flap"]).mean() < 0 else "paint"
+        part.put("15-73-R-charging-port-flap" if "15-73-R-charging-port-flap" in ids else "15-73-R-fuel-filler-flap", "Flap", skin_, (p, n, t))
+        part.put(BODY, "FlapTwin", skin_, flip((p, n, t[(t < len(g["flap"].p)).all(1)])))
     for key, word in (("handle", "15-70-{s}-door-handle-{word}"), ("handle_rear", "15-71-R{s}-rear-door-handle-{word}")):
         if key in g:
             part.sides(word, key, o.get("handle_look", "trim"), halves(g[key], .006))
@@ -259,8 +277,8 @@ def build(slug):
         part.sides("15-13-{s}-front-corner-intake-{word}", k, "dark", one_side(g[k], .065))
     for k in (k for k in g if k.startswith("vent")):
         part.sides("15-51-{s}-bonnet-vent-duct-{low}", k, "dark", one_side(g[k], .040))
-    for k in (k for k in g if k.startswith("intake")):
-        painted, dark = scooped(g[k], .085)
+    for k in (k for k in g if k.startswith("intake") and not k.endswith("floor") and len(g[k].tri)):
+        painted, dark = scooped(g[k + "_floor"], g[k], .085)
         part.sides("15-80-{s}-side-intake-{word}", k + "Ramp", "paint", painted)
         part.sides("15-80-{s}-side-intake-{word}", k, "dark", dark)
     for k in (k for k in g if k.startswith(("tail_panel", "tail_vent"))):
@@ -290,6 +308,7 @@ def build(slug):
     w, rise = o.get("diffuser", (.66, .20) if c.type == "mid" else (.50, .13))
     for i, x in enumerate(o.get("strakes", (-.45, -.16, .16, .45) if c.type == "mid" else ())):
         fin = slab([(L - .40, c.gc + .035), (L - .06, c.gc + .05), (L - .035, c.gc + rise * .85), (L - .10, c.gc + rise * .9), (L - .36, c.gc + .07)], x * HW, .010, merge)
+        fin[0][:, 2] += c.lo(fin[0][:, 0]) - c.gc - .01
         part.put(f"65-22-{'L' if x < 0 else 'R'}-diffuser-strake-{i + 1}", f"Strake{i}", "trim", fin)
 
     # ── Exhaust tips: share of half width, height, radius

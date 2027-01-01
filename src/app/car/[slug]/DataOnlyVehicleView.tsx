@@ -113,7 +113,9 @@ export function DataOnlyVehicleView({ vehicle }: { vehicle: VehicleRecord }) {
               ? 'An automated check has found every quoted figure in its source.'
               : unsourced === footnotes.length
                 ? 'These figures are estimates. None is tied to a specific document yet, so treat them as provisional.'
-                : `${quoted > 0 ? `${quoted} of ${footnotes.length} figures quoted directly from a live primary source. ` : ''}${unsourced} ${quoted > 0 ? 'are' : `of the ${footnotes.length} figures below are`} estimates without a specific document behind them.`}
+                : unsourced === 0
+                  ? `All ${footnotes.length} figures below come with a source.`
+                  : `${quoted > 0 ? `${quoted} of ${footnotes.length} figures quoted directly from a live primary source. ` : ''}${unsourced} ${quoted > 0 ? 'are' : `of the ${footnotes.length} figures below are`} estimates without a specific document behind them.`}
           </p>
           <Link href={`/car/${vehicle.id}`} className="inline-flex shrink-0 items-center justify-center bg-ivory px-5 py-3 font-sans text-[15px] font-medium text-background transition-opacity hover:opacity-90">
             Take it apart in 3D

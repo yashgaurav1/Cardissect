@@ -10,5 +10,5 @@ export function RunSourceNote({ className = '' }: { className?: string }) {
     source === 'longitudinal-model'
       ? 'Computed by a longitudinal model from the published mass, power, gearing, aero and tyres.'
       : 'Scripted profile shaped by the record; not a physics result.';
-  return <p className={`font-sans text-[11px] leading-snug text-ivory-muted normal-case tracking-normal ${className}`}>{text}</p>;
+  return <p className={`font-sans text-[12px] leading-snug text-ivory-muted normal-case tracking-normal ${className}`}>{text}</p>;
 }

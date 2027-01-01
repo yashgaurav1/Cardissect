@@ -17,14 +17,14 @@ export function CutawayControls() {
   const cur = AXIS_OPTIONS.find((a) => a.axis === sectionPlanes.axis) ?? AXIS_OPTIONS[2];
 
   return (
-    <div className="space-y-2 pt-1 border-t border-surface-border">
+    <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <span className="text-[12px] text-ivory-muted flex items-center gap-1.5">
+        <span className="text-[13px] text-ivory-muted flex items-center gap-1.5">
           <Scissors size={12} aria-hidden /> Cut through the car
         </span>
         <button
           onClick={() => setSectionPlanes({ enabled: !sectionPlanes.enabled, autoScan: false })}
-          className={`px-2.5 py-1 text-[11px] border transition-colors ${
+          className={`px-2.5 py-1 text-[13px] border transition-colors ${
             sectionPlanes.enabled
               ? 'bg-surface-elevated border-titanium text-ivory font-medium'
               : 'border-surface-border text-ivory-muted hover:text-ivory'
@@ -41,7 +41,7 @@ export function CutawayControls() {
               <button
                 key={opt.axis}
                 onClick={() => setSectionPlanes({ axis: opt.axis, offset: 0, autoScan: false })}
-                className={`py-1 text-[11px] border text-center transition-colors ${
+                className={`py-1 text-[13px] border text-center transition-colors ${
                   sectionPlanes.axis === opt.axis
                     ? 'bg-surface-elevated border-surface-active text-ivory font-medium'
                     : 'border-surface-border text-ivory-muted hover:text-ivory'
@@ -66,7 +66,7 @@ export function CutawayControls() {
           <div className="grid grid-cols-2 gap-1.5">
             <button
               onClick={() => setSectionPlanes({ inverted: !sectionPlanes.inverted })}
-              className={`py-1 text-[11px] border inline-flex items-center justify-center gap-1 transition-colors ${
+              className={`py-1 text-[13px] border inline-flex items-center justify-center gap-1 transition-colors ${
                 sectionPlanes.inverted
                   ? 'bg-surface-elevated border-titanium text-ivory'
                   : 'border-surface-border text-ivory-muted hover:text-ivory'
@@ -77,7 +77,7 @@ export function CutawayControls() {
             <button
               onClick={() => setSectionPlanes({ autoScan: !sectionPlanes.autoScan })}
               aria-pressed={sectionPlanes.autoScan}
-              className={`py-1 text-[11px] border inline-flex items-center justify-center gap-1 transition-colors ${
+              className={`py-1 text-[13px] border inline-flex items-center justify-center gap-1 transition-colors ${
                 sectionPlanes.autoScan
                   ? 'bg-surface-elevated border-titanium text-ivory font-medium'
                   : 'border-surface-border text-ivory-muted hover:text-ivory'

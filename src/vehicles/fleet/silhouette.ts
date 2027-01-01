@@ -3,6 +3,11 @@ import { getFleetModel } from './fleetModel';
 import { deriveContext } from './fleetContext';
 import { fleetPaint } from './carStyle';
 import { wingTop } from './bodySurface';
+import sideOutlines from '../../data/sideOutlines.json';
+
+type Loops = [number, number][][];
+/** Side views traced from the 3D bodies (scripts/side-outlines.ts). */
+const TRACED = sideOutlines as unknown as Record<string, { body: Loops; glass: Loops; door: Loops }>;
 
 /** Side view of one car as SVG data, in centimetres on a canvas shared by every car, so sizes compare directly. */
 export interface Silhouette {
@@ -11,6 +16,8 @@ export interface Silhouette {
   wing: string | null;
   wheels: { x: number; y: number; r: number; rim: number }[];
   paint: string;
+  /** Shut line of the door, where the body was traced from the car's 3D model. */
+  door?: string;
 }
 export const SILHOUETTE_VIEW = { w: 620, h: 210, ground: 198 };
 
@@ -47,10 +54,13 @@ export function silhouetteOf(record: Rec): Silhouette {
   const wing = w?.shape.kind === 'airfoil'
     ? `M${pt(w.pos[2] - w.shape.chord / 2, w.pos[1])}L${pt(w.pos[2] + w.shape.chord / 2, w.pos[1] + 0.03)}${post ? `M${pt(w.pos[2], post.pos[1])}L${pt(w.pos[2], w.pos[1])}` : ''}`
     : null;
+  const traced = TRACED[record.id];
+  const loops = (l: Loops) => l.map((r) => `M${r.map(([z, y]) => pt(z / 100, y / 100)).join('L')}Z`).join('');
   return {
-    body: path,
-    glass,
-    wing,
+    body: traced ? loops(traced.body) : path,
+    glass: traced ? loops(traced.glass) : glass,
+    wing: traced ? null : wing,
+    ...(traced?.door.length ? { door: loops(traced.door) } : {}),
     wheels: [[c.zF, c.tyreF] as const, [c.zR, c.tyreR] as const].map(([z, t]) => ({ x: X(z), y: Y(t.r), r: n(t.r * 100), rim: n(t.rim * 100) })),
     paint: fleetPaint(record.id),
   };

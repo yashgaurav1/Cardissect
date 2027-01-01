@@ -26,7 +26,7 @@ export function FlowLegend() {
 
   return (
     <div
-      className="pointer-events-none absolute top-14 right-3 z-20 hidden sm:block border border-surface-border bg-surface px-2.5 py-2 font-sans text-[11px] text-ivory"
+      className="pointer-events-none absolute top-14 right-3 z-20 hidden sm:block border border-surface-border bg-surface px-2.5 py-2 font-sans text-[12px] text-ivory"
       aria-label="Schematic overlay legend"
     >
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 max-w-xs">
@@ -37,7 +37,7 @@ export function FlowLegend() {
           </span>
         ))}
       </div>
-      <p className="mt-1 font-mono text-[9px] uppercase tracking-wider text-stone">
+      <p className="mt-1 font-mono text-[12px] uppercase tracking-wider text-stone">
         Schematic only · not CFD / FEA
       </p>
     </div>

@@ -4,6 +4,7 @@ import React, { useEffect, useMemo } from 'react';
 import { useThree } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
+import { StudioRoom } from './StudioRoom';
 import { isLightStudio, useUIStore, type StudioBackdrop } from '../stores/uiStore';
 import { useVehicleStore } from '../stores/vehicleStore';
 
@@ -22,29 +23,27 @@ const ENV_CONFIG: Record<StudioBackdrop, {
   rimColor: string;
   topStrip: number;
   sideStrip: number;
-  ringColor: string;
-  ringOpacity: number;
   shadowBoost: number;
 }> = {
   white: {
     exposure: 1.0, ambient: 0.44, key: 1.55, fill: 0.78, rim: 1.55, bounce: 0.3,
     keyColor: '#fffaf3', fillColor: '#e4ecf5', rimColor: '#f7f3ec',
-    topStrip: 2.55, sideStrip: 1.65, ringColor: '#d4cfc4', ringOpacity: 0.36, shadowBoost: 1.0,
+    topStrip: 2.55, sideStrip: 1.65, shadowBoost: 1.0,
   },
   neutral: {
     exposure: 1.04, ambient: 0.38, key: 1.65, fill: 0.74, rim: 1.85, bounce: 0.26,
     keyColor: '#fff8ee', fillColor: '#dde6f0', rimColor: '#f4ebe0',
-    topStrip: 2.95, sideStrip: 1.85, ringColor: '#a7a298', ringOpacity: 0.42, shadowBoost: 1.12,
+    topStrip: 2.95, sideStrip: 1.85, shadowBoost: 1.12,
   },
   dark: {
-    exposure: 1.14, ambient: 0.36, key: 1.6, fill: 0.74, rim: 2.65, bounce: 0.26,
+    exposure: 1.34, ambient: 0.36, key: 1.85, fill: 0.74, rim: 2.65, bounce: 0.26,
     keyColor: '#fff5e6', fillColor: '#d4e0ef', rimColor: '#f4dfc4',
-    topStrip: 2.65, sideStrip: 1.8, ringColor: '#524b42', ringOpacity: 0.62, shadowBoost: 1.05,
+    topStrip: 2.65, sideStrip: 1.8, shadowBoost: 1.05,
   },
   dramatic: {
     exposure: 1.1, ambient: 0.22, key: 1.5, fill: 0.42, rim: 3.0, bounce: 0.14,
     keyColor: '#fff0d8', fillColor: '#bfd2eb', rimColor: '#f5d9b0',
-    topStrip: 2.35, sideStrip: 1.45, ringColor: '#665c4e', ringOpacity: 0.56, shadowBoost: 1.14,
+    topStrip: 2.35, sideStrip: 1.45, shadowBoost: 1.14,
   },
 };
 
@@ -104,8 +103,8 @@ function buildContactShadowTexture(length: number, width: number, wb: number, tF
 
 interface StudioLightingProps {
   showReflectiveFloor?: boolean;
-  /** The turntable line on the floor; the homepage leaves it out because it would run through the text. */
-  showRing?: boolean;
+  /** The room around the car; the homepage has its own backdrop. */
+  showRoom?: boolean;
 }
 
 /** Subtle dark-stage floor glow disc so tyres & carbon sills separate cleanly from Atelier/Rim backdrops. */
@@ -116,8 +115,9 @@ function buildDarkStageTexture(): THREE.CanvasTexture {
   c.height = s;
   const ctx = c.getContext('2d')!;
   const g = ctx.createRadialGradient(s / 2, s / 2, 16, s / 2, s / 2, s / 2);
-  g.addColorStop(0, 'rgba(66,60,52,0.52)');
-  g.addColorStop(0.55, 'rgba(34,31,27,0.34)');
+  g.addColorStop(0, 'rgba(98,90,79,0.62)');
+  g.addColorStop(0.35, 'rgba(66,60,52,0.44)');
+  g.addColorStop(0.7, 'rgba(38,35,30,0.2)');
   g.addColorStop(1, 'rgba(14,13,11,0)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, s, s);
@@ -126,7 +126,7 @@ function buildDarkStageTexture(): THREE.CanvasTexture {
   return t;
 }
 
-export function StudioLighting({ showReflectiveFloor = false, showRing = true }: StudioLightingProps) {
+export function StudioLighting({ showReflectiveFloor = false, showRoom = true }: StudioLightingProps) {
   const studioBackdrop = useUIStore((s) => s.studioBackdrop);
   const level = useVehicleStore((s) => s.dissectionLevel);
   const vehicle = useVehicleStore((s) => s.vehicleData);
@@ -160,30 +160,25 @@ export function StudioLighting({ showReflectiveFloor = false, showRing = true }:
 
   return (
     <>
+      {showRoom && <StudioRoom backdrop={studioBackdrop} lifted={level >= 2} />}
       <ambientLight intensity={cfg.ambient} color="#faf4ea" />
       <directionalLight position={[6, 8, 5]} intensity={cfg.key} color={cfg.keyColor} />
       {/* Soft fill from the sky: a lamp here would mirror in the bonnet as a white patch */}
-      <hemisphereLight intensity={cfg.fill * 1.1} color={cfg.fillColor} groundColor="#3a342c" />
+      <hemisphereLight intensity={cfg.fill * (level >= 2 && !isLight ? 2 : 1.1)} color={cfg.fillColor} groundColor="#3a342c" />
       <directionalLight position={[0, 3.4, -7.2]} intensity={cfg.rim * 0.12} color={cfg.rimColor} />
       <directionalLight position={[0, -2, 0]} intensity={cfg.bounce} color="#ffffff" />
 
-      {/* Grounded Studio Floor Stage Glow (dark modes), Contact Shadow & Architectural Turntable Ring */}
+      {/* Grounded Studio Floor Stage Glow (dark modes), Contact Shadow */}
       {level < 2 && darkStageTex && (
         <mesh position={[0, -0.003, 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={-3} raycast={() => null}>
-          <planeGeometry args={[ringRadius * 2.5, ringRadius * 2.5]} />
-          <meshBasicMaterial map={darkStageTex} transparent depthWrite={false} toneMapped={false} />
+          <planeGeometry args={[ringRadius * 3.4, ringRadius * 3.4]} />
+          <meshBasicMaterial map={darkStageTex} dithering transparent depthWrite={false} toneMapped={false} />
         </mesh>
       )}
       {level < 2 && shadowTex && (
         <mesh position={[0, -0.001, 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={-1} raycast={() => null}>
           <planeGeometry args={[SHADOW_W, SHADOW_D]} />
           <meshBasicMaterial map={shadowTex} transparent depthWrite={false} toneMapped={false} />
-        </mesh>
-      )}
-      {showRing && level < 2 && (
-        <mesh position={[0, -0.002, 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={-2} raycast={() => null}>
-          <ringGeometry args={[ringRadius, ringRadius + 0.018, 96]} />
-          <meshBasicMaterial color={cfg.ringColor} transparent opacity={cfg.ringOpacity} depthWrite={false} toneMapped={false} />
         </mesh>
       )}
       {showReflectiveFloor && level < 2 && (

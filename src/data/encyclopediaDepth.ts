@@ -1,3 +1,5 @@
+import { cabinNote } from './cabinNotes';
+
 /** Human-readable ADS-2026 parent assembly labels for inspector headings. */
 export const SYSTEM_LABELS: Record<string, string> = {
   '10': 'Structure & Spaceframe', '15': 'Body Panels & Aero', '20': 'Engine & Powertrain',
@@ -122,6 +124,8 @@ const DEPTH_RULES: { match: RegExp; note: DepthNote }[] = [
 ];
 
 export function getDepthNote(name: string, systemCode: string): DepthNote | null {
+  const own = cabinNote(name, systemCode);
+  if (own) return own.depth;
   for (const r of DEPTH_RULES) {
     if (r.match.test(name)) return r.note;
   }

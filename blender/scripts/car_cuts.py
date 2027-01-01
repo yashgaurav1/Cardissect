@@ -41,7 +41,7 @@ def cut(c):
     dn = lambda q: q.d - c.bow(np.minimum(q.d, 1), q.x)  # distance behind the nose edge at that width
     poly = lambda pts, r: (lambda a, b: polygon(a, b, pts, r))
 
-    out["underside"], body = split(body, most(body.h - c.gc - .03 - .05 * np.clip(body.d - L + .9, 0, 1), body.n[:, 2] + .55))
+    out["underside"], body = split(body, most(body.h - c.lo(body.d) - .045, body.n[:, 2] + .55))
     for cd, w, r in ((c.axF, c.front, c.archF), (c.axR, c.rear, c.archR)):
         ring = lambda q, cd=cd, w=w, r=r: most(np.hypot(q.d - cd, np.maximum(q.h - w["h"], -.5)) - r, .55 * HW - q.x)
         body = refine(body, lambda q: np.abs(ring(q)) < .03, .02)
@@ -54,6 +54,19 @@ def cut(c):
     four = any(i.startswith("15-42") for i in c.ids)
     d1 = o.get("door1", d0 + (c.axR - d0) * .50 if four else c.axR - c.archR - .48 if mid else min(d0 + 1.32, c.axR - c.archR - .06))
     d2 = o.get("door2", c.axR - c.archR * .35)
+    # ── Side intakes, and the hollows that lead into them
+    k0 = float(c.K(d1))
+    intakes = o.get("intakes")
+    if intakes is None:
+        intakes = {"tall": [[(d1 + .07, c.gc + .26), (d1 + .24, c.gc + .24), (d1 + .31, k0 - .06), (d1 + .20, k0 - .05)]],
+                   "high": [[(d1 + .05, k0 - .20), (d1 + .20, k0 - .19), (d1 + .24, k0 - .06), (d1 + .07, k0 - .07)]]}.get(t.get("side"), []) if mid else []
+    for i, pts in enumerate(intakes):
+        take(f"intake{i}", lambda q: polygon(q.d, q.h, pts, .014) + np.maximum(side(q), 0), 0.0)
+    for size in (.024, .012):
+        body = refine(body, c.busy, size)
+    body = c.sculpt(body)
+    for i in range(len(intakes)):
+        out[f"intake{i}_floor"], out[f"intake{i}"] = c.sculpt(out[f"intake{i}"], True), c.sculpt(out[f"intake{i}"])
     samples = np.linspace(c.header, L - .1, 200)
     tall = samples[c.C(samples) - c.K(samples) > o.get("quarter_height", .22)]
     g1 = o.get("glass_end", float(tall[-1]) if len(tall) else d1)
@@ -173,13 +186,6 @@ def cut(c):
     take("diffuser", lambda q: most(q.h - c.gc - .03 - rise * ramp(w * HW + .07 - q.x, 0, .11), L - .42 - q.d, q.x - w * HW - .07), 0.0)
 
     # ── Sides
-    k0 = float(c.K(d1))
-    intakes = o.get("intakes")
-    if intakes is None:
-        intakes = {"tall": [[(d1 + .07, c.gc + .26), (d1 + .24, c.gc + .24), (d1 + .31, k0 - .06), (d1 + .20, k0 - .05)]],
-                   "high": [[(d1 + .05, k0 - .20), (d1 + .20, k0 - .19), (d1 + .24, k0 - .06), (d1 + .07, k0 - .07)]]}.get(t.get("side"), []) if mid else []
-    for i, pts in enumerate(intakes):
-        take(f"intake{i}", lambda q: polygon(q.d, q.h, pts, .014) + np.maximum(side(q), 0), 0.0)
     for i, pts in enumerate(o.get("side_trim", [])):
         take(f"side_trim{i}", lambda q: polygon(q.d, q.h, pts, .004) + np.maximum(side(q), 0), 0.0)
     kh = o.get("handle_h", float(c.K(d1)) - .115)

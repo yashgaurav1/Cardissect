@@ -146,7 +146,7 @@ function FleetDriveMesh({ slug, cfg, record, stateRef, tintHex, cockpitActive = 
             />
           );
         })}
-        {cockpitActive && cfg && <FleetCabin model={model} body={body} paint={materials.paint} cfg={cfg} stateRef={stateRef} unit={speedUnit} />}
+        {cockpitActive && cfg && <FleetCabin slug={slug} model={model} body={body} paint={materials.paint} cfg={cfg} stateRef={stateRef} unit={speedUnit} />}
       </group>
     </group>
   );

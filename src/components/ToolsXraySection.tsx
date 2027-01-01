@@ -61,13 +61,13 @@ export function ToolsXraySection() {
   return (
     <>
       {/* Selective X-Ray System Reveal */}
-      <div className="space-y-1.5 pt-1 border-t border-surface-border">
-        <div className="flex items-center justify-between text-[12px]">
+      <div className="space-y-1.5">
+        <div className="flex items-center justify-between text-[13px]">
           <span className="text-ivory-muted flex items-center gap-1.5">
             <Layers size={12} aria-hidden /> X-ray layers
           </span>
           {activeSystemFilters.length > 0 && (
-            <button onClick={clearSystemFilters} className="text-[11px] text-stone hover:text-ivory transition-colors">
+            <button onClick={clearSystemFilters} className="text-[13px] text-stone hover:text-ivory transition-colors">
               Show all
             </button>
           )}
@@ -80,7 +80,7 @@ export function ToolsXraySection() {
                 key={sys.code}
                 onClick={() => handleToggle(sys.code)}
                 aria-pressed={on}
-                className={`py-1 px-1 text-[11px] border text-center transition-colors ${
+                className={`min-h-[34px] px-1 text-[13px] border text-center transition-colors ${
                   on
                     ? 'bg-surface-elevated border-titanium text-ivory font-medium'
                     : 'border-surface-border text-ivory-muted hover:text-ivory'
@@ -94,8 +94,8 @@ export function ToolsXraySection() {
       </div>
 
       {/* Guided Engineering Walkthroughs */}
-      <div className="space-y-1.5 pt-1 border-t border-surface-border">
-        <span className="text-[12px] text-ivory-muted flex items-center gap-1.5">
+      <div className="space-y-1.5">
+        <span className="text-[13px] text-ivory-muted flex items-center gap-1.5">
           <Compass size={12} aria-hidden /> Guided tours
         </span>
         <div className="grid grid-cols-2 gap-1">
@@ -106,7 +106,7 @@ export function ToolsXraySection() {
                 key={tour.id}
                 onClick={() => setGuidedTour(on ? null : tour.id, 0)}
                 aria-pressed={on}
-                className={`py-1 px-2 text-[11px] border text-center transition-colors ${
+                className={`min-h-[34px] px-1 text-[13px] border text-center transition-colors ${
                   on
                     ? 'bg-surface-elevated border-titanium text-ivory font-medium'
                     : 'border-surface-border text-ivory-muted hover:text-ivory'
@@ -120,14 +120,14 @@ export function ToolsXraySection() {
       </div>
 
       {/* Engineering Inspection Mode (Wireframe + Axes + Envelope) */}
-      <div className="flex items-center justify-between pt-1 border-t border-surface-border">
-        <span className="text-[12px] text-ivory-muted flex items-center gap-1.5">
+      <div className="flex items-center justify-between">
+        <span className="text-[13px] text-ivory-muted flex items-center gap-1.5">
           <Box size={12} aria-hidden /> Wireframe &amp; axes
         </span>
         <button
           onClick={toggleInspectionMode}
           aria-pressed={inspectionMode}
-          className={`px-2.5 py-1 text-[11px] border transition-colors ${
+          className={`px-2.5 py-1 text-[13px] border transition-colors ${
             inspectionMode
               ? 'bg-surface-elevated border-titanium text-ivory font-medium'
               : 'border-surface-border text-ivory-muted hover:text-ivory'

@@ -26,7 +26,7 @@ export function TouchControls({ onTouch }: { onTouch: (patch: TouchPatch) => voi
     onContextMenu: (e: React.MouseEvent) => e.preventDefault(),
   });
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 hidden items-end justify-between p-4 portrait:bottom-40 [@media(pointer:coarse)]:flex" style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}>
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 hidden items-end justify-between p-4 [@media(pointer:coarse)]:flex" style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}>
       <div
         role="slider" aria-label="Steering" aria-valuemin={-1} aria-valuemax={1} aria-valuenow={0}
         className={`${pad} relative flex h-24 w-44 items-center justify-center rounded-full`}

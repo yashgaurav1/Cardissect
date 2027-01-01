@@ -90,20 +90,20 @@ export function MovingMechanismDock({ redlineRPM = 9000 }: MovingMechanismDockPr
       {/* Primary readout + compact Run / Controls / Power Flow switcher */}
       <div className={`flex flex-wrap items-center justify-between gap-2 ${isCompact ? '' : 'border-b border-surface-border pb-2'}`}>
         <div className="flex items-center gap-2.5">
-          <span className="font-mono text-[11px] uppercase px-1.5 py-0.5 border border-surface-border bg-surface-elevated text-titanium font-semibold">
+          <span className="font-mono text-[13px] uppercase px-1.5 py-0.5 border border-surface-border bg-surface-elevated text-titanium font-semibold">
             {displayGear > 0 ? `Gear ${displayGear}` : 'Neutral'}
           </span>
           <span className="font-mono text-sm text-ivory font-medium">
-            {Math.round(currentRPM).toLocaleString()} <span className="text-[10px] text-stone">RPM</span>
+            {Math.round(currentRPM).toLocaleString()} <span className="text-[13px] text-stone">RPM</span>
           </span>
           <span className="font-mono text-sm text-stone">
-            {Math.round(displaySpeed)} <span className="text-[10px]">km/h</span>
+            {Math.round(displaySpeed)} <span className="text-[13px]">km/h</span>
           </span>
         </div>
 
         <div className="flex items-center gap-1.5">
           {!isCompact && (
-            <div className="grid grid-cols-2 border border-surface-border bg-surface-elevated text-[10px]" role="tablist" aria-label="Moving mode panel">
+            <div className="grid grid-cols-2 border border-surface-border bg-surface-elevated text-[13px]" role="tablist" aria-label="Moving mode panel">
               <button
                 role="tab"
                 aria-selected={tab === 'run'}
@@ -125,7 +125,7 @@ export function MovingMechanismDock({ redlineRPM = 9000 }: MovingMechanismDockPr
           {!tourOpen && (
             <button
               onClick={() => setGuidedTour('power', 0)}
-              className="inline-flex items-center gap-1 border border-titanium bg-surface-elevated px-2 py-0.5 text-[10px] text-ivory hover:bg-surface transition-colors"
+              className="inline-flex items-center gap-1 border border-titanium bg-surface-elevated px-2 py-0.5 text-[13px] text-ivory hover:bg-surface transition-colors"
               title="Walk step-by-step from combustion to wheels"
             >
               <Route size={10} aria-hidden />
@@ -149,7 +149,7 @@ export function MovingMechanismDock({ redlineRPM = 9000 }: MovingMechanismDockPr
         <>
           <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div className="space-y-1">
-              <div className="flex items-center justify-between text-[11px] text-stone">
+              <div className="flex items-center justify-between text-[13px] text-stone">
                 <span>Acceleration run</span>
                 <span className="font-mono text-ivory">{Math.round(timelineT * 100)}%</span>
               </div>
@@ -175,9 +175,9 @@ export function MovingMechanismDock({ redlineRPM = 9000 }: MovingMechanismDockPr
             </div>
 
             <div className="space-y-1">
-              <div className="flex items-center justify-between text-[11px] text-stone">
+              <div className="flex items-center justify-between text-[13px] text-stone">
                 <span>Engine speed</span>
-                <span className="font-mono text-[10px] text-stone">
+                <span className="font-mono text-[13px] text-stone">
                   {isManual ? 'Manual setting' : runSource === 'longitudinal-model' ? 'Calculated run' : 'Scripted run'}
                 </span>
               </div>
@@ -198,7 +198,7 @@ export function MovingMechanismDock({ redlineRPM = 9000 }: MovingMechanismDockPr
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-[11px] text-stone">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-[13px] text-stone">
             <div className="flex items-center gap-1" role="group" aria-label="Animation speed">
               <span className="mr-1">Speed</span>
               {[0.25, 0.5, 1, 2].map((spd) => (
@@ -206,7 +206,7 @@ export function MovingMechanismDock({ redlineRPM = 9000 }: MovingMechanismDockPr
                   key={spd}
                   onClick={() => setPlaybackSpeed(spd)}
                   aria-pressed={playbackSpeed === spd}
-                  className={`border px-1.5 py-0.5 font-mono text-[10px] transition-colors ${
+                  className={`border px-1.5 py-0.5 font-mono text-[13px] transition-colors ${
                     playbackSpeed === spd
                       ? 'border-titanium bg-surface-elevated text-ivory'
                       : 'border-surface-border text-stone hover:text-ivory'
@@ -222,7 +222,7 @@ export function MovingMechanismDock({ redlineRPM = 9000 }: MovingMechanismDockPr
                 setTimelineT(0);
                 resetMechanicalControls();
               }}
-              className="inline-flex items-center gap-1 border border-surface-border px-2 py-0.5 text-[10px] text-ivory-muted hover:text-ivory transition-colors"
+              className="inline-flex items-center gap-1 border border-surface-border px-2 py-0.5 text-[13px] text-ivory-muted hover:text-ivory transition-colors"
             >
               <RotateCcw size={9} aria-hidden />
               <span>Reset</span>
@@ -232,7 +232,7 @@ export function MovingMechanismDock({ redlineRPM = 9000 }: MovingMechanismDockPr
       ) : (
         <div className="pt-2 space-y-2">
           {/* Derived mechanical speed readouts */}
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-stone border-b border-surface-border pb-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] font-mono text-stone border-b border-surface-border pb-1.5">
             <span>Crank: <strong className="text-ivory">{kin.crankRadPerSec.toFixed(0)} rad/s</strong></span>
             <span>Wheel: <strong className="text-ivory">{Math.round(kin.wheelRPM * Math.max(0.05, 1 - brakeApplication * 0.95))} RPM</strong></span>
             <span>Ratio: <strong className="text-ivory">{GT3_RS_GEAR_RATIOS[displayGear - 1].toFixed(2)}:1</strong></span>
@@ -240,12 +240,12 @@ export function MovingMechanismDock({ redlineRPM = 9000 }: MovingMechanismDockPr
 
           {/* Gear selection */}
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] text-stone shrink-0">Gear</span>
+            <span className="text-[13px] text-stone shrink-0">Gear</span>
             <div className="flex flex-wrap gap-1">
               <button
                 onClick={() => setManualGear(null)}
                 aria-pressed={manualGear === null}
-                className={`border px-1.5 py-0.5 text-[10px] ${manualGear === null ? 'border-titanium bg-surface-elevated text-ivory' : 'border-surface-border text-stone hover:text-ivory'}`}
+                className={`border px-1.5 py-0.5 text-[13px] ${manualGear === null ? 'border-titanium bg-surface-elevated text-ivory' : 'border-surface-border text-stone hover:text-ivory'}`}
               >
                 Auto
               </button>
@@ -254,7 +254,7 @@ export function MovingMechanismDock({ redlineRPM = 9000 }: MovingMechanismDockPr
                   key={g}
                   onClick={() => setManualGear(g)}
                   aria-pressed={manualGear === g}
-                  className={`border px-1.5 py-0.5 font-mono text-[10px] ${manualGear === g ? 'border-titanium bg-surface-elevated text-ivory' : 'border-surface-border text-stone hover:text-ivory'}`}
+                  className={`border px-1.5 py-0.5 font-mono text-[13px] ${manualGear === g ? 'border-titanium bg-surface-elevated text-ivory' : 'border-surface-border text-stone hover:text-ivory'}`}
                 >
                   {g}
                 </button>
@@ -264,7 +264,7 @@ export function MovingMechanismDock({ redlineRPM = 9000 }: MovingMechanismDockPr
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <label className="space-y-0.5">
-              <span className="flex justify-between text-[10px] text-stone">
+              <span className="flex justify-between text-[13px] text-stone">
                 <span>Steering</span>
                 <span className="font-mono text-ivory">{steeringAngleDeg}°</span>
               </span>
@@ -281,7 +281,7 @@ export function MovingMechanismDock({ redlineRPM = 9000 }: MovingMechanismDockPr
             </label>
 
             <label className="space-y-0.5">
-              <span className="flex justify-between text-[10px] text-stone">
+              <span className="flex justify-between text-[13px] text-stone">
                 <span>Suspension</span>
                 <span className="font-mono text-ivory">{suspensionCompressionMM > 0 ? `+${suspensionCompressionMM}` : suspensionCompressionMM} mm</span>
               </span>
@@ -298,7 +298,7 @@ export function MovingMechanismDock({ redlineRPM = 9000 }: MovingMechanismDockPr
             </label>
 
             <label className="space-y-0.5">
-              <span className="flex justify-between text-[10px] text-stone">
+              <span className="flex justify-between text-[13px] text-stone">
                 <span>Brake</span>
                 <span className="font-mono text-ivory">{Math.round(brakeApplication * 100)}%</span>
               </span>
@@ -316,7 +316,7 @@ export function MovingMechanismDock({ redlineRPM = 9000 }: MovingMechanismDockPr
           </div>
           {hasEngine && (
             <div className="pt-1.5 border-t border-surface-border space-y-1.5">
-              <div className="flex items-center justify-between gap-2 text-[10px]">
+              <div className="flex items-center justify-between gap-2 text-[13px]">
                 <span className="text-stone">Crank angle (4-stroke cycle)</span>
                 <span className="font-mono text-ivory">{Math.round(activeCrank)}° / 720°</span>
               </div>
@@ -336,7 +336,7 @@ export function MovingMechanismDock({ redlineRPM = 9000 }: MovingMechanismDockPr
                   return (
                     <span
                       key={cyl}
-                      className={`px-1 py-0.5 font-mono text-[9px] border ${
+                      className={`px-1 py-0.5 font-mono text-[13px] border ${
                         st === 'PWR'
                           ? 'border-titanium bg-surface-elevated text-ivory'
                           : 'border-surface-border text-stone'
@@ -349,7 +349,7 @@ export function MovingMechanismDock({ redlineRPM = 9000 }: MovingMechanismDockPr
               </div>
             </div>
           )}
-          <p className="text-[10px] text-stone">Illustrative kinematic model — not manufacturer dynamic FEA.</p>
+          <p className="text-[13px] text-stone">Illustrative kinematic model — not manufacturer dynamic FEA.</p>
         </div>
       ))}
 

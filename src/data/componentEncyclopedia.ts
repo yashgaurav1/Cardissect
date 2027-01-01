@@ -1,3 +1,5 @@
+import { cabinNote } from './cabinNotes';
+
 export type ExplanationMode = 'beginner' | 'engineering';
 
 export interface EncyclopediaEntry {
@@ -329,6 +331,8 @@ const ENTRIES: EncyclopediaEntry[] = [
 ];
 
 export function getEncyclopediaEntry(name: string, systemCode: string): EncyclopediaEntry | null {
+  const own = cabinNote(name, systemCode);
+  if (own) return own.entry;
   for (const e of ENTRIES) {
     if (e.match.test(name)) return e;
   }

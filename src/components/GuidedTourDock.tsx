@@ -97,7 +97,7 @@ export function GuidedTourDock() {
     >
       <div className="flex items-start justify-between gap-2 pb-1.5 border-b border-surface-border">
         <div className="min-w-0">
-          <div className="font-mono text-[10px] uppercase tracking-wider text-stone">
+          <div className="font-mono text-[12px] uppercase tracking-wider text-stone">
             Stage {stepIndex + 1} of {tour.steps.length} · {tour.subtitle}
           </div>
           <div className="font-serif text-[20px] leading-tight text-ivory">{step.title}</div>
@@ -126,7 +126,7 @@ export function GuidedTourDock() {
               setAutoPlay(false);
               setGuidedTour(tour.id, idx);
             }}
-            className={`px-1.5 py-0.5 text-[10px] border transition-colors ${
+            className={`px-1.5 py-0.5 text-[12px] border transition-colors ${
               idx === stepIndex
                 ? 'border-titanium bg-surface-elevated text-ivory font-medium'
                 : 'border-surface-border text-stone hover:text-ivory'
@@ -149,14 +149,14 @@ export function GuidedTourDock() {
               setAutoPlay(false);
               setGuidedTour(tour.id, Math.max(0, stepIndex - 1));
             }}
-            className="inline-flex items-center gap-1 border border-surface-border px-2.5 py-1 text-[11px] text-ivory disabled:opacity-35 hover:border-ivory transition-colors"
+            className="inline-flex items-center gap-1 border border-surface-border px-2.5 py-1 text-[12px] text-ivory disabled:opacity-35 hover:border-ivory transition-colors"
           >
             <ChevronLeft size={12} aria-hidden /> Prev
           </button>
           <button
             onClick={() => setAutoPlay((p) => !p)}
             aria-pressed={autoPlay}
-            className="inline-flex items-center gap-1 border border-surface-border bg-surface-elevated px-2.5 py-1 text-[11px] text-ivory hover:border-titanium transition-colors"
+            className="inline-flex items-center gap-1 border border-surface-border bg-surface-elevated px-2.5 py-1 text-[12px] text-ivory hover:border-titanium transition-colors"
           >
             {autoPlay ? <Pause size={11} aria-hidden /> : <Play size={11} aria-hidden />}
             <span>{autoPlay ? 'Pause' : 'Auto'}</span>
@@ -173,7 +173,7 @@ export function GuidedTourDock() {
               setGuidedTour(tour.id, stepIndex + 1);
             }
           }}
-          className="inline-flex items-center gap-1 border border-titanium px-2.5 py-1 text-[11px] text-ivory hover:bg-surface-elevated transition-colors"
+          className="inline-flex items-center gap-1 border border-titanium px-2.5 py-1 text-[12px] text-ivory hover:bg-surface-elevated transition-colors"
         >
           <span>{isLast ? 'Finish' : 'Next'}</span>
           {!isLast && <ChevronRight size={12} aria-hidden />}

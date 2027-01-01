@@ -112,11 +112,11 @@ export function RevSweepWidget() {
   return (
     <div className="border border-surface-border bg-surface-elevated p-3 space-y-2.5 font-sans">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-1.5 text-titanium text-[11px] font-mono uppercase tracking-wider">
+        <div className="flex items-center gap-1.5 text-titanium text-[12px] font-mono uppercase tracking-wider">
           <Volume2 size={13} />
           <span>Acoustic Frequency</span>
         </div>
-        <span className="text-[10px] font-mono text-stone">
+        <span className="text-[12px] font-mono text-stone">
           {isSweeping ? `${displayRpm} RPM` : `Redline ${redline} RPM`}
         </span>
       </div>
@@ -125,7 +125,7 @@ export function RevSweepWidget() {
         <p className="text-[13px] leading-tight text-ivory">
           {isElectric ? 'Electric Traction Inverter Whine' : 'Combustion Pulse & Resonator Sweep'}
         </p>
-        <p className="text-[11px] text-stone leading-normal line-clamp-2">
+        <p className="text-[12px] text-stone leading-normal line-clamp-2">
           {audioLabel}
         </p>
       </div>
@@ -138,7 +138,7 @@ export function RevSweepWidget() {
             style={{ width: `${Math.min(100, Math.max(0, ((displayRpm - idle) / (redline - idle)) * 100))}%` }}
           />
         </div>
-        <div className="flex justify-between text-[10px] font-mono text-stone">
+        <div className="flex justify-between text-[12px] font-mono text-stone">
           <span>{idle} RPM</span>
           <span>{firingFreq} Hz ({isElectric ? 'inverter' : 'firing'})</span>
           <span>{redline} RPM</span>

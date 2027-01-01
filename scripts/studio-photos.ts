@@ -21,7 +21,7 @@ const ONLY_CANVAS = 'body *{visibility:hidden!important} canvas{visibility:visib
 interface Shot { slug: string; level: number; file: string }
 
 async function photograph(browser: Browser, { slug, level, file }: Shot) {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1.5 });
   try {
     await page.addInitScript(() => { (window as unknown as Record<string, unknown>).__QA_MODE__ = true; });
     await page.goto(`${BASE}/car/${slug}?level=${level}&tier=high`, { waitUntil: 'load', timeout: 30_000 });
@@ -30,8 +30,8 @@ async function photograph(browser: Browser, { slug, level, file }: Shot) {
     await page.addStyleTag({ content: ONLY_CANVAS });
     const box = await page.locator('canvas').first().boundingBox();
     if (!box) throw new Error(`${slug}: no 3D view`);
-    const width = Math.min(box.width, (box.height * 16) / 9);
-    const shot = await page.screenshot({ clip: { x: box.x + (box.width - width) / 2, y: box.y + (box.height - (width * 9) / 16) / 2, width, height: (width * 9) / 16 } });
+    const width = Math.min(box.width, (box.height * 16) / 9) * (level === 0 ? 0.9 : 1); // the car fills the picture
+    const shot = await page.screenshot({ clip: { x: box.x + (box.width - width) / 2 + (level === 0 ? width * 0.022 : 0), y: box.y + (box.height - (width * 9) / 16) / 2, width, height: (width * 9) / 16 } });
     const { channels } = await sharp(shot).stats();
     if (Math.max(...channels.map((c) => c.stdev)) < 4) throw new Error(`${slug}: the picture is empty`);
     await sharp(shot).resize(1200, 675).webp({ quality: 80 }).toFile(path.join(OUT, file));

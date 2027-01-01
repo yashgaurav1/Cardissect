@@ -8,6 +8,7 @@ import { useUIStore, CameraPreset } from '../stores/uiStore';
 import { useVehicleStore } from '../stores/vehicleStore';
 import { hasDedicatedModule } from '../vehicles';
 import { getFleetModel } from '../vehicles/fleet/fleetModel';
+import { heldInSeat } from '../vehicles/fleet/cabinSkin';
 import { resolveSmartFocus } from './focusTargets';
 import { tryFramePart } from './framePart';
 import { anatomyUrl } from '../generators/anatomyVersion';
@@ -48,6 +49,11 @@ export function CameraRig({ controlsRef, framing, modelSlug }: CameraRigProps) {
   const dissectionLevel = useVehicleStore((s) => s.dissectionLevel);
   const explodeAmount = useVehicleStore((s) => s.explodeAmount);
   const vehicle = useVehicleStore((s) => s.vehicleData);
+
+  const picked = isolatedPartId ?? (framing === 'workbench' ? selectedPartId : null);
+  // From the driver's seat a cabin part is looked at where it is
+  const inSeat = cameraPreset === 'driver' && framing === 'workbench' && !!vehicle && !!modelSlug && !hasDedicatedModule(modelSlug) && heldInSeat(getFleetModel(vehicle).parts, picked);
+  const focusId = inSeat ? null : picked;
 
   const { size, invalidate, scene } = useThree();
   const lastUserOrbitTime = useRef<number>(0);
@@ -102,7 +108,6 @@ export function CameraRig({ controlsRef, framing, modelSlug }: CameraRigProps) {
   useFrame(() => {
     const controls = controlsRef.current;
     if (!controls) return;
-    const focusId = isolatedPartId ?? (framing === 'workbench' ? selectedPartId : null);
     if (!focusId) {
       framedKeyRef.current = null;
       estimatedKeyRef.current = null;
@@ -134,14 +139,13 @@ export function CameraRig({ controlsRef, framing, modelSlug }: CameraRigProps) {
 
   // Re-frame focused part once side-panel push transitions settle (canvas width changes)
   useEffect(() => {
-    const focusId = isolatedPartId ?? (framing === 'workbench' ? selectedPartId : null);
     if (!focusId) return;
     const t = setTimeout(() => {
       if (!controlsRef.current || Date.now() - lastUserOrbitTime.current < 2000) return;
       tryFramePart(focusId, settledExplode, scene, controlsRef.current, animate, invalidate, vehicle);
     }, 340);
     return () => clearTimeout(t);
-  }, [size.width, isolatedPartId, selectedPartId, framing, settledExplode, scene, controlsRef, animate, invalidate, vehicle]);
+  }, [size.width, focusId, framing, settledExplode, scene, controlsRef, animate, invalidate, vehicle]);
 
   useEffect(() => {
     const controls = controlsRef.current;
@@ -154,7 +158,7 @@ export function CameraRig({ controlsRef, framing, modelSlug }: CameraRigProps) {
     if (!isNew && Date.now() - lastUserOrbitTime.current < 2000) return;
 
     const aspect = size.width / Math.max(size.height, 1);
-    const portraitPad = aspect < 0.75 ? 1.32 : aspect < 1 ? 1.08 : 1;
+    const portraitPad = aspect < 0.75 ? (dissectionLevel === 0 && framing === 'workbench' ? 0.97 : 1.1) : aspect < 1 ? 1.08 : 1;
     const narrowPullback = aspect < 1.45 ? Math.min(4.2, (1.45 / aspect) * portraitPad) : 1.0;
     const landingWide = framing === 'landing' && size.width >= 1024;
     const landingNarrow = framing === 'landing' && size.width < 1024;
@@ -168,7 +172,6 @@ export function CameraRig({ controlsRef, framing, modelSlug }: CameraRigProps) {
       cam.clearViewOffset();
     }
 
-    const focusId = isolatedPartId ?? (framing === 'workbench' ? selectedPartId : null);
     if (focusId) {
       const src = tryFramePart(focusId, settledExplode, scene, controls, animate, invalidate, vehicle);
       if (src === 'mesh') framedKeyRef.current = `${focusId}_${settledExplode}`;
@@ -260,8 +263,7 @@ export function CameraRig({ controlsRef, framing, modelSlug }: CameraRigProps) {
     invalidate();
   }, [
     cameraPreset,
-    isolatedPartId,
-    selectedPartId,
+    focusId,
     dissectionLevel,
     settledExplode,
     leftDockOpen,

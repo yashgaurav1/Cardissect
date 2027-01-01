@@ -16,6 +16,7 @@ export function CarSilhouette({ s, label }: { s: Silhouette; label: string }) {
         {s.wing && <path d={s.wing} className="stroke-ivory-muted fill-none" strokeWidth="4" />}
         <path d={s.body} fill={s.paint} className="stroke-ivory-muted" strokeWidth="1.2" strokeLinejoin="round" />
         {s.glass && <path d={s.glass} className="fill-background stroke-ivory-dim" strokeWidth="1" />}
+        {s.door && <path d={s.door} className="fill-none" stroke="rgba(14,13,11,0.5)" strokeWidth="1" />}
         {s.wheels.map((w) => (
           <g key={w.x} className="car-wheel">
             <circle cx={w.x} cy={w.y} r={w.r} className="fill-background stroke-ivory-dim" strokeWidth="1.2" />

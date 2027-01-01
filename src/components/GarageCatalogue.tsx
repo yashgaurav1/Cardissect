@@ -25,7 +25,7 @@ export interface GarageRowItem {
   lengthMM: number | null;
   wheelbaseMM: number | null;
   reviewStatus: ReviewStatus;
-  silhouette: Silhouette;
+  silhouette?: Silhouette;
   evidence: { published: number; derived: number; estimated: number };
 }
 

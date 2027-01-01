@@ -39,10 +39,10 @@ export function EngineFocusStrip({ compact = false }: EngineFocusStripProps) {
   };
 
   return (
-    <div className={compact ? 'space-y-1.5 pt-2 border-t border-surface-border' : 'space-y-1.5 pt-1 border-t border-surface-border'}>
-      <div className="flex items-center justify-between text-[11px] text-stone">
+    <div className={compact ? 'space-y-1.5 pt-2 border-t border-surface-border' : 'space-y-1.5'}>
+      <div className="flex items-center justify-between text-[13px] text-stone">
         <span>Flat-6 views</span>
-        <span className="font-mono text-[10px]">Illustrative kinematics</span>
+        <span className="font-mono text-[13px]">Illustrative kinematics</span>
       </div>
       <div className={compact ? 'flex flex-wrap gap-1' : 'grid grid-cols-3 gap-1'}>
         {ENGINE_FOCUS_PRESETS.map((opt) => {
@@ -52,7 +52,7 @@ export function EngineFocusStrip({ compact = false }: EngineFocusStripProps) {
               key={opt.preset}
               onClick={() => selectView(opt.preset)}
               aria-pressed={active}
-              className={`border px-2 py-0.5 text-[10px] transition-colors ${
+              className={`border px-2 py-0.5 text-[13px] transition-colors ${
                 active
                   ? 'border-titanium bg-surface-elevated text-ivory font-medium'
                   : 'border-surface-border text-ivory-muted hover:text-ivory'

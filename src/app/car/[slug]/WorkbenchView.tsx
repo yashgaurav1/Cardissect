@@ -310,7 +310,7 @@ export function WorkbenchView({ slug, vehicle }: { slug: string; vehicle: Vehicl
             </div>
           )}
 
-          <ViewNotice brief={cameraPreset === 'driver'} slug={slug} carName={`${vehicle.make} ${vehicle.model}`} illustrative={fleet} ownBody={hasBlenderBody(slug)} ownMechanics={hasMechanics(slug)} hidden={dissectionLevel === 4 || !!guidedTourId || (windowWidth < 768 && (!!sheet || !!selectedPartId))} />
+          <ViewNotice slug={slug} carName={`${vehicle.make} ${vehicle.model}`} illustrative={fleet} ownBody={hasBlenderBody(slug)} ownMechanics={hasMechanics(slug)} hidden={dissectionLevel === 4 || cameraPreset === 'driver' || !!guidedTourId || (windowWidth < 768 && (!!sheet || !!selectedPartId))} />
         </div>
 
         {/* Desktop Right Component Inspector (320px, appears only when part selected) */}

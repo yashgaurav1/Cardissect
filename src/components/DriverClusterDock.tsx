@@ -64,7 +64,7 @@ export function DriverClusterDock({ isOpen, onClose }: DriverClusterDockProps) {
                 <button
                   key={m.id}
                   onClick={() => setRunMode(m.id)}
-                  className={`px-2.5 py-1 text-[10px] rounded-xs transition-colors ${
+                  className={`px-2.5 py-1 text-[12px] rounded-xs transition-colors ${
                     runMode === m.id
                       ? 'bg-surface border border-surface-active text-titanium font-semibold'
                       : 'text-ivory-muted hover:text-ivory'
@@ -90,12 +90,12 @@ export function DriverClusterDock({ isOpen, onClose }: DriverClusterDockProps) {
         <div className="grid grid-cols-3 gap-3 items-center py-1">
           {/* Left: Speed & Pitch */}
           <div className="text-center space-y-1 bg-surface-elevated border border-surface-border rounded-xs p-3">
-            <span className="text-[10px] uppercase text-ivory-muted tracking-wider block">Vehicle Speed</span>
+            <span className="text-[12px] uppercase text-ivory-muted tracking-wider block">Vehicle Speed</span>
             <div className="text-3xl font-serif text-ivory tabular-nums leading-none">
               {speed}
             </div>
-            <span className="text-[10px] text-ivory-muted block">km/h</span>
-            <div className="text-[10px] text-ivory-muted pt-1 border-t border-surface-border">
+            <span className="text-[12px] text-ivory-muted block">km/h</span>
+            <div className="text-[12px] text-ivory-muted pt-1 border-t border-surface-border">
               Pitch: {pitchDeg >= 0 ? `+${pitchDeg.toFixed(1)}` : pitchDeg.toFixed(1)}°
             </div>
           </div>
@@ -121,7 +121,7 @@ export function DriverClusterDock({ isOpen, onClose }: DriverClusterDockProps) {
 
             {/* Center Gear Display */}
             <div className="w-14 h-14 rounded-full border border-surface-border bg-surface z-10 flex flex-col items-center justify-center text-center">
-              <span className="text-[8px] text-ivory-muted uppercase tracking-wider">Gear</span>
+              <span className="text-[12px] text-ivory-muted uppercase tracking-wider">Gear</span>
               <span className="text-base font-serif text-titanium-bright font-bold leading-none">{gear}</span>
             </div>
 
@@ -136,12 +136,12 @@ export function DriverClusterDock({ isOpen, onClose }: DriverClusterDockProps) {
 
           {/* Right: Engine RPM & Aerodynamics */}
           <div className="text-center space-y-1 bg-surface-elevated border border-surface-border rounded-xs p-3">
-            <span className="text-[10px] uppercase text-ivory-muted tracking-wider block">Engine Speed</span>
+            <span className="text-[12px] uppercase text-ivory-muted tracking-wider block">Engine Speed</span>
             <div className="text-3xl font-serif text-titanium tabular-nums leading-none">
               {rpm}
             </div>
-            <span className="text-[10px] text-ivory-muted block">1/min (RPM)</span>
-            <div className="text-[10px] text-ivory-muted pt-1 border-t border-surface-border flex items-center justify-center gap-1">
+            <span className="text-[12px] text-ivory-muted block">1/min (RPM)</span>
+            <div className="text-[12px] text-ivory-muted pt-1 border-t border-surface-border flex items-center justify-center gap-1">
               <Wind size={10} className="text-titanium" />
               <span>Wing: {wingDeg}° {drsActive ? '(DRS)' : ''}</span>
             </div>
@@ -189,7 +189,7 @@ export function DriverClusterDock({ isOpen, onClose }: DriverClusterDockProps) {
             aria-label="Simulation run timeline"
           />
 
-          <span className="text-[10px] text-ivory-muted tabular-nums w-10 text-right shrink-0">
+          <span className="text-[12px] text-ivory-muted tabular-nums w-10 text-right shrink-0">
             {Math.round(timelineT * 100)}%
           </span>
 

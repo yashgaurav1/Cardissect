@@ -121,7 +121,7 @@ export default function AboutPage() {
                 <div className="space-y-1">
                   <span className="text-ivory font-serif text-lg block">{m.geometryTitle}</span>
                   <span className="text-ivory-muted text-xs block">{m.attribution}</span>
-                  <span className="font-mono text-[11px] text-ivory-muted block">
+                  <span className="font-mono text-[12px] text-ivory-muted block">
                     Licence: {m.licence} · Role: {m.label}
                   </span>
                 </div>

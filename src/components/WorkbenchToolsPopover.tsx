@@ -1,24 +1,10 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { ChevronDown, Maximize2, Minimize2, Pause, Play, RotateCcw } from 'lucide-react';
 import { useVehicleStore } from '../stores/vehicleStore';
-import { useUIStore, CameraPreset, type StudioBackdrop } from '../stores/uiStore';
+import { useUIStore, type CameraPreset, type StudioBackdrop } from '../stores/uiStore';
 import { useSimulationStore } from '../stores/simulationStore';
-import {
-  Camera,
-  Eye,
-  Gauge,
-  Maximize2,
-  Minimize2,
-  Pause,
-  Play,
-  RefreshCw,
-  RotateCcw,
-  Sliders,
-  Sun,
-  Volume2,
-  Wind,
-} from 'lucide-react';
 import { CutawayControls } from './CutawayControls';
 import { DossierDrawerSection } from './DossierDrawerSection';
 import { EngineFocusStrip } from './EngineFocusStrip';
@@ -31,351 +17,153 @@ interface WorkbenchToolsPopoverProps {
   isClusterOpen?: boolean;
 }
 
-function ToolsSpeedRPM() {
-  const speedKMH = useSimulationStore((s) => s.telemetry.speedKMH);
-  const engineRPM = useSimulationStore((s) => s.telemetry.engineRPM);
-  return (
-    <span className="font-mono text-ivory">
-      {Math.round(speedKMH || 0)} km/h · {Math.round(engineRPM || 0)} rpm
-    </span>
-  );
-}
-
-const CAMERA_OPTIONS: { preset: CameraPreset; label: string }[] = [
-  { preset: 'three_quarter', label: '3/4' },
+const VIEWS: { preset: CameraPreset; label: string }[] = [
+  { preset: 'three_quarter', label: 'Corner' },
   { preset: 'front', label: 'Front' },
   { preset: 'rear', label: 'Rear' },
   { preset: 'left', label: 'Left' },
   { preset: 'right', label: 'Right' },
   { preset: 'top', label: 'Top' },
   { preset: 'underside', label: 'Low' },
-  { preset: 'driver', label: 'Inside' },
   { preset: 'engine_bay', label: 'Engine' },
   { preset: 'wheel_brake', label: 'Wheel' },
 ];
 
-const STUDIO_OPTIONS: { env: StudioBackdrop; label: string }[] = [
-  { env: 'white', label: 'Lab' },
-  { env: 'neutral', label: 'Photo' },
-  { env: 'dark', label: 'Atelier' },
-  { env: 'dramatic', label: 'Rim' },
+const ROOMS: { env: StudioBackdrop; label: string }[] = [
+  { env: 'white', label: 'White' },
+  { env: 'neutral', label: 'Grey' },
+  { env: 'dark', label: 'Dark' },
+  { env: 'dramatic', label: 'Night' },
 ];
 
-export function WorkbenchToolsPopover({
-  popoverRef,
-  onReset,
-  onToggleCluster,
-  isClusterOpen = false,
-}: WorkbenchToolsPopoverProps) {
-  const explodeAmount = useVehicleStore((s) => s.explodeAmount);
-  const setExplodeAmount = useVehicleStore((s) => s.setExplodeAmount);
-  const dissectionLevel = useVehicleStore((s) => s.dissectionLevel);
-  const setDissectionLevel = useVehicleStore((s) => s.setDissectionLevel);
-  const hiddenPartIds = useVehicleStore((s) => s.hiddenPartIds);
-  const showAllHiddenParts = useVehicleStore((s) => s.showAllHiddenParts);
-  const vehicleData = useVehicleStore((s) => s.vehicleData);
-  const hasEngine = !!(vehicleData as any)?.engine;
+const choice = (on: boolean) => `min-h-[34px] px-2 text-[13px] transition-colors ${on ? 'bg-surface-elevated text-ivory' : 'text-ivory-muted hover:text-ivory'}`;
 
-  const cameraPreset = useUIStore((s) => s.cameraPreset);
-  const setCameraPreset = useUIStore((s) => s.setCameraPreset);
-  const studioBackdrop = useUIStore((s) => s.studioBackdrop);
-  const setStudioBackdrop = useUIStore((s) => s.setStudioBackdrop);
-  const turntableActive = useUIStore((s) => s.turntableActive);
-  const toggleTurntable = useUIStore((s) => s.toggleTurntable);
-  const activeOverlays = useUIStore((s) => s.activeOverlays);
-  const toggleOverlay = useUIStore((s) => s.toggleOverlay);
-  const soundEnabled = useUIStore((s) => s.soundEnabled);
-  const soundVolume = useUIStore((s) => s.soundVolume);
-  const setSoundVolume = useUIStore((s) => s.setSoundVolume);
+/** A group of tools that stays folded until it is wanted. */
+function Fold({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <details className="group border-t border-surface-border">
+      <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between text-[14px] text-ivory-muted hover:text-ivory group-open:text-ivory">
+        {title}
+        <ChevronDown size={15} aria-hidden className="transition-transform duration-300 group-open:rotate-180" />
+      </summary>
+      <div className="space-y-3 pb-4">{children}</div>
+    </details>
+  );
+}
 
+function Switch({ label, on, onClick, aria }: { label: string; on: boolean; onClick: () => void; aria?: string }) {
+  return (
+    <button type="button" onClick={onClick} aria-pressed={on} aria-label={aria ?? label} className="flex min-h-[36px] w-full items-center justify-between text-[13px] text-ivory-muted hover:text-ivory">
+      <span className={on ? 'text-ivory' : ''}>{label}</span>
+      <span aria-hidden className={`relative h-[16px] w-[28px] rounded-full border transition-colors ${on ? 'border-titanium bg-titanium' : 'border-ivory-muted'}`}>
+        <span className={`absolute top-[2px] h-[10px] w-[10px] rounded-full transition-transform duration-300 ${on ? 'translate-x-[14px] bg-background' : 'translate-x-[2px] bg-ivory-muted'}`} style={{ left: 0 }} />
+      </span>
+    </button>
+  );
+}
+
+function Running() {
+  const speed = useSimulationStore((s) => s.telemetry.speedKMH);
+  const rpm = useSimulationStore((s) => s.telemetry.engineRPM);
   const isPlaying = useSimulationStore((s) => s.isPlaying);
   const togglePlay = useSimulationStore((s) => s.togglePlay);
-  const timelineT = useSimulationStore((s) => s.timelineT);
-  const setTimelineT = useSimulationStore((s) => s.setTimelineT);
+  const t = useSimulationStore((s) => s.timelineT);
+  const setT = useSimulationStore((s) => s.setTimelineT);
+  return (
+    <div className="flex items-center gap-3 text-[13px]">
+      <button type="button" onClick={togglePlay} className="text-ivory-muted hover:text-ivory" aria-label={isPlaying ? 'Pause' : 'Play'}>{isPlaying ? <Pause size={15} /> : <Play size={15} />}</button>
+      <input type="range" min="0" max="1" step="0.005" value={t} onChange={(e) => setT(parseFloat(e.target.value))} className="min-w-0 flex-1" aria-label="Simulation timeline scrubber" />
+      <span className="w-[112px] text-right tabular-nums text-ivory">{Math.round(speed || 0)} km/h, {Math.round(rpm || 0)} rpm</span>
+    </div>
+  );
+}
 
-  const [isFullscreen, setIsFullscreen] = useState(false);
+/** What the bottom bar has no room for. The everyday controls are in the bar and are not repeated here. */
+export function WorkbenchToolsPopover({ popoverRef, onReset, onToggleCluster, isClusterOpen = false }: WorkbenchToolsPopoverProps) {
+  const level = useVehicleStore((s) => s.dissectionLevel);
+  const setLevel = useVehicleStore((s) => s.setDissectionLevel);
+  const hidden = useVehicleStore((s) => s.hiddenPartIds.length);
+  const showAll = useVehicleStore((s) => s.showAllHiddenParts);
+  const hasEngine = useVehicleStore((s) => !!(s.vehicleData as any)?.engine);
+  const view = useUIStore((s) => s.cameraPreset);
+  const setView = useUIStore((s) => s.setCameraPreset);
+  const room = useUIStore((s) => s.studioBackdrop);
+  const setRoom = useUIStore((s) => s.setStudioBackdrop);
+  const turning = useUIStore((s) => s.turntableActive);
+  const toggleTurning = useUIStore((s) => s.toggleTurntable);
+  const overlays = useUIStore((s) => s.activeOverlays);
+  const toggleOverlay = useUIStore((s) => s.toggleOverlay);
+  const soundEnabled = useUIStore((s) => s.soundEnabled);
+  const volume = useUIStore((s) => s.soundVolume);
+  const setVolume = useUIStore((s) => s.setSoundVolume);
+  const [full, setFull] = useState(false);
 
   useEffect(() => {
-    const onChange = () => setIsFullscreen(!!document.fullscreenElement);
+    const onChange = () => setFull(!!document.fullscreenElement);
     document.addEventListener('fullscreenchange', onChange);
     return () => document.removeEventListener('fullscreenchange', onChange);
   }, []);
+  const toggleFull = () => void (document.fullscreenElement ? document.exitFullscreen?.() : document.documentElement.requestFullscreen?.())?.catch(() => {});
 
-  const handleFullscreen = () => {
-    if (typeof document === 'undefined') return;
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen?.().catch(() => {});
-    } else {
-      document.exitFullscreen?.().catch(() => {});
-    }
-  };
-
-  const flowOverlays: { key: 'airflowParticles' | 'intakePath' | 'torquePath' | 'coolantCircuit' | 'exhaustPath' | 'brakingForces' | 'suspensionArrows'; label: string; aria?: string }[] = [
-    { key: 'airflowParticles', label: 'Aero flow' },
-    ...(hasEngine ? [{ key: 'intakePath' as const, label: 'Intake air' }] : []),
-    { key: 'torquePath', label: 'Power path' },
+  const flows: { key: 'airflowParticles' | 'intakePath' | 'torquePath' | 'coolantCircuit' | 'exhaustPath' | 'brakingForces' | 'suspensionArrows'; label: string; aria?: string }[] = [
+    { key: 'airflowParticles', label: 'Air over the car' },
+    ...(hasEngine ? [{ key: 'intakePath' as const, label: 'Air into the engine' }] : []),
+    { key: 'torquePath', label: 'Power to the wheels' },
     { key: 'coolantCircuit', label: 'Cooling' },
     ...(hasEngine ? [{ key: 'exhaustPath' as const, label: 'Exhaust' }] : []),
-    { key: 'brakingForces', label: 'Brake force', aria: 'Toggle braking force vectors' },
-    { key: 'suspensionArrows', label: 'Susp. arrows', aria: 'Toggle suspension movement arrows' },
+    { key: 'brakingForces', label: 'Braking forces', aria: 'Toggle braking force vectors' },
+    { key: 'suspensionArrows', label: 'Suspension movement', aria: 'Toggle suspension movement arrows' },
   ];
 
   return (
-    <div
-      ref={popoverRef}
-      className="absolute inset-x-3 bottom-full mb-3 max-h-[75vh] overflow-y-auto animate-rise sm:left-auto sm:w-80 lg:right-0 bg-surface border border-surface-border p-4 shadow-none z-50 space-y-3.5 font-sans text-xs text-ivory"
-    >
-      <div className="flex items-center justify-between border-b border-surface-border pb-2">
-        <span className="font-serif text-lg text-ivory">Tools</span>
-        <div className="flex items-center gap-3">
-          <button
-            onClick={handleFullscreen}
-            className="inline-flex items-center gap-1 text-[12px] text-ivory-muted hover:text-ivory transition-colors"
-            title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-            aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-          >
-            {isFullscreen ? <Minimize2 size={11} aria-hidden /> : <Maximize2 size={11} aria-hidden />}
-            <span>{isFullscreen ? 'Exit' : 'Full'}</span>
+    <div ref={popoverRef} className="absolute inset-x-0 bottom-full z-50 max-h-[46vh] animate-rise overflow-y-auto border border-surface-border bg-surface px-4 font-sans text-ivory sm:left-auto sm:right-3 sm:mb-3 sm:max-h-[62vh] sm:w-[330px] lg:right-0">
+      <div className="flex min-h-[52px] items-center justify-between">
+        <span className="font-serif text-[22px]">Tools</span>
+        <div className="flex gap-4 text-[13px] text-ivory-muted">
+          <button type="button" onClick={toggleFull} className="inline-flex items-center gap-1.5 hover:text-ivory" aria-label={full ? 'Exit fullscreen' : 'Enter fullscreen'}>
+            {full ? <Minimize2 size={13} aria-hidden /> : <Maximize2 size={13} aria-hidden />} Full screen
           </button>
-          <button
-            onClick={onReset}
-            className="inline-flex items-center gap-1 text-[12px] text-ivory-muted hover:text-ivory transition-colors"
-            title="Reset assembly and camera"
-          >
-            <RotateCcw size={11} aria-hidden />
-            <span>Reset all</span>
-          </button>
+          <button type="button" onClick={onReset} className="inline-flex items-center gap-1.5 hover:text-ivory"><RotateCcw size={13} aria-hidden /> Reset</button>
         </div>
       </div>
 
-      {/* Camera Presets + Auto-Rotate */}
-      <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-[12px]">
-          <span className="text-ivory-muted flex items-center gap-1.5">
-            <Camera size={12} aria-hidden /> Camera
-          </span>
-          <button
-            onClick={toggleTurntable}
-            aria-pressed={turntableActive}
-            className={`inline-flex items-center gap-1 px-2 py-0.5 text-[11px] border transition-colors ${
-              turntableActive
-                ? 'bg-surface-elevated border-titanium text-ivory'
-                : 'border-surface-border text-ivory-muted hover:text-ivory'
-            }`}
-          >
-            <RefreshCw size={10} className={turntableActive ? 'animate-spin' : ''} aria-hidden />
-            <span>Auto-rotate</span>
-          </button>
+      <div className="border-t border-surface-border py-3">
+        <p className="mb-1.5 text-[13px] text-ivory-muted">Look from</p>
+        <div className="grid grid-cols-5 gap-x-1">
+          {VIEWS.map((v) => (
+            <button key={v.preset} type="button" aria-pressed={view === v.preset} className={choice(view === v.preset)}
+              onClick={() => { if (v.preset === 'engine_bay' && level === 0) setLevel(1); setView(v.preset); }}>
+              {v.label === 'Engine' && !hasEngine ? 'Battery' : v.label}
+            </button>
+          ))}
         </div>
-        <div className="grid grid-cols-5 gap-1">
-          {CAMERA_OPTIONS.map((opt) => {
-            const isActive = cameraPreset === opt.preset;
-            return (
-              <button
-                key={opt.preset}
-                onClick={() => {
-                  if (opt.preset === 'engine_bay' && dissectionLevel === 0) setDissectionLevel(1);
-                  setCameraPreset(opt.preset);
-                }}
-                className={`py-1 text-[11px] border text-center transition-colors ${
-                  isActive
-                    ? 'bg-surface-elevated border-surface-active text-ivory font-medium'
-                    : 'border-surface-border text-ivory-muted hover:text-ivory'
-                }`}
-              >
-                {opt.label === 'Engine' && !hasEngine ? 'Battery' : opt.label}
-              </button>
-            );
-          })}
+        <Switch label="Turn slowly" on={turning} onClick={toggleTurning} />
+        <div className="mt-1 flex items-center justify-between text-[13px] text-ivory-muted">
+          <span>Studio</span>
+          <div className="flex">{ROOMS.map((r) => <button key={r.env} type="button" aria-pressed={room === r.env} onClick={() => setRoom(r.env)} className={choice(room === r.env)}>{r.label}</button>)}</div>
         </div>
+        {hidden > 0 && <button type="button" onClick={showAll} className="mt-2 min-h-[36px] text-[13px] text-ivory underline underline-offset-4">Show {hidden} hidden {hidden === 1 ? 'part' : 'parts'}</button>}
       </div>
 
-      {/* Studio Lighting Environment Selector */}
-      <div className="space-y-1.5 pt-1 border-t border-surface-border">
-        <span className="text-[12px] text-ivory-muted flex items-center gap-1.5">
-          <Sun size={12} aria-hidden /> Studio lighting
-        </span>
-        <div className="grid grid-cols-4 gap-1">
-          {STUDIO_OPTIONS.map((opt) => {
-            const active = studioBackdrop === opt.env;
-            return (
-              <button
-                key={opt.env}
-                onClick={() => setStudioBackdrop(opt.env)}
-                aria-pressed={active}
-                className={`py-1 text-[11px] border text-center transition-colors ${
-                  active
-                    ? 'bg-surface-elevated border-titanium text-ivory font-medium'
-                    : 'border-surface-border text-ivory-muted hover:text-ivory'
-                }`}
-              >
-                {opt.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Explode Assembly Slider + Quick Actions */}
-      <div className="space-y-1.5">
-        <div className="flex justify-between items-center text-[12px]">
-          <span className="text-ivory-muted flex items-center gap-1.5">
-            <Sliders size={12} aria-hidden /> Explode
-          </span>
-          <span className="font-mono text-ivory">{Math.round(explodeAmount * 100)}%</span>
-        </div>
-        <input
-          type="range"
-          min="0"
-          max="1"
-          step="0.01"
-          value={explodeAmount}
-          onChange={(e) => setExplodeAmount(parseFloat(e.target.value))}
-          className="w-full"
-          aria-label="Explode assembly"
-        />
-        <div className="grid grid-cols-2 gap-1.5 pt-0.5">
-          <button
-            onClick={() => {
-              if (dissectionLevel < 2) setDissectionLevel(2);
-              setExplodeAmount(1);
-            }}
-            className="border border-surface-border py-1 text-[11px] text-ivory hover:border-ivory transition-colors"
-          >
-            Explode all
-          </button>
-          <button
-            onClick={() => {
-              setExplodeAmount(0);
-              setDissectionLevel(0);
-            }}
-            className="border border-surface-border py-1 text-[11px] text-ivory-muted hover:text-ivory transition-colors"
-          >
-            Assemble all
-          </button>
-        </div>
-      </div>
-
-      {/* Schematic Flow Overlays */}
-      <div className="space-y-1.5 pt-1 border-t border-surface-border">
-        <span className="text-[12px] text-ivory-muted flex items-center gap-1.5">
-          <Wind size={12} aria-hidden /> Schematic paths
-        </span>
-        <div className="grid grid-cols-2 gap-1">
-          {flowOverlays.map((ov) => {
-            const on = !!activeOverlays[ov.key];
-            return (
-              <button
-                key={ov.key}
-                onClick={() => toggleOverlay(ov.key)}
-                aria-pressed={on}
-                aria-label={ov.aria ?? ov.label}
-                className={`py-1 px-2 text-[11px] border text-center transition-colors ${
-                  on
-                    ? 'bg-surface-elevated border-titanium text-ivory font-medium'
-                    : 'border-surface-border text-ivory-muted hover:text-ivory'
-                }`}
-              >
-                {ov.label}
-              </button>
-            );
-          })}
-        </div>
-        <p className="text-[10px] leading-snug text-stone">
-          Educational schematic visualizations only — not CFD, flow-bench, or physically validated FEA.
-        </p>
-      </div>
-
-      {/* Restore Hidden Parts */}
-      {hiddenPartIds.length > 0 && (
-        <div className="flex items-center justify-between pt-1 border-t border-surface-border">
-          <span className="text-[12px] text-ivory-muted flex items-center gap-1.5">
-            <Eye size={12} aria-hidden /> {hiddenPartIds.length} hidden
-          </span>
-          <button
-            onClick={showAllHiddenParts}
-            className="px-2.5 py-1 text-[11px] border border-titanium text-ivory hover:bg-surface-elevated transition-colors"
-          >
-            Show all
-          </button>
-        </div>
-      )}
-
-      {/* Flat-6 Deep Focus Views (911 reference vehicle) */}
-      <EngineFocusStrip />
-
-      {/* Selective X-Ray, Guided Tours, Engineering Inspection & Cutaway */}
-      <ToolsXraySection />
-      <CutawayControls />
-      <DossierDrawerSection />
-
-      {/* Kinematic Simulation Scrubber */}
-      <div className="space-y-2 pt-1 border-t border-surface-border">
-        <div className="flex items-center justify-between text-[12px]">
-          <span className="text-ivory-muted flex items-center gap-1.5">
-            <Play size={12} aria-hidden /> Run
-          </span>
-          <ToolsSpeedRPM />
-        </div>
-        <div className="flex items-center gap-2">
-          <button
-            onClick={togglePlay}
-            className="p-1 border border-surface-border text-ivory hover:border-ivory transition-colors"
-            aria-label={isPlaying ? 'Pause' : 'Play'}
-          >
-            {isPlaying ? <Pause size={12} /> : <Play size={12} />}
-          </button>
-          <input
-            type="range"
-            min="0"
-            max="1"
-            step="0.005"
-            value={timelineT}
-            onChange={(e) => setTimelineT(parseFloat(e.target.value))}
-            className="min-w-0 flex-1"
-            aria-label="Simulation timeline scrubber"
-          />
-        </div>
-      </div>
-
-      {/* Audio Volume Slider */}
-      <div className="space-y-1.5 pt-1 border-t border-surface-border">
-        <div className="flex justify-between items-center text-[12px] text-ivory-muted">
-          <span className="flex items-center gap-1.5">
-            <Volume2 size={12} aria-hidden /> Engine volume
-          </span>
-          <span className="font-mono text-ivory">{soundEnabled ? `${Math.round(soundVolume * 100)}%` : 'Muted'}</span>
-        </div>
-        <input
-          type="range"
-          min="0"
-          max="1"
-          step="0.05"
-          value={soundVolume}
-          onChange={(e) => setSoundVolume(parseFloat(e.target.value))}
-          className="w-full"
-          aria-label="Engine sound volume"
-        />
-      </div>
-
-      {/* Cockpit / Driver Cluster Toggle */}
-      {onToggleCluster && (
-        <div className="flex items-center justify-between pt-1 border-t border-surface-border">
-          <span className="text-[12px] text-ivory-muted flex items-center gap-1.5">
-            <Gauge size={12} aria-hidden /> Driver gauges
-          </span>
-          <button
-            onClick={onToggleCluster}
-            className={`px-2.5 py-1 text-[12px] border transition-colors ${
-              isClusterOpen
-                ? 'bg-surface-elevated border-surface-active text-ivory font-medium'
-                : 'border-surface-border text-ivory-muted hover:text-ivory'
-            }`}
-          >
-            {isClusterOpen ? 'On' : 'Off'}
-          </button>
-        </div>
-      )}
+      <Fold title="Cut and see through">
+        <CutawayControls />
+        <ToolsXraySection />
+        <EngineFocusStrip />
+      </Fold>
+      <Fold title="Flows and forces">
+        <div>{flows.map((f) => <Switch key={f.key} label={f.label} aria={f.aria} on={!!overlays[f.key]} onClick={() => toggleOverlay(f.key)} />)}</div>
+        <p className="text-[13px] leading-snug text-ivory-muted">Drawn to explain, not measured or simulated.</p>
+      </Fold>
+      <Fold title="Running and sound">
+        <Running />
+        <label className="flex items-center gap-3 text-[13px] text-ivory-muted">
+          <span className="w-14">Volume</span>
+          <input type="range" min="0" max="1" step="0.05" value={volume} onChange={(e) => setVolume(parseFloat(e.target.value))} className="min-w-0 flex-1" aria-label="Engine sound volume" />
+          <span className="w-12 text-right tabular-nums text-ivory">{soundEnabled ? `${Math.round(volume * 100)}%` : 'Muted'}</span>
+        </label>
+        {onToggleCluster && <Switch label="Driver gauges" on={isClusterOpen} onClick={onToggleCluster} />}
+      </Fold>
+      <Fold title="How this model was made"><DossierDrawerSection /></Fold>
     </div>
   );
 }

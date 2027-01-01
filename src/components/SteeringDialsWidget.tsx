@@ -48,7 +48,7 @@ export function SteeringDialsWidget() {
             Steering Wheel Rotary Dials
           </h3>
         </div>
-        <span className="font-mono text-[10px] text-stone">4-Dial Cockpit Interface</span>
+        <span className="font-mono text-[12px] text-stone">4-Dial Cockpit Interface</span>
       </div>
 
       <p className="text-[13px] leading-[18px] text-stone">
@@ -59,7 +59,7 @@ export function SteeringDialsWidget() {
       <div className="grid grid-cols-2 gap-2.5 pt-1">
         {/* Dial 1: Drive Mode */}
         <div className="bg-surface-elevated border border-surface-border rounded-xs p-2.5 flex flex-col justify-between">
-          <div className="flex items-center justify-between text-stone text-[11px]">
+          <div className="flex items-center justify-between text-stone text-[12px]">
             <span className="uppercase tracking-wider font-mono">Drive Mode</span>
             <button
               onClick={cycleDriveMode}
@@ -77,18 +77,18 @@ export function SteeringDialsWidget() {
             <span className="font-serif text-[18px] text-titanium-bright block leading-none">
               {driveMode}
             </span>
-            <span className="font-mono text-[9px] text-stone tracking-widest mt-0.5 block">
+            <span className="font-mono text-[12px] text-stone tracking-widest mt-0.5 block">
               ROTARY 01
             </span>
           </button>
-          <span className="text-[10px] text-stone text-center">
+          <span className="text-[12px] text-stone text-center">
             {driveMode === 'TRACK' ? 'Full aero & active DRS' : driveMode === 'SPORT' ? 'Exhaust valves open' : 'Standard compliance'}
           </span>
         </div>
 
         {/* Dial 2: ESC / TC Switch */}
         <div className="bg-surface-elevated border border-surface-border rounded-xs p-2.5 flex flex-col justify-between">
-          <div className="flex items-center justify-between text-stone text-[11px]">
+          <div className="flex items-center justify-between text-stone text-[12px]">
             <span className="uppercase tracking-wider font-mono">ESC / TC</span>
             <button
               onClick={cycleEscTc}
@@ -106,109 +106,109 @@ export function SteeringDialsWidget() {
             <span className="font-serif text-[18px] text-titanium-bright block leading-none">
               {escTc}
             </span>
-            <span className="font-mono text-[9px] text-stone tracking-widest mt-0.5 block">
+            <span className="font-mono text-[12px] text-stone tracking-widest mt-0.5 block">
               ROTARY 02
             </span>
           </button>
-          <span className="text-[10px] text-stone text-center">
+          <span className="text-[12px] text-stone text-center">
             {escTc === 'ON' ? 'Full stability intervention' : escTc.includes('OFF') ? 'Unassisted driver threshold' : '7-stage rear slip bias'}
           </span>
         </div>
 
         {/* Dial 3: PASM Damper Stiffness */}
         <div className="bg-surface-elevated border border-surface-border rounded-xs p-2.5 space-y-1.5">
-          <div className="flex items-center justify-between text-stone text-[11px]">
+          <div className="flex items-center justify-between text-stone text-[12px]">
             <span className="uppercase tracking-wider font-mono">PASM Damping</span>
-            <span className="font-mono text-[9px] text-titanium">ROTARY 03</span>
+            <span className="font-mono text-[12px] text-titanium">ROTARY 03</span>
           </div>
           <div className="space-y-1">
-            <div className="flex items-center justify-between text-[11px]">
+            <div className="flex items-center justify-between text-[12px]">
               <span className="text-stone">Reb:</span>
               <div className="flex items-center gap-1.5 font-mono">
                 <button
                   onClick={() => setPasmRebound((v) => adjustVal(v, -1))}
-                  className="px-1.5 py-0.5 bg-surface border border-surface-border hover:border-ivory text-ivory text-[10px]"
+                  className="px-1.5 py-0.5 bg-surface border border-surface-border hover:border-ivory text-ivory text-[12px]"
                 >
                   -
                 </button>
                 <span className="text-ivory w-5 text-center">{pasmRebound > 0 ? `+${pasmRebound}` : pasmRebound}</span>
                 <button
                   onClick={() => setPasmRebound((v) => adjustVal(v, 1))}
-                  className="px-1.5 py-0.5 bg-surface border border-surface-border hover:border-ivory text-ivory text-[10px]"
+                  className="px-1.5 py-0.5 bg-surface border border-surface-border hover:border-ivory text-ivory text-[12px]"
                 >
                   +
                 </button>
               </div>
             </div>
-            <div className="flex items-center justify-between text-[11px]">
+            <div className="flex items-center justify-between text-[12px]">
               <span className="text-stone">Comp:</span>
               <div className="flex items-center gap-1.5 font-mono">
                 <button
                   onClick={() => setPasmCompression((v) => adjustVal(v, -1))}
-                  className="px-1.5 py-0.5 bg-surface border border-surface-border hover:border-ivory text-ivory text-[10px]"
+                  className="px-1.5 py-0.5 bg-surface border border-surface-border hover:border-ivory text-ivory text-[12px]"
                 >
                   -
                 </button>
                 <span className="text-ivory w-5 text-center">{pasmCompression > 0 ? `+${pasmCompression}` : pasmCompression}</span>
                 <button
                   onClick={() => setPasmCompression((v) => adjustVal(v, 1))}
-                  className="px-1.5 py-0.5 bg-surface border border-surface-border hover:border-ivory text-ivory text-[10px]"
+                  className="px-1.5 py-0.5 bg-surface border border-surface-border hover:border-ivory text-ivory text-[12px]"
                 >
                   +
                 </button>
               </div>
             </div>
           </div>
-          <span className="text-[10px] text-stone text-center block pt-0.5">
+          <span className="text-[12px] text-stone text-center block pt-0.5">
             Individual bump/rebound rates
           </span>
         </div>
 
         {/* Dial 4: PTV+ Differential Lockup */}
         <div className="bg-surface-elevated border border-surface-border rounded-xs p-2.5 space-y-1.5">
-          <div className="flex items-center justify-between text-stone text-[11px]">
+          <div className="flex items-center justify-between text-stone text-[12px]">
             <span className="uppercase tracking-wider font-mono">PTV+ Lock</span>
-            <span className="font-mono text-[9px] text-titanium">ROTARY 04</span>
+            <span className="font-mono text-[12px] text-titanium">ROTARY 04</span>
           </div>
           <div className="space-y-1">
-            <div className="flex items-center justify-between text-[11px]">
+            <div className="flex items-center justify-between text-[12px]">
               <span className="text-stone">Power:</span>
               <div className="flex items-center gap-1.5 font-mono">
                 <button
                   onClick={() => setPtvPower((v) => adjustVal(v, -1))}
-                  className="px-1.5 py-0.5 bg-surface border border-surface-border hover:border-ivory text-ivory text-[10px]"
+                  className="px-1.5 py-0.5 bg-surface border border-surface-border hover:border-ivory text-ivory text-[12px]"
                 >
                   -
                 </button>
                 <span className="text-ivory w-5 text-center">{ptvPower > 0 ? `+${ptvPower}` : ptvPower}</span>
                 <button
                   onClick={() => setPtvPower((v) => adjustVal(v, 1))}
-                  className="px-1.5 py-0.5 bg-surface border border-surface-border hover:border-ivory text-ivory text-[10px]"
+                  className="px-1.5 py-0.5 bg-surface border border-surface-border hover:border-ivory text-ivory text-[12px]"
                 >
                   +
                 </button>
               </div>
             </div>
-            <div className="flex items-center justify-between text-[11px]">
+            <div className="flex items-center justify-between text-[12px]">
               <span className="text-stone">Coast:</span>
               <div className="flex items-center gap-1.5 font-mono">
                 <button
                   onClick={() => setPtvCoast((v) => adjustVal(v, -1))}
-                  className="px-1.5 py-0.5 bg-surface border border-surface-border hover:border-ivory text-ivory text-[10px]"
+                  className="px-1.5 py-0.5 bg-surface border border-surface-border hover:border-ivory text-ivory text-[12px]"
                 >
                   -
                 </button>
                 <span className="text-ivory w-5 text-center">{ptvCoast > 0 ? `+${ptvCoast}` : ptvCoast}</span>
                 <button
                   onClick={() => setPtvCoast((v) => adjustVal(v, 1))}
-                  className="px-1.5 py-0.5 bg-surface border border-surface-border hover:border-ivory text-ivory text-[10px]"
+                  className="px-1.5 py-0.5 bg-surface border border-surface-border hover:border-ivory text-ivory text-[12px]"
                 >
                   +
                 </button>
               </div>
             </div>
           </div>
-          <span className="text-[10px] text-stone text-center block pt-0.5">
+          <span className="text-[12px] text-stone text-center block pt-0.5">
             Turn-in & traction lock rates
           </span>
         </div>

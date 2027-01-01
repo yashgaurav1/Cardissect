@@ -4,7 +4,6 @@ import { SiteHeader } from '../../components/SiteHeader';
 import { GarageCatalogue, GarageRowItem } from '../../components/GarageCatalogue';
 import { VEHICLE_REGISTRY } from '../../data/vehicleRegistry';
 import { getApprovedModel } from '../../data/approvedModels';
-import { silhouetteOf } from '../../vehicles/fleet/silhouette';
 import { getVehicleReadiness } from '../../driving/readinessRegistry';
 import { getVehicleAssetManifest } from '../../data/vehicleAssetManifest';
 import { countEvidence } from '../../utils/evidence';
@@ -43,7 +42,6 @@ const rows: GarageRowItem[] = Object.entries(VEHICLE_REGISTRY)
       lengthMM: r.dimensions?.lengthMM?.value ?? null,
       wheelbaseMM: r.dimensions?.wheelbaseMM?.value ?? null,
       reviewStatus: r.review?.status ?? 'unreviewed',
-      silhouette: silhouetteOf(r as never),
     };
   })
   .sort((a, b) => `${a.make} ${a.model}`.localeCompare(`${b.make} ${b.model}`));

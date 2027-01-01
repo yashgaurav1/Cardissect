@@ -137,7 +137,7 @@ export function DriveClient({ slug, playerCfg, playerRecord, audioCfg, rivals }:
         </Link>
         {stage !== 'ready' && (
           <div className="flex gap-2">
-            <button type="button" className={`${icon} hidden sm:inline-flex`} onClick={nextCamera} title={`Camera: ${CAMERA_NAMES[settings.camera]} (C)`} aria-label="Next camera"><Camera size={18} aria-hidden /></button>
+            <button type="button" className={icon} onClick={nextCamera} title={`Camera: ${CAMERA_NAMES[settings.camera]} (C)`} aria-label="Next camera"><Camera size={18} aria-hidden /></button>
             <button type="button" className={`${icon} hidden sm:inline-flex`} onClick={() => change({ sound: !settings.sound })} title="Sound (M)" aria-label={settings.sound ? 'Turn sound off' : 'Turn sound on'}>{settings.sound ? <Volume2 size={18} aria-hidden /> : <VolumeX size={18} aria-hidden />}</button>
             <button type="button" className={icon} onClick={() => setPaused(true)} title="Pause (Esc)" aria-label="Pause"><Pause size={18} aria-hidden /></button>
           </div>
@@ -146,7 +146,7 @@ export function DriveClient({ slug, playerCfg, playerRecord, audioCfg, rivals }:
 
       {stage === 'ready'
         ? <StartPanel make={playerCfg.make} model={playerCfg.model} ready={fps !== null} best={timer?.best?.time ?? null} rivals={field.map((o) => o.label)} settings={settings} onChange={change} onStart={start} />
-        : <DrivingHud cfg={playerCfg} stateRef={playerRef} timeRef={timeRef} rivals={opponents} race={race} totalLaps={settings.laps} unit={settings.unit} timer={race ? null : timer} />}
+        : <DrivingHud cfg={playerCfg} stateRef={playerRef} timeRef={timeRef} rivals={opponents} race={race} totalLaps={settings.laps} unit={settings.unit} timer={race ? null : timer} ownDials={camera === 'cockpit'} />}
       {stage !== 'ready' && !paused && !finished && <TouchControls onTouch={onTouch} />}
       {stage === 'count' && !paused && <p key={count} role="status" className="animate-fade pointer-events-none fixed inset-x-0 top-[30%] z-30 text-center font-serif text-[120px] leading-none text-ivory">{count}</p>}
       {paused && stage !== 'ready' && <PausePanel slug={slug} race={race} fps={fps} settings={settings} onChange={change} onResume={() => setPaused(false)} onTrack={backOnTrack} onRestart={() => start(race)} />}

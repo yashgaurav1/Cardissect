@@ -45,14 +45,10 @@ function computeScriptedTelemetry(mode: RunMode, t: number, vehicle?: any): Tele
   const topSpeedKMH = vehicle?.performance?.topSpeedKMH?.value || 296;
   const maxRPM = vehicle?.engine?.redlineRPM?.value || 9000;
   const idleRPM = 850;
+  const revs = maxRPM / 9000; // the script's engine speeds were written for a 9,000 rpm engine
 
   const layout = vehicle?.layout || 'Rear-Engine, RWD';
-  const isEV =
-    layout.includes('Electric') ||
-    layout.includes('Motor') ||
-    vehicle?.electricDrive != null ||
-    vehicle?.transmission?.type === 'DirectDrive' ||
-    vehicle?.transmission?.speeds === 1;
+  const isEV = !!vehicle && !vehicle.engine; // a hybrid still changes gear and revs like its engine
 
   const isHybrid = layout.includes('Hybrid');
   const isTrackCar =
@@ -104,37 +100,37 @@ function computeScriptedTelemetry(mode: RunMode, t: number, vehicle?: any): Tele
       // Dynamic Gear shifting progression through PDK / dual-clutch gears
       if (speedKMH < 72) {
         activeGear = 1;
-        engineRPM = Math.round(3500 + (speedKMH / 72) * (maxRPM - 3500));
+        engineRPM = Math.round(3500 * revs + (speedKMH / 72) * (maxRPM - 3500 * revs));
         accelG = Number((1.25 * (1 - speedKMH / 100)).toFixed(2));
         pitchDeg = 1.8;
       } else if (speedKMH < 118) {
         activeGear = 2;
-        engineRPM = Math.round(5800 + ((speedKMH - 72) / (118 - 72)) * (maxRPM - 5800));
+        engineRPM = Math.round(5800 * revs + ((speedKMH - 72) / (118 - 72)) * (maxRPM - 5800 * revs));
         accelG = Number((0.85 * (1 - (speedKMH - 72) / 120)).toFixed(2));
         pitchDeg = 1.2;
       } else if (speedKMH < 164) {
         activeGear = 3;
-        engineRPM = Math.round(6100 + ((speedKMH - 118) / (164 - 118)) * (maxRPM - 6100));
+        engineRPM = Math.round(6100 * revs + ((speedKMH - 118) / (164 - 118)) * (maxRPM - 6100 * revs));
         accelG = 0.55;
         pitchDeg = 0.8;
       } else if (speedKMH < 212) {
         activeGear = 4;
-        engineRPM = Math.round(6300 + ((speedKMH - 164) / (212 - 164)) * (maxRPM - 6300));
+        engineRPM = Math.round(6300 * revs + ((speedKMH - 164) / (212 - 164)) * (maxRPM - 6300 * revs));
         accelG = 0.38;
         pitchDeg = 0.5;
       } else if (speedKMH < 258) {
         activeGear = 5;
-        engineRPM = Math.round(6500 + ((speedKMH - 212) / (258 - 212)) * (maxRPM - 6500));
+        engineRPM = Math.round(6500 * revs + ((speedKMH - 212) / (258 - 212)) * (maxRPM - 6500 * revs));
         accelG = 0.24;
         pitchDeg = 0.3;
       } else if (speedKMH < 288) {
         activeGear = 6;
-        engineRPM = Math.round(6800 + ((speedKMH - 258) / (288 - 258)) * (maxRPM - 6800));
+        engineRPM = Math.round(6800 * revs + ((speedKMH - 258) / (288 - 258)) * (maxRPM - 6800 * revs));
         accelG = 0.12;
         pitchDeg = 0.15;
       } else {
         activeGear = 7;
-        engineRPM = Math.round(7200 + ((speedKMH - 288) / Math.max(1, topSpeedKMH - 288)) * (maxRPM - 7200));
+        engineRPM = Math.round(7200 * revs + ((speedKMH - 288) / Math.max(1, topSpeedKMH - 288)) * (maxRPM - 7200 * revs));
         accelG = 0.04;
         pitchDeg = 0.05;
       }
@@ -159,7 +155,7 @@ function computeScriptedTelemetry(mode: RunMode, t: number, vehicle?: any): Tele
     const initialSpeed = 100;
     speedKMH = Math.max(0, Math.round(initialSpeed * (1 - clampedT * clampedT)));
     activeGear = speedKMH > 50 ? 2 : speedKMH > 5 ? 1 : 0;
-    engineRPM = Math.max(idleRPM, Math.round((speedKMH / initialSpeed) * 7500));
+    engineRPM = Math.max(idleRPM, Math.round((speedKMH / initialSpeed) * 7500 * revs));
     
     // Track GT cars achieve severe carbon-ceramic deceleration (-1.45G); luxury sedans tuned for composure (-1.05G)
     const baseDecel = isTrackCar ? -1.45 : -1.05;
@@ -176,7 +172,7 @@ function computeScriptedTelemetry(mode: RunMode, t: number, vehicle?: any): Tele
       const subT = clampedT / 0.25;
       speedKMH = Math.round(180 + subT * 75);
       activeGear = isEV ? 1 : 5;
-      engineRPM = Math.round(7200 + subT * 1500);
+      engineRPM = Math.round((7200 + subT * 1500) * revs);
       accelG = 0.45;
       lateralG = 0;
       pitchDeg = 0.4;
@@ -187,7 +183,7 @@ function computeScriptedTelemetry(mode: RunMode, t: number, vehicle?: any): Tele
       const subT = (clampedT - 0.25) / 0.2;
       speedKMH = Math.round(255 - subT * 185);
       activeGear = isEV ? 1 : 2;
-      engineRPM = Math.round(8500 - subT * 3500);
+      engineRPM = Math.round((8500 - subT * 3500) * revs);
       accelG = -1.45;
       lateralG = Number((subT * 0.4).toFixed(2));
       pitchDeg = -2.2;
@@ -198,7 +194,7 @@ function computeScriptedTelemetry(mode: RunMode, t: number, vehicle?: any): Tele
       const subT = (clampedT - 0.45) / 0.25;
       speedKMH = Math.round(70 + subT * 35);
       activeGear = isEV ? 1 : 2;
-      engineRPM = Math.round(5200 + subT * 2200);
+      engineRPM = Math.round((5200 + subT * 2200) * revs);
       accelG = 0.25;
       lateralG = Number((1.65 * Math.sin(subT * Math.PI)).toFixed(2));
       pitchDeg = 0.2;
@@ -209,7 +205,7 @@ function computeScriptedTelemetry(mode: RunMode, t: number, vehicle?: any): Tele
       const subT = (clampedT - 0.70) / 0.3;
       speedKMH = Math.round(105 + subT * 125);
       activeGear = isEV ? 1 : 3 + Math.floor(subT * 2);
-      engineRPM = Math.round(6200 + ((subT * 2) % 1) * 2600);
+      engineRPM = Math.round((6200 + ((subT * 2) % 1) * 2600) * revs);
       accelG = Number((0.92 * (1 - subT * 0.5)).toFixed(2));
       lateralG = Number((0.6 * (1 - subT)).toFixed(2));
       pitchDeg = 1.1;
@@ -248,7 +244,7 @@ function computeScriptedTelemetry(mode: RunMode, t: number, vehicle?: any): Tele
   return {
     speedKMH,
     engineRPM,
-    activeGear,
+    activeGear: isEV ? activeGear : Math.min(activeGear, vehicle?.transmission?.speeds ?? 7),
     boostBar,
     accelG,
     lateralG,

@@ -2,7 +2,7 @@ import { rimTone, spokeStyle } from './carStyle';
 import { type Side, type Vec3 } from './fleetTypes';
 import { traitsOf } from './bodyTraits';
 import type { FleetContext } from './fleetContext';
-import type { BodyLayout } from './bodySurface';
+import { createBodySurface, type BodyLayout } from './bodySurface';
 import { addGlazing } from './fleetGlazing';
 import { addBody } from './fleetBody';
 
@@ -70,7 +70,13 @@ export function addChassis(c: FleetContext): BodyLayout {
     const side: Side = sx < 0 ? 'L' : 'R';
     push({ id: id('45', '20', side, `Tie rod ${sx < 0 ? 'left' : 'right'}`), name: `Tie rod (${sx < 0 ? 'left' : 'right'})`, system: '45', assembly: 'Steering', side, shape: { kind: 'tube', pts: [[sx * tF * 0.27, 0, 0], [sx * (tF / 2 - 0.2), 0.02, 0.02]], r: 0.012 }, pos: [0, rackY, zF + 0.13], sys: [0, 0.35, -0.9], part: [sx * 0.3, 0, 0] });
   }
-  const dashY = gc + (H - gc) * 0.48;
+  // Tall cars seat people higher: the dashboard meets the foot of the windscreen, and the seats rise with it
+  const plainDashY = gc + (H - gc) * 0.48;
+  const frontSeatZ = Math.min(cabinRear - 0.45, cabinFront + 1.05);
+  const skin = createBodySurface(stations);
+  const headroom = skin.at(frontSeatZ + 0.38).top - (floorY + 0.05 + 0.82) - 0.09; // above the headrest
+  const raised = Math.min(0.2, Math.max(0, Math.min(headroom, skin.at(cabinFront + 0.05).top - 0.16 - plainDashY)));
+  const dashY = plainDashY + raised;
   const wheelPos: Vec3 = [driverX, dashY + 0.05, cabinFront + 0.43];
   push({ id: id('45', '30', 'C', 'Steering column'), name: 'Steering column', system: '45', assembly: 'Steering', side: 'C', shape: { kind: 'tube', pts: [[driverX * 0.4, rackY, zF + 0.13], [driverX, (rackY + dashY) / 2, cabinFront - 0.05], wheelPos], r: 0.018 }, pos: [0, 0, 0], sys: [0, 0.35, -0.9], part: [0, 0.3, 0] });
 
@@ -150,24 +156,26 @@ export function addChassis(c: FleetContext): BodyLayout {
 
   // ---------------------------------------------------------------- 80 interior, 85 HVAC
   const intSys: Vec3 = [0, 0.95, 0];
-  const seatY = floorY + 0.05;
-  const frontSeatZ = Math.min(cabinRear - 0.45, cabinFront + 1.05);
+  const seatY = floorY + 0.05 + raised * 0.9;
+  /** Seat backs stop short of the roof in the lowest cars. */
+  const backAt = (z: number, y: number, back: number) => Math.max(0.38, Math.min(back, skin.at(z + 0.38).top - y - 0.25));
+  const rearSeatZ = Math.min(cabinRear - 0.25, frontSeatZ + 0.85);
   if (isCentreDriver) {
-    push({ id: id('80', '10', 'C', 'Driver seat (centre)'), name: 'Driver seat (centre)', system: '80', assembly: 'Seats', side: 'C', shape: { kind: 'seat', w: 0.48, base: 0.5, back: 0.62 }, pos: [0, seatY, frontSeatZ], sys: intSys, part: [0, 0.2, -0.1] });
+    push({ id: id('80', '10', 'C', 'Driver seat (centre)'), name: 'Driver seat (centre)', system: '80', assembly: 'Seats', side: 'C', shape: { kind: 'seat', w: 0.48, base: 0.5, back: backAt(frontSeatZ, seatY, 0.62) }, pos: [0, seatY, frontSeatZ], sys: intSys, part: [0, 0.2, -0.1] });
     for (const sx of soloSeat ? [] : [-1, 1]) {
-      push({ id: id('80', '12', sx < 0 ? 'L' : 'R', `Passenger seat ${sx < 0 ? 'left' : 'right'}`), name: `Passenger seat (${sx < 0 ? 'left' : 'right'})`, system: '80', assembly: 'Seats', side: sx < 0 ? 'L' : 'R', shape: { kind: 'seat', w: 0.46, base: 0.48, back: 0.58 }, pos: [sx * 0.42, seatY, frontSeatZ + 0.25], sys: intSys, part: [sx * 0.35, 0.2, 0.2] });
+      push({ id: id('80', '12', sx < 0 ? 'L' : 'R', `Passenger seat ${sx < 0 ? 'left' : 'right'}`), name: `Passenger seat (${sx < 0 ? 'left' : 'right'})`, system: '80', assembly: 'Seats', side: sx < 0 ? 'L' : 'R', shape: { kind: 'seat', w: 0.46, base: 0.48, back: backAt(frontSeatZ + 0.25, seatY, 0.58) }, pos: [sx * 0.42, seatY, frontSeatZ + 0.25], sys: intSys, part: [sx * 0.35, 0.2, 0.2] });
     }
   } else {
     for (const sx of [-1, 1]) {
-      push({ id: id('80', '10', sx < 0 ? 'L' : 'R', `Front seat ${sx < 0 ? 'left' : 'right'}`), name: `${sx < 0 ? 'Driver' : 'Passenger'} seat`, system: '80', assembly: 'Seats', side: sx < 0 ? 'L' : 'R', shape: { kind: 'seat', w: 0.5, base: 0.5, back: 0.62 }, pos: [sx * 0.36, seatY, frontSeatZ], sys: intSys, part: [sx * 0.3, 0.2, 0] });
-      if (fourSeats) push({ id: id('80', '12', sx < 0 ? 'L' : 'R', `Rear seat ${sx < 0 ? 'left' : 'right'}`), name: `Rear seat (${sx < 0 ? 'left' : 'right'})`, system: '80', assembly: 'Seats', side: sx < 0 ? 'L' : 'R', shape: { kind: 'seat', w: 0.48, base: 0.45, back: 0.55 }, pos: [sx * 0.36, seatY + 0.04, Math.min(cabinRear - 0.25, frontSeatZ + 0.85)], sys: intSys, part: [sx * 0.3, 0.2, 0.35] });
+      push({ id: id('80', '10', sx < 0 ? 'L' : 'R', `Front seat ${sx < 0 ? 'left' : 'right'}`), name: `${sx < 0 ? 'Driver' : 'Passenger'} seat`, system: '80', assembly: 'Seats', side: sx < 0 ? 'L' : 'R', shape: { kind: 'seat', w: 0.5, base: 0.5, back: backAt(frontSeatZ, seatY, 0.62) }, pos: [sx * 0.36, seatY, frontSeatZ], sys: intSys, part: [sx * 0.3, 0.2, 0] });
+      if (fourSeats) push({ id: id('80', '12', sx < 0 ? 'L' : 'R', `Rear seat ${sx < 0 ? 'left' : 'right'}`), name: `Rear seat (${sx < 0 ? 'left' : 'right'})`, system: '80', assembly: 'Seats', side: sx < 0 ? 'L' : 'R', shape: { kind: 'seat', w: 0.48, base: 0.45, back: backAt(rearSeatZ, seatY + 0.04, 0.55) }, pos: [sx * 0.36, seatY + 0.04, rearSeatZ], sys: intSys, part: [sx * 0.3, 0.2, 0.35] });
     }
   }
   push({ id: id('80', '20', 'C', 'Dashboard'), name: 'Dashboard', system: '80', assembly: 'Cockpit', side: 'C', shape: { kind: 'dash', w: W * 0.74, h: 0.16, d: 0.34, cowlX: driverX }, pos: [0, dashY, cabinFront + 0.2], sys: intSys, part: [0, 0.35, -0.15] });
   const cardLen = Math.min(1.0, cabinRear - cabinFront - 0.2);
   for (const sx of [-1, 1]) push({ id: id('80', '30', sx < 0 ? 'L' : 'R', `Door card ${sx < 0 ? 'left' : 'right'}`), name: `Door card (${sx < 0 ? 'left' : 'right'})`, system: '80', assembly: 'Trim', side: sx < 0 ? 'L' : 'R', shape: { kind: 'block', w: 0.045, h: 0.42, d: cardLen, r: 0.02 }, pos: [sx * (W / 2 - 0.13), floorY + 0.34, cabinFront + 0.1 + cardLen / 2], sys: intSys, part: [sx * 0.5, 0.1, 0] });
-  push({ id: id('80', '22', 'C', 'Centre console'), name: 'Centre console', system: '80', assembly: 'Cockpit', side: 'C', shape: { kind: 'block', w: 0.2, h: 0.16, d: Math.max(0.5, frontSeatZ - cabinFront - 0.2), r: 0.04 }, pos: [0, floorY + 0.12, (cabinFront + 0.3 + frontSeatZ) / 2], sys: intSys, part: [0, 0.15, 0] });
-  if (!electric) push({ id: id('80', '23', 'C', 'Gear selector'), name: 'Gear selector lever', system: '80', assembly: 'Cockpit', side: 'C', shape: { kind: 'shaft', r: 0.016, len: 0.11 }, rot: [0.18, 0, 0], pos: [0, floorY + 0.24, (cabinFront + 0.3 + frontSeatZ) / 2 - 0.06], sys: intSys, part: [0, 0.22, -0.05] });
+  push({ id: id('80', '22', 'C', 'Centre console'), name: 'Centre console', system: '80', assembly: 'Cockpit', side: 'C', shape: { kind: 'block', w: 0.2, h: 0.16, d: Math.max(0.5, frontSeatZ - cabinFront - 0.2), r: 0.04 }, pos: [0, floorY + 0.12 + raised * 0.7, (cabinFront + 0.3 + frontSeatZ) / 2], sys: intSys, part: [0, 0.15, 0] });
+  if (!electric) push({ id: id('80', '23', 'C', 'Gear selector'), name: 'Gear selector lever', system: '80', assembly: 'Cockpit', side: 'C', shape: { kind: 'shaft', r: 0.016, len: 0.11 }, rot: [0.18, 0, 0], pos: [0, floorY + 0.24 + raised * 0.7, (cabinFront + 0.3 + frontSeatZ) / 2 - 0.06], sys: intSys, part: [0, 0.22, -0.05] });
   push({ id: id('80', '24', isCentreDriver ? 'C' : 'L', 'Steering wheel'), name: 'Steering wheel', system: '80', assembly: 'Cockpit', side: isCentreDriver ? 'C' : 'L', shape: { kind: 'ring', r: 0.18, tube: 0.016 }, rot: [-0.35, 0, 0], pos: wheelPos, sys: intSys, part: [0, 0.3, 0.15] });
   push({ id: id('80', '26', isCentreDriver ? 'C' : 'L', 'Pedal box'), name: 'Pedal box', system: '80', assembly: 'Cockpit', side: isCentreDriver ? 'C' : 'L', shape: { kind: 'block', w: 0.3, h: 0.18, d: 0.08, r: 0.015 }, pos: [driverX, floorY + 0.15, cabinFront + 0.12], sys: intSys, part: [0, 0.1, -0.2] });
   push({ id: id('85', '10', 'C', 'HVAC unit'), name: 'Heater and air-conditioning unit', system: '85', assembly: 'Climate', side: 'C', shape: { kind: 'block', w: 0.42, h: 0.2, d: 0.2, r: 0.03 }, pos: [0.1, dashY - 0.08, cabinFront + 0.08], sys: [0.9, 1.25, 0], part: [0.2, 0.2, 0] });

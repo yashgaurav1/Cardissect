@@ -17,6 +17,8 @@ interface DrivingHudProps {
   totalLaps: number;
   unit: 'kmh' | 'mph';
   timer?: LapTimer | null;
+  /** In the driver's seat the car's own instruments do the reading. */
+  ownDials?: boolean;
 }
 
 const SWEEP = 0.72; // share of the circle the dial covers
@@ -36,7 +38,7 @@ const MAP = (() => {
 })();
 
 /** Everything on this display is written straight to the page each frame, so it moves with the car and not behind it. */
-export function DrivingHud({ cfg, stateRef, timeRef, rivals, race, totalLaps, unit, timer }: DrivingHudProps) {
+export function DrivingHud({ cfg, stateRef, timeRef, rivals, race, totalLaps, unit, timer, ownDials = false }: DrivingHudProps) {
   const root = useRef<HTMLDivElement>(null);
   const latest = useRef({ rivals, race, totalLaps, unit, timer });
   latest.current = { rivals, race, totalLaps, unit, timer };
@@ -53,7 +55,7 @@ export function DrivingHud({ cfg, stateRef, timeRef, rivals, race, totalLaps, un
     const el = root.current;
     if (!el) return;
     const find = (name: string) => el.querySelector<HTMLElement>(`[data-hud="${name}"]`);
-    const ui = Object.fromEntries(['speed', 'unit', 'gear', 'arc', 'dial', 'lap', 'last', 'best', 'status', 'gap', 'place', 'count', 'note', 'me', 'ahead', 'behind', 'hurt'].map((n) => [n, find(n)])) as Record<string, HTMLElement | null>;
+    const ui = Object.fromEntries(['speed', 'unit', 'gear', 'plain', 'arc', 'dial', 'lap', 'last', 'best', 'status', 'gap', 'place', 'count', 'note', 'me', 'ahead', 'behind', 'hurt', 'go', 'stop'].map((n) => [n, find(n)])) as Record<string, HTMLElement | null>;
     const dots = Array.from(el.querySelectorAll<SVGElement>('[data-rival]'));
     const text = (n: string, v: string) => { const e = ui[n]; if (e && e.textContent !== v) e.textContent = v; };
     let frame = 0;
@@ -67,11 +69,14 @@ export function DrivingHud({ cfg, stateRef, timeRef, rivals, race, totalLaps, un
       const gap = clock?.update(s, now) ?? null;
       const share = Math.min(1, s.rpm / (cfg.redlineRPM * 1.04));
       ui.arc?.setAttribute('stroke-dasharray', `${(share * SWEEP * ROUND).toFixed(1)} ${ROUND}`);
+      ui.go?.setAttribute('x2', (24 + 38 * s.throttle).toFixed(1));
+      ui.stop?.setAttribute('x2', (-24 - 38 * s.brake).toFixed(1));
       const shiftNow = cfg.gearRatios.length > 1 && s.rpm > cfg.redlineRPM * 0.93;
       ui.arc?.setAttribute('stroke', shiftNow ? '#f4efe3' : 'var(--accent-metal)');
       text('speed', String(Math.round(s.speedKMH * (u === 'mph' ? 0.621371 : 1))));
       text('unit', u === 'mph' ? 'mph' : 'km/h');
       text('gear', s.gear === 0 ? 'R' : s.speedMS < 0.3 && s.throttle < 0.05 ? 'N' : cfg.gearRatios.length === 1 ? 'D' : String(s.gear));
+      if (ui.plain?.offsetParent) text('plain', `${ui.speed?.textContent} ${ui.unit?.textContent}, gear ${ui.gear?.textContent}`);
       const [x, y] = MAP.at(s.x, s.z);
       ui.me?.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
       others.forEach((o, i) => {
@@ -87,8 +92,7 @@ export function DrivingHud({ cfg, stateRef, timeRef, rivals, race, totalLaps, un
       text('best', formatLap(clock?.best?.time ?? s.bestLapSec));
       const g = ui.gap;
       if (g) {
-        g.style.opacity = gap === null || !s.lapCounts ? '0' : '1';
-        if (gap !== null) text('gap', `${gap > 0 ? '+' : '−'}${Math.abs(gap).toFixed(2)}`);
+        text('gap', gap === null || !s.lapCounts ? '' : `${gap > 0 ? '+' : '−'}${Math.abs(gap).toFixed(2)}`);
         g.style.color = gap !== null && gap <= 0 ? 'var(--text-ivory)' : 'var(--text-muted)';
       }
       if (racing) {
@@ -126,11 +130,12 @@ export function DrivingHud({ cfg, stateRef, timeRef, rivals, race, totalLaps, un
   return (
     <div ref={root} className="pointer-events-none fixed inset-0 z-20 select-none text-ivory" style={shade}>
       {/* Lap times */}
-      <div className="absolute left-1/2 top-4 -translate-x-1/2 text-center sm:top-5">
+      <div className="absolute left-1/2 top-4 -translate-x-1/2 rounded-[22px] bg-[rgba(14,13,11,0.5)] px-5 pb-1.5 pt-1 text-center sm:top-5 [@media(pointer:coarse)_and_(orientation:portrait)]:top-[72px]">
+        <p data-hud="plain" className={`hidden whitespace-nowrap pt-1 font-sans text-[20px] tabular-nums ${ownDials ? '[@media(pointer:coarse)]:block' : '[@media(pointer:coarse)_and_(orientation:portrait)]:block'}`}>0 km/h, gear N</p>
         {race && <p className="font-sans text-[13px]"><span data-hud="count">Lap 1</span></p>}
         <p className="font-mono text-[26px] leading-tight tabular-nums sm:text-[32px]" data-hud="lap">0:00.00</p>
-        <p className="h-6 font-mono text-[17px] tabular-nums transition-opacity duration-300" data-hud="gap" style={{ opacity: 0 }} aria-label="Gap to your best lap" />
-        <p className="-mt-6 h-6 whitespace-nowrap font-sans text-[14px] leading-6" data-hud="status" />
+        <p className="font-mono text-[17px] leading-6 tabular-nums empty:hidden" data-hud="gap" aria-label="Gap to your best lap" />
+        <p className="whitespace-nowrap font-sans text-[14px] leading-6 empty:hidden" data-hud="status" />
         {!race && (
           <p className="mt-0.5 hidden whitespace-nowrap font-sans text-[13px] sm:block">
             Last <span className="font-mono tabular-nums" data-hud="last">–</span>
@@ -161,7 +166,7 @@ export function DrivingHud({ cfg, stateRef, timeRef, rivals, race, totalLaps, un
       </svg>
 
       {/* Speed, gear and revs */}
-      <div data-hud="dial" className="absolute bottom-3 right-1/2 origin-bottom translate-x-1/2 sm:bottom-6 [@media(max-height:520px)]:bottom-2 [@media(max-height:520px)]:scale-[0.56] [@media(max-height:520px)_and_(pointer:coarse)]:right-[150px] [@media(max-height:520px)_and_(pointer:coarse)]:translate-x-0 [@media(pointer:fine)]:right-7 [@media(pointer:fine)]:translate-x-0">
+      <div data-hud="dial" className={`${ownDials ? 'hidden' : '[@media(pointer:coarse)_and_(orientation:portrait)]:hidden'} absolute bottom-3 right-1/2 origin-bottom translate-x-1/2 sm:bottom-6 [@media(max-height:520px)]:bottom-2 [@media(max-height:520px)]:scale-[0.56] [@media(max-height:520px)_and_(pointer:coarse)]:right-[150px] [@media(max-height:520px)_and_(pointer:coarse)]:translate-x-0 [@media(pointer:fine)]:right-7 [@media(pointer:fine)]:translate-x-0`}>
         <div className="relative h-[150px] w-[150px] sm:h-[216px] sm:w-[216px]">
           <svg viewBox="-108 -108 216 216" className="absolute inset-0" aria-hidden>
             <circle r={104} fill="rgba(14,13,11,0.42)" />
@@ -169,6 +174,10 @@ export function DrivingHud({ cfg, stateRef, timeRef, rivals, race, totalLaps, un
               <circle r={R} fill="none" stroke="rgba(241,239,232,0.2)" strokeWidth={3} strokeDasharray={`${SWEEP * ROUND} ${ROUND}`} />
               <circle data-hud="arc" r={R} fill="none" stroke="var(--accent-metal)" strokeWidth={7} strokeDasharray={`0 ${ROUND}`} />
             </g>
+            {/* What your feet are doing: brake to the left of the gear, throttle to the right */}
+            {[-1, 1].map((d) => <line key={d} x1={d * 24} x2={d * 62} y1={79} y2={79} stroke="rgba(241,239,232,0.2)" strokeWidth={3} />)}
+            <line data-hud="stop" x1={-24} x2={-24} y1={79} y2={79} stroke="#f4efe3" strokeWidth={3} />
+            <line data-hud="go" x1={24} x2={24} y1={79} y2={79} stroke="#f4efe3" strokeWidth={3} />
             {cfg.powertrain !== 'EV' && ticks.map(({ k, x, y }) => (
               <text key={k} x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={10} fill="rgba(241,239,232,0.72)" style={{ textShadow: 'none' }}>{k}</text>
             ))}

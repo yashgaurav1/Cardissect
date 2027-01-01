@@ -138,7 +138,7 @@ export function PartInspector({ part, onClose }: PartInspectorProps) {
     >
       {/* Header bar */}
       <div className="h-12 px-6 border-b border-surface-border flex items-center justify-between">
-        <span className="font-mono text-[11px] uppercase tracking-wider text-stone">
+        <span className="font-mono text-[12px] uppercase tracking-wider text-stone">
           Part code {part.systemCode}.{part.subCode}
         </span>
         <div className="flex items-center gap-1">
@@ -164,7 +164,7 @@ export function PartInspector({ part, onClose }: PartInspectorProps) {
       <div className="p-6 space-y-5 flex-1 overflow-y-auto">
         {/* Title and parent assembly */}
         <div className="space-y-1.5 border-b border-surface-border pb-4">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-stone block">
+          <span className="font-mono text-[12px] uppercase tracking-wider text-stone block">
             {part.systemCode} · {SYSTEM_LABELS[part.systemCode] ?? 'Assembly'}
           </span>
           <h2 id="inspector-title" className="font-serif text-[28px] leading-[1.08] text-ivory font-normal">
@@ -247,7 +247,7 @@ export function PartInspector({ part, onClose }: PartInspectorProps) {
             <div className="space-y-1.5">
               <h3 className="font-sans text-[12px] uppercase tracking-wider text-stone">
                 What it does
-                <span className="ml-2 font-mono text-[11px] text-ivory-muted lowercase tracking-normal">in general</span>
+                <span className="ml-2 font-mono text-[12px] text-ivory-muted lowercase tracking-normal">in general</span>
               </h3>
               <p className="text-[14px] leading-[22px] text-ivory">
                 {partFunction.functionText}
@@ -290,29 +290,29 @@ export function PartInspector({ part, onClose }: PartInspectorProps) {
         {depthNote && (
           <div className="space-y-2.5 border-t border-surface-border pt-4">
             <div className="space-y-1">
-              <h3 className="font-sans text-[11px] uppercase tracking-wider text-stone">Construction &amp; material</h3>
+              <h3 className="font-sans text-[12px] uppercase tracking-wider text-stone">Construction &amp; material</h3>
               <p className="text-[13px] leading-[19px] text-ivory-muted">{depthNote.typicalConstruction}</p>
             </div>
             <div className="space-y-1">
-              <h3 className="font-sans text-[11px] uppercase tracking-wider text-stone">If it fails</h3>
+              <h3 className="font-sans text-[12px] uppercase tracking-wider text-stone">If it fails</h3>
               <p className="text-[13px] leading-[19px] text-ivory-muted">{depthNote.failureMode}</p>
             </div>
             <div className="space-y-1">
-              <h3 className="font-sans text-[11px] uppercase tracking-wider text-stone">Across architectures</h3>
+              <h3 className="font-sans text-[12px] uppercase tracking-wider text-stone">Across architectures</h3>
               <p className="text-[13px] leading-[19px] text-ivory-muted">{depthNote.architectureDiff}</p>
             </div>
             <div className="flex flex-wrap gap-2 pt-1">
               {['20', '25', '30', '55'].includes(part.systemCode) && (
                 <button
                   onClick={() => useUIStore.getState().setGuidedTour('power', 0)}
-                  className="inline-flex items-center gap-1 border border-surface-border px-2.5 py-1 text-[11px] text-ivory hover:border-titanium transition-colors"
+                  className="inline-flex items-center gap-1 border border-surface-border px-2.5 py-1 text-[12px] text-ivory hover:border-titanium transition-colors"
                 >
                   <Route size={11} aria-hidden /> Watch in power flow
                 </button>
               )}
               <Link
                 href="/compare"
-                className="inline-flex items-center gap-1 border border-surface-border px-2.5 py-1 text-[11px] text-ivory-muted hover:text-ivory hover:border-titanium transition-colors"
+                className="inline-flex items-center gap-1 border border-surface-border px-2.5 py-1 text-[12px] text-ivory-muted hover:text-ivory hover:border-titanium transition-colors"
               >
                 Compare architectures <ArrowUpRight size={11} aria-hidden />
               </Link>

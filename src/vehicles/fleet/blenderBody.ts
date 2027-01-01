@@ -82,7 +82,7 @@ export function bodyMaterials(materials: THREE.Material[], look: BodyLook): THRE
 
 /** Clear enough to see the seats, dark enough to still read as glass. */
 export function createClearGlass(): THREE.MeshPhysicalMaterial {
-  return new THREE.MeshPhysicalMaterial({ color: '#0b0f12', roughness: 0.04, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 0.8, transparent: true, opacity: 0.5, depthWrite: false });
+  return new THREE.MeshPhysicalMaterial({ color: '#0b0f12', roughness: 0.22, metalness: 0, clearcoat: 0.55, clearcoatRoughness: 0.2, envMapIntensity: 0.8, transparent: true, opacity: 0.5, depthWrite: false });
 }
 
 const SEE_THROUGH = /Glass|Screen|Lens|Dark|Trim|Lamp|Reflector|Steel/;
@@ -90,7 +90,8 @@ const SEE_THROUGH = /Glass|Screen|Lens|Dark|Trim|Lamp|Reflector|Steel/;
 /** All painted panels as one shape: the x-ray shell and, with the wall ahead of the footwell, the cabin seen from the driver's seat. */
 export function paintedShell(body: BlenderBody, seated = false): THREE.BufferGeometry {
   const geos: THREE.BufferGeometry[] = [];
-  body.parts.forEach(({ geometry, materials }) => {
+  body.parts.forEach(({ geometry, materials }, id) => {
+    if (seated && /roof-intake|snorkel/.test(id)) return; // it reaches down into the headroom, and no one inside would see it
     geometry.groups.forEach((g) => {
       const name = materials[g.materialIndex ?? 0].name;
       if (SEE_THROUGH.test(name) || (name === 'BodyBulkhead' && !seated)) return;

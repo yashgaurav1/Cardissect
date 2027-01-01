@@ -7,20 +7,24 @@ import CameraControlsImpl from 'camera-controls';
 import { useUIStore } from '../stores/uiStore';
 import { useVehicleStore } from '../stores/vehicleStore';
 import { driverEye } from '../vehicles/fleet/driverEye';
+import { heldInSeat } from '../vehicles/fleet/cabinSkin';
+import { getFleetModel } from '../vehicles/fleet/fleetModel';
 import { hasDedicatedModule } from '../vehicles/dedicated';
 
 const LENS = 27; // the studio lens (StudioCanvas)
 const WIDE = 64; // roughly what a driver takes in
 /**
  * "Sit inside": the camera takes the driver's seat with a wide lens and a drag looks around. Fleet cars switch
- * to Body off and get a cabin skin cut from their own body surface (see cabinSkin). Picking a part flies out to it; closing the part returns to the seat; any other view or level leaves.
+ * to Body off and get a cabin skin cut from their own body surface (see cabinSkin). Picking a part of the cabin keeps you in the seat; any other part flies out to it, and closing the part returns to the seat; any other view or level leaves.
  */
 export function InsideView({ controlsRef, slug }: { controlsRef: React.RefObject<CameraControlsImpl>; slug: string | null }) {
   const preset = useUIStore((s) => s.cameraPreset);
   const vehicle = useVehicleStore((s) => s.vehicleData);
   const level = useVehicleStore((s) => s.dissectionLevel);
-  const focused = useVehicleStore((s) => !!(s.selectedPartId ?? s.isolatedPartId));
   const { camera, invalidate, size } = useThree();
+  const picked = useVehicleStore((s) => s.isolatedPartId ?? s.selectedPartId);
+  const fleet = !!vehicle && !!slug && !hasDedicatedModule(slug);
+  const focused = !!picked && !(fleet && preset === 'driver' && heldInSeat(getFleetModel(vehicle).parts, picked));
   const inside = preset === 'driver' && !!vehicle && !!slug;
   const seated = inside && !focused;
   const lens = useRef(LENS);

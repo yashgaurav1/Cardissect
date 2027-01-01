@@ -4,7 +4,7 @@ import { getFleetModel } from './fleetModel';
 import { hasDedicatedModule } from '../dedicated';
 
 /** Driver's eye in the 911's own left-hand-drive cabin. */
-const EYE_911: [number, number, number] = [-0.375, 1.045, -0.02];
+const EYE_911: [number, number, number] = [-0.375, 1.05, 0.06];
 
 /** Where the driver's eyes are: above the driver's seat, a little ahead of its headrest. */
 export function driverEye(vehicle: VehicleRecord, slug: string): [number, number, number] {

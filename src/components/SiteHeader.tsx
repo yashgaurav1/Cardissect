@@ -46,7 +46,7 @@ export function SiteHeader({ make, model, standIn = false, illustrative = false,
         </Link>
         {IS_PERSONAL_BUILD && (
           <span
-            className="font-mono text-[10px] tracking-wider text-ivory-muted border border-surface-border bg-surface-elevated rounded-xs px-1.5 py-0.5"
+            className="font-mono text-[12px] tracking-wider text-ivory-muted border border-surface-border bg-surface-elevated rounded-xs px-1.5 py-0.5"
             title="Personal non-commercial mode active"
           >
             Personal build

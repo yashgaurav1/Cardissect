@@ -5,7 +5,10 @@ import type { FleetPart, Vec3 } from './fleetTypes';
 /** Systems in view from the driver's seat; the rest sits behind trim, bulkheads or the bonnet. */
 const IN_CABIN = new Set(['10', '80']);
 export const inCabin = (p: FleetPart): boolean =>
-  (IN_CABIN.has(p.system) && !/rail \(|bumper|crash|harness/i.test(p.name)) || p.assembly === 'Displays' || /steering column/i.test(p.name);
+  (IN_CABIN.has(p.system) && !/rail \(|bumper|crash|harness|rear bulkhead|floor pan/i.test(p.name)) || p.assembly === 'Displays' || /steering column/i.test(p.name);
+
+/** A part picked from the seat that you can see from there: the view stays inside. */
+export const heldInSeat = (parts: FleetPart[], id: string | null): boolean => !!id && parts.some((p) => p.id === id && inCabin(p));
 
 /**
  * How far each point of the body surface lies inside a window (metres, positive inside). It uses the
@@ -62,9 +65,9 @@ function cutWindows<T extends THREE.Material>(m: T): T {
 }
 
 /** Trim on the inside of the body, and the car's paint on the outside (the bonnet seen through the windscreen). */
-export function createSkinMaterials(paint: THREE.MeshPhysicalMaterial) {
+export function createSkinMaterials(paint: THREE.MeshPhysicalMaterial, trim = '#4A433B') {
   const outside = cutWindows(paint.clone());
   outside.side = THREE.FrontSide;
-  const lining = cutWindows(new THREE.MeshStandardMaterial({ color: '#4A433B', roughness: 0.95, metalness: 0, envMapIntensity: 0.55, side: THREE.BackSide }));
+  const lining = cutWindows(new THREE.MeshStandardMaterial({ color: trim, emissive: trim, emissiveIntensity: 0.25, roughness: 0.95, metalness: 0, envMapIntensity: 0.55, side: THREE.BackSide }));
   return { outside, lining };
 }

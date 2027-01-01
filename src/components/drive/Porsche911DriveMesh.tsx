@@ -10,7 +10,8 @@ import { MaterialLibrary } from '../../scene/materials/MaterialLibrary';
 import { makeContactShadowTexture } from '../../driving/trackTextures';
 import type { DrivingVehicleConfig } from '../../driving/vehicleConfig';
 import type { VehicleDynamicState } from '../../driving/vehicleDynamics';
-import { createInstrumentClusterCanvas } from '../../driving/instrumentCluster';
+import Cockpit from '../../vehicles/cockpit/Cockpit';
+import { CABIN_911, REPLACED_911 } from '../../vehicles/cockpit/cabin911';
 import { poseCar } from '../../driving/carPose';
 import { calmPaint } from '../../driving/calmPaint';
 import { publicUrl } from '../../utils/publicUrl';
@@ -19,8 +20,6 @@ const BASE = publicUrl('/models/porsche-911-gt3-rs-992');
 const CORNERS = ['FL', 'FR', 'RL', 'RR'] as const;
 /** The tyres touch the ground 20 mm below the model's origin. */
 const RIDE_Y = 0.02;
-/** From the driver's seat a live display replaces the printed dials, and the glass would only add haze. */
-const COCKPIT_HIDDEN = /^(InteriorInstrument(Rings|Marks)|BodyWindshield)$/;
 const TURNS_WITH_WHEEL = /^InteriorSteering(Wheel0\d|Mark)$/;
 /** Steering wheel centre and column direction, from blender/scripts/body_cabin.py. */
 const WHEEL_CENTRE = new THREE.Vector3(-0.375, 0.79, -0.465);
@@ -60,7 +59,7 @@ export function Porsche911DriveMesh({
     const shell = body.scene.clone(true);
     const cockpitHide: THREE.Object3D[] = [];
     shell.traverse((o) => {
-      if (COCKPIT_HIDDEN.test(o.name)) cockpitHide.push(o);
+      if (REPLACED_911.test(o.name)) cockpitHide.push(o);
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh) return;
       mesh.castShadow = true;
@@ -108,10 +107,6 @@ export function Porsche911DriveMesh({
   }, [body.scene, brakes.scene, wheels.scene]);
   useEffect(() => () => Object.values(owned).forEach((m) => m.dispose()), [owned]);
 
-  const cluster = useMemo(() => createInstrumentClusterCanvas(), []);
-  useEffect(() => () => cluster.dispose(), [cluster]);
-  const sinceDraw = useRef(1);
-
   const shadow = useMemo(() => makeContactShadowTexture(), []);
   useEffect(() => () => shadow.dispose(), [shadow]);
 
@@ -119,7 +114,7 @@ export function Porsche911DriveMesh({
     for (const o of cockpitHide) o.visible = !cockpitActive;
   }, [cockpitActive, cockpitHide]);
 
-  useFrame(({ scene }, delta) => {
+  useFrame(({ scene }) => {
     const s = stateRef.current;
     const root = rootRef.current;
     if (!root) return;
@@ -127,12 +122,6 @@ export function Porsche911DriveMesh({
     poseCar(root, tiltRef.current, s);
     // Turning left is anticlockwise as the driver sees it.
     steering.quaternion.setFromAxisAngle(COLUMN, s.steerAngleRad * 2.8);
-    sinceDraw.current += delta;
-    if (cockpitActive && cfg && sinceDraw.current > 1 / 18) {
-      sinceDraw.current = 0;
-      const km = s.distanceM / 1000;
-      cluster.draw(s, cfg, speedUnit, 142 + km, km);
-    }
     for (const c of corners) {
       c.steer.rotation.y = c.front ? s.steerAngleRad * 0.85 : 0;
       c.spin.rotation.x = -s.wheelSpinRad;
@@ -149,11 +138,10 @@ export function Porsche911DriveMesh({
       </mesh>
       <group ref={tiltRef}>
         <primitive object={car} position={[0, RIDE_Y, 0]} />
-        {cockpitActive && (
-          <mesh position={[-0.375, 0.93 + RIDE_Y + 0.004, -0.493]} rotation={[-0.302, 0, 0]}>
-            <planeGeometry args={[0.232, 0.087]} />
-            <meshBasicMaterial map={cluster.texture} toneMapped={false} />
-          </mesh>
+        {cockpitActive && cfg && (
+          <group position={[0, RIDE_Y, 0]}>
+            <Cockpit slug="porsche-911-gt3-rs-992" parts={CABIN_911} cfg={cfg} stateRef={stateRef} unit={speedUnit} paint={(owned.BodyPaint as THREE.MeshStandardMaterial).color} />
+          </group>
         )}
       </group>
     </group>

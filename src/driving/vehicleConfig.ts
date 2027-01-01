@@ -8,6 +8,8 @@ export interface DrivingVehicleConfig {
   make: string;
   model: string;
   year: number | null;
+  /** Gears changed by hand with a clutch. */
+  manual: boolean;
   massKG: number;
   frontWeightPct: number;
   wheelbaseM: number;
@@ -130,6 +132,7 @@ export function buildDrivingConfig(vehicle: any): DrivingVehicleConfig {
     slug,
     make: String(vehicle?.make ?? ''),
     model: String(vehicle?.model ?? ''),
+    manual: /manual/i.test(box),
     year: vehicle?.productionStart ?? vehicle?.year ?? null,
     massKG,
     frontWeightPct,

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { lazy, Suspense, useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useVehicleStore } from '../../stores/vehicleStore';
@@ -17,13 +17,17 @@ import { isLightStudio, useUIStore } from '../../stores/uiStore';
 import { createFresnelGhostMaterial, ghostColours } from '../../scene/ghostMaterial';
 import { createFleetMaterials, disposeFleetMaterials } from './fleetMaterials';
 import { fleetPaint } from './carStyle';
-import { inCabin } from './cabinSkin';
+import { cockpitStyle } from '../cockpit/cockpitStyle';
+import { heldInSeat, inCabin } from './cabinSkin';
 import { useCabinSkin } from './useCabinSkin';
 import { AXLES, CASING, MODELLED_CASING, RUNNING, SETTLE } from './levelRules';
 import { blenderBodyOf, hasBlenderBody, hasMechanics, isBodywork } from './blenderBodies';
 import { bodyMaterials, createClearGlass, inPartFrame, paintedShell, useBlenderBody, type BlenderBody } from './blenderBody';
 import { XrayShell } from './XrayShell';
 import { relatedParts } from './relatedParts';
+
+/** The dressed cabin loads when someone sits inside. */
+const SeatedCabin = lazy(() => import('../cockpit/SeatedCabin'));
 
 /** Every car but the 911: its own Blender body around an illustrative layout of the parts inside. */
 export function FleetVehicle({ displayOnly = false }: { displayOnly?: boolean } = {}) {
@@ -69,7 +73,7 @@ function FleetAssembly({ model, paint, displayOnly, body, mechanics }: FleetAsse
   useEffect(() => () => xray.dispose(), [xray]);
 
   // Sitting inside: the cabin gets its trim and the windows are cut out of the body (see InsideView)
-  const seated = useUIStore((s) => s.cameraPreset === 'driver') && !displayOnly && level === 1 && !selectedPartId && !isolatedPartId;
+  const seated = useUIStore((s) => s.cameraPreset === 'driver') && !displayOnly && level === 1 && (!(isolatedPartId ?? selectedPartId) || heldInSeat(model.parts, isolatedPartId ?? selectedPartId));
 
   // Build indexed geometries with uniform [position, normal, uv] attributes
   const geometries = useMemo(() => model.parts.map((p) => {
@@ -118,10 +122,7 @@ function FleetAssembly({ model, paint, displayOnly, body, mechanics }: FleetAsse
   }, [invalidate]);
 
   useEffect(() => {
-    materials.solid.wireframe = inspectionMode;
-    materials.paint.wireframe = inspectionMode;
-    materials.trim.wireframe = inspectionMode;
-    materials.metal.wireframe = inspectionMode;
+    for (const m of [materials.solid, materials.paint, materials.trim, materials.metal]) m.wireframe = inspectionMode;
     invalidate();
   }, [inspectionMode, materials, invalidate]);
 
@@ -208,8 +209,8 @@ function FleetAssembly({ model, paint, displayOnly, body, mechanics }: FleetAsse
       const filterBlocks = v.activeSystemFilters.length > 0 && !v.activeSystemFilters.includes(p.system);
       let isVisible: boolean;
       if (isHidden) isVisible = false;
+      else if (seated) isVisible = p.system === '10' && inCabin(p); // the dressed cabin takes their place
       else if (isolatedPartId) isVisible = p.id === isolatedPartId;
-      else if (seated) isVisible = inCabin(p);
       else if (filterBlocks) isVisible = false;
       else if (level === 0) isVisible = isBody || (!!body && p.system === '80' && !poking.has(p.genericId ?? p.id)) || p.system === '55' || p.system === '65' || (p.system === '50' && p.assembly.endsWith('corner')) || (!body && p.system === '35' && p.id.startsWith('35-40-')); // a modelled body has its own tailpipes
       else if (level === 4) isVisible = (RUNNING.has(p.system) && !AXLES.test(p.assembly)) || (electricOnly && p.system === '55') || p.id === selectedPartId;
@@ -219,7 +220,7 @@ function FleetAssembly({ model, paint, displayOnly, body, mechanics }: FleetAsse
       const isRelated = relatedSet.has(p.id);
       // Moving: casings turn see-through; selecting a part keeps connected dependencies solid in 3D.
       const isCasing = level === 4 && !isolatedPartId && (CASING.test(p.baseName ?? p.name) || (!!mechanics && MODELLED_CASING.test(p.name)));
-      const isDimmed = (selectedPartId !== null && !isSelected && !isRelated && level >= 1) || isCasing;
+      const isDimmed = (selectedPartId !== null && !isSelected && !isRelated && level >= 1 && !seated) || isCasing;
 
       // Update proxy mesh for camera framing and QA bounding boxes
       const proxy = proxies.current[i];
@@ -292,7 +293,7 @@ function FleetAssembly({ model, paint, displayOnly, body, mechanics }: FleetAsse
   const envelope = useMemo(() => model.parts.findIndex((p) => p.shape.kind === 'body'), [model]);
   const painted = useMemo(() => (body ? paintedShell(body) : null), [body]);
   useEffect(() => () => painted?.dispose(), [painted]);
-  const skin = useCabinSkin(seated, body, geometries[envelope], model.parts, materials.paint);
+  const skin = useCabinSkin(seated, body, geometries[envelope], model.parts, materials.paint, cockpitStyle(model.slug).lining);
 
   const hiddenSet = useMemo(() => new Set(hiddenPartIds), [hiddenPartIds]);
   const bodyVisible = isolatedPartId
@@ -351,6 +352,8 @@ function FleetAssembly({ model, paint, displayOnly, body, mechanics }: FleetAsse
 
       {skin?.geometry && [skin.lining, skin.outside].map((m) => <mesh key={m.uuid} name="Cabin_Skin" geometry={skin.geometry!} material={m} raycast={() => null} />)}
 
+      {seated && <Suspense fallback={null}><SeatedCabin model={model} paint={materials.paint.color} onPick={selectPart} picked={isolatedPartId ?? selectedPartId} /></Suspense>}
+
       <XrayShell geometry={painted ?? geometries[envelope]} material={xray} level={level} reducedMotion={reducedMotion} hidden={seated || !!isolatedPartId || !!selectedPartId} />
 
       {/* Modelled wings and aero stay with the car at every level */}
@@ -381,7 +384,7 @@ function FleetAssembly({ model, paint, displayOnly, body, mechanics }: FleetAsse
       ))}
 
       {/* Dedicated Highlight Mesh for Selected Part (1 draw call) */}
-      {selectedPartObj && (
+      {selectedPartObj && (!seated || selectedPartObj.part.system === '10') && (
         <mesh
           ref={selectedProxyRef}
           name={selectedPartId ?? undefined}
@@ -389,10 +392,7 @@ function FleetAssembly({ model, paint, displayOnly, body, mechanics }: FleetAsse
           userData={{ partId: selectedPartId }}
           geometry={selectedPartObj.geometry}
           material={materials.selected}
-          onClick={(ev) => {
-            ev.stopPropagation();
-            selectPart(null);
-          }}
+          onClick={(ev) => { ev.stopPropagation(); selectPart(null); }}
         />
       )}
     </group>

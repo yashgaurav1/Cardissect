@@ -92,7 +92,11 @@ class Shape:
         self.drop = o.get("drop", float(np.clip(.14 - .01 * t.get("edge", 3.6), .062, .115)))
         self.rail = o.get("rail", self.HW * (.90 - .72 * t.get("tumble", .45)))
         self.belt = o.get("belt", self.HW * (.90 - .14 * t.get("tumble", .45)))
-        self.lo = curve([(0, self.gc + .095), (.03, self.gc + .025), (.12, self.gc + .005), (.4, self.gc), (self.axR, self.gc + .015), (L - .3, self.gc + (.07 if low else .05)), (L, self.gc + (.15 if low else .10))])
+        # The underside climbs behind the rear wheels, so that the tail looks light.
+        kick = o.get("tail_rise", max(.15, .62 * o.get("diffuser", (0, .20))[1]) if low else .10)
+        self.lo = curve([(0, self.gc + .095), (.03, self.gc + .025), (.12, self.gc + .005), (.4, self.gc), (self.axR, self.gc + .015), (L - .3, self.gc + kick * .5), (L, self.gc + kick)])
+        self.crisp = o.get("crisp", 0)  # 0 soft as soap, 1 a folded edge along the top of the flanks
+        self.sail = o.get("buttress", 0)  # how far the engine cover lies below the sails on both sides of it
 
     def bow(self, d, x):
         """How far the corners fall behind the nose and ahead of the tail."""
@@ -102,7 +106,7 @@ class Shape:
     def rows(self, d, shrink=0.0):
         X, C, K, lo = (float(f(d)) for f in (self.X, self.C, self.K, self.lo))
         C, X, K = C - shrink, X - shrink * .8, K - shrink
-        drop = min(self.drop, .28 * (K - lo))
+        drop = min(self.drop * (1 - .62 * self.crisp), .28 * (K - lo))
         mid = lo + (K - lo) * .50
         tuck = self.pull * float(ramp(d, self.axF + self.archF - .05, self.axF + self.archF + .45) * (1 - ramp(d, self.axR - self.archR - .30, self.axR - self.archR + .10)))
         xc = X - (.045 + drop * .28) * min(1, X / self.HW)
@@ -111,12 +115,54 @@ class Shape:
         R = C - .037 * min(1, max(C - B, 0) / .25)
         k = X / self.HW
         flat = [(X * s, K + (C - K) * w) for s, w in ((.80, .20), (.63, .52), (.45, .80), (.22, .96))]
-        cabin = [(self.belt * min(1, k * 1.03), B), (self.belt - (self.belt - self.rail) * .47, B + (R - B) * .63), (self.rail, R), (self.rail * .55, C - .006)]
+        flat[0] = (flat[0][0] + (xc - .035 - flat[0][0]) * self.crisp, flat[0][1] + (K + (C - K) * .03 - flat[0][1]) * self.crisp)
+        low = self.sail * float(ramp(d, self.roof_end - .04, self.roof_end + .16) * (1 - ramp(d, self.deck - .45, self.deck)))
+        C -= low
+        cabin = [(self.belt * min(1, k * 1.03), B), (self.belt - (self.belt - self.rail) * .47, B + (R - B) * .63), (self.rail * (1 + .12 * (low > 0)), R), (self.rail * (.55 + .25 * min(1, low / .05)), C - .006)]
         over = [(a * (1 - g) + c * g, b * (1 - g) + e * g) for (a, b), (c, e) in zip(flat, cabin)]
         over[0] = (min(over[0][0], xc - .012), over[0][1])
         return [(0, lo), (.55 * X, lo), (X * .935, lo + .008), (X * .982 - tuck * .55, lo + (mid - lo) * .40), (X - tuck, mid), (X - .010 - tuck * .15, K - drop), (xc, K), *over, (0, C)]
 
-    def skin(self, ns=190, nt=112):
+    def hollow(self, d, h, held=False):
+        """How far the flank is pressed in at each point: channels that open into the intakes, folds, and flared arches.
+        held: a channel keeps its depth past its end, for the floor of the intake it leads into."""
+        o, out = self.o, np.zeros(np.shape(d))
+        for d0, h0, d1, lo, hi, depth in o.get("channels", ()):  # from a point (d0, h0) to an opening lo..hi at d1
+            k = np.clip((d - d0) / (d1 - d0), 0, 1)
+            edge = np.minimum(h - (h0 + (lo - h0) * k), (h0 + (hi - h0) * k) - h)
+            past = (d - d1) * np.sign(d1 - d0)  # a channel may also run forwards, to a vent behind the front wheel
+            out += depth * k ** 1.25 * ((k > 0) if held else ramp(edge, -.010, .045) * (1 - ramp(past, .02, .10)))
+        for line, depth, fade in o.get("folds", ()):  # a sharp line, with the metal below it falling away and coming back
+            line = np.array(line, float)
+            below = np.interp(d, line[:, 0], line[:, 1]) - h
+            ends = ramp(d, line[0, 0], line[0, 0] + .25) * (1 - ramp(d, line[-1, 0] - .25, line[-1, 0]))
+            out += depth * ends * ramp(below, -.006, .018) * np.exp(-np.maximum(below, 0) / fade)
+        between = ramp(d, self.axF - .05, self.axF + .15)  # the nose ahead of the wheels keeps its width, and its lamps
+        lip = o.get("flare", .012 if self.type in ("mid", "rear") else .008)
+        away = np.minimum(*(np.hypot(d - at, np.maximum(h - w["h"], -.5)) - r for at, w, r in ((self.axF, self.front, self.archF), (self.axR, self.rear, self.archR))))
+        out += lip * between * (1 - np.exp(-(np.maximum(away, 0) / .055) ** 2))
+        return out
+
+    def sculpt(self, q, held=False):
+        """The patch with its flank pressed in, and the normals that follow from it exactly."""
+        e, d, h = 1e-3, q.d, q.h
+        face = ramp(q.t, 2.1, 3.0) * (1 - ramp(q.t, 6.05, 6.9))
+        deep = self.hollow(d, h, held) * face
+        slope = np.stack([(self.hollow(d + e, h, held) - self.hollow(d - e, h, held)) / (2 * e), np.zeros(len(d)), (self.hollow(d, h + e, held) - self.hollow(d, h - e, held)) / (2 * e)], 1)
+        n = q.n + slope * (q.n[:, 1] * face)[:, None]
+        n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+        p = q.p.copy()
+        p[:, 1] -= deep
+        return Patch(p, n, q.st, q.tri)
+
+    def busy(self, q):
+        """True where the flank bends sharply and needs small triangles."""
+        e, side = .012, (q.t > 2.3) & (q.t < 6.9)
+        mid = self.hollow(q.d, q.h)
+        bend = np.maximum(np.abs(self.hollow(q.d, q.h + e) + self.hollow(q.d, q.h - e) - 2 * mid), np.abs(self.hollow(q.d + e, q.h) + self.hollow(q.d - e, q.h) - 2 * mid))
+        return side & (bend > .0005)
+
+    def skin(self, ns=200, nt=116):
         L = self.L
         ds = sorted({0, .03, .12, .30, .5, .75, L - .058, *np.linspace(self.axF, L - .28, max(10, round((L - 1.3) / .2)))})
         # Nose and tail close on a short line, well inside their corners, so that no corner is pinched.
