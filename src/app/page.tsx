@@ -65,7 +65,7 @@ export default function HomePage() {
                 {total} cars, <em className="italic">taken apart</em>
               </h1>
               <p className="mt-6 text-[17px] leading-[1.6] text-ivory/80 max-w-md">
-                Open any of them in 3D, lift off the bodywork and follow the machinery down to a single valve spring.
+                Open any of them in 3D, lift off the bodywork and see the machinery underneath, one part at a time.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
                 <Link href={WORKBENCH} className={primary}>
