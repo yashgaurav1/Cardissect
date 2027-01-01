@@ -9,6 +9,9 @@ import { buildFleetModel } from '../vehicles/fleet/fleetModel';
 import { deriveContext } from '../vehicles/fleet/fleetContext';
 import { crankThrows, firesSideToSide, valveOpening, wristDistance } from '../vehicles/fleet/engineMotion';
 import { turnWithEngine } from '../vehicles/fleet/partMotion';
+import { getDepthNote } from '../data/encyclopediaDepth';
+import { getEncyclopediaEntry } from '../data/componentEncyclopedia';
+import { P959_SHAFTS } from '../vehicles/fleet/p959Mechanics';
 import { F1_SHAFTS } from '../vehicles/fleet/f1Mechanics';
 import { MECHANICS_SLUGS, blenderBodyOf } from '../vehicles/fleet/blenderBodies';
 import { getPartFunction } from '../vehicles/fleet/partFunctions';
@@ -71,6 +74,7 @@ function checkTiming(slug: string, cylinders: number, crownHeight: number) {
 test('every piston is at the top of its stroke when its cylinder fires, and no valve touches it', () => {
   checkTiming('ferrari-f40', 8, 0.0355);
   checkTiming('mclaren-f1', 12, 0.0368);
+  checkTiming('porsche-959', 6, 0.037);
 });
 
 test('the F1 has the layout its makers described, and its gears reach each other', () => {
@@ -91,6 +95,36 @@ test('the F1 has the layout its makers described, and its gears reach each other
   pairs.sort((a, b) => a - b).forEach((x, i) => i && assert.ok(x - pairs[i - 1] > 0.033, 'gears must not overlap'));
   for (const p of parts.filter((q) => ['20', '30', '35', '60', '70'].includes(q.system))) assert.ok(getPartFunction(p.genericId, p.name, p.geomKind)?.functionText, p.name);
   for (const re of [/^Timing chain/, /^Transverse gear shaft/, /^Underbody fan/]) assert.equal(getPartFunction(named(re)[0].genericId, named(re)[0].name, null)?.ownText, true);
+});
+
+test('the 959 keeps its engine behind the rear axle, its differential in the gearbox and two dampers at every wheel', () => {
+  const car = read('porsche-959');
+  const parts = buildFleetModel(car, blenderBodyOf('porsche-959')).parts;
+  const named = (re: RegExp) => parts.filter((p) => re.test(p.baseName ?? p.name));
+  const one = (re: RegExp) => named(re)[0];
+  const axle = one(/^Rear differential$/).pos[2];
+  assert.ok(one(/^Flywheel$/).pos[2] > axle && one(/^Crankcase$/).pos[2] > axle + 0.3);
+  assert.ok(named(/^Gear pair/).length === 6 && named(/^Gear pair/).every((p) => p.pos[2] < axle));
+  assert.ok(P959_SHAFTS.input - P959_SHAFTS.pinion > 0.07, 'the input shaft passes over the differential');
+  assert.equal(named(/^Damper \(/).length, 4);
+  assert.equal(named(/^Ride-height damper \(/).length, 4);
+  assert.equal(named(/^Turbocharger \d$/).length, 2);
+  assert.ok(one(/^PSK clutch plates$/).pos[2] < -0.8, 'the clutch that shares the drive sits by the front axle');
+  // A boxer: opposite pistons have crank pins half a turn apart, so they move out and in together
+  const throws = crankThrows(3, car).map((a) => Math.round((a / TURN) * 360));
+  assert.deepEqual(throws, [0, 120, 240]);
+  const phase = (n: number) => parts.find((p) => p.motion?.role === 'piston' && p.name.endsWith(`cylinder ${n}`))!.motion!.phase!;
+  for (const n of [1, 2, 3]) assert.ok(Math.abs(Math.cos(phase(n) - phase(n + 3)) - 1) < 1e-9, `cylinders ${n} and ${n + 3}`);
+  for (const p of parts.filter((q) => ['20', '30', '35', '60', '70'].includes(q.system))) assert.ok(getPartFunction(p.genericId, p.name, p.geomKind)?.functionText, p.name);
+  for (const re of [/^PSK clutch plates/, /^Engine cooling fan$/, /^Ride-height damper spring/, /^Chain cover$/]) assert.equal(getPartFunction(one(re).genericId, one(re).name, null)?.ownText, true);
+});
+
+test('a part with its own text is not given the general text of its whole system', () => {
+  assert.equal(getDepthNote('Chain cover', '20', false), null);
+  assert.equal(getEncyclopediaEntry('Chain cover', '20', false), null);
+  assert.equal(getDepthNote('Engine cooling fan', '20'), null, 'not a radiator fan');
+  assert.match(getDepthNote('PSK clutch plates', '30', false)!.typicalConstruction, /clutch/);
+  assert.match(getDepthNote('Radiator cooling fan (left)', '60')!.typicalConstruction, /fin-and-tube/);
 });
 
 test('a valve moves down its stem by its lift and comes back', () => {

@@ -30,7 +30,7 @@ export function bankFrame(c: FleetContext, bi: number) {
   const s = b.a < 0 ? -1 : 1;
   const dir: Vec3 = [Math.sin(b.a), Math.cos(b.a), 0];
   const out: Vec3 = [Math.cos(b.a) * s, -Math.sin(b.a) * s, 0];
-  const zBank = c.zE + (bi % 2) * 0.022;
+  const zBank = c.zE + (c.arch === 'Flat-6' ? (bi - 0.5) * c.pitch * 0.5 : (bi % 2) * 0.022); // a boxer's pistons each have their own crank pin
   const at = (dist: number, lat: number, z: number): Vec3 => [dir[0] * dist + out[0] * lat, c.crankY + dir[1] * dist + out[1] * lat, z];
   return { s, dir, out, zBank, at, rot: [0, 0, -b.a] as Vec3, side: (s < 0 ? 'L' : 'R') as Side, label: s < 0 ? '(left bank)' : '(right bank)', zOf: (k: number) => zBank - c.engLen / 2 + c.endGap + c.pitch * (k + 0.5) };
 }

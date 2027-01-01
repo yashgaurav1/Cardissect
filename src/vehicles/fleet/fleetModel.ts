@@ -7,13 +7,14 @@ import { addAeroAndClosures } from './fleetAero';
 import { applyPeriod } from './fleetPeriod';
 import { fitF1 } from './f1Mechanics';
 import { fitF40 } from './f40Mechanics';
+import { fit959 } from './p959Mechanics';
 import { blenderBodyOf, keepBlenderParts, type BlenderBodyEntry } from './blenderBodies';
 import { separateSystems } from './fleetSeparation';
 
 export * from './fleetTypes';
 
 /** Cars whose mechanical parts are laid out one by one. */
-const OWN_LAYOUT: Record<string, (c: FleetContext) => void> = { 'ferrari-f40': fitF40, 'mclaren-f1': fitF1 };
+const OWN_LAYOUT: Record<string, (c: FleetContext) => void> = { 'ferrari-f40': fitF40, 'mclaren-f1': fitF1, 'porsche-959': fit959 };
 
 /**
  * Illustrative dissection for any car in the fleet, built only from its own record.

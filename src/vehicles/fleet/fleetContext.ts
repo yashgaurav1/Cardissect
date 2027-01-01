@@ -6,8 +6,9 @@ import { getVehicleOverride } from './overrides';
  * Engines drawn closer to the real one than the generic block: cylinder spacing, block length, crank height, and room for a
  * fuel tank between the seats and the engine, in metres. Drawn by eye. The F1's 200 mm flywheel is what lets its crank sit so low.
  */
-const ENGINE_FIT: Record<string, { pitch: number; engLen: number; crankY: number; tankBay: number }> = {
+const ENGINE_FIT: Record<string, { pitch?: number; engLen: number; crankY: number; tankBay?: number; zE?: number }> = {
   'mclaren-f1': { pitch: 0.092, engLen: 0.6, crankY: 0.26, tankBay: 0.2 },
+  'porsche-959': { engLen: 0.47, crankY: 0.365, zE: 1.58 }, // behind the rear axle, with the gearbox ahead of it
 };
 
 /** Every dimension and layout decision derived from one car's record, shared by the part builders. */
@@ -117,8 +118,8 @@ export function deriveContext(record: Rec) {
   const crankY = fit?.crankY ?? gc + (isSuv ? 0.3 : 0.22);
 
   const gearSide = enginePos === 'rear' ? -1 : 1; // gearbox toward +Z except in rear-engined cars
-  const zE =
-    enginePos === 'front' ? zF + engLen / 2 - 0.05 : enginePos === 'front-mid' ? zF + engLen / 2 + 0.12 : enginePos === 'mid' ? zR - 0.15 - engLen / 2 : zR + engLen / 2 - 0.12;
+  const zE = fit?.zE ?? (
+    enginePos === 'front' ? zF + engLen / 2 - 0.05 : enginePos === 'front-mid' ? zF + engLen / 2 + 0.12 : enginePos === 'mid' ? zR - 0.15 - engLen / 2 : zR + engLen / 2 - 0.12);
   const tr = record.transmission ?? {};
   const speeds = fig(tr.speeds) ?? 7;
   const gLen = electric ? 0 : speeds >= 8 ? 0.68 : 0.56;

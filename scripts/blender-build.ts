@@ -4,7 +4,7 @@
  *   npm run blender:build                 every assembly
  *   npm run blender:build -- suspension   one assembly
  *   npm run blender:build -- fleet        every car except the 911 and the F40 (car:<slug> for one of them)
- *   npm run blender:build -- f40-mechanics   the F40's engine, gearbox, suspension and the rest under its skin (f1-mechanics for the McLaren F1)
+ *   npm run blender:build -- f40-mechanics   the F40's engine, gearbox, suspension and the rest under its skin (f1-mechanics for the McLaren F1, 959-mechanics for the Porsche 959)
  *   npm run blender:build -- --render     also write the benchmark renders
  *   npm run blender:build -- --publish-only   skip Blender, republish blender/exports/*.raw.glb
  *
@@ -38,7 +38,7 @@ const OWN_SCRIPT = ['porsche-911-gt3-rs-992', 'ferrari-f40'];
 /** Blender processes, and body compressors, that run side by side. */
 const LANES = 4;
 /** Assemblies that are the mechanical parts of one fleet car. */
-const MECHANICS: Record<string, string> = { 'f40-mechanics': 'ferrari-f40', 'f1-mechanics': 'mclaren-f1' };
+const MECHANICS: Record<string, string> = { 'f40-mechanics': 'ferrari-f40', 'f1-mechanics': 'mclaren-f1', '959-mechanics': 'porsche-959' };
 
 const ASSEMBLIES: Record<string, { script: string; systems: string[]; car?: string }> = {
   wheels: { script: 'build_992_wheels_brakes.py', systems: ['50', '55'] },
@@ -50,6 +50,7 @@ const ASSEMBLIES: Record<string, { script: string; systems: string[]; car?: stri
   f40: { script: 'build_f40_body.py', systems: [], car: 'ferrari-f40' },
   'f40-mechanics': { script: 'build_f40_mechanics.py', systems: [] },
   'f1-mechanics': { script: 'build_f1_mechanics.py', systems: [] },
+  '959-mechanics': { script: 'build_959_mechanics.py', systems: [] },
 };
 
 function runBlender(script: string, render: boolean, cars: string[] = []): Promise<void> {

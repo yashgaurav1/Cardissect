@@ -296,25 +296,32 @@ def wheel(z0, z1, r_hub, r0, r1, blades, twist):
     return join(hub, *fins)
 
 
+def turbo(tag, s, i):
+    """One turbocharger with its shaft along the car and the turbine at the back. Returns its centre and the planes of turbine and compressor."""
+    x, y, z = PARTS[f"20-95-{tag}-turbocharger-{i}"]["pos"]
+    R = lambda sh: side(sh, s)
+    c = (abs(x), y)
+    zt, zk = z + .052, z - .052
+    hot = scroll((c[0], c[1], zt), .040, .052, .010, .0215, start=math.radians(150))
+    cold = scroll((c[0], c[1], zk), .042, .056, .009, .0200, start=math.radians(40))
+    hot_body = ring(zt - .016, zt + .046, .026, .036, (*c, 0), segs=40)
+    cold_body = ring(zk - .050, zk + .014, .027, .037, (*c, 0), segs=40)
+    plates = [ring(zt - .024, zt - .016, .010, .054, (*c, 0), segs=48), ring(zk + .014, zk + .022, .010, .056, (*c, 0), segs=48)]
+    middle = lathe([(zk + .020, .030), (zk + .028, .024), (z, .027), (zt - .028, .024), (zt - .022, .034)], (*c, 0), segs=36)
+    feed = [rod((c[0], c[1], z), "y", .020, .048, .0085, 20), rod((c[0], c[1], z), "y", -.050, -.020, .0110, 20)]
+    vband = ring(zt + .038, zt + .047, .036, .0415, (*c, 0), segs=40)
+    bolts = [ring_of(8, .049, bolt((0, 0, 0), "z", .0036, .005, -1), c=(*c, zt - .024)), ring_of(8, .051, bolt((0, 0, 0), "z", .0036, .005), c=(*c, zk + .022))]
+    asm(f"20-95-{tag}-turbocharger-{i}", (R(join(hot, hot_body, plates[0])), "Iron"), (R(join(cold, cold_body)), "Alu"), (R(join(middle, plates[1], *feed)), "Cast"), (R(join(vband, *bolts)), "Steel"))
+    turbine, comp = wheel(zt - .012, zt + .020, .0075, .0205, .0245, 11, .9), wheel(zk + .010, zk - .024, .0070, .0200, .0255, 12, -.8)
+    asm(f"20-94-{tag}-turbocharger-rotor-{i}", (R(move(join(turbine, rod((0, 0, 0), "z", zk - .030, zt, .0042, 18)), *c, 0)), "Heat"), (R(move(comp, *c, 0)), "Bright"))
+    return c, zt, zk
+
+
 def build_turbos():
     for tag, word, s in SIDES:
         i = 1 if s < 0 else 2
-        x, y, z = PARTS[f"20-95-{tag}-turbocharger-{i}"]["pos"]
         R = lambda sh: side(sh, s)
-        c = (abs(x), y)
-        zt, zk = z + .052, z - .052
-        hot = scroll((c[0], c[1], zt), .040, .052, .010, .0215, start=math.radians(150))
-        cold = scroll((c[0], c[1], zk), .042, .056, .009, .0200, start=math.radians(40))
-        hot_body = ring(zt - .016, zt + .046, .026, .036, (*c, 0), segs=40)
-        cold_body = ring(zk - .050, zk + .014, .027, .037, (*c, 0), segs=40)
-        plates = [ring(zt - .024, zt - .016, .010, .054, (*c, 0), segs=48), ring(zk + .014, zk + .022, .010, .056, (*c, 0), segs=48)]
-        middle = lathe([(zk + .020, .030), (zk + .028, .024), (z, .027), (zt - .028, .024), (zt - .022, .034)], (*c, 0), segs=36)
-        feed = [rod((c[0], c[1], z), "y", .020, .048, .0085, 20), rod((c[0], c[1], z), "y", -.050, -.020, .0110, 20)]
-        vband = ring(zt + .038, zt + .047, .036, .0415, (*c, 0), segs=40)
-        bolts = [ring_of(8, .049, bolt((0, 0, 0), "z", .0036, .005, -1), c=(*c, zt - .024)), ring_of(8, .051, bolt((0, 0, 0), "z", .0036, .005), c=(*c, zk + .022))]
-        asm(f"20-95-{tag}-turbocharger-{i}", (R(join(hot, hot_body, plates[0])), "Iron"), (R(join(cold, cold_body)), "Alu"), (R(join(middle, plates[1], *feed)), "Cast"), (R(join(vband, *bolts)), "Steel"))
-        turbine, comp = wheel(zt - .012, zt + .020, .0075, .0205, .0245, 11, .9), wheel(zk + .010, zk - .024, .0070, .0200, .0255, 12, -.8)
-        asm(f"20-94-{tag}-turbocharger-rotor-{i}", (R(move(join(turbine, rod((0, 0, 0), "z", zk - .030, zt, .0042, 18)), *c, 0)), "Heat"), (R(move(comp, *c, 0)), "Bright"))
+        c, zt, zk = turbo(tag, s, i)
 
         pid = f"20-97-{tag}-wastegate-actuator-{i}"
         wx, wy, wz = PARTS[pid]["pos"]

@@ -20,7 +20,7 @@ export const blenderBodyOf = (slug: unknown): BlenderBodyEntry | null => BODIES[
 export const hasBlenderBody = (slug: string | null | undefined): boolean => !!slug && slug in BODIES;
 
 /** Cars whose engine, gearbox, suspension, brakes and cooling were modelled one by one (see scripts/blender-build.ts). */
-export const MECHANICS_SLUGS: readonly string[] = ['ferrari-f40', 'mclaren-f1'];
+export const MECHANICS_SLUGS: readonly string[] = ['ferrari-f40', 'mclaren-f1', 'porsche-959'];
 export const hasMechanics = (slug: unknown): boolean => MECHANICS_SLUGS.includes(String(slug));
 
 export function mechanicsUrl(slug: string, low: boolean): string {

@@ -105,8 +105,20 @@ def build_exhaust():
     asm("35-20-C-rear-silencer", (loft(can), "Heat"), (join(loft(bands[:2]), loft(bands[2:]), loft(seams[:2]), loft(seams[2:]), *hang), "Steel"))
 
 
-def build_corners(wheel=None, drilled=True):
-    """Brakes, uprights, arms, springs and wheels; a car without a rear anti-roll bar simply has no part for it."""
+def coilover(spring, damper):
+    """Spring round its damper, with the seat and threaded collar that hold it."""
+    asm(spring, (placed(spring, coil((0, 0, 0), "y", -.075, .135, .046, .0062, 7.5, 20, 8)), "Coat"))
+    tube_ = lathe([(-.175, 0), (-.175, .020), (-.165, .024), (.030, .024), (.034, .018), (.034, 0)], axis="y", segs=32)
+    seat = lathe([(-.090, .022), (-.090, .052), (-.084, .054), (-.076, .052), (-.076, .022)], axis="y", segs=40)
+    thread = join(*[ring(-.110 + i * .006, -.1068 + i * .006, .0235, .0256, axis="y", segs=18, bevel=.0004) for i in range(9)])
+    cap = lathe([(.136, .009), (.136, .052), (.144, .054), (.152, .030), (.152, .009)], axis="y", segs=40)
+    eye = ring(-.016, .016, .0070, .0190, (0, -.190, 0), "z", 28)
+    asm(damper, (placed(damper, join(tube_, seat)), "Alu"), (placed(damper, join(rod((0, 0, 0), "y", .03, .175, .0085, 20), eye, thread)), "Bright"), (placed(damper, cap), "Coat"))
+
+
+def build_corners(wheel=None, drilled=True, steer=1):
+    """Brakes, uprights, arms, springs and wheels; a car without a rear anti-roll bar simply has no part for it.
+    steer is -1 when the steering rack lies ahead of the front axle."""
     for tag, word, s, front in CORNERS:
         d = PARTS[f"50-10-{tag}-brake-disc-{word}"]
         x, y, z = d["pos"]
@@ -142,7 +154,8 @@ def build_corners(wheel=None, drilled=True):
         plate = move(loft([[(xx, u, v) for u, v in web] for xx in (-.016, .016)]), ux + .004, y, z)
         eyes = [rod((ux, y + (lb[1] - y) * .96 if v < 0 else y + (hb[1] - y) * .96, z), "x", -.022, .022, .019, 28, .002) for v in (-1, 1)]
         lighten = [move(rod((0, 0, 0), "x", -.06, .06, rr, 24), ux, y + yy, z + zz) for yy, zz, rr in ((.080, 0, .014), (-.082, 0, .015))]
-        arm = tube((ux - .004, y - .02, z + .03 * front), (ux - .004, y - .02, z + .115 * front), .0125)
+        reach = front if front < 0 else steer
+        arm = tube((ux - .004, y - .02, z + .03 * reach), (ux - .004, y - .02, z + .115 * reach), .0125)
         boss = ring(-.034, .040, .034, .056, (ux, y, z), "x", 48, .002)
         asm(f"40-10-{tag}-upright-{word}", (S(plate), "Cast", {"cut": [S(rod((ux, y, z), "x", -.06, .06, .035, 36)), *[S(h) for h in lighten]]}), (S(join(boss, arm, *eyes)), "Cast"))
         hub = lathe([(-.050, .012), (-.050, .032), (.020, .032), (.022, .060), (.032, .062), (.034, .038), (.075, .034), (.075, .012)], (x, y, z), "x", 48)
@@ -158,14 +171,7 @@ def build_corners(wheel=None, drilled=True):
             asm(pid, (S(join(*legs, tube(f0, f1, rr * .8), *sleeve)), "Coat"), (S(join(*bushes)), "Rubber"), (S(joint), "Steel"))
 
         pid = f"40-30-{tag}-coil-spring-{word}" if f"40-30-{tag}-coil-spring-{word}" in PARTS else f"40-30-{tag}-spring-{word}"
-        asm(pid, (placed(pid, coil((0, 0, 0), "y", -.075, .135, .046, .0062, 7.5, 20, 8)), "Coat"))
-        pid = f"40-32-{tag}-damper-{word}"
-        tube_ = lathe([(-.175, 0), (-.175, .020), (-.165, .024), (.030, .024), (.034, .018), (.034, 0)], axis="y", segs=32)
-        seat = lathe([(-.090, .022), (-.090, .052), (-.084, .054), (-.076, .052), (-.076, .022)], axis="y", segs=40)
-        thread = join(*[ring(-.110 + i * .006, -.1068 + i * .006, .0235, .0256, axis="y", segs=18, bevel=.0004) for i in range(9)])
-        cap = lathe([(.136, .009), (.136, .052), (.144, .054), (.152, .030), (.152, .009)], axis="y", segs=40)
-        eye = ring(-.016, .016, .0070, .0190, (0, -.190, 0), "z", 28)
-        asm(pid, (placed(pid, join(tube_, seat)), "Alu"), (placed(pid, join(rod((0, 0, 0), "y", .03, .175, .0085, 20), eye, thread)), "Bright"), (placed(pid, cap), "Coat"))
+        coilover(pid, f"40-32-{tag}-damper-{word}")
         pid = f"40-34-{tag}-strut-top-mount-{word}"
         asm(pid, (placed(pid, join(lathe([(-.008, .010), (-.008, .050), (.002, .050), (.008, .026), (.008, .010)], axis="y", segs=40))), "Alu"), (placed(pid, join(rod((0, 0, 0), "y", -.004, .022, .008, 18), ring_of(4, .038, bolt((0, .001, 0), "y", .0045, .007), "y"))), "Steel"))
 
@@ -178,9 +184,10 @@ def build_corners(wheel=None, drilled=True):
         if not pid:
             continue
         y, z = PARTS[pid]["pos"][1], PARTS[pid]["pos"][2]
+        low_y = PARTS[f"40-20-{tag}-lower-wishbone-{'front' if sgn < 0 else 'rear'}-left"]["pos"][1]
         zb = z + (.235 if sgn < 0 else .265)
         bar = pipe([(-.560, y + .010, z + .055), (-.545, y + .012, z + .15), (-.49, y + .008, zb - .01), (-.40, y, zb), (0, y, zb), (.40, y, zb), (.49, y + .008, zb - .01), (.545, y + .012, z + .15), (.560, y + .010, z + .055)], .0095, 18, 70)
-        drops = [tube((s * .560, y + .010, z + .055), (s * .548, y - .035, z + .035), .0060) for s in (-1, 1)]
+        drops = [tube((s * .560, y + .010, z + .055), (s * .548, low_y + .015, z + .035), .0060) for s in (-1, 1)]
         asm(pid, (bar, "Coat"), (join(*drops, *[ring(-.014, .014, .0095, .0180, (s * .30, y, zb), "x", 24) for s in (-1, 1)]), "Steel"))
 
 
@@ -281,7 +288,7 @@ def build_fuel():
     asm(pid, (pipe([(.61, .595, .57), (.66, .66, .565), (.76, .75, .54), (.86, .80, .52)], .0230, 24, 24), "Rubber"), (join(pipe([(.845, .793, .523), (.875, .808, .517)], [.031, .031], 28, 4)), "Alu"))
 
 
-def build_steering(pinion=-.15):
+def build_steering(pinion=-.15, steer=1):
     r = PARTS["45-10-C-steering-rack"]["pos"]
     asm("45-10-C-steering-rack", (join(rod(r, "x", -.285, .285, .0225, 32, .002), rod((pinion, r[1] + .012, r[2]), "y", -.045, .045, .024, 28, .002), *[box((s * .20, r[1] - .020, r[2]), (.036, .024, .066), .005) for s in (-1, 1)]), "Alu"), (rod(r, "x", -.44, .44, .0110, 24), "Bright"),
         (join(*[side(lathe([(.285, .024), (.305, .030), (.315, .022), (.328, .028), (.340, .020), (.352, .025), (.366, .016), (.385, .0125), (.385, .0112), (.285, .0112)], r, "x", 30), s) for s in (-1, 1)]), "Rubber"))
@@ -295,7 +302,7 @@ def build_steering(pinion=-.15):
         (join(rod(m, "z", .070, .135, .0060, 14), *[tube((m[0], m[1], m[2] + dz), (m[0] + .034, m[1] - .004, m[2] + dz), .0070, 6) for dz in (-.060, .015)]), "Steel"))
     for tag, word, s in SIDES:
         u = abs(PARTS[f"40-10-F{tag}-upright-front-{word}"]["pos"][0]) - .004
-        a, b = (.438, r[1], r[2]), (u - .012, r[1] + .002, r[2] - .012)
+        a, b = (.438, r[1], r[2]), (u - .012, r[1] + .002, r[2] - .012 * steer)
         mid = [(a[i] * .35 + b[i] * .65) for i in range(3)]
         asm(f"45-20-{tag}-tie-rod-{word}", (side(tube(a, b, .0085), s), "Steel"), (side(join(rod(a, "x", -.014, .014, .0165, 24, .003), tube([mid[0] - .018, mid[1], mid[2]], [mid[0] + .018, mid[1], mid[2]], .0120, 6), rod(b, "y", -.018, .016, .0135, 20, .002)), s), "Coat"))
 

@@ -1,4 +1,5 @@
 import { cabinNote } from './cabinNotes';
+import { AIR_COOLING } from './componentEncyclopedia';
 
 /** Human-readable ADS-2026 parent assembly labels for inspector headings. */
 export const SYSTEM_LABELS: Record<string, string> = {
@@ -123,12 +124,14 @@ const DEPTH_RULES: { match: RegExp; note: DepthNote }[] = [
   },
 ];
 
-export function getDepthNote(name: string, systemCode: string): DepthNote | null {
+export function getDepthNote(name: string, systemCode: string, general = true): DepthNote | null {
+  if (AIR_COOLING.test(name)) return null;
   const own = cabinNote(name, systemCode);
   if (own) return own.depth;
   for (const r of DEPTH_RULES) {
     if (r.match.test(name)) return r.note;
   }
+  if (!general) return null;
   const sysFallback: Record<string, string> = {
     '10': 'floor pan', '15': 'wing', '20': 'piston', '25': 'battery', '30': 'gearbox',
     '35': 'exhaust', '40': 'wishbone', '45': 'steering', '50': 'brake', '60': 'radiator', '65': 'wing', '70': 'fuel tank',

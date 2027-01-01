@@ -25,7 +25,8 @@ CARS = {
         lamp_red=[[(.52, -.145), (.95, -.10), (.95, -.045), (.50, -.085)]], pipes=[(0.06, .22, .045)], wing=dict(d=4.10, h=1.20, half=.80, struts=.34, chord=.28), strakes=()),
     "porsche-959": dict(
         lamps=[("oval", (.36, .74, .21, .12))], grille=[box(-1, .50, .10, .40)], corner=[box(.62, .84, .12, .40)], lamp_red=[box(-1, .95, -.145, -.065)],
-        pipes=[(.58, .25, .036)], wing=dict(d=3.96, h=1.02, half=.80, struts=.72, chord=.24, look="paint", end_low=.16), intakes=[box(2.62, 2.84, .66, .80)], strakes=()),
+        pipes=[(.58, .25, .036)], wing=dict(d=3.96, h=1.02, half=.80, struts=.72, chord=.24, look="paint", end_low=.16), intakes=[box(2.62, 2.84, .66, .80)], strakes=(),
+        flap=(1.20, .79, .05)),  # the tank is in front
 
     # ── Saloons, SUVs and front-engined cars
     "rolls-royce-phantom-viii": dict(

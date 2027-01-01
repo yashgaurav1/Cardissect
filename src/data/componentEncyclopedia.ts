@@ -330,12 +330,18 @@ const ENTRIES: EncyclopediaEntry[] = [
   },
 ];
 
-export function getEncyclopediaEntry(name: string, systemCode: string): EncyclopediaEntry | null {
+/** Air-cooling parts of an engine: the radiator texts, which the words "cooling fan" would find, are wrong for them. */
+export const AIR_COOLING = /engine cooling fan|cooling fan housing|cylinder cooling duct/i;
+
+/** `general: false` leaves out the text of the whole system, for a part that has its own description. */
+export function getEncyclopediaEntry(name: string, systemCode: string, general = true): EncyclopediaEntry | null {
+  if (AIR_COOLING.test(name)) return null;
   const own = cabinNote(name, systemCode);
   if (own) return own.entry;
   for (const e of ENTRIES) {
     if (e.match.test(name)) return e;
   }
+  if (!general) return null;
   const bySystem: Record<string, string> = {
     '10': 'floor pan',
     '15': 'door',

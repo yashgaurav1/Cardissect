@@ -109,8 +109,8 @@ export function PartInspector({ part, onClose }: PartInspectorProps) {
 
   const story = storyFor(part.id);
   const partFunction = getPartFunction(part.id, part.name, geomKind);
-  const encyclopedia = getEncyclopediaEntry(part.name, part.systemCode);
-  const depthNote = getDepthNote(part.name, part.systemCode);
+  const encyclopedia = getEncyclopediaEntry(part.name, part.systemCode, !partFunction?.ownText);
+  const depthNote = getDepthNote(part.name, part.systemCode, !partFunction?.ownText);
   const geometry = geometryKindFor(part.id);
   const isIsolated = isolatedPartId === part.id;
   const isHidden = hiddenPartIds.includes(part.id);

@@ -1788,7 +1788,7 @@
   ]
  },
  "porsche-959": {
-  "version": "38473be9",
+  "version": "45d08da2",
   "drop": [
    "15-12-C-grille-louver-lower",
    "15-12-C-grille-louver-centre",
@@ -1811,7 +1811,8 @@
   "poke": [
    "80-30-L-door-card-left",
    "80-30-R-door-card-right"
-  ]
+  ],
+  "mechanics": "ad90398e"
  },
  "porsche-carrera-gt": {
   "version": "52fb57c6",

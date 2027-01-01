@@ -20,7 +20,7 @@ import { fleetPaint } from './carStyle';
 import { cockpitStyle } from '../cockpit/cockpitStyle';
 import { heldInSeat, inCabin } from './cabinSkin';
 import { useCabinSkin } from './useCabinSkin';
-import { AXLES, CASING, MODELLED_CASING, RUNNING, SETTLE } from './levelRules';
+import { ASIDE, AXLES, CASING, MODELLED_CASING, RUNNING, SETTLE } from './levelRules';
 import { blenderBodyOf, hasBlenderBody, hasMechanics, isBodywork } from './blenderBodies';
 import { bodyMaterials, createClearGlass, inPartFrame, paintedShell, useBlenderBody, type BlenderBody } from './blenderBody';
 import { XrayShell } from './XrayShell';
@@ -213,7 +213,7 @@ function FleetAssembly({ model, paint, displayOnly, body, mechanics }: FleetAsse
       else if (isolatedPartId) isVisible = p.id === isolatedPartId;
       else if (filterBlocks) isVisible = false;
       else if (level === 0) isVisible = isBody || (!!body && p.system === '80' && !poking.has(p.genericId ?? p.id)) || p.system === '55' || p.system === '65' || (p.system === '50' && p.assembly.endsWith('corner')) || (!body && p.system === '35' && p.id.startsWith('35-40-')); // a modelled body has its own tailpipes
-      else if (level === 4) isVisible = (RUNNING.has(p.system) && !AXLES.test(p.assembly)) || (electricOnly && p.system === '55') || p.id === selectedPartId;
+      else if (level === 4) isVisible = (RUNNING.has(p.system) && !AXLES.test(p.assembly) && !ASIDE.test(p.name)) || (electricOnly && p.system === '55') || p.id === selectedPartId;
       else isVisible = !isBody || level === 1;
 
       const isSelected = p.id === selectedPartId;

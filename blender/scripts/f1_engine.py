@@ -8,7 +8,7 @@ import math
 import random
 
 from f40_engine import lobe, piston_and_rod, valves, with_normals
-from mechanics_kit import ENGINE, PARTS, SIDES, along, asm, bank, lathe, placed, ring_of, side
+from mechanics_kit import ENGINE, PARTS, SIDES, along, asm, bank, chain, lathe, placed, ring_of, side
 from mesh_kit import TAU, bolt, box, circle, gear, hull, join, loft, move, pipe, prism, resample, ring, rod, rrect, spin
 
 CY, ZE, LEN, GAP = ENGINE["crankY"], ENGINE["zE"], ENGINE["engLen"], ENGINE["endGap"]
@@ -106,19 +106,6 @@ def build_crank():
     for tag, _, s in SIDES:
         for k in SIX:
             piston_and_rod(tag, number(k, s), .0368)
-
-
-def chain(loop, z):
-    """Two-row roller chain round a closed path."""
-    n = len(loop)
-    bits = []
-    for i, (x, y) in enumerate(loop):
-        x1, y1 = loop[(i + 1) % n]
-        d, a = math.hypot(x1 - x, y1 - y), math.degrees(math.atan2(y1 - y, x1 - x))
-        bits.append(rod((x, y, z), "z", -.0095, .0095, .0023, 7, .0003))
-        for off in ((-.0092, 0, .0092) if i % 2 else (-.0076, -.0013, .0013, .0076)):
-            bits.append(move(spin(prism(rrect(d + .0052, .0058, .0024, n=2), "z", -.0005, .0005), "z", a), (x + x1) / 2, (y + y1) / 2, z + off))
-    return join(*bits)
 
 
 def build_heads():

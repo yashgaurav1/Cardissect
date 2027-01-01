@@ -98,6 +98,21 @@ def along(shape, a, b):
     return [tuple(m @ Vector(v)) for v in shape[0]], shape[1]
 
 
+def chain(loop, z, rows=2):
+    """Roller chain round a closed path, with one or two rows of rollers."""
+    from mesh_kit import join, prism, rod, rrect, spin
+    half, even, odd = (.0095, (-.0076, -.0013, .0013, .0076), (-.0092, 0, .0092)) if rows == 2 else (.0048, (-.0030, .0030), (-.0045, .0045))
+    n = len(loop)
+    bits = []
+    for i, (x, y) in enumerate(loop):
+        x1, y1 = loop[(i + 1) % n]
+        d, a = math.hypot(x1 - x, y1 - y), math.degrees(math.atan2(y1 - y, x1 - x))
+        bits.append(rod((x, y, z), "z", -half, half, .0023, 7, .0003))
+        for off in (odd if i % 2 else even):
+            bits.append(move(spin(prism(rrect(d + .0052, .0058, .0024, n=2), "z", -.0005, .0005), "z", a), (x + x1) / 2, (y + y1) / 2, z + off))
+    return join(*bits)
+
+
 def finish(views, lights, only):
     """Exports everything built and, when asked to, draws the check pictures."""
     import sys
