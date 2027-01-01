@@ -43,9 +43,9 @@ export default function CodingSystemPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background text-ivory pointer-events-auto">
       <SiteHeader />
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 py-12 space-y-16">
-        <header className="space-y-3 max-w-3xl">
-          <h1 className="font-serif text-4xl sm:text-5xl leading-tight">
+      <main className="flex-1 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-14 lg:py-24 space-y-16">
+        <header className="space-y-5 max-w-3xl">
+          <h1 className="font-serif text-[56px] leading-[0.88] tracking-[-0.02em] lg:text-[120px]">
             Part <span className="italic">codes</span>
           </h1>
           <p className="font-sans text-base text-ivory-muted leading-relaxed">

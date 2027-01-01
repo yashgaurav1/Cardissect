@@ -50,12 +50,12 @@ export default function GaragePage() {
   return (
     <div className="min-h-screen flex flex-col bg-background text-ivory pointer-events-auto">
       <SiteHeader />
-      <main className="flex-1 w-full max-w-7xl mx-auto px-5 sm:px-8 py-14 lg:py-20 space-y-10">
-        <header className="space-y-3 max-w-3xl">
-          <h1 className="font-serif text-[52px] lg:text-[76px] leading-[0.95]">
+      <main className="flex-1 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-14 lg:py-24 space-y-12 lg:space-y-16">
+        <header className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-[1.5fr_1fr]">
+          <h1 className="font-serif text-[64px] leading-[0.86] tracking-[-0.02em] lg:text-[148px]">
             The <span className="italic">Garage</span>
           </h1>
-          <p className="font-sans text-base text-ivory-muted leading-relaxed">
+          <p className="max-w-md text-[16px] leading-[1.65] text-ivory/80 lg:pb-3 lg:text-[17px]">
             {rows.length} cars you can take apart. The pictures show our own 3D models, in colours picked to suit each car, not factory colours.
           </p>
         </header>

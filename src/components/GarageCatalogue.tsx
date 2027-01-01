@@ -36,8 +36,8 @@ interface GarageCatalogueProps {
 /** The one car whose mechanical parts are modelled in detail. */
 const DETAILED = 'porsche-911-gt3-rs-992';
 
-/** Opening row: the two cars with their own engines and mechanical parts. */
-const FEATURED = [DETAILED, 'ferrari-f40'];
+/** Opening rows: the cars with their own engines and mechanical parts. */
+const FEATURED = [DETAILED, 'ferrari-f40', 'mclaren-f1', 'porsche-959'];
 
 type SortKey = 'name' | 'power' | 'accel' | 'newest' | 'oldest' | 'length' | 'published';
 
@@ -118,9 +118,9 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
       <li key={r.id} className="garage-card">
         <Link href={`/car/${r.id}`} className="group block">
           <div className={`overflow-hidden bg-surface ${compared ? 'outline outline-1 outline-titanium' : ''}`}>
-            <CarPhoto slug={r.id} label={`${r.make} ${r.model}, our 3D model`} eager={lead} className="car-photo" />
+            <CarPhoto slug={r.id} label={`${r.make} ${r.model}, our 3D model`} eager={r.id === DETAILED} className="car-photo" />
           </div>
-          <span className={`mt-4 block font-serif leading-tight text-ivory group-hover:underline decoration-1 underline-offset-4 ${lead ? 'text-[32px] lg:text-[44px]' : 'text-[25px]'}`}>
+          <span className={`mt-4 block font-serif leading-tight text-ivory group-hover:underline decoration-1 underline-offset-4 ${lead ? 'text-[36px] lg:text-[52px]' : 'text-[25px]'}`}>
             {r.make} <em className="italic">{r.model}</em>
           </span>
           <span className="mt-1.5 block text-[14px] text-ivory-muted">
@@ -142,7 +142,7 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
   return (
     <div className="space-y-8">
       {browsing && (
-        <ul className="grid gap-x-5 gap-y-10 pb-6 lg:grid-cols-2">{FEATURED.map((id) => initialRows.find((r) => r.id === id)).map((r) => r && card(r, true))}</ul>
+        <ul className="grid gap-x-5 gap-y-14 pb-10 lg:grid-cols-2">{FEATURED.map((id) => initialRows.find((r) => r.id === id)).map((r) => r && card(r, true))}</ul>
       )}
       {/* Search, Filters & Sort Toolbar */}
       <div className="space-y-4">
@@ -279,10 +279,10 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
           </p>
         </div>
       ) : (
-        <div className="space-y-20">
+        <div className="space-y-24 lg:space-y-32">
           {groups.map(({ title, note, rows }) => (
             <section key={title || 'all'}>
-              {title && <h2 className="mb-7 flex flex-wrap items-baseline gap-x-5 border-t border-surface-border pt-6 font-serif text-[36px] leading-none text-ivory lg:text-[48px]">{title}<span className="font-sans text-[14px] text-ivory-muted">{note}</span></h2>}
+              {title && <h2 className="mb-7 flex flex-wrap items-baseline gap-x-5 border-t border-surface-border pt-6 font-serif text-[40px] leading-none text-ivory lg:text-[64px]">{title}<span className="font-sans text-[14px] text-ivory-muted">{note}</span></h2>}
               <ul className="grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{rows.map((r) => card(r))}</ul>
             </section>
           ))}

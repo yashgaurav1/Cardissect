@@ -252,9 +252,9 @@ export default function ComparePage() {
     <div className="min-h-screen flex flex-col bg-background text-ivory pointer-events-auto">
       <SiteHeader />
 
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 py-14 lg:py-20 space-y-24">
+      <main className="flex-1 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-14 lg:py-20 space-y-24">
         <section className="space-y-4">
-          <h1 className="font-serif text-[52px] lg:text-[76px] leading-[0.95] text-ivory">
+          <h1 className="font-serif text-[56px] leading-[0.88] tracking-[-0.02em] lg:text-[120px] text-ivory">
             Side <em className="italic">by side</em>
           </h1>
           <p className="font-sans text-base text-ivory-muted leading-relaxed max-w-2xl">
