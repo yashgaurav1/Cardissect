@@ -60,6 +60,7 @@ async function main() {
   const wanted = process.argv.slice(2);
   const slugs = Object.keys(VEHICLE_REGISTRY).filter((s) => !wanted.length || wanted.includes(s));
   const shots: Shot[] = slugs.map((slug) => ({ slug, level: 0, file: `${slug}.webp` }));
+  if (wanted.includes('about') || !wanted.length) shots.push({ slug: 'ferrari-f40', level: 1, file: 'about-body-off.webp' }, { slug: 'ferrari-f40', level: 3, file: 'about-parts.webp' });
 
   const args = ['--ignore-gpu-blocklist', '--enable-gpu-rasterization', '--use-angle=metal'];
   const browser = await chromium.launch({ channel: 'chrome', headless: true, args });

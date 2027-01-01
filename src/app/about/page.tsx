@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { SiteHeader } from '../../components/SiteHeader';
+import { publicUrl } from '../../utils/publicUrl';
 import { APPROVED_MODELS } from '../../data/approvedModels';
 import carConceptManifest from '../../../public/models/car-concept/manifest.json';
 import { ExternalLink } from 'lucide-react';
@@ -20,79 +21,81 @@ const LAB_MODELS = [
   },
 ];
 
+const STEPS = [
+  { file: 'ferrari-f40', title: 'Measured', alt: 'The Ferrari F40, closed, our 3D model', copy: 'Length, width, height, wheelbase and tyre sizes come from the car\u2019s record. The body is built to them. The shapes in between are drawn by eye, so they are close to the real car but not exact.' },
+  { file: 'about-body-off', title: 'Filled in', alt: 'The F40 with its body faded, showing the frame and engine', copy: 'The 911 GT3 RS and the F40 have their own engines, gearboxes, suspension and frames, sized from their records. The other cars carry a layout made from their engine type and drivetrain.' },
+  { file: 'about-parts', title: 'Taken apart', alt: 'The F40 separated into single parts', copy: 'Each part has a name, a code and a place. Parts that nobody has drawn yet are listed and marked, not hidden.' },
+];
+
+const GUESSED = [
+  ['Body surfaces', 'Everything between the measured points. None of it is manufacturer CAD.'],
+  ['Paint and wheels', 'Picked by eye to suit each car. They are not factory colours or options.'],
+  ['Engine sound', 'Made from the number of cylinders, their firing order and the turbos. It is not a recording.'],
+  ['Driving', 'Power, weight, gearing and the time to 100 km/h follow the record. Grip and balance are estimates.'],
+];
+
+const LABELS = [
+  ['Published', 'Quoted from a manufacturer document, a homologation paper or an instrumented road test.'],
+  ['Derived', 'Worked out from published figures, for example swept volume from bore and stroke.'],
+  ['Estimated', 'Our own approximation, used where no document we have read gives the figure.'],
+];
+
 export default function AboutPage() {
   return (
     <div className="min-h-screen flex flex-col bg-background text-ivory pointer-events-auto">
       <SiteHeader />
 
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 py-12 space-y-16">
-        {/* Header */}
-        <section className="space-y-4">
-          <h1 className="font-serif text-4xl sm:text-5xl text-ivory tracking-tight">
-            How this <span className="italic">works</span>
-          </h1>
-          <p className="font-sans text-base text-ivory-muted leading-relaxed max-w-2xl">
-            Car Dissect takes sixty cars apart in 3D and shows where each figure comes from. This page says what is real, what is
-            illustrative, and whose work it uses.
+      <main className="mx-auto w-full max-w-7xl flex-1 space-y-24 px-5 py-14 sm:px-8 lg:space-y-32 lg:py-20">
+        <section>
+          <h1 className="font-serif text-[52px] leading-[0.95] lg:text-[92px]">How a car <em className="italic">gets here</em></h1>
+          <p className="mt-5 max-w-2xl text-[16px] leading-[1.65] text-ivory-muted lg:text-[17px]">
+            Every car starts as a list of measurements and ends as something you can open. This page says which parts of that are real, which are drawn by eye, and whose work it uses.
           </p>
+          <ol className="mt-12 grid gap-x-5 gap-y-12 lg:grid-cols-3">
+            {STEPS.map((s) => (
+              <li key={s.file}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={publicUrl(`/photos/${s.file}.webp`)} alt={s.alt} width={960} height={540} decoding="async" className="block aspect-video w-full bg-surface object-cover" />
+                <h2 className="mt-5 font-serif text-[30px] leading-none">{s.title}</h2>
+                <p className="mt-3 text-[15px] leading-[1.65] text-ivory-muted">{s.copy}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
-        {/* Current State Notice */}
-        <section className="p-6 bg-surface border border-surface-border space-y-3 font-sans text-sm">
-          <h2 className="font-serif text-xl text-ivory">What you are looking at</h2>
-          <div className="space-y-3 text-[15px] leading-relaxed text-ivory-muted">
-            <p>
-              All sixty cars open in the 3D workbench. Each has a body modelled by us to that car&apos;s own length, width,
-              height, wheelbase and tyre sizes. The shapes between those measurements are drawn by eye, so they are close to the real
-              cars but not exact. Apart from the 911 and the Ferrari F40, the parts inside are illustrative: laid out from the engine type and drivetrain.
-            </p>
-            <p>
-              The Porsche 911 GT3 RS has its own body and cabin, modelled by us to the car&apos;s published length, width and wheelbase.
-              The surfaces between those measurements are drawn by eye; it is not Porsche CAD. Its engine, gearbox, suspension and radiators are drawn from the 911&apos;s own dimensions. The F40&apos;s engine, turbos, gearbox, suspension, brakes, cooling and frame are also our own model, sized from its record and drawn by eye between those figures; it is not Ferrari CAD.
-            </p>
-            <p>
-              Paint and wheel designs are picked by eye to suit each car. They are not factory colours or options. Engine sound is
-              synthesised from cylinder count and firing order.
-            </p>
-          </div>
+        <section className="grid gap-x-20 gap-y-8 border-t border-surface-border pt-12 lg:grid-cols-[1fr_1.4fr]">
+          <h2 className="font-serif text-[40px] leading-none lg:text-[56px]">What is <em className="italic">ours to guess</em></h2>
+          <dl className="divide-y divide-surface-border">
+            {GUESSED.map(([what, how]) => (
+              <div key={what} className="grid gap-x-8 gap-y-1 py-5 first:pt-0 sm:grid-cols-[150px_1fr]">
+                <dt className="text-[16px]">{what}</dt>
+                <dd className="text-[15px] leading-[1.65] text-ivory-muted">{how}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
-        {/* Sourcing Framework */}
-        <section className="space-y-6">
-          <div className="space-y-2">
-            <h2 className="font-serif text-2xl text-ivory">How sure each figure is</h2>
-            <p className="font-sans text-sm text-ivory-muted">
-              Every figure carries one of three labels. Most have not been checked against their source yet, and each car&apos;s
-              specification page says so. If a figure could not be confirmed, you see a dash instead of a guess.
+        <section className="grid gap-x-20 gap-y-8 border-t border-surface-border pt-12 lg:grid-cols-[1fr_1.4fr]">
+          <div>
+            <h2 className="font-serif text-[40px] leading-none lg:text-[56px]">How sure <em className="italic">each figure is</em></h2>
+            <p className="mt-5 max-w-md text-[15px] leading-[1.65] text-ivory-muted">
+              Every figure carries one of three labels. Most have not been checked against their source yet, and each car&apos;s specification page says so. Where we have nothing, you see a dash.
             </p>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 font-sans">
-            <div className="p-5 bg-surface border border-surface-border space-y-2">
-              <span className="font-mono text-xs uppercase text-titanium font-semibold block">Published</span>
-              <p className="text-sm text-ivory-muted leading-relaxed">
-                Quoted from a manufacturer document, homologation paper or instrumented road test.
-              </p>
-            </div>
-            <div className="p-5 bg-surface border border-surface-border space-y-2">
-              <span className="font-mono text-xs uppercase text-ivory font-semibold block">Derived</span>
-              <p className="text-sm text-ivory-muted leading-relaxed">
-                Worked out from published figures, for example swept volume from bore and stroke.
-              </p>
-            </div>
-            <div className="p-5 bg-surface border border-surface-border space-y-2">
-              <span className="font-mono text-xs uppercase text-ivory-muted font-semibold block">Estimated</span>
-              <p className="text-sm text-ivory-muted leading-relaxed">
-                Our own approximation, used where no document gives the figure.
-              </p>
-            </div>
-          </div>
+          <dl className="divide-y divide-surface-border">
+            {LABELS.map(([name, how]) => (
+              <div key={name} className="grid gap-x-8 gap-y-1 py-5 first:pt-0 sm:grid-cols-[150px_1fr]">
+                <dt className="text-[16px]">{name}</dt>
+                <dd className="text-[15px] leading-[1.65] text-ivory-muted">{how}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         {/* 3D Model Attribution Directory */}
         <section className="space-y-6 border-t border-surface-border pt-12 font-sans">
           <div className="space-y-2">
-            <h2 className="font-serif text-2xl text-ivory">Models and licences</h2>
+            <h2 className="font-serif text-[36px] leading-none text-ivory lg:text-[48px]">Models and licences</h2>
             <p className="text-sm text-ivory-muted">
               The 3D models used on this site, who made them and under which licence.
             </p>

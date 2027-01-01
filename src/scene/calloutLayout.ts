@@ -121,7 +121,9 @@ export function computeCalloutLayout(
   const labelHeight = 22;
   const minSpacing = 28; // Required >= 28px vertical spacing
   const availableWidth = Math.max(120, rightBound - leftBound);
-  const colWidth = Math.min(180, Math.max(130, Math.floor(availableWidth * 0.22)));
+  const colWidth = Math.min(240, Math.max(130, Math.floor(availableWidth * 0.22)));
+  // Each label is as wide as its own words (13px text), so it hugs the margin and stays off the car.
+  const widthOf = (title: string) => Math.min(colWidth, Math.ceil(title.length * 7.2) + 12);
 
   const placed: PlacedLabel[] = [];
 
@@ -170,12 +172,12 @@ export function computeCalloutLayout(
       }
     }
 
-    const colLeft = side === 'left' ? leftBound : rightBound - colWidth;
-    const leaderStartX = side === 'left' ? colLeft + colWidth + 6 : colLeft - 6;
-
     for (let i = 0; i < n; i++) {
       const item = items[i];
       const y = Math.round(yPositions[i]);
+      const w = widthOf(item.title);
+      const colLeft = side === 'left' ? leftBound : rightBound - w;
+      const leaderStartX = side === 'left' ? colLeft + w + 6 : colLeft - 6;
       placed.push({
         id: item.id,
         title: item.title,
@@ -184,7 +186,7 @@ export function computeCalloutLayout(
         anchorY: Math.round(item.screenY),
         x: Math.round(colLeft),
         y,
-        width: colWidth,
+        width: w,
         height: labelHeight,
         leaderStartX: Math.round(leaderStartX),
         leaderStartY: Math.round(y + labelHeight / 2),

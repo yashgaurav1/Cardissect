@@ -121,7 +121,7 @@ export default function HomePage() {
             <div>
               <h2 className="font-serif text-[44px] lg:text-[64px] leading-[1]">Every figure says <em className="italic">how sure it is</em></h2>
               <p className="mt-5 text-[16px] leading-[1.65] text-ivory/80 max-w-md">
-                The records hold {figures.toLocaleString('en-GB')} figures, each with a source and a label. Where we could not find one, you see a dash, not a guess. Many are still waiting for a second check, and each car&apos;s page says so.
+                The records hold {figures.toLocaleString('en-GB')} figures, and each one is labelled. Where we have nothing, you see a dash. About a third still need a better source than a maker&apos;s front page, so those are marked as estimates.
               </p>
               <Link href="/about" className={`${textLink} mt-5`}>How the records are made</Link>
             </div>

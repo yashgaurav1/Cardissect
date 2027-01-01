@@ -78,6 +78,9 @@ function getShapeVolume(s: any): number {
   }
 }
 
+/** A label names the part; what follows the comma is in the part's own panel. */
+const shortTitle = (name: string) => name.split(',')[0];
+
 /**
  * §4.2 Non-overlapping technical illustration callouts.
  * Anchors are projected to screen space on camera settle and placed into two vertical margin columns.
@@ -193,12 +196,12 @@ export function Hotspots() {
           const rep = asmParts.find((pt) => pt.side === 'FL') || asmParts.find((pt) => pt.side === 'C') || asmParts[0];
           list.push({
             id: p.id,
-            title: p.baseName ?? p.name,
+            title: shortTitle(p.baseName ?? p.name),
             anchor: getPos(rep),
           });
         }
       }
-      return list.length > 0 ? list : model.parts.slice(0, 6).map((p) => ({ id: p.id, title: p.name, anchor: getPos(p) }));
+      return list.length > 0 ? list : model.parts.slice(0, 6).map((p) => ({ id: p.id, title: shortTitle(p.name), anchor: getPos(p) }));
     }
 
     return [];
@@ -344,7 +347,7 @@ export function Hotspots() {
             pointerEvents: 'auto',
           }}
           className={`callout-label group flex items-center transition-colors text-left focus:outline-none focus-visible:ring-1 focus-visible:ring-titanium ${
-            l.side === 'right' ? 'justify-start' : 'justify-start'
+            l.side === 'right' ? 'justify-end' : 'justify-start'
           }`}
           aria-pressed={l.selected}
           title={l.title}

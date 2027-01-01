@@ -5,10 +5,9 @@ import { GarageCatalogue, GarageRowItem } from '../../components/GarageCatalogue
 import { VEHICLE_REGISTRY } from '../../data/vehicleRegistry';
 import { getApprovedModel } from '../../data/approvedModels';
 import { silhouetteOf } from '../../vehicles/fleet/silhouette';
-import { getVehicleReadiness, getFleetReadinessSummary } from '../../driving/readinessRegistry';
+import { getVehicleReadiness } from '../../driving/readinessRegistry';
 import { getVehicleAssetManifest } from '../../data/vehicleAssetManifest';
 import { countEvidence } from '../../utils/evidence';
-import { FleetReadinessPanel } from '../../components/FleetReadinessPanel';
 
 export const metadata: Metadata = {
   title: 'Garage · Car Dissect',
@@ -49,8 +48,6 @@ const rows: GarageRowItem[] = Object.entries(VEHICLE_REGISTRY)
   })
   .sort((a, b) => `${a.make} ${a.model}`.localeCompare(`${b.make} ${b.model}`));
 
-const readinessSummary = getFleetReadinessSummary();
-
 export default function GaragePage() {
   return (
     <div className="min-h-screen flex flex-col bg-background text-ivory pointer-events-auto">
@@ -66,8 +63,6 @@ export default function GaragePage() {
         </header>
 
         <GarageCatalogue initialRows={rows} />
-
-        <FleetReadinessPanel summary={readinessSummary} />
       </main>
     </div>
   );
