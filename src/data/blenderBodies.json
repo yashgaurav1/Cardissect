@@ -1788,7 +1788,7 @@
   ]
  },
  "porsche-959": {
-  "version": "45d08da2",
+  "version": "c253047d",
   "drop": [
    "15-12-C-grille-louver-lower",
    "15-12-C-grille-louver-centre",
@@ -1805,6 +1805,7 @@
    "15-69-RL-rear-arch-trim",
    "15-68-FR-front-arch-trim",
    "15-69-RR-rear-arch-trim",
+   "15-73-R-fuel-filler-flap",
    "15-78-L-a-pillar-trim-left",
    "15-78-R-a-pillar-trim-right"
   ],
@@ -1812,7 +1813,7 @@
    "80-30-L-door-card-left",
    "80-30-R-door-card-right"
   ],
-  "mechanics": "ad90398e"
+  "mechanics": "d8e7e20a"
  },
  "porsche-carrera-gt": {
   "version": "52fb57c6",

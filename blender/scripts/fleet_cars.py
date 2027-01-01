@@ -23,10 +23,17 @@ CARS = {
         splitter=True, canards=(.34, .46),
         lamps=[("oval", (.36, .745, .22, .125))], grille=[box(-1, .36, .10, .42)], corner=[[(.46, .10), (.80, .16), (.82, .50), (.50, .46)]],
         lamp_red=[[(.52, -.145), (.95, -.10), (.95, -.045), (.50, -.085)]], pipes=[(0.06, .22, .045)], wing=dict(d=4.10, h=1.20, half=.80, struts=.34, chord=.28), strakes=()),
-    "porsche-959": dict(
-        lamps=[("oval", (.36, .74, .21, .12))], grille=[box(-1, .50, .10, .40)], corner=[box(.62, .84, .12, .40)], lamp_red=[box(-1, .95, -.145, -.065)],
-        pipes=[(.58, .25, .036)], wing=dict(d=3.96, h=1.02, half=.80, struts=.72, chord=.24, look="paint", end_low=.16), intakes=[box(2.62, 2.84, .66, .80)], strakes=(),
-        flap=(1.20, .79, .05)),  # the tank is in front
+    "porsche-959": dict(  # after photographs of the road car: round lamps, a slotted bumper, louvred corners and a hoop over the tail
+        base=1.42, header=2.02, roof_end=2.72, deck=3.95, rear_glass=3.44, glass_end=3.02, belt_h=.865, door0=1.60, door1=2.62, valance=.30, screen_bow=.24,
+        lamps=[("round", (.36, .655, .640, .122))], louvre=(3.508, 3.755, 9, .41), lip_spoiler=None, lamp_look=(-.95, .08, .32),
+        grille=[box(-1, .84, .02, .15), box(-1, .84, .20, .33)], grille_mesh=False, grille_round=.010, corner=[],
+        markers=[box(.42, .90, .345, .390)],
+        side_slots=[*(box(.40, .66, y, y + .030) for y in (.205, .255, .305)), *(box(3.90, 4.13, y, y + .032) for y in (.335, .385, .435, .485))],
+        hood=(.20, .44, .68), bonnet_vents=[[(1.30, -1), (1.30, .26), (1.325, .26), (1.325, -1)], [(3.49, -1), (3.49, .44), (3.77, .50), (3.77, -1)]],
+        lamp_red=[box(-1, .97, -.135, -.060)], amber_ends=.60, tail_vents=[box(-1, .30, .205, .270), box(.36, .60, .205, .270), box(.66, .86, .215, .270)],
+        pipes=[(.58, .25, .036)], reflectors=False, strakes=(), lid=(3.47, 4.16, .78),
+        hoop=dict(d=4.235, half=.790, top=.920, foot=.665, chord=.28, foot_chord=.60),
+        intakes=[[(2.665, .610), (2.755, .580), (2.800, .675), (2.780, .770), (2.690, .750)]], intake_look="dark", flap_top=(1.20, .40, .062)),
 
     # ── Saloons, SUVs and front-engined cars
     "rolls-royce-phantom-viii": dict(

@@ -9,10 +9,31 @@ from body_mesh import drum, merge, plate
 from body_surface import cap, capped
 
 
+def hoop(d, half, top, foot, chord, foot_chord, thick=.040, power=3.2, pitch=.10):
+    """One aerofoil carried along an arch. d: trailing edge; top, foot: heights at the middle and where it meets the wings."""
+    rows, n = [], 61
+    a = np.linspace(-math.pi / 2, math.pi / 2, n)
+    X = half * np.sign(np.sin(a)) * np.abs(np.sin(a)) ** (2 / power)
+    H = foot + (top - foot) * np.abs(np.cos(a)) ** (2 / power)
+    tx, th = np.gradient(X), np.gradient(H)
+    size = np.hypot(tx, th)
+    nx, nh = -th / size, tx / size
+    for i in range(n):
+        k = np.clip((top - H[i]) / (top - foot), 0, 1)
+        ch = chord + (foot_chord - chord) * k ** 1.4
+        sec = aerofoil(0, 0, ch, thick * (1 + .25 * k), pitch * (1 - k))
+        end = d - .13 * (abs(X[i]) / half) ** 4  # the corners sweep forwards, as the tail's do
+        rows.append([(end - ch + q, X[i] + nx[i] * b, H[i] + nh[i] * b) for q, b in sec])
+    return capped(rows, merge)
+
+
 def extras(part, c, o, lift):
     """Rear wing, roof scoop and fin."""
     HW, L = c.HW, c.L
     w = o.get("wing", {} if "65-12-L-wing-endplate-l" in c.ids else None)
+    if "hoop" in o:  # a wing that grows out of both rear wings and arches over the tail
+        part.put("65-10-C-rear-wing", "Hoop", "paint", hoop(**o["hoop"]))
+        w = None
     if w is not None and "65-10-C-rear-wing" in c.ids:
         look, chord = w.get("look", "trim"), w.get("chord", .27)
         d = w.get("d", L - chord - .03)

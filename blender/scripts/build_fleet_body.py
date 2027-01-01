@@ -95,6 +95,35 @@ def lining(patch):
 
 def lamp_unit(part, c, patch, name, o):
     """Clear cover over a dark bowl, with round projectors and a thin light bar."""
+    if c.round_lamp:  # an older car: a bright bowl with one bulb behind fluted glass
+        d, x, h, r = o["lamps"][0][1]
+        look = np.array(o.get("lamp_look", (-.74, .16, .65)))
+        look /= np.linalg.norm(look)
+        axis = np.array([d, x, h])
+        mid = patch.p[np.argmin(np.linalg.norm(np.cross(patch.p - axis, look), axis=1))]
+        u = np.cross(look, [0, 1.0, 0]); u /= np.linalg.norm(u)
+        v = np.cross(look, u)
+        part.sides("15-60-{s}-headlamp-{word}", name + "Cover", "lens", halves(patch, .004))
+        part.sides("15-60-{s}-headlamp-bezel-{word}", name + "Bowl", "dark", one_side(patch, .030))
+        # The bowl follows the glass, deeper towards its middle, and its light is thrown back out along the axis
+        out_ = patch.p - axis
+        out_ = (out_ - (out_ @ look)[:, None] * look) / r
+        k = np.clip(np.linalg.norm(out_, axis=1), 0, 1)
+        bowl = patch.n - out_ * 1.1
+        bowl /= np.linalg.norm(bowl, axis=1, keepdims=True)
+        dish = Patch(patch.p - patch.n * (.010 + .046 * (1 - k ** 2))[:, None], bowl, patch.st, patch.tri)
+        part.sides("15-60-{s}-headlamp-projector-{word}", name + "Reflector", "clear", halves(dish, 0))
+        part.sides("15-60-{s}-headlamp-projector-{word}", name + "Bulb", "lamp", pair(drum(mid - np.average(patch.n, axis=0) * .052, look, r * .20, .030)))
+        flutes = []  # fine upright ribs on the inside of the glass
+        for q in np.linspace(-.8, .8, 9):
+            run = []
+            for w in np.linspace(-1, 1, 9) * math.sqrt(1 - q * q) * .94:
+                near = np.linalg.norm(out_ - (v * q + u * w), axis=1)
+                i = int(np.argmin(near))
+                run.append(patch.p[i] - patch.n[i] * .005 + (v * q + u * w - out_[i]) * r)
+            flutes.append(tube(run, .0009, 5))
+        part.sides("15-60-{s}-headlamp-bezel-{word}", name + "Flutes", "chrome", pair(merge(*flutes)))
+        return
     field = patch.h - np.interp(patch.x, [patch.x.min(), patch.x.max()], [patch.h[np.argmin(patch.x)], patch.h[np.argmax(patch.x)]])
     part.sides("15-60-{s}-headlamp-{word}", name + "Cover", "lens", halves(patch, .004))
     part.sides("15-60-{s}-headlamp-bezel-{word}", name + "Bowl", "dark", one_side(patch, .060))
@@ -202,6 +231,10 @@ def build(slug):
         part.sides("15-80-{s}-side-curve-{word}", k, o.get("side_trim_look", "chrome"), halves(g[k], .004))
     for k in (k for k in g if k.startswith("band")):
         part.put(BODY, k, "trim", solid(g[k], 0))
+    if "flap_top" in g:
+        left = halves(g["flap_top"], FOLD)[0]  # on the left of the bonnet, as on the car
+        part.put("15-73-R-fuel-filler-flap", "Flap", "paint", left)
+        part.put("15-50-C-bonnet", "FlapTwin", "paint", halves(g["flap_top"], 0)[1])
     if "flap" in g:
         p, n, t = solid(g["flap"], FOLD, mirror=False)
         skin_ = "second" if two is not None and two(g["flap"]).mean() < 0 else "paint"
@@ -226,13 +259,18 @@ def build(slug):
             part.put("15-26-C-rear-window", "RearScreenFrame", "trim", solid(g["screen_frame"], .005))
 
     # ── Lamps
+    c.round_lamp = bool(c.lamp_names) and o.get("lamps", [("", None)])[0][0] == "round"
     for name in c.lamp_names:
         if t_ := len(g[name].tri):
             lamp_unit(part, c, g[name], name, o)
     for k in (k for k in g if k.startswith("lamp_red")):
         pid = "15-62-{s}-tail-lamp-{word}"
         part.put(BODY, k + "Seat", "dark", recess(g[k], .022))
-        part.sides(pid, k, "tail", halves(inset(g[k], .005), .012))
+        glass = inset(g[k], .005)
+        if o.get("amber_ends"):  # indicators at the outer ends of the lamp band
+            ends, glass = split(glass, o["amber_ends"] * HW - glass.x)
+            part.sides(pid, k + "Amber", "amber", halves(ends, .012))
+        part.sides(pid, k, "tail", halves(glass, .012))
     back = np.concatenate([q.p[(q.n[:, 0] > .35) & (q.d > L - .5)] for k, q in g.items() if k != "underside" and len(q.tri)])
 
     def face(x, y, r):
@@ -252,7 +290,9 @@ def build(slug):
         part.put(BODY, "Reflectors", "tail", solid(g["reflector"], .004))
     if "plate" in g and len(g["plate"].tri) and len(g["plate_blank"].tri):
         part.put(BODY, "PlatePocket", "dark", recess(g["plate"], .020))
-        part.put(BODY, "PlateBlank", "numberplate", solid(inset(g["plate_blank"], .008), .004))
+        q = g["plate_blank"]  # a flat plate across the pocket
+        d, x1, y0, y1 = float(q.d.max()) + .004, float(q.x.max()), float(q.h.min()), float(q.h.max())
+        part.put(BODY, "PlateBlank", "numberplate", plate([(d, -x1, y0), (d, x1, y0), (d, x1, y1), (d, -x1, y1)], .005))
 
     # ── Openings
     for k in (k for k in g if k.startswith(("well", "pipe_well")) and len(g[k].tri)):
@@ -275,11 +315,16 @@ def build(slug):
         part.put("15-12-C-front-grille", "GrilleBars", "chrome", merge(*rods))
     for k in (k for k in g if k.startswith("corner")):
         part.sides("15-13-{s}-front-corner-intake-{word}", k, "dark", one_side(g[k], .065))
+    for k in (k for k in g if k.startswith("marker") and len(g[k].tri)):
+        part.put(BODY, k + "Seat", "dark", recess(g[k], .016))
+        part.put(BODY, k, "amber", solid(inset(g[k], .003), 0))
+    for k in (k for k in g if k.startswith("side_slot") and len(g[k].tri)):
+        part.put(BODY, k, "dark", merge(*one_side(g[k], .035)))
     for k in (k for k in g if k.startswith("vent")):
         part.sides("15-51-{s}-bonnet-vent-duct-{low}", k, "dark", one_side(g[k], .040))
     for k in (k for k in g if k.startswith("intake") and not k.endswith("floor") and len(g[k].tri)):
         painted, dark = scooped(g[k + "_floor"], g[k], .085)
-        part.sides("15-80-{s}-side-intake-{word}", k + "Ramp", "paint", painted)
+        part.sides("15-80-{s}-side-intake-{word}", k + "Ramp", o.get("intake_look", "paint"), painted)
         part.sides("15-80-{s}-side-intake-{word}", k, "dark", dark)
     for k in (k for k in g if k.startswith(("tail_panel", "tail_vent"))):
         part.put("15-16-C-rear-lamp-panel" if "panel" in k else BODY, k, "dark", recess(g[k], .050))
@@ -323,16 +368,24 @@ def build(slug):
             part.put(BODY, f"PipeHole{i}{s}", "dark", hole)
 
     # ── Wheel housings, and the wall between the nose and the cabin
+    inset_ = max(0, o.get("flare", .012) - .012) * 1.2  # the flank between flared arches lies further in
     part.put(BODY, "Housings", "dark", mirrored(merge(
         wheel_housing(c.axF, c.front["h"], c.archF, max(.56 * HW, c.front["x"] - c.front["w"] / 2 - .03), .45, float(c.X(c.axF)) - .03),
         wheel_housing(c.axR, c.rear["h"], c.archR, max(.56 * HW, c.rear["x"] - c.rear["w"] / 2 - .03), .45, float(c.X(c.axR)) - .03))))
     inner = c.front["x"] - c.front["w"] / 2 - .03 if c.base + .06 < c.axF + c.archF else 9
-    wall = [(min(x * .975, inner), h - .02) for x, h in c.rows(c.base + .06)]
+    wall = [(min(x * .975 - inset_ * 1.4, inner), h - .02) for x, h in c.rows(c.base + .06)]
     loop = np.array([(c.base + .06, x, h) for x, h in wall] + [(c.base + .06, -x, h) for x, h in wall[::-1]])
     part.put(BODY, "Bulkhead", "bulkhead", cap(loop, [-1, 0, 0]))
 
+    if "flare" in o and o["flare"] >= .04:  # the skin closes on a line across the tail: a strip behind it hides the joint
+        y, xs = float(c.rows(L, .024)[0][1] + c.rows(L, .024)[-1][1]) / 2, np.linspace(.34 * HW, .655 * HW, 21)
+        at = lambda x: L - .0035 + float(c.bow(L, x))
+        part.put(BODY, "TailSeam", "paint", mirrored(body_surface.sheet([[(at(x), x, y + e) for x in xs] for e in (.016, -.016)])))
+
     # ── Mirrors and wipers
     surface = np.concatenate([g[k].p for k in g if k not in ("underside",) and len(g[k].tri)])
+
+    over = lambda d, x: float(c.C(d)) - .006 - .55 * abs(x) ** 2.4 * .25  # the cover's own curve, before its opening was cut
 
     def lift(d, x):
         """Height of the upper surface, averaged over its nearest points so that parts sit on it smoothly."""
@@ -359,6 +412,13 @@ def build(slug):
         arm = [on_glass(c.base + .03 + k * .07 + .20 * (abs(x) / .7) ** 2.2, x) for k, x in zip(np.linspace(0, 1, 7), np.linspace(x0, x1, 7))]
         part.put(f"15-76-{s}-windscreen-wiper-{'left' if s == 'L' else 'right'}", f"Wiper{s}", "trim", tube(arm, .0055, 8))
 
+    if "louvre" in o:  # slats across an opening in the engine cover: (first, last, count, half width)
+        d0, d1, n, w = o["louvre"]
+        slats = []
+        for d in np.linspace(d0, d1, n):
+            for a, b in zip(np.linspace(-w, w, 13)[:-1], np.linspace(-w, w, 13)[1:]):
+                slats.append(plate([(d - .009, a, over(d, a) + .001), (d - .009, b, over(d, b) + .001), (d + .010, b, over(d, b) - .010), (d + .010, a, over(d, a) - .010)], .0035))
+        part.put("15-54-C-decklid", "Louvre", "trim", merge(*slats))
     extras(part, c, o, lift)
     return c, part
 

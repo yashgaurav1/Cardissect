@@ -112,7 +112,7 @@ export function fit959(c: FleetContext): void {
   const tank: Vec3 = [0, 0.545, zF + 0.145];
   edit(/^Fuel tank$/, (p) => { p.pos = tank; p.shape = { kind: 'block', w: 0.58, h: 0.2, d: 0.66 }; });
   edit(/^Fuel pump module$/, (p) => { p.pos = [0.14, tank[1] + 0.1, tank[2] + 0.18]; });
-  edit(/^Filler neck$/, (p) => { p.pos = [0.5, 0.7, -0.95]; p.shape = { kind: 'block', w: 0.5, h: 0.2, d: 0.06 }; });
+  edit(/^Filler neck$/, (p) => { p.pos = [-0.31, 0.7, -0.95]; p.shape = { kind: 'block', w: 0.18, h: 0.12, d: 0.06 }; });
   edit(/^Fuel feed line$/, (p) => { p.pos = [0.1, 0.4, 0.3]; p.shape = { kind: 'block', w: 0.1, h: 0.3, d: 2.4 }; });
 
   // ---------------------------------------------------------------- corners: a second spring and damper at every wheel
@@ -140,7 +140,7 @@ export function fit959(c: FleetContext): void {
     made('10', '44', side, `Front suspension tower (${word})`, 'Front structure', { kind: 'block', w: 0.3, h: 0.35, d: 0.5 }, [s * 0.42, 0.58, zF], [s * 0.3, 0.3, 0]);
     edit(new RegExp(`^Side sill \\(${word}`), (p) => { p.pos = [s * 0.735, p.pos[1] + 0.012, p.pos[2]]; });
     made('10', '54', side, `Rear suspension tower (${word})`, 'Rear structure', { kind: 'block', w: 0.3, h: 0.3, d: 0.5 }, [s * 0.42, 0.58, zR], [s * 0.3, 0.3, 0]);
-    edit(new RegExp(`^Headlight.*${word}`), (p) => { p.pos = [s * 0.67, 0.68, -1.605]; p.rot = undefined; p.shape = { kind: 'block', w: 0.13, h: 0.13, d: 0.12 }; });
+    edit(new RegExp(`^Headlight.*${word}`), (p) => { p.pos = [s * 0.64, 0.6, -1.7]; p.rot = undefined; p.shape = { kind: 'block', w: 0.13, h: 0.13, d: 0.12 }; });
     edit(new RegExp(`^Tail light.*${word}`), (p) => { p.pos = [s * 0.56, 0.605, 1.97]; p.rot = undefined; p.shape = { kind: 'block', w: 0.4, h: 0.07, d: 0.12 }; });
   }
   edit(/^12 V battery$/, (p) => { p.pos = [-0.13, 0.49, -1.52]; });

@@ -106,6 +106,13 @@ def cut(c):
         if kind == "oval":
             a, b, ra, rb = pts or (.42, .76, .20, .115)
             take(name, lambda q: most(ellipse(dn(q), q.x / HW, a, b, ra, rb), top(q)))
+        elif kind == "round":  # a true circle on a sloping wing: (d, x, h) on its axis, the way it looks, radius
+            (*at, r), look = pts, np.array(o.get("lamp_look", (-.74, .16, .65)))
+            look = look / np.linalg.norm(look)
+            def ring(q):
+                v = q.p - np.array(at)
+                return np.linalg.norm(v - (v @ look)[:, None] * look, axis=1) - r
+            take(name, lambda q: most(ring(q), (.25 - q.n @ look) * .3, q.d - at[0] - .40))
         elif kind == "round-face":
             for j, (x, h, r) in enumerate(pts or [(.80, c.C(0) - .03, .095), (.60, c.C(0) - .045, .068)]):
                 take(f"{name}_{j}", lambda q: most(ellipse(q.x, q.h, x * HW, h, r, r), ahead(q)))
@@ -133,6 +140,10 @@ def cut(c):
         for i, pts in enumerate(shapes):
             take(f"{name}{i}", lambda q: most(polygon(q.x, q.h, [(x * HW, h(s)) for x, s in pts], o.get("grille_round", .022)), ahead(q)), 0.0)
 
+    for i, pts in enumerate(o.get("markers", [])):  # amber side lights on the nose face: (share of half width, height)
+        take(f"marker{i}", lambda q: most(polygon(q.x, q.h, [(x * HW, y) for x, y in pts], .010), q.d - .75, (q.n[:, 0] + .10) * .3), 0.0)
+    for i, pts in enumerate(o.get("side_slots", [])):  # louvres on the corners, drawn from the side
+        take(f"side_slot{i}", lambda q: polygon(q.d, q.h, pts, .010) + np.where(q.n[:, 1] > .22, 0, 1), 0.0)
     for i, pts in enumerate(o.get("bands", [])):  # dark bands across the nose, seen from above
         take(f"band{i}", lambda q: most(polygon(dn(q), q.x, [(d, x * HW) for d, x in pts], .010), top(q)), 0.0)
     for i, pts in enumerate(o.get("bonnet_vents", [])):
@@ -196,7 +207,9 @@ def cut(c):
                 e -= .04  # clear of a side intake
             take(name, lambda q, e=e: polygon(q.d, q.h, [(e - .20, kh), (e - .05, kh + .004), (e - .05, kh + .026), (e - .20, kh + .022)], .008) + np.maximum(side(q), 0), .001)
     flap = o.get("flap", (c.axR + .16, float(c.K(c.axR)) - .055, .05) if 2 * c.rear["r"] + .15 < c.K(c.axR) else None)
-    if flap:
+    if o.get("flap_top"):  # in the bonnet: (d, x, r)
+        take("flap_top", lambda q: most(ellipse(q.d, q.x, *o["flap_top"][:2], o["flap_top"][2], o["flap_top"][2]), top(q)))
+    elif flap:
         take("flap", lambda q: most(ellipse(q.d, q.h, *flap[:2], flap[2], flap[2]), side(q)))
 
     # ── Shut lines
