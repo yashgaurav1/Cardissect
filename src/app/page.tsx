@@ -1,289 +1,170 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Compass, Layers, Route, SlidersHorizontal } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { SiteHeader } from '../components/SiteHeader';
-import { CarSilhouette } from '../components/CarSilhouette';
-import { LandingScrollController } from '../components/landing/LandingScrollController';
+import { CarPhoto } from '../components/CarPhoto';
+import { DissectionStory, type Chapter } from '../components/landing/DissectionStory';
 import { VEHICLE_REGISTRY } from '../data/vehicleRegistry';
-import { APPROVED_MODELS } from '../data/approvedModels';
-import { hasBlenderBody } from '../vehicles/fleet/blenderBodies';
-import { silhouetteOf } from '../vehicles/fleet/silhouette';
+import { countEvidence } from '../utils/evidence';
+import { publicUrl } from '../utils/publicUrl';
 
-const WORKBENCH = '/car/porsche-911-gt3-rs-992';
-const total = Object.keys(VEHICLE_REGISTRY).length;
-const with3D = APPROVED_MODELS.length;
+const HERO = 'porsche-911-gt3-rs-992';
+const WORKBENCH = `/car/${HERO}`;
+const records = Object.values(VEHICLE_REGISTRY as Record<string, any>);
+const total = records.length;
 
-const FEATURED_IDS = [
-  'porsche-911-gt3-rs-992',
-  'lamborghini-revuelto',
-  'rimac-nevera',
-  'bugatti-chiron-super-sport',
-  'mclaren-f1',
-  'gordon-murray-t50',
+const CHAPTERS: Chapter[] = [
+  { level: 1, view: 'three_quarter', title: 'Lift the body away', copy: 'The shell fades and the structure shows: cabin, roll hoops, suspension and engine, each where it sits in the car.' },
+  { level: 2, view: 'three_quarter', title: 'Pull the systems apart', copy: 'Engine, gearbox, brakes, cooling and fuel move clear of each other, so you can see what belongs to what.' },
+  { level: 3, view: 'rear_three_quarter', title: 'Down to single parts', copy: 'Pistons, valves, gear sets, springs. Pick any one to see its name, what it does and what it connects to.' },
+  { level: 4, view: 'rear_three_quarter', title: 'Then watch it run', copy: 'Crankshaft, rods, pistons and valves turn together, in firing order, at the speed you set.' },
 ];
 
-function featuredSummary(id: string) {
-  const v = (VEHICLE_REGISTRY as Record<string, any>)[id];
-  if (!v) return null;
-  const eng = v.engine;
-  const arch = eng?.architecture ?? 'Electric drive';
-  const asp = eng?.aspiration ? ` · ${eng.aspiration}` : '';
-  const tx = v.transmission ? `${v.transmission.speeds ? `${v.transmission.speeds}-spd ` : ''}${v.transmission.type}` : '—';
-  return {
-    id: v.id,
-    make: v.make,
-    model: v.model,
-    year: v.productionStart ?? '—',
-    layout: v.layout ?? '—',
-    powertrain: `${arch}${asp}`,
-    transmission: tx,
-    badge: id === 'porsche-911-gt3-rs-992' ? 'Detailed model' : hasBlenderBody(id) ? 'Own body · illustrative inside' : 'Illustrative layout',
-    silhouette: silhouetteOf(v as never),
-  };
-}
+const SHOWN = [
+  'mclaren-p1', 'lamborghini-miura-p400sv', 'rolls-royce-phantom-viii', 'ferrari-f40', 'bugatti-tourbillon',
+  'mercedes-benz-300-sl', 'rimac-nevera', 'porsche-917k', 'bentley-continental-gt-speed',
+];
 
-const featured = FEATURED_IDS.map(featuredSummary).filter((x): x is NonNullable<typeof x> => !!x);
+const cars = SHOWN.map((id) => {
+  const v = (VEHICLE_REGISTRY as Record<string, any>)[id];
+  const litres = v.engine?.displacementCC?.value ? `${(v.engine.displacementCC.value / 1000).toFixed(1)} L ` : '';
+  return { id, make: v.make, model: v.model, line: [v.productionStart, `${litres}${v.engine?.architecture ?? 'Electric'}`].filter(Boolean).join(', ') };
+});
+
+const evidence = records.map(countEvidence).reduce(
+  (a, c) => ({ published: a.published + c.published, derived: a.derived + c.derived, estimated: a.estimated + c.estimated }),
+  { published: 0, derived: 0, estimated: 0 }
+);
+const figures = evidence.published + evidence.derived + evidence.estimated;
+const LABELS = [
+  { key: 'published', name: 'Published', copy: 'Quoted from a maker, a homologation paper or a road test.', bar: 'bg-ivory' },
+  { key: 'derived', name: 'Derived', copy: 'Worked out from published figures.', bar: 'bg-titanium' },
+  { key: 'estimated', name: 'Estimated', copy: 'Our own approximation, and marked as one.', bar: 'bg-ivory-dim' },
+] as const;
+
+const DRIVES = [
+  { href: `/drive/${HERO}`, title: 'Drive the circuit' },
+  { href: `/drive/${HERO}?cockpit=1`, title: 'Sit in the cockpit' },
+  { href: `/drive/${HERO}?mode=race`, title: 'Race the computer' },
+];
+
+const wrap = 'w-full max-w-7xl mx-auto px-5 sm:px-8';
+const primary = 'inline-flex items-center gap-2 px-6 min-h-[48px] bg-ivory text-background text-[15px] font-medium transition-opacity hover:opacity-90';
+const textLink = 'inline-flex items-center gap-2 min-h-[44px] text-[15px] text-ivory underline decoration-ivory-dim decoration-1 underline-offset-[6px] hover:decoration-ivory transition-colors';
 
 export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col pointer-events-auto text-ivory">
       <SiteHeader />
-      <LandingScrollController />
 
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8">
-        {/* Hero stage: 3D car frames right on desktop and above copy on phone */}
-        <section className="min-h-[calc(100vh-56px)] flex flex-col justify-end md:justify-center pb-12 md:pb-0 pt-[32vh] sm:pt-[40vh] md:pt-0 max-w-xl space-y-4">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-titanium">
-            Explore beyond the surface
-          </p>
-
-          <h1 className="font-serif text-[52px] sm:text-[74px] leading-[0.95] text-ivory">
-            Porsche <em className="italic">911 GT3 RS</em>
-          </h1>
-
-          <p className="font-sans text-[15px] text-ivory-muted">
-            992 generation · Rear-engine Flat-6 · {total} machines catalogued
-          </p>
-
-          <p className="text-[16px] leading-[25px] text-ivory max-w-md">
-            Peel back the bodywork, isolate individual mechanical assemblies, trace power from combustion to road, and check where every specification comes from.
-          </p>
-
-          <p className="text-[13px] leading-[20px] text-stone pt-2 border-t border-surface-border max-w-md">
-            Shown: our own model, built to the car&apos;s published dimensions, with 334 mechanical components inside. Surfaces are drawn by eye. It is not Porsche CAD.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-4 pt-3">
-            <Link
-              href={WORKBENCH}
-              className="inline-flex items-center gap-2 px-5 py-3 bg-ivory text-background font-sans text-[15px] font-medium transition-opacity hover:opacity-90"
-            >
-              Inspect the 911 GT3 RS <ArrowRight size={15} aria-hidden />
-            </Link>
-            <Link
-              href="/drive/porsche-911-gt3-rs-992"
-              className="inline-flex items-center gap-2 px-4 py-3 border border-titanium bg-surface text-ivory font-sans text-[14px] hover:border-ivory transition-colors"
-            >
-              Drive on circuit
-            </Link>
-            <Link
-              href="/garage"
-              className="inline-flex items-center gap-2 font-sans text-[15px] text-ivory border-b border-stone hover:border-ivory pb-0.5 transition-colors"
-            >
-              Garage · {total} cars
-            </Link>
-          </div>
-        </section>
-      </main>
-
-      {/* Solid museum-band editorial sections */}
-      <div className="bg-background relative border-t border-surface-border">
-        <div className="w-full max-w-6xl mx-auto px-4 sm:px-8">
-
-          {/* Capabilities Strip */}
-          <section className="py-12 border-b border-surface-border grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { icon: Layers, title: '5-layer dissection', copy: 'Transition smoothly from Outside to Body off, Systems, Parts, and live Moving kinematics.' },
-              { icon: Route, title: '8-stage Power Flow', copy: 'Walk step-by-step from combustion, pistons, and rods through the PDK gearbox to the tyres.' },
-              { icon: SlidersHorizontal, title: 'Linked controls', copy: 'Adjust RPM, gear, steering angle, suspension compression, and braking directly on the 3D rig.' },
-              { icon: Compass, title: 'Honest provenance', copy: 'Published quotes, derived values, and estimates are labelled inline — never invented.' },
-            ].map((item) => (
-              <div key={item.title} className="space-y-2">
-                <item.icon size={16} className="text-titanium" aria-hidden />
-                <h2 className="font-serif text-[20px] text-ivory font-normal">{item.title}</h2>
-                <p className="font-sans text-[13px] leading-[20px] text-ivory-muted">{item.copy}</p>
-              </div>
-            ))}
-          </section>
-
-          {/* Anatomy section with genuine inline SVG Flat-6 cross-section schematic */}
-          <section className="py-16 md:py-20 border-b border-surface-border grid md:grid-cols-[220px_1fr] gap-8">
-            <h2 className="font-serif text-[28px] text-ivory font-normal">Anatomy</h2>
-            <div className="space-y-5 max-w-2xl">
-              <p className="text-[16px] leading-[26px] text-ivory">
-                Every vehicle separates by ADS-2026 system codes — coachwork, structure, powertrain, transmission, suspension, steering, braking, cooling, and aerodynamics — with Beginner and Engineering depth notes.
+      <main className="flex-1">
+        <div className={wrap}>
+          <DissectionStory chapters={CHAPTERS}>
+            <section className="min-h-[calc(100svh-56px)] flex flex-col justify-end lg:justify-center pb-10 lg:pb-16 max-w-xl">
+              <h1 className="font-serif text-[58px] sm:text-[84px] lg:text-[108px] leading-[0.9] tracking-tight">
+                {total} cars, <em className="italic">taken apart</em>
+              </h1>
+              <p className="mt-6 text-[17px] leading-[1.6] text-ivory/80 max-w-md">
+                Open any of them in 3D, lift off the bodywork and follow the machinery down to a single valve spring.
               </p>
-              <div className="p-5 border border-surface-border bg-surface grid sm:grid-cols-[180px_1fr] gap-5 items-center">
-                <svg viewBox="0 0 180 86" className="w-full h-auto bg-surface-elevated border border-surface-border p-2" role="img" aria-label="Horizontally opposed Flat-6 schematic">
-                  <rect x="74" y="18" width="32" height="50" fill="none" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.2" />
-                  <circle cx="90" cy="43" r="10" fill="none" stroke="var(--accent-metal)" strokeWidth="1.5" />
-                  <line x1="28" y1="30" x2="74" y2="30" stroke="currentColor" strokeOpacity="0.6" strokeWidth="1.2" />
-                  <line x1="28" y1="56" x2="74" y2="56" stroke="currentColor" strokeOpacity="0.6" strokeWidth="1.2" />
-                  <rect x="34" y="32" width="16" height="22" fill="none" stroke="var(--text-ivory)" strokeWidth="1.3" />
-                  <line x1="50" y1="43" x2="82" y2="43" stroke="var(--accent-metal)" strokeWidth="1.4" />
-                  <line x1="106" y1="30" x2="152" y2="30" stroke="currentColor" strokeOpacity="0.6" strokeWidth="1.2" />
-                  <line x1="106" y1="56" x2="152" y2="56" stroke="currentColor" strokeOpacity="0.6" strokeWidth="1.2" />
-                  <rect x="130" y="32" width="16" height="22" fill="none" stroke="var(--text-ivory)" strokeWidth="1.3" />
-                  <line x1="98" y1="43" x2="130" y2="43" stroke="var(--accent-metal)" strokeWidth="1.4" />
-                  <circle cx="90" cy="43" r="2.2" fill="var(--accent-metal)" />
-                  <text x="90" y="79" textAnchor="middle" fill="var(--text-muted)" fontSize="7" fontFamily="monospace">180° OPPOSED · 1-6-2-4-3-5</text>
-                </svg>
-                <div>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-stone block">System 20 · Reference assembly</span>
-                  <h3 className="font-serif text-[22px] text-ivory">4.0L Flat-6 internal cutaway</h3>
-                  <p className="text-[13px] leading-[20px] text-ivory-muted mt-1">
-                    156 batched meshes: opposed forged pistons, zero-drift connecting rods, DOHC camshafts, 24 dual horizontal valves, beehive springs, timing chains, and dry-sump ancillaries.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Curated Featured Vehicles */}
-          <section className="py-16 md:py-20 border-b border-surface-border space-y-6">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div className="space-y-1">
-                <h2 className="font-serif text-[28px] text-ivory font-normal">Featured studies</h2>
-                <p className="font-sans text-[14px] text-stone">
-                  Compare six contrasting engineering architectures — rear-engine NA, hybrid V12, quad-motor EV, quad-turbo W16, and pure analogue V12s.
-                </p>
-              </div>
-              <Link
-                href="/compare"
-                className="inline-flex items-center gap-1.5 font-sans text-[14px] text-ivory border-b border-stone hover:border-ivory pb-0.5 transition-colors"
-              >
-                Open architecture comparison <ArrowRight size={13} aria-hidden />
-              </Link>
-            </div>
-
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-surface-border border border-surface-border">
-              {featured.map((car) => (
-                <Link
-                  key={car.id}
-                  href={`/car/${car.id}`}
-                  className="bg-surface hover:bg-surface-elevated transition-colors p-5 flex flex-col justify-between gap-4 group"
-                >
-                  <CarSilhouette s={car.silhouette} label={`${car.make} ${car.model}, side silhouette`} />
-                  <div>
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-stone block">{car.year} · {car.layout}</span>
-                    <h3 className="font-serif text-[22px] text-ivory mt-1 group-hover:underline decoration-1 underline-offset-4">
-                      {car.make} <em className="italic">{car.model}</em>
-                    </h3>
-                    <p className="font-mono text-[12px] text-ivory-muted mt-1.5">
-                      {car.powertrain}
-                    </p>
-                  </div>
-                  <div className="flex items-center justify-between pt-3 border-t border-surface-border font-sans text-[12px] text-stone">
-                    <span>{car.transmission} · {car.badge}</span>
-                    <ArrowUpRight size={13} className="text-ivory-muted group-hover:text-ivory" aria-hidden />
-                  </div>
+              <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+                <Link href={WORKBENCH} className={primary}>
+                  Take apart the 911 GT3 RS <ArrowRight size={16} aria-hidden />
                 </Link>
-              ))}
-            </div>
-          </section>
+                <Link href="/garage" className={textLink}>See all {total} cars</Link>
+              </div>
+            </section>
+          </DissectionStory>
+        </div>
 
-          {/* Driving, 3D Cockpit, AI Racing & Multiplayer Paddock */}
-          <section className="py-16 md:py-20 border-b border-surface-border grid md:grid-cols-[220px_1fr] gap-8">
-            <h2 className="font-serif text-[28px] text-ivory font-normal">Drive &amp; Race</h2>
-            <div className="space-y-6">
-              <p className="text-[16px] leading-[26px] text-ivory max-w-2xl">
-                Take any catalogued machine onto the proving circuit with 120 Hz vehicle dynamics, a 3D driver cockpit with live TFT instrumentation, surface-reactive Web Audio, AI opponents, and 2–8 player private WebSocket rooms.
-              </p>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-surface-border border border-surface-border">
-                {[
-                  { href: '/drive/porsche-911-gt3-rs-992', tag: '120 Hz Dynamics', title: 'Proving Circuit', desc: 'Chase, hood, close, and cinematic camera rigs with impulse collisions.' },
-                  { href: '/drive/porsche-911-gt3-rs-992?cockpit=1', tag: '3D TFT Cluster', title: 'Driver Cockpit', desc: 'Animated steering wheel, 9,000 RPM tach, simulated odo, and cabin acoustics.' },
-                  { href: '/drive/porsche-911-gt3-rs-992?mode=race', tag: '911 vs Huracán STO', title: 'AI Racing', desc: '3-tier curvature-planning AI opponents with anti-skip lap timing.' },
-                  { href: '/multiplayer', tag: 'CAR-XXXXXX Rooms', title: '2–8P Paddock', desc: 'Server-authoritative 20 Hz WebSocket rooms with host transfer.' },
-                ].map((item) => (
-                  <Link key={item.title} href={item.href} className="bg-surface hover:bg-surface-elevated p-4 space-y-1.5 transition-colors group">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-stone block">{item.tag}</span>
-                    <div className="font-serif text-[20px] text-ivory group-hover:underline decoration-1 underline-offset-4 flex items-center justify-between">
-                      <span>{item.title}</span>
-                      <ArrowUpRight size={13} className="text-ivory-muted" aria-hidden />
+        {/* Everything below covers the 3D view */}
+        <div className="relative bg-background border-t border-surface-border">
+          <section className={`${wrap} pt-20 lg:pt-28 pb-20`}>
+            <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 mb-10">
+              <h2 className="font-serif text-[44px] lg:text-[64px] leading-[1] max-w-2xl">
+                From the 1954 Gullwing to <em className="italic">electric hypercars</em>
+              </h2>
+              <Link href="/garage" className={textLink}>Browse the garage <ArrowRight size={15} aria-hidden /></Link>
+            </div>
+            <ul className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8">
+              {cars.map((car, i) => (
+                <li key={car.id} className={i === 0 ? 'col-span-2 lg:row-span-2' : ''}>
+                  <Link href={`/car/${car.id}`} className="group h-full flex flex-col">
+                    <div className={`overflow-hidden bg-surface ${i === 0 ? 'lg:flex-1 lg:min-h-0' : ''}`}>
+                      <CarPhoto slug={car.id} label={`${car.make} ${car.model}, our 3D model`} className={`car-photo ${i === 0 ? 'lg:h-full lg:aspect-auto' : ''}`} />
                     </div>
-                    <p className="text-[12px] leading-[18px] text-ivory-muted">{item.desc}</p>
+                    <span className={`mt-3 block font-serif leading-tight group-hover:underline decoration-1 underline-offset-4 ${i === 0 ? 'text-[30px]' : 'text-[19px] sm:text-[21px]'}`}>
+                      {car.make} <em className="italic">{car.model}</em>
+                    </span>
+                    <span className="mt-1 block text-[13px] text-ivory-muted">{car.line}</span>
                   </Link>
-                ))}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="relative border-y border-surface-border overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={publicUrl('/photos/drive.webp')} alt="The 911 on the circuit, seen from behind" width={1600} height={900} loading="lazy" decoding="async" className="block w-full h-[78vh] min-h-[460px] object-cover object-[72%_center] lg:object-center" />
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0">
+              <div className={`${wrap} pb-12 lg:pb-16`}>
+                <h2 className="font-serif text-[44px] lg:text-[72px] leading-[0.95]">Put it back together <em className="italic">and drive it</em></h2>
+                <p className="mt-4 text-[16px] leading-[1.6] text-ivory/85 max-w-lg">
+                  Every car runs on the test circuit, with handling estimated from its weight, power and tyres.
+                </p>
+                <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2">
+                  {DRIVES.map((d) => <Link key={d.title} href={d.href} className={textLink}>{d.title}</Link>)}
+                </div>
               </div>
             </div>
           </section>
 
-          {/* Evidence & Catalogue */}
-          <section className="py-16 md:py-20 grid md:grid-cols-[220px_1fr] gap-8">
-            <h2 className="font-serif text-[28px] text-ivory font-normal">Evidence</h2>
-            <div className="space-y-4 max-w-3xl">
-              <p className="text-[16px] leading-[26px] text-ivory">
-                All {total} cars open in the 3D workbench. The 911 is our own detailed model, built to published dimensions; the other {total - with3D} have bodies we modelled by eye to each car&apos;s own dimensions, around an illustrative layout of the parts inside.
+          <section className={`${wrap} py-20 lg:py-28 grid lg:grid-cols-[1fr_1.15fr] gap-12 lg:gap-20 items-start`}>
+            <div>
+              <h2 className="font-serif text-[44px] lg:text-[64px] leading-[1]">Every figure says <em className="italic">how sure it is</em></h2>
+              <p className="mt-5 text-[16px] leading-[1.65] text-ivory/80 max-w-md">
+                The records hold {figures.toLocaleString('en-GB')} figures, each with a source and a label. Where we could not find one, you see a dash, not a guess. Many are still waiting for a second check, and each car&apos;s page says so.
               </p>
-              <div className="grid sm:grid-cols-3 gap-3 font-sans text-[13px] leading-[20px] text-ivory">
-                <div className="p-4 border border-surface-border bg-surface">
-                  <span className="font-mono text-[10px] uppercase text-stone block mb-1">1 · Porsche Newsroom</span>
-                  Published: <span className="font-mono">860 kg</span> downforce at <span className="font-mono">285 km/h</span> (17 Aug 2022).
+              <Link href="/about" className={`${textLink} mt-5`}>How the records are made</Link>
+            </div>
+            <dl className="space-y-7">
+              {LABELS.map(({ key, name, copy, bar }) => (
+                <div key={key}>
+                  <div className="flex items-baseline justify-between gap-4">
+                    <dt className="text-[17px]">{name}</dt>
+                    <dd className="font-serif text-[40px] leading-none tabular-nums">{evidence[key].toLocaleString('en-GB')}</dd>
+                  </div>
+                  <div className="mt-3 h-[3px] bg-surface-elevated" aria-hidden>
+                    <div className={`h-full ${bar}`} style={{ width: `${(evidence[key] / figures) * 100}%` }} />
+                  </div>
+                  <dd className="mt-2 text-[14px] text-ivory-muted">{copy}</dd>
                 </div>
-                <div className="p-4 border border-surface-border bg-surface">
-                  <span className="font-mono text-[10px] uppercase text-stone block mb-1">2 · Rimac Automobili</span>
-                  Published: <span className="font-mono">1,408 kW</span> quad-motor combined output (1,914 PS).
-                </div>
-                <div className="p-4 border border-surface-border bg-surface">
-                  <span className="font-mono text-[10px] uppercase text-stone block mb-1">3 · Gordon Murray</span>
-                  Published: <span className="font-mono">986 kg</span> target dry weight, 3.9L V12 to 12,100 rpm.
-                </div>
-              </div>
-              <div className="pt-2 flex flex-wrap gap-6">
-                <Link
-                  href="/garage"
-                  className="inline-flex items-center gap-2 font-sans text-[15px] text-ivory border-b border-stone hover:border-ivory pb-0.5 transition-colors"
-                >
-                  Browse all {total} cars <ArrowRight size={14} aria-hidden />
-                </Link>
-                <Link
-                  href="/coding-system"
-                  className="inline-flex items-center gap-2 font-sans text-[15px] text-ivory-muted hover:text-ivory transition-colors"
-                >
-                  ADS-2026 part codes
-                </Link>
-              </div>
+              ))}
+            </dl>
+          </section>
+
+          <section className="border-t border-surface-border">
+            <div className={`${wrap} py-16 flex flex-wrap items-center justify-between gap-6`}>
+              <p className="font-serif text-[30px] lg:text-[38px] leading-tight max-w-xl">Start with the 911. It is the most detailed model here, with 334 mechanical components inside.</p>
+              <Link href={WORKBENCH} className={primary}>Open the 911 <ArrowRight size={16} aria-hidden /></Link>
             </div>
           </section>
-        </div>
-      </div>
 
-      <footer className="border-t border-surface-border bg-background">
-        <div className="max-w-6xl mx-auto px-4 sm:px-8 py-10 grid grid-cols-1 sm:grid-cols-4 gap-8 font-sans text-[13px] text-ivory-muted">
-          <div className="space-y-1.5">
-            <div className="font-serif text-base text-ivory">Car Dissect</div>
-            <p className="text-xs text-stone">Explore beyond the surface. {total} machines, ADS-2026 anatomy, and physics-driven track simulation.</p>
-          </div>
-          <div className="space-y-1.5 flex flex-col">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-stone">Explore</span>
-            <Link href={WORKBENCH} className="hover:text-ivory">911 GT3 RS Workbench</Link>
-            <Link href="/garage" className="hover:text-ivory">Virtual Garage</Link>
-            <Link href="/compare" className="hover:text-ivory">Architecture Comparison</Link>
-          </div>
-          <div className="space-y-1.5 flex flex-col">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-stone">Drive &amp; Race</span>
-            <Link href="/drive/porsche-911-gt3-rs-992" className="hover:text-ivory">Proving Circuit</Link>
-            <Link href="/drive/porsche-911-gt3-rs-992?cockpit=1" className="hover:text-ivory">3D Driver Cockpit</Link>
-            <Link href="/multiplayer" className="hover:text-ivory">2–8P Multiplayer</Link>
-          </div>
-          <div className="space-y-1.5 flex flex-col">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-stone">Methodology</span>
-            <Link href="/about" className="hover:text-ivory">Sources &amp; Licences</Link>
-            <Link href="/coding-system" className="hover:text-ivory">ADS-2026 System Codes</Link>
-          </div>
+          <footer className="border-t border-surface-border text-[14px] text-ivory-muted">
+            <div className={`${wrap} py-10 flex flex-wrap justify-between gap-x-12 gap-y-6`}>
+              <p className="max-w-md leading-[1.6]">
+                The 3D models are our own, drawn by eye to recorded dimensions. They are not manufacturer CAD, and Car Dissect is not connected with any car maker.
+              </p>
+              <nav aria-label="Footer" className="flex flex-wrap gap-x-7 gap-y-2">
+                {[['/garage', 'Garage'], ['/compare', 'Compare'], ['/multiplayer', 'Multiplayer'], ['/coding-system', 'Part codes'], ['/about', 'Sources and licences']].map(([href, label]) => (
+                  <Link key={href} href={href} className="hover:text-ivory min-h-[32px]">{label}</Link>
+                ))}
+              </nav>
+            </div>
+          </footer>
         </div>
-      </footer>
+      </main>
     </div>
   );
 }

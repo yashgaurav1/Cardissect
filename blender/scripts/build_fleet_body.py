@@ -276,6 +276,7 @@ def build(slug):
         if f"65-36-{s}-front-canard-{'left' if k < 0 else 'right'}" in ids and o.get("canards"):
             d, y = o["canards"]
             x = float(c.X(d))
+            d += float(c.bow(d, x))
             part.put(f"65-36-{s}-front-canard-{'left' if k < 0 else 'right'}", f"Canard{s}", "trim", plate([(d - .10, k * (x - .09), y - .03), (d + .14, k * (x - .03), y + .03), (d + .14, k * (x + .035), y + .035), (d - .04, k * (x + .01), y - .012)], .007))
     under = g["diffuser"]
     part.put("65-20-C-diffuser", "Diffuser", "trim", merge(solid(inset(under, .045), 0), edge_only(under, .045)))

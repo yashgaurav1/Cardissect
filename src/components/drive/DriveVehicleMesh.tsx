@@ -7,7 +7,7 @@ import { useGLTF } from '@react-three/drei';
 import { getFleetModel } from '../../vehicles/fleet/fleetModel';
 import { buildShape } from '../../vehicles/fleet/fleetGeometry';
 import { createFleetMaterials, inferPaintPreset } from '../../vehicles/fleet/fleetMaterials';
-import { fleetPaint } from '../../vehicles/fleet/fleetPaint';
+import { fleetPaint } from '../../vehicles/fleet/carStyle';
 import { hasBlenderBody, isBodywork } from '../../vehicles/fleet/blenderBodies';
 import { bodyMaterials, createClearGlass, inPartFrame, useBlenderBody, type BlenderBody } from '../../vehicles/fleet/blenderBody';
 import { makeContactShadowTexture } from '../../driving/trackMaterials';
@@ -55,7 +55,7 @@ function FleetDriveMesh({ slug, cfg, record, stateRef, tintHex, cockpitActive = 
   const rootRef = useRef<THREE.Group>(null);
   const bodyTiltRef = useRef<THREE.Group>(null);
   const model = useMemo(() => getFleetModel(effectiveRecord), [effectiveRecord]);
-  const paintColor = tintHex ?? fleetPaint(effectiveRecord?.make ?? '');
+  const paintColor = tintHex ?? fleetPaint(slug);
   const paintPreset = inferPaintPreset(effectiveRecord?.make, effectiveRecord?.model, effectiveRecord?.productionStart);
   const materials = useMemo(() => createFleetMaterials(paintColor, false, paintPreset), [paintColor, paintPreset]);
   const clearGlass = useMemo(() => createClearGlass(), []);

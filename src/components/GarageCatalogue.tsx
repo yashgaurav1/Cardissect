@@ -2,10 +2,10 @@
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { Search, ArrowRight, ArrowUpRight, X } from 'lucide-react';
+import { Search, ArrowRight, X } from 'lucide-react';
 import type { ReviewStatus } from '@/types/vehicle';
 import type { Silhouette } from '@/vehicles/fleet/silhouette';
-import { CarSilhouette } from './CarSilhouette';
+import { CarPhoto } from './CarPhoto';
 
 export interface GarageRowItem {
   id: string;
@@ -31,6 +31,9 @@ interface GarageCatalogueProps {
   initialRows: GarageRowItem[];
 }
 
+/** The one car whose mechanical parts are modelled in detail. */
+const DETAILED = 'porsche-911-gt3-rs-992';
+
 type SortKey = 'name' | 'power' | 'accel' | 'newest' | 'oldest' | 'length' | 'published';
 
 export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
@@ -40,12 +43,6 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
   const [layoutFilter, setLayoutFilter] = useState('all');
   const [sortBy, setSortBy] = useState<SortKey>('name');
   const [comparedIds, setComparedIds] = useState<string[]>([]);
-  const [spotlightId, setSpotlightId] = useState<string>('porsche-911-gt3-rs-992');
-
-  const spotlight = useMemo(
-    () => initialRows.find((r) => r.id === spotlightId) ?? initialRows[0],
-    [initialRows, spotlightId]
-  );
 
   const makes = useMemo(() => Array.from(new Set(initialRows.map((r) => r.make))).sort(), [initialRows]);
 
@@ -106,52 +103,8 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
 
   return (
     <div className="space-y-8">
-      {/* Showroom Featured Spotlight */}
-      {spotlight && (
-        <div className="border border-surface-border bg-surface p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-5">
-            <CarSilhouette s={spotlight.silhouette} label={`${spotlight.make} ${spotlight.model}, showroom spotlight`} />
-          </div>
-          <div className="lg:col-span-7 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-stone">
-                Showroom Spotlight · {spotlight.assetTierLabel ?? (spotlight.standIn ? 'Tier B · Stand-in' : 'Tier C · Illustrative')}
-              </span>
-              {spotlight.readinessTier && (
-                <span className="border border-titanium bg-surface-elevated px-2 py-0.5 font-mono text-[10px] text-ivory">
-                  {spotlight.readinessTier}
-                </span>
-              )}
-            </div>
-            <div>
-              <div className="font-sans text-xs text-ivory-muted">{spotlight.make}</div>
-              <h2 className="font-serif italic text-3xl text-ivory leading-tight">{spotlight.model}</h2>
-              <p className="mt-1 font-mono text-xs text-ivory-muted">
-                {spotlight.year ?? '—'} · {spotlight.layout} · {spotlight.powertrain}
-                {spotlight.powerKW ? ` · ${spotlight.powerKW} kW` : ''}
-                {spotlight.accel0to100 ? ` · 0–100 ${spotlight.accel0to100}s` : ''}
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
-              <Link href={`/car/${spotlight.id}`} className="px-3.5 py-2 bg-ivory text-background font-semibold hover:bg-white transition-colors">
-                Dissect 3D
-              </Link>
-              <Link href={`/drive/${spotlight.id}?cockpit=1`} className="px-3.5 py-2 border border-titanium bg-surface-elevated text-ivory hover:border-ivory transition-colors">
-                Sit Inside
-              </Link>
-              <Link href={`/drive/${spotlight.id}`} className="px-3.5 py-2 border border-surface-border text-ivory hover:border-titanium transition-colors">
-                Drive
-              </Link>
-              <Link href={`/drive/${spotlight.id}?mode=race`} className="px-3.5 py-2 border border-surface-border text-ivory-muted hover:text-ivory transition-colors">
-                AI Race
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* Search, Filters & Sort Toolbar */}
-      <div className="border border-surface-border bg-surface p-4 sm:p-5 space-y-4">
+      <div className="space-y-4">
         <div className="flex flex-col md:flex-row gap-3">
           <div className="relative flex-1">
             <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ivory-muted pointer-events-none" />
@@ -159,9 +112,9 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search marque, model, year..."
+              placeholder="Search by make, model, engine or year"
               aria-label="Search vehicles"
-              className="w-full bg-background border border-surface-border pl-10 pr-4 py-2.5 font-sans text-sm text-ivory placeholder:text-ivory-muted outline-none focus:border-ivory transition-colors"
+              className="w-full bg-surface border border-surface-border pl-10 pr-4 min-h-[46px] font-sans text-base sm:text-[15px] text-ivory placeholder:text-ivory-muted outline-none focus:border-ivory transition-colors"
             />
           </div>
 
@@ -169,7 +122,7 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
             value={makeFilter}
             onChange={(e) => setMakeFilter(e.target.value)}
             aria-label="Filter by manufacturer"
-            className="bg-background border border-surface-border px-3 py-2.5 font-sans text-xs text-ivory outline-none focus:border-ivory cursor-pointer"
+            className="bg-surface border border-surface-border px-3 min-h-[46px] font-sans text-[14px] text-ivory outline-none focus:border-ivory cursor-pointer"
           >
             <option value="all">All marques</option>
             {makes.map((m) => (
@@ -181,7 +134,7 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
             value={eraFilter}
             onChange={(e) => setEraFilter(e.target.value)}
             aria-label="Filter by era"
-            className="bg-background border border-surface-border px-3 py-2.5 font-sans text-xs text-ivory outline-none focus:border-ivory cursor-pointer"
+            className="bg-surface border border-surface-border px-3 min-h-[46px] font-sans text-[14px] text-ivory outline-none focus:border-ivory cursor-pointer"
           >
             <option value="all">All eras</option>
             <option value="modern">Modern (2010–present)</option>
@@ -193,7 +146,7 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
             value={layoutFilter}
             onChange={(e) => setLayoutFilter(e.target.value)}
             aria-label="Filter by layout"
-            className="bg-background border border-surface-border px-3 py-2.5 font-sans text-xs text-ivory outline-none focus:border-ivory cursor-pointer"
+            className="bg-surface border border-surface-border px-3 min-h-[46px] font-sans text-[14px] text-ivory outline-none focus:border-ivory cursor-pointer"
           >
             <option value="all">All layouts</option>
             <option value="rear">Rear-engine (RR)</option>
@@ -206,7 +159,7 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortKey)}
             aria-label="Sort vehicles"
-            className="bg-background border border-surface-border px-3 py-2.5 font-sans text-xs text-ivory outline-none focus:border-ivory cursor-pointer"
+            className="bg-surface border border-surface-border px-3 min-h-[46px] font-sans text-[14px] text-ivory outline-none focus:border-ivory cursor-pointer"
           >
             <option value="name">Sort: A–Z</option>
             <option value="power">Sort: Highest power</option>
@@ -218,7 +171,7 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
           </select>
         </div>
 
-        <div className="flex flex-wrap justify-between items-center gap-3 text-xs text-ivory-muted pt-2 border-t border-surface-border">
+        <div className="flex flex-wrap justify-between items-center gap-3 text-[14px] text-ivory-muted">
           <div className="flex flex-wrap items-center gap-4">
             <span>
               Showing <strong className="font-mono text-ivory">{filteredRows.length}</strong> of {counts.total} vehicles
@@ -242,14 +195,7 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
                 Reset
               </button>
             )}
-            <Link href="/multiplayer" className="inline-flex items-center gap-1 text-ivory hover:underline">
-              <span>Multiplayer (2–8)</span>
-              <ArrowUpRight size={12} aria-hidden />
-            </Link>
-            <Link href="/compare" className="inline-flex items-center gap-1 text-ivory hover:underline">
-              <span>Compare architectures</span>
-              <ArrowUpRight size={12} aria-hidden />
-            </Link>
+            <span>Tick two cars to compare them</span>
           </div>
         </div>
       </div>
@@ -277,7 +223,7 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
             {comparedCars.map((c) => (
               <div key={c.id} className="space-y-3">
-                <CarSilhouette s={c.silhouette} label={`${c.make} ${c.model}, side silhouette`} />
+                <CarPhoto slug={c.id} label={`${c.make} ${c.model}, our 3D model`} />
                 <div className="border-b border-surface-border pb-2">
                   <h4 className="font-serif text-xl text-ivory">
                     {c.make} <span className="italic">{c.model}</span>
@@ -307,7 +253,7 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
                     <tr>
                       <td className="py-1.5 text-stone">Model basis</td>
                       <td className="py-1.5 text-right text-ivory">
-                        {c.standIn ? 'Stand-in + 9 system GLBs' : 'Illustrative procedural'}
+                        {c.id === DETAILED ? 'Detailed model' : 'Own body, illustrative inside'}
                       </td>
                     </tr>
                   </tbody>
@@ -334,51 +280,26 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
           </p>
         </div>
       ) : (
-        <ul className="grid gap-px bg-surface-border border border-surface-border sm:grid-cols-2 lg:grid-cols-3">
-          {filteredRows.map((r) => {
+        <ul className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredRows.map((r, i) => {
             const compared = comparedIds.includes(r.id);
             return (
-              <li key={r.id} className={`relative flex flex-col bg-surface transition-colors hover:bg-surface-elevated focus-within:bg-surface-elevated ${compared ? 'outline outline-1 -outline-offset-1 outline-titanium' : ''}`}>
-                <Link href={`/car/${r.id}`} className="group flex-1 px-5 pt-6 pb-4 outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-ivory">
-                  <CarSilhouette s={r.silhouette} label={`${r.make} ${r.model}, side silhouette`} />
-                  <div className="mt-5 flex items-center justify-between gap-2">
-                    <span className="font-sans text-xs text-ivory-muted">{r.make}</span>
-                    <span className="font-mono text-[10px] uppercase text-stone">{r.layout}</span>
+              <li key={r.id} className="garage-card">
+                <Link href={`/car/${r.id}`} className="group block">
+                  <div className={`overflow-hidden bg-surface ${compared ? 'outline outline-1 outline-titanium' : ''}`}>
+                    <CarPhoto slug={r.id} label={`${r.make} ${r.model}, our 3D model`} eager={i < 6} className="car-photo" />
                   </div>
-                  <span className="block font-serif italic text-2xl leading-tight text-ivory group-hover:underline decoration-1 underline-offset-4">{r.model}</span>
-                  <span className="mt-2 block font-mono text-xs text-ivory-muted">
-                    {r.year ?? '—'} · {r.powertrain}
-                    {r.powerKW ? ` · ${r.powerKW} kW` : ''}
-                    {r.accel0to100 ? ` · ${r.accel0to100}s` : ''}
+                  <span className="mt-4 block font-serif text-[25px] leading-tight text-ivory group-hover:underline decoration-1 underline-offset-4">
+                    {r.make} <em className="italic">{r.model}</em>
                   </span>
-                  <span className="mt-1.5 inline-block border border-surface-border px-1.5 py-0.5 font-mono text-[10px] text-stone">
-                    {r.readinessTier}
+                  <span className="mt-1.5 block text-[14px] text-ivory-muted">
+                    {[r.year, r.powertrain, r.powerKW && `${r.powerKW} kW`, r.accel0to100 && `0–100 km/h in ${r.accel0to100} s`].filter(Boolean).join(', ')}
                   </span>
                 </Link>
-                <div className="flex flex-wrap items-center gap-1.5 px-5 py-2.5 border-t border-surface-border font-sans text-[11px]">
-                  <Link href={`/car/${r.id}`} className="px-2 py-1 border border-surface-border text-ivory hover:bg-background transition-colors">
-                    Dissect
-                  </Link>
-                  <Link href={`/drive/${r.id}?cockpit=1`} className="px-2 py-1 border border-surface-border text-ivory-muted hover:text-ivory hover:bg-background transition-colors">
-                    Cockpit
-                  </Link>
-                  <Link href={`/drive/${r.id}`} className="px-2 py-1 border border-surface-border text-ivory-muted hover:text-ivory hover:bg-background transition-colors">
-                    Drive
-                  </Link>
-                  <Link href={`/drive/${r.id}?mode=race`} className="px-2 py-1 border border-surface-border text-ivory-muted hover:text-ivory hover:bg-background transition-colors">
-                    Race
-                  </Link>
-                </div>
-                <div className="flex items-center justify-between px-5 py-3 border-t border-surface-border font-sans text-xs text-ivory-muted">
-                  <button
-                    type="button"
-                    onClick={() => setSpotlightId(r.id)}
-                    className={`text-[11px] hover:text-ivory ${spotlightId === r.id ? 'text-ivory underline' : 'text-stone'}`}
-                  >
-                    {spotlightId === r.id ? 'Spotlit' : 'Spotlight'}
-                  </button>
-                  <span className="text-[11px] text-stone">{r.standIn ? 'Stand-in GLB' : 'Illustrative'}</span>
-                  <label className="inline-flex items-center gap-2 cursor-pointer hover:text-ivory">
+                <div className="mt-2 flex items-center gap-6 text-[14px] text-ivory-muted">
+                  <Link href={`/drive/${r.id}`} className="inline-flex items-center min-h-[40px] hover:text-ivory transition-colors" aria-label={`Drive the ${r.make} ${r.model}`}>Drive</Link>
+                  <Link href={`/car/${r.id}/specs`} className="inline-flex items-center min-h-[40px] hover:text-ivory transition-colors" aria-label={`Specifications of the ${r.make} ${r.model}`}>Specifications</Link>
+                  <label className="ml-auto inline-flex items-center gap-2 min-h-[40px] cursor-pointer hover:text-ivory">
                     <input type="checkbox" checked={compared} onChange={() => toggleCompare(r.id)} className="accent-ivory cursor-pointer" aria-label={`Compare ${r.make} ${r.model}`} />
                     Compare
                   </label>
@@ -386,9 +307,6 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
               </li>
             );
           })}
-          {Array.from({ length: (3 - (filteredRows.length % 3)) % 3 }, (_, i) => (
-            <li key={`pad-${i}`} aria-hidden="true" className="hidden lg:block bg-surface" />
-          ))}
         </ul>
       )}
     </div>

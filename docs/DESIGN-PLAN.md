@@ -8,7 +8,7 @@ saturated colour, no badges, and nothing drawn that claims to be the real car.
 |---|---|---|
 | 1 | Every fleet car has the same shovel nose and chopped-off ends | Six body types (mid-engine, GT, rear-engine, saloon, SUV, roadster), smooth profile curves, rounded nose and tail, a cabin narrower than the body |
 | 2 | No lights, mirrors or trim | Head and tail lamps, mirrors, arch trims, side skirts, rear valance; all selectable parts |
-| 3 | All 59 cars are the same red | Paint by the marque's national racing colour (Italy red, Britain green, Germany silver, France blue, USA blue and so on). Illustrative, and said so on the page |
+| 3 | All 59 cars are the same red | Paint, rim finish and spoke style picked by eye for each car (`src/vehicles/fleet/carStyle.ts`). Illustrative, and said so on the page |
 | 4 | Garage is a text table with a two-circle sketch | Cards with each car's true-to-scale side silhouette in its paint, all at one scale |
 | 5 | Home page text sits on top of the car | Car framed clear of the text column |
 

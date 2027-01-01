@@ -1,3 +1,4 @@
+import { rimTone, spokeStyle } from './carStyle';
 import { type Side, type Vec3 } from './fleetTypes';
 import { traitsOf } from './bodyTraits';
 import type { FleetContext } from './fleetContext';
@@ -46,7 +47,7 @@ export function addChassis(c: FleetContext): BodyLayout {
       const y = ty.r;
       const asm = `${corner} corner`;
       push({ id: id('55', '10', side, `Tyre ${corner}`), name: `Tyre (${corner.toLowerCase()})`, system: '55', assembly: asm, side, shape: { kind: 'tyre', r: ty.r, w: ty.w, rim: ty.rim }, pos: [wx, y, z], sys: [sx * 1.45, 0, 0], part: [sx * 0.45, 0, 0], motion: { role: 'wheel' } });
-      push({ id: id('55', '20', side, `Wheel rim ${corner}`), name: `Wheel rim (${corner.toLowerCase()})`, system: '55', assembly: asm, side, shape: { kind: 'rim', r: ty.rim, w: ty.w * 0.95, side: sx < 0 ? 'L' : 'R', spokes: traitsOf(c.record).spokes }, rot: [0, 0, 0], pos: [wx, y, z], sys: [sx * 1.45, 0, 0], part: [sx * 0.2, 0, 0], motion: { role: 'wheel' } });
+      push({ id: id('55', '20', side, `Wheel rim ${corner}`), name: `Wheel rim (${corner.toLowerCase()})`, system: '55', assembly: asm, side, shape: { kind: 'rim', r: ty.rim, w: ty.w * 0.95, side: sx < 0 ? 'L' : 'R', spokes: traitsOf(c.record).spokes, style: spokeStyle(c.record.id) }, tone: rimTone(c.record.id), rot: [0, 0, 0], pos: [wx, y, z], sys: [sx * 1.45, 0, 0], part: [sx * 0.2, 0, 0], motion: { role: 'wheel' } });
       push({ id: id('50', '10', side, `Brake disc ${corner}`), name: `Brake disc (${corner.toLowerCase()})`, system: '50', assembly: asm, side, shape: { kind: 'disc', r: dr, t: dt, hole: dr * 0.45 }, pos: [wx - sx * 0.12, y, z], sys: [sx * 0.95, 0, 0], part: [sx * 0.15, 0, 0], motion: { role: 'wheel' } });
       push({ id: id('50', '20', side, `Brake caliper ${corner}`), name: `Brake caliper (${corner.toLowerCase()})`, system: '50', assembly: asm, side, shape: { kind: 'caliper', discR: dr, w: Math.max(0.06, dt * 2.1) }, rot: [a === 'F' ? 0.5 : -0.5, 0, 0], pos: [wx - sx * 0.12, y, z], sys: [sx * 0.95, 0, 0], part: [sx * 0.05, 0.25, 0] });
       push({ id: id('40', '10', side, `Upright ${corner}`), name: `Upright and hub (${corner.toLowerCase()})`, system: '40', assembly: asm, side, shape: { kind: 'upright', h: 0.3, w: 0.17, t: 0.05 }, pos: [wx - sx * 0.2, y, z], sys: [sx * 0.55, 0, 0], part: [sx * 0.12, 0, 0] });

@@ -126,6 +126,22 @@ input[type='range']::-moz-range-thumb {
   background: var(--text-ivory);
 }
 
+/* Pictures of cars come a little closer under the pointer */
+.car-photo {
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .group:hover .car-photo {
+    transform: scale(1.035);
+  }
+}
+
+/* Cards far below the window are not laid out until they come near */
+.garage-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
+}
+
 /* Garage card: the car rolls forward a little under the pointer */
 .car-roll,
 .car-wheel {

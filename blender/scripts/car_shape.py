@@ -67,29 +67,32 @@ class Shape:
             top.append((self.axR, clear(up(t["haunch"]), f["rear"]["r"], .09 - wR)))
         top += [(self.deck, up(t["deck"][1])), (L, up(t["tail"]))]
         if "top" not in o and low:  # a finer nose: lower leading edge, same bonnet
-            top[0], top[1], top[2] = ((d, self.gc + (h - self.gc) * k) for (d, h), k in zip(top[:3], (.88, .90, .95)))
+            top[0], top[1], top[2] = ((d, self.gc + (h - self.gc) * k) for (d, h), k in zip(top[:3], (.80, .84, .92)))
         top = [(d, max(h, 2 * f["front"]["r"] - .015) if d == self.axF else h) for d, h in top]
         self.C = curve(o.get("top", top))
         C = self.C
         door = o.get("belt_h", up({"mid": .645, "rear": .62, "gt": .615, "saloon": .60, "suv": .595}.get(self.type, .62)))
         kb = min(float(C(self.base)) - .015, door + .012)
         kr = min(max(kb + .03 + wR * .6, 2 * f["rear"]["r"] + .11), float(C(self.axR)) + wR)
-        crest = [(0, C(0) - .008), (.12, C(.12) - .012), (.35, C(.35) - .002 + wF * .5), (self.axF, max(C(self.axF) + wF * .8 + .022, 2 * f["front"]["r"] + .105)), (self.base, kb),
+        # The bonnet falls away towards the corners of the nose, and the wings rise out of it behind the lamps.
+        fall = o.get("fall", {"mid": .060, "rear": .035, "gt": .030}.get(self.type, .012))
+        crest = [(0, C(0) - .008 - fall), (.12, C(.12) - .012 - fall), (.35, C(.35) - .002 + wF * .5 - fall * .55), (self.axF, max(C(self.axF) + wF * .8 + .022, 2 * f["front"]["r"] + .105)), (self.base, kb),
                  ((self.base + self.axR) / 2, min(door, kb)), (self.axR, kr), (self.deck, min(kr, C(self.deck) + wR * .4 - .004)), (L, C(L) - .012)]
         self.K = curve(o.get("crest", crest))
         need = lambda w: min(1, (w["x"] + w["w"] / 2 + .012) / self.HW)
         nose_w = .62 + (t["plan"][0] - .4) * 1.2
-        half = [(0, nose_w), (.03, .90), (.12, .945), (.3, .972), (self.axF, max(need(f["front"]), .965)), ((self.axF + self.axR) / 2, t["plan"][1]),
+        slim = o.get("slim", {"mid": .07, "rear": .05, "gt": .04}.get(self.type, 0))  # how much the nose narrows, seen from above
+        half = [(0, nose_w - slim), (.03, .90 - slim * 1.4), (.12, .945 - slim), (.3, .972 - slim * .45), (self.axF, max(need(f["front"]), .965)), ((self.axF + self.axR) / 2, t["plan"][1]),
                 (self.axR, 1.0), (L - .3, .975 if low else .99), (L, .915 if low else .95)]
         rel = curve(o.get("half", half))
         self.X = lambda d: rel(d) * self.HW
-        self.bowF = o.get("bow", (.17 + .62 * t["corner"][0]) * (1 if self.type in ("mid", "rear") else .72))
+        self.bowF = o.get("bow", (.17 + .62 * t["corner"][0]) * {"mid": 1.35, "rear": 1.15, "gt": .95}.get(self.type, .72))
         self.bowR = o.get("bow_rear", .05 + .6 * t["corner"][1])
         self.pull = o.get("pull", {"mid": .042, "rear": .020, "gt": .030}.get(self.type, .014))
         self.drop = o.get("drop", float(np.clip(.14 - .01 * t.get("edge", 3.6), .062, .115)))
         self.rail = o.get("rail", self.HW * (.90 - .72 * t.get("tumble", .45)))
         self.belt = o.get("belt", self.HW * (.90 - .14 * t.get("tumble", .45)))
-        self.lo = curve([(0, self.gc + .095), (.03, self.gc + .025), (.12, self.gc + .005), (.4, self.gc), (self.axR, self.gc + .015), (L - .3, self.gc + .04), (L, self.gc + .075)])
+        self.lo = curve([(0, self.gc + .095), (.03, self.gc + .025), (.12, self.gc + .005), (.4, self.gc), (self.axR, self.gc + .015), (L - .3, self.gc + (.07 if low else .05)), (L, self.gc + (.15 if low else .10))])
 
     def bow(self, d, x):
         """How far the corners fall behind the nose and ahead of the tail."""

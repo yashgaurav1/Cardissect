@@ -334,9 +334,9 @@ export function MultiplayerClient({ vehicleConfigs, silhouettesBySlug, fleetSumm
           <div className="border border-surface-border bg-surface p-4 text-xs text-ivory-muted flex items-start gap-3">
             <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-ivory" />
             <div>
-              <div className="font-medium text-ivory">Multiplayer WebSocket server not detected on port 3101</div>
+              <div className="font-medium text-ivory">Multiplayer is not running here</div>
               <p className="mt-1 text-stone">
-                Start the authoritative room server with <code className="text-ivory">npm run start:mp</code>, then click Retry.
+                Rooms need a game server, and this site cannot reach one. You can still drive alone or race the computer from any car&apos;s Drive page.
               </p>
             </div>
           </div>

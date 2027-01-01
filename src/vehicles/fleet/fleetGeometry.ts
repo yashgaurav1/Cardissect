@@ -16,6 +16,7 @@ import {
   upright,
 } from '../../generators/parametricShapes';
 import { camshaft, crankshaft } from './engineGeometry';
+import { wheelFace } from './wheelFace';
 import { bucketSeat, dashboard, steeringWheel } from './cabinGeometry';
 import type { BodyStation, ShapeSpec, Vec3 } from './fleetTypes';
 import { BODY_P_LOWER, BODY_P_UPPER, BODY_SHOULDER, BODY_TUMBLE, BODY_TUMBLE_POW, localTop } from './bodySurface';
@@ -126,19 +127,7 @@ export function buildShape(shape: ShapeSpec): THREE.BufferGeometry {
         64
       );
       // Spoke face: a disc with a window between each pair of spokes, extruded thin, slightly dished inside the outer lip.
-      const face = new THREE.Shape();
-      face.absarc(0, 0, r * 0.94, 0, Math.PI * 2, false);
-      const spokes = shape.spokes ?? 5;
-      const half = 1.05 / spokes;
-      for (let k = 0; k < spokes; k++) {
-        const a0 = (k / spokes) * Math.PI * 2 + half;
-        const a1 = ((k + 1) / spokes) * Math.PI * 2 - half;
-        const win = new THREE.Path();
-        win.absarc(0, 0, r * 0.84, a0, a1, false);
-        win.absarc(0, 0, r * 0.29, a1, a0, true);
-        win.closePath();
-        face.holes.push(win);
-      }
+      const face = wheelFace(r, shape.spokes ?? 5, shape.style ?? 'straight', shape.side === 'R' ? -1 : 1);
       const faceGeo = extrudeProfile(face, 0.032, 0.005, 32);
       faceGeo.rotateX(Math.PI / 2);
       const faceSign = shape.side === 'R' ? -1 : 1;

@@ -6,6 +6,30 @@ import type { FleetPart } from '../src/vehicles/fleet/fleetTypes';
 
 const SPREAD = [[0, 0], [0.02, 0.02], [-0.02, 0.02], [0.02, -0.02], [-0.02, -0.02]];
 
+/** About 500 points spread evenly over a surface, the same ones every time. */
+function surfacePoints(geometry: THREE.BufferGeometry): THREE.Vector3[] {
+  const flat = geometry.index ? geometry.toNonIndexed() : geometry;
+  const pos = flat.getAttribute('position');
+  const corners: THREE.Triangle[] = [];
+  let area = 0;
+  for (let i = 0; i < pos.count; i += 3) {
+    const t = new THREE.Triangle().setFromAttributeAndIndices(pos as THREE.BufferAttribute, i, i + 1, i + 2);
+    corners.push(t);
+    area += t.getArea();
+  }
+  const points: THREE.Vector3[] = [];
+  let owed = 0;
+  for (const { a, b, c } of corners) {
+    for (owed += (new THREE.Triangle(a, b, c).getArea() / area) * 500; owed >= 1; owed--) {
+      const n = points.length + 1;
+      const u = Math.sqrt((n * 0.7548776662) % 1);
+      const v = (n * 0.5698402910) % 1;
+      points.push(new THREE.Vector3().addScaledVector(a, 1 - u).addScaledVector(b, u * (1 - v)).addScaledVector(c, u * v));
+    }
+  }
+  return points;
+}
+
 /** Cabin parts with a corner outside the body: nothing above it, or nothing beside it. */
 export function pokingParts(doc: Document, parts: FleetPart[]): string[] {
   const points: number[] = [];
@@ -27,16 +51,15 @@ export function pokingParts(doc: Document, parts: FleetPart[]): string[] {
     SPREAD.some(([a, b]) => !!bvh.raycastFirst(ray.set(new THREE.Vector3(from.x + a * y, from.y + a * Math.abs(x), from.z + b), new THREE.Vector3(x, y, 0)), THREE.DoubleSide));
 
   return parts.filter((p) => p.system === '80').filter((p) => {
-    const pos = buildShape(p.shape).getAttribute('position');
     const turn = new THREE.Euler(...(p.rot ?? [0, 0, 0]));
-    const step = Math.max(1, Math.floor(pos.count / 300));
+    const offset = new THREE.Vector3(...p.pos);
     let bare = 0;
     let seen = 0;
-    for (let i = 0; i < pos.count; i += step) {
+    for (const point of surfacePoints(buildShape(p.shape))) {
+      at.copy(point).applyEuler(turn).add(offset);
       seen++;
-      at.fromBufferAttribute(pos, i).applyEuler(turn).add(new THREE.Vector3(...p.pos));
       if (!covered(at, 0, 1) || !covered(at, Math.sign(at.x) || 1, 0)) bare++;
     }
-    return bare / seen > 0.02;
+    return bare / seen > 0.01;
   }).map((p) => p.genericId!);
 }

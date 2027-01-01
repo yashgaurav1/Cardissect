@@ -104,6 +104,8 @@ function buildContactShadowTexture(length: number, width: number, wb: number, tF
 
 interface StudioLightingProps {
   showReflectiveFloor?: boolean;
+  /** The turntable line on the floor; the homepage leaves it out because it would run through the text. */
+  showRing?: boolean;
 }
 
 /** Subtle dark-stage floor glow disc so tyres & carbon sills separate cleanly from Atelier/Rim backdrops. */
@@ -124,7 +126,7 @@ function buildDarkStageTexture(): THREE.CanvasTexture {
   return t;
 }
 
-export function StudioLighting({ showReflectiveFloor = false }: StudioLightingProps) {
+export function StudioLighting({ showReflectiveFloor = false, showRing = true }: StudioLightingProps) {
   const studioBackdrop = useUIStore((s) => s.studioBackdrop);
   const level = useVehicleStore((s) => s.dissectionLevel);
   const vehicle = useVehicleStore((s) => s.vehicleData);
@@ -177,7 +179,7 @@ export function StudioLighting({ showReflectiveFloor = false }: StudioLightingPr
           <meshBasicMaterial map={shadowTex} transparent depthWrite={false} toneMapped={false} />
         </mesh>
       )}
-      {level < 2 && (
+      {showRing && level < 2 && (
         <mesh position={[0, -0.002, 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={-2} raycast={() => null}>
           <ringGeometry args={[ringRadius, ringRadius + 0.018, 96]} />
           <meshBasicMaterial color={cfg.ringColor} transparent opacity={cfg.ringOpacity} depthWrite={false} toneMapped={false} />

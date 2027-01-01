@@ -93,7 +93,7 @@ export function StudioCanvas({ children, modelSlug = null, framing = 'workbench'
             <CameraRig controlsRef={controlsRef} framing={framing} modelSlug={modelSlug} />
             <SectionController />
             <SectionCutPlaneVisualizer />
-            <StudioLighting />
+            <StudioLighting showRing={framing === 'workbench'} />
             {/* Match WebGL clear background explicitly so switching environments updates immediately */}
             {framing === 'workbench' && (
               <color attach="background" args={[STUDIO_BG_HEX[studioBackdrop]]} />

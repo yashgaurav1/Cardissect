@@ -29,6 +29,7 @@ const SYSTEM_TONES: Record<string, string> = {
 };
 
 export function partTone(p: FleetPart): string {
+  if (p.tone) return p.tone;
   if (p.system === '80') return SHAPE_TONES[p.shape.kind] ?? SYSTEM_TONES['80'];
   const base = p.baseName ?? p.name;
   return NAME_TONES.find(([re]) => re.test(base))?.[1] ?? SHAPE_TONES[p.shape.kind] ?? SYSTEM_TONES[p.system] ?? DARK_STEEL;

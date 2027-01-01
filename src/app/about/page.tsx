@@ -51,7 +51,7 @@ export default function AboutPage() {
               The surfaces between those measurements are drawn by eye; it is not Porsche CAD. Its engine, gearbox, suspension and radiators are drawn from the 911&apos;s own dimensions.
             </p>
             <p>
-              Paint follows the traditional racing colour of each marque&apos;s country, not a factory colour. Engine sound is
+              Paint and wheel designs are picked by eye to suit each car. They are not factory colours or options. Engine sound is
               synthesised from cylinder count and firing order.
             </p>
           </div>

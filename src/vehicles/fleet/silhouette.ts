@@ -1,7 +1,7 @@
 import type { Rec } from './fleetTypes';
 import { getFleetModel } from './fleetModel';
 import { deriveContext } from './fleetContext';
-import { fleetPaint } from './fleetPaint';
+import { fleetPaint } from './carStyle';
 import { wingTop } from './bodySurface';
 
 /** Side view of one car as SVG data, in centimetres on a canvas shared by every car, so sizes compare directly. */
@@ -52,6 +52,6 @@ export function silhouetteOf(record: Rec): Silhouette {
     glass,
     wing,
     wheels: [[c.zF, c.tyreF] as const, [c.zR, c.tyreR] as const].map(([z, t]) => ({ x: X(z), y: Y(t.r), r: n(t.r * 100), rim: n(t.rim * 100) })),
-    paint: fleetPaint(record.make),
+    paint: fleetPaint(record.id),
   };
 }

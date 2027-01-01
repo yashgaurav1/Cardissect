@@ -14,7 +14,7 @@ import { displayCrankSpeed, rodAngle, smoothDamp, wristDistance } from './engine
 import { isLightStudio, useUIStore } from '../../stores/uiStore';
 import { createFresnelGhostMaterial, ghostColours } from '../../scene/ghostMaterial';
 import { createFleetMaterials, disposeFleetMaterials } from './fleetMaterials';
-import { fleetPaint } from './fleetPaint';
+import { fleetPaint } from './carStyle';
 import { inCabin } from './cabinSkin';
 import { useCabinSkin } from './useCabinSkin';
 import { AXLES, CASING, RUNNING, SETTLE } from './levelRules';
@@ -31,7 +31,7 @@ const FORWARD = new THREE.Vector3(0, 0, 1);
 export function FleetVehicle({ displayOnly = false }: { displayOnly?: boolean } = {}) {
   const record = useVehicleStore((s) => s.vehicleData);
   if (!record) return null;
-  const props = { model: getFleetModel(record), paint: fleetPaint(record.make), displayOnly };
+  const props = { model: getFleetModel(record), paint: fleetPaint(record.id), displayOnly };
   return hasBlenderBody(record.id) ? <ModelledFleetAssembly key={record.id} {...props} /> : <FleetAssembly {...props} />;
 }
 

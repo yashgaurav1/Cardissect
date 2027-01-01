@@ -246,7 +246,7 @@ export function CameraRig({ controlsRef, framing, modelSlug }: CameraRigProps) {
     // On a tablet the label columns need room beside the exploded car.
     const labelRoom = isExploded && size.width >= 640 && size.width < 1024 ? 1.2 : 1;
     // The landing car stands clear of the text column on wide screens.
-    const k = narrowPullback * lengthScale * explodePullback * (landingWide ? 1.74 : landingNarrow ? 1.1 : labelRoom);
+    const k = narrowPullback * lengthScale * explodePullback * (landingWide ? 1.5 : landingNarrow ? 0.98 : labelRoom);
 
     controls.setLookAt(
       targetPos[0] * k,

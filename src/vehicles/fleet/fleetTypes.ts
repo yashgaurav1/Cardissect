@@ -1,3 +1,4 @@
+import type { SpokeStyle } from './carStyle';
 import type { AnatomyNode } from '../../types/anatomy';
 
 /**
@@ -20,7 +21,7 @@ export type ShapeSpec =
   | { kind: 'capsule'; r: number; len: number } // along Y before rotation
   | { kind: 'disc'; r: number; t: number; hole?: number } // axis X
   | { kind: 'tyre'; r: number; w: number; rim: number } // axis X
-  | { kind: 'rim'; r: number; w: number; side?: 'L' | 'R'; spokes?: number } // axis X
+  | { kind: 'rim'; r: number; w: number; side?: 'L' | 'R'; spokes?: number; style?: SpokeStyle } // axis X
   | { kind: 'piston'; r: number; h: number } // axis Y, crown +Y
   | { kind: 'rod'; len: number; big: number; small: number; t: number } // small end at origin, big end at +X
   | { kind: 'tube'; pts: Vec3[]; r: number } // points relative to the part position
@@ -105,6 +106,8 @@ export type FleetGeometryKind =
   | 'diffuser';
 
 export interface FleetPart {
+  /** Overrides the neutral tone its material would give it. */
+  tone?: string;
   id: string;
   /** The id before a record entry renamed it. Blender bodies name their nodes with this one. */
   genericId?: string;
