@@ -7,16 +7,17 @@ import { useGLTF } from '@react-three/drei';
 import { useSystemGltf } from '../../generators/useSystemGltf';
 import manifest from '../../../public/models/porsche-911-gt3-rs-992/manifest.json';
 import { MaterialLibrary } from '../../scene/materials/MaterialLibrary';
-import { makeContactShadowTexture } from '../../driving/trackMaterials';
+import { makeContactShadowTexture } from '../../driving/trackTextures';
 import type { DrivingVehicleConfig } from '../../driving/vehicleConfig';
 import type { VehicleDynamicState } from '../../driving/vehicleDynamics';
 import { createInstrumentClusterCanvas } from '../../driving/instrumentCluster';
+import { poseCar } from '../../driving/carPose';
 import { publicUrl } from '../../utils/publicUrl';
 
 const BASE = publicUrl('/models/porsche-911-gt3-rs-992');
 const CORNERS = ['FL', 'FR', 'RL', 'RR'] as const;
-/** The tyres touch the ground 20 mm below the model's origin; the road surface is 75 mm above the track's. */
-const RIDE_Y = 0.095;
+/** The tyres touch the ground 20 mm below the model's origin. */
+const RIDE_Y = 0.02;
 /** From the driver's seat a live display replaces the printed dials, and the glass would only add haze. */
 const COCKPIT_HIDDEN = /^(InteriorInstrument(Rings|Marks)|BodyWindshield)$/;
 const TURNS_WITH_WHEEL = /^InteriorSteering(Wheel0\d|Mark)$/;
@@ -121,13 +122,7 @@ export function Porsche911DriveMesh({
     const s = stateRef.current;
     const root = rootRef.current;
     if (!root) return;
-    root.position.set(s.x, s.y, s.z);
-    // The model faces -Z; physics forward is +Z at yaw 0.
-    root.rotation.set(0, s.yaw + Math.PI, 0);
-    if (tiltRef.current) {
-      tiltRef.current.rotation.x = THREE.MathUtils.degToRad(-s.pitchDeg);
-      tiltRef.current.rotation.z = THREE.MathUtils.degToRad(-s.rollDeg);
-    }
+    poseCar(root, tiltRef.current, s);
     // Turning left is anticlockwise as the driver sees it.
     steering.quaternion.setFromAxisAngle(COLUMN, s.steerAngleRad * 2.8);
     sinceDraw.current += delta;
@@ -146,7 +141,7 @@ export function Porsche911DriveMesh({
 
   return (
     <group ref={rootRef}>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.085, 0]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.035, 0]}>
         <planeGeometry args={[2.3, 4.9]} />
         <meshBasicMaterial map={shadow} transparent depthWrite={false} />
       </mesh>

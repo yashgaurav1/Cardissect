@@ -1,19 +1,27 @@
-import { projectOntoTrack, sampleTrackAt, type TrackDefinition } from './trackModel';
 import type { DrivingVehicleConfig } from './vehicleConfig';
-import type { VehicleControlInput, VehicleDynamicState } from './vehicleDynamics';
+import { projectOntoTrack, type TrackDefinition } from './trackModel';
+import { steerLimit, type VehicleControlInput, type VehicleDynamicState } from './vehicleDynamics';
 
 export type AIDifficulty = 'beginner' | 'intermediate' | 'expert';
 
-const DIFFICULTY_SPEED: Record<AIDifficulty, number> = {
-  beginner: 0.72,
-  intermediate: 0.88,
-  expert: 0.99,
-};
+/** Share of the tyres' grip each driver dares to use in corners and under braking. */
+const NERVE: Record<AIDifficulty, number> = { beginner: 0.55, intermediate: 0.74, expert: 0.86 };
 
-/**
- * Pure racing-line AI driver outputting the same VehicleControlInput interface as a human player.
- * Computes lookahead curvature speed planning and smooth lateral opponent avoidance.
- */
+/** Fastest speed from here on that still lets the car slow for everything ahead on the racing line. */
+export function safeSpeed(cfg: DrivingVehicleConfig, track: TrackDefinition, index: number, speedMS: number, nerve: number): number {
+  const list = track.samples;
+  const step = track.lengthM / list.length;
+  const grip = cfg.tyreMu * 9.81 * nerve;
+  const reach = Math.min(list.length / 2, Math.ceil((40 + (speedMS * speedMS) / (2 * grip * 0.68)) / step) + 4);
+  let most = cfg.topSpeedKMH / 3.6;
+  for (let i = 0; i < reach; i++) {
+    const corner = grip / Math.max(1e-4, Math.abs(list[(index + i) % list.length].lineCurvature));
+    most = Math.min(most, Math.sqrt(corner + 2 * grip * 0.68 * Math.max(0, i * step - 6)));
+  }
+  return most;
+}
+
+/** Drives the racing line through the same controls as a player: aims ahead, brakes for the corner it can see, and moves over for other cars. */
 export function computeAIControl(
   state: VehicleDynamicState,
   cfg: DrivingVehicleConfig,
@@ -22,46 +30,32 @@ export function computeAIControl(
   others: VehicleDynamicState[],
   laneOffsetM = 0
 ): VehicleControlInput {
-  const proj = projectOntoTrack(track, state.x, state.z);
-  const lookAheadS = 0.032 + Math.min(0.04, (state.speedMS / 90) * 0.035);
-  const targetSample = sampleTrackAt(track, proj.s + lookAheadS);
-  const farSample = sampleTrackAt(track, proj.s + lookAheadS * 1.9);
+  const here = projectOntoTrack(track, state.x, state.z);
+  const list = track.samples;
+  const step = track.lengthM / list.length;
+  const soon = list[(here.index + Math.round((state.speedMS * 0.12) / step)) % list.length];
 
-  // Lateral avoidance when another vehicle is directly ahead
-  let avoidOffset = laneOffsetM;
+  let aside = state.lapStarted ? 0 : laneOffsetM;
   for (const o of others) {
     if (o === state) continue;
-    const dx = o.x - state.x;
-    const dz = o.z - state.z;
-    const dist = Math.hypot(dx, dz);
-    if (dist < 11) {
-      const fwdDot = dx * Math.sin(state.yaw) + dz * Math.cos(state.yaw);
-      if (fwdDot > 0.5) {
-        const rightDot = dx * Math.cos(state.yaw) - dz * Math.sin(state.yaw);
-        avoidOffset += rightDot >= 0 ? -3.0 : 3.0;
-      }
-    }
+    const [dx, dz] = [o.x - state.x, o.z - state.z];
+    const front = dx * Math.sin(state.yaw) + dz * Math.cos(state.yaw);
+    const gap = Math.hypot(dx, dz);
+    if (front < -1 || gap > 9 + state.speedMS * 0.5) continue;
+    const toRight = -(dx * Math.cos(state.yaw) - dz * Math.sin(state.yaw));
+    if (Math.abs(toRight) < 2.6) aside += toRight >= 0 ? -3 : 3;
   }
-  avoidOffset = Math.max(-track.roadHalfM * 0.65, Math.min(track.roadHalfM * 0.65, avoidOffset));
+  const room = track.roadHalfM - 1.2;
+  const wanted = Math.max(-room, Math.min(room, here.sample.line + aside));
+  // Turn as much as the line bends, then close the gap to it: nose first, then sideways
+  const turned = soon.lineYaw - state.yaw;
+  const nose = Math.atan2(Math.sin(turned), Math.cos(turned));
+  const wide = Math.max(-3, Math.min(3, here.lateral - wanted));
+  const angle = -soon.lineCurvature * cfg.wheelbaseM * 1.15 + nose * 0.75 + Math.atan((wide * 0.9) / (6 + state.speedMS));
+  const steer = Math.max(-1, Math.min(1, angle / steerLimit(cfg, state.speedMS)));
 
-  const tx = targetSample.x + targetSample.nx * avoidOffset;
-  const tz = targetSample.z + targetSample.nz * avoidOffset;
-  const desiredYaw = Math.atan2(tx - state.x, tz - state.z);
-  let yawErr = desiredYaw - state.yaw;
-  while (yawErr > Math.PI) yawErr -= Math.PI * 2;
-  while (yawErr < -Math.PI) yawErr += Math.PI * 2;
-
-  const steer = Math.max(-1, Math.min(1, yawErr * 2.1));
-
-  // Corner braking speed planning from upcoming track curvature
-  const maxCurv = Math.max(Math.abs(targetSample.curvature), Math.abs(farSample.curvature), 0.002);
-  const cornerRadius = 1 / maxCurv;
-  const maxGripSpeed = Math.sqrt(Math.max(120, cfg.tyreMu * 9.81 * cornerRadius));
-  const targetSpeedMS = Math.min(cfg.topSpeedKMH / 3.6, maxGripSpeed) * DIFFICULTY_SPEED[difficulty];
-
-  const speedDiff = targetSpeedMS - state.speedMS;
-  const throttle = speedDiff > 1.0 ? Math.min(1, speedDiff / 8) : speedDiff > -1.5 ? 0.35 : 0;
-  const brake = speedDiff < -2.0 ? Math.min(1, Math.abs(speedDiff + 1.5) / 14) : 0;
-
+  const spare = safeSpeed(cfg, track, here.index, state.speedMS, NERVE[difficulty]) - state.speedMS;
+  const throttle = spare > 0 ? Math.min(1, 0.25 + spare / 5) * (1 - Math.min(0.5, Math.abs(steer) * 0.35)) : 0;
+  const brake = spare < -0.8 ? Math.min(1, (-spare - 0.5) / 5) : 0;
   return { throttle, brake, steer, handbrake: false };
 }

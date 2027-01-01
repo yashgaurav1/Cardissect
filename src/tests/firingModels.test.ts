@@ -6,6 +6,7 @@ import {
   computeEqualPowerGains,
   computePlaybackRate,
 } from '../audio/firingModels';
+import { engineCycles, LOOP_RPM } from '../audio/engineCycles';
 
 describe('Engine Firing Interval & Kinematic Frequency Model', () => {
   it('correctly models Flat-6 even firing (Porsche 911 GT3 RS)', () => {
@@ -110,5 +111,33 @@ describe('Engine Firing Interval & Kinematic Frequency Model', () => {
     assert.strictEqual(computePlaybackRate(6000, targetRpm), 1.4);
     // Normal in-between rate
     assert.strictEqual(computePlaybackRate(3600, targetRpm), 1.2);
+  });
+});
+
+describe('Exhaust pulse loop', () => {
+  const RATE = 24000;
+  /** Strength of one frequency in the loop. */
+  const tone = (data: Float32Array, hz: number) => {
+    let [re, im] = [0, 0];
+    data.forEach((v, i) => { re += v * Math.cos((2 * Math.PI * hz * i) / RATE); im += v * Math.sin((2 * Math.PI * hz * i) / RATE); });
+    return (Math.hypot(re, im) * 2) / data.length;
+  };
+
+  it('is loudest at the firing frequency for a V12', () => {
+    const loop = engineCycles(getFiringConfiguration('v12', 12), RATE, 11);
+    const fire = getFundamentalFiringFrequency(LOOP_RPM, 12);
+    assert.ok(tone(loop, fire) > tone(loop, fire / 2));
+    assert.ok(tone(loop, fire) > tone(loop, fire * 1.31) * 10);
+    assert.ok(loop.every((v) => Math.abs(v) < 2), 'no runaway peaks');
+  });
+
+  it('gives a cross-plane V8 more low rumble than a flat-plane one', () => {
+    // The banks fire left, right, left, right, right, left, right, left: that repeats at 1, 3 and 5 times the cycle rate
+    const cycle = LOOP_RPM / 120;
+    const rumble = (arch: string, order: string) => {
+      const loop = engineCycles(getFiringConfiguration(arch, 8, order), RATE, 11);
+      return [1, 3, 5].reduce((sum, k) => sum + tone(loop, cycle * k), 0);
+    };
+    assert.ok(rumble('v8 cross-plane', '1-5-4-8-6-3-7-2') > rumble('v8 flat-plane', '1-5-3-7-4-8-2-6') * 2);
   });
 });

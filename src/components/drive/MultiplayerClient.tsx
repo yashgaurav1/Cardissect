@@ -9,6 +9,8 @@ import { createInitialVehicleState, type VehicleControlInput, type VehicleDynami
 import type { Silhouette } from '../../vehicles/fleet/silhouette';
 import { CircuitCanvas, type DriveCameraMode, type OpponentRuntime } from './CircuitCanvas';
 import { DrivingHud } from './DrivingHud';
+import { TouchControls } from './TouchControls';
+import type { TouchPatch } from './useDriveInput';
 import { MultiplayerEntryForms, MultiplayerRoomLobby, type RoomStateDTO } from './MultiplayerLobby';
 
 const CAM_ORDER: DriveCameraMode[] = ['chase', 'cockpit', 'close', 'hood', 'cinematic'];
@@ -50,17 +52,16 @@ export function MultiplayerClient({ vehicleConfigs, silhouettesBySlug, fleetSumm
   const [joinCode, setJoinCode] = useState('');
 
   const [cameraMode, setCameraMode] = useState<DriveCameraMode>('chase');
-  const [soundOn, setSoundOn] = useState(false);
   const [paused, setPaused] = useState(false);
 
   const inputRef = useRef<VehicleControlInput>({ throttle: 0, brake: 0, steer: 0, handbrake: false });
   const keysRef = useRef<Set<string>>(new Set());
+  const touchRef = useRef<TouchPatch>({});
   const raceTimeRef = useRef(0);
 
   const defaultCfg = cfgMap.get(selectedSlug) ?? vehicleConfigs[0];
   const spawn0 = useMemo(() => gridSpawnPose(PROVING_CIRCUIT, 0), []);
   const playerStateRef = useRef<VehicleDynamicState>(createInitialVehicleState(spawn0.x, spawn0.z, spawn0.yaw, defaultCfg));
-  const [hudSnap, setHudSnap] = useState<VehicleDynamicState>(() => playerStateRef.current);
   const opponentRefs = useRef<Map<string, React.MutableRefObject<VehicleDynamicState>>>(new Map());
 
   const connect = useCallback(() => {
@@ -107,7 +108,6 @@ export function MultiplayerClient({ vehicleConfigs, silhouettesBySlug, fleetSumm
     const me = room.players.find((p) => p.id === clientId);
     if (me) {
       playerStateRef.current = me.state;
-      setHudSnap(me.state);
     }
     for (const p of room.players) {
       if (p.id === clientId) continue;
@@ -137,9 +137,10 @@ export function MultiplayerClient({ vehicleConfigs, silhouettesBySlug, fleetSumm
 
     const timer = window.setInterval(() => {
       const keys = keysRef.current;
-      const throttle = keys.has('w') || keys.has('arrowup') ? 1 : 0;
-      const brake = keys.has('s') || keys.has('arrowdown') ? 1 : 0;
-      const steer = (keys.has('a') || keys.has('arrowleft') ? 1 : 0) - (keys.has('d') || keys.has('arrowright') ? 1 : 0);
+      const touch = touchRef.current;
+      const throttle = Math.max(touch.throttle ?? 0, keys.has('w') || keys.has('arrowup') ? 1 : 0);
+      const brake = Math.max(touch.brake ?? 0, keys.has('s') || keys.has('arrowdown') ? 1 : 0);
+      const steer = touch.steer || (keys.has('a') || keys.has('arrowleft') ? 1 : 0) - (keys.has('d') || keys.has('arrowright') ? 1 : 0);
       const handbrake = keys.has(' ');
       inputRef.current = { throttle, brake, steer, handbrake };
       sendMsg({ type: 'input', throttle, brake, steer, handbrake });
@@ -186,7 +187,6 @@ export function MultiplayerClient({ vehicleConfigs, silhouettesBySlug, fleetSumm
     });
   }, [room]);
 
-  const myPos = Math.max(1, sortedStandings.findIndex((p) => p.id === clientId) + 1);
   const isHost = room?.hostId === clientId;
 
   if (room && isActiveRace) {
@@ -205,7 +205,6 @@ export function MultiplayerClient({ vehicleConfigs, silhouettesBySlug, fleetSumm
           difficulty="expert"
           raceTimeRef={raceTimeRef}
           isMultiplayer={true}
-          onSyncHud={() => {}}
         />
 
         <div className="absolute top-3 left-3 z-20 flex items-center gap-2">
@@ -222,29 +221,8 @@ export function MultiplayerClient({ vehicleConfigs, silhouettesBySlug, fleetSumm
           </span>
         </div>
 
-        <DrivingHud
-          cfg={myCfg}
-          snap={hudSnap}
-          cameraMode={cameraMode}
-          paused={paused}
-          soundOn={soundOn}
-          countdownSec={room.phase === 'countdown' ? room.countdownLeft : null}
-          position={myPos}
-          totalCars={room.players.length}
-          totalLaps={room.laps}
-          isRace={true}
-          raceTimeSec={room.raceTimeSec}
-          onCycleCamera={() => setCameraMode((prev) => CAM_ORDER[(CAM_ORDER.indexOf(prev) + 1) % CAM_ORDER.length])}
-          onTogglePause={() => setPaused((p) => !p)}
-          onReset={() => {}}
-          onToggleIgnition={() => {}}
-          onToggleHeadlights={() => {}}
-          onToggleSound={() => setSoundOn((s) => !s)}
-          onTouchInput={(patch) => {
-            inputRef.current = { ...inputRef.current, ...patch };
-            sendMsg({ type: 'input', ...inputRef.current });
-          }}
-        />
+        <DrivingHud cfg={myCfg} stateRef={playerStateRef} timeRef={raceTimeRef} rivals={opponents} race totalLaps={room.laps} unit="kmh" />
+        <TouchControls onTouch={(patch) => { touchRef.current = { ...touchRef.current, ...patch }; }} />
 
         {room.phase === 'finished' && (
           <div className="absolute inset-0 z-30 flex items-center justify-center bg-neutral-950/85 p-4">

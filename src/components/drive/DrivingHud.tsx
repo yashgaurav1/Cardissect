@@ -1,306 +1,166 @@
 'use client';
 
-import React from 'react';
-import { Camera, Flame, Lightbulb, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
-import type { VehicleDynamicState } from '../../driving/vehicleDynamics';
+import React, { useEffect, useMemo, useRef } from 'react';
 import type { DrivingVehicleConfig } from '../../driving/vehicleConfig';
-import type { DriveCameraMode, DriveQualityTier } from './CircuitCanvas';
-import { ENVIRONMENT_PROFILES, type EnvironmentProfileId } from '../../driving/environmentProfiles';
+import type { VehicleDynamicState } from '../../driving/vehicleState';
+import { formatLap, type LapTimer } from '../../driving/lapTimer';
+import { PROVING_CIRCUIT } from '../../driving/trackModel';
+
+type StateRef = React.MutableRefObject<VehicleDynamicState>;
 
 interface DrivingHudProps {
   cfg: DrivingVehicleConfig;
-  snap: VehicleDynamicState;
-  cameraMode: DriveCameraMode;
-  qualityTier?: DriveQualityTier;
-  envProfile?: EnvironmentProfileId;
-  speedUnit?: 'kmh' | 'mph';
-  fps?: number | null;
-  paused: boolean;
-  soundOn: boolean;
-  countdownSec: number | null;
-  position: number;
-  totalCars: number;
+  stateRef: StateRef;
+  timeRef: React.MutableRefObject<number>;
+  rivals: { id: string; label: string; stateRef: StateRef }[];
+  race: boolean;
   totalLaps: number;
-  isRace: boolean;
-  raceTimeSec: number;
-  onCycleCamera: () => void;
-  onCycleQuality?: () => void;
-  onCycleEnvironment?: () => void;
-  onToggleUnit?: () => void;
-  onTogglePause: () => void;
-  onReset: () => void;
-  onToggleIgnition: () => void;
-  onToggleHeadlights: () => void;
-  onToggleIndicator?: (dir: -1 | 1) => void;
-  onToggleSound: () => void;
-  onTouchInput: (patch: Partial<{ throttle: number; brake: number; steer: number; handbrake: boolean }>) => void;
+  unit: 'kmh' | 'mph';
+  timer?: LapTimer | null;
 }
 
-const CAM_LABELS: Record<DriveCameraMode, string> = {
-  chase: 'Chase',
-  cockpit: 'Cockpit',
-  close: 'Close',
-  hood: 'Hood',
-  cinematic: 'Cinema',
-};
+const SWEEP = 0.72; // share of the circle the dial covers
+const R = 92;
+const ROUND = 2 * Math.PI * R;
+const BOX = 130;
+/** Track seen from above, north up, drawn to fit. */
+const MAP = (() => {
+  const s = PROVING_CIRCUIT.samples;
+  const [x0, x1] = [Math.min(...s.map((p) => p.x)), Math.max(...s.map((p) => p.x))];
+  const [z0, z1] = [Math.min(...s.map((p) => p.z)), Math.max(...s.map((p) => p.z))];
+  const k = (BOX - 16) / Math.max(x1 - x0, z1 - z0);
+  // Left on the map is the driver's right on the straight, so mirror x
+  const at = (x: number, z: number): [number, number] => [8 + (x1 - x) * k, 8 + (z1 - z) * k];
+  const path = s.filter((_, i) => i % 4 === 0).map((p, i) => `${i ? 'L' : 'M'}${at(p.x, p.z).map((v) => v.toFixed(1)).join(' ')}`).join('') + 'Z';
+  return { at, path, w: (x1 - x0) * k + 16, h: (z1 - z0) * k + 16 };
+})();
 
-function fmtTime(sec: number): string {
-  const m = Math.floor(sec / 60);
-  const s = (sec % 60).toFixed(1).padStart(4, '0');
-  return `${m}:${s}`;
-}
+/** Everything on this display is written straight to the page each frame, so it moves with the car and not behind it. */
+export function DrivingHud({ cfg, stateRef, timeRef, rivals, race, totalLaps, unit, timer }: DrivingHudProps) {
+  const root = useRef<HTMLDivElement>(null);
+  const latest = useRef({ rivals, race, totalLaps, unit, timer });
+  latest.current = { rivals, race, totalLaps, unit, timer };
+  const ticks = useMemo(() => {
+    const top = cfg.redlineRPM / 1000;
+    const every = top > 12 ? 3 : 1;
+    return Array.from({ length: Math.floor(top / every) + 1 }, (_, i) => i * every).map((k) => {
+      const a = (0.25 + (1 - SWEEP) / 2 + (k / (top * 1.04)) * SWEEP) * 2 * Math.PI;
+      return { k, x: (Math.cos(a) * 75).toFixed(1), y: (Math.sin(a) * 75).toFixed(1) };
+    });
+  }, [cfg.redlineRPM]);
 
-export function DrivingHud({
-  cfg,
-  snap,
-  cameraMode,
-  qualityTier = 'high',
-  envProfile = 'proving-ground',
-  speedUnit = 'kmh',
-  fps = null,
-  paused,
-  soundOn,
-  countdownSec,
-  position,
-  totalCars,
-  totalLaps,
-  isRace,
-  raceTimeSec,
-  onCycleCamera,
-  onCycleQuality,
-  onCycleEnvironment,
-  onToggleUnit,
-  onTogglePause,
-  onReset,
-  onToggleIgnition,
-  onToggleHeadlights,
-  onToggleIndicator,
-  onToggleSound,
-  onTouchInput,
-}: DrivingHudProps) {
-  const rpmPct = Math.min(100, Math.round((snap.rpm / Math.max(1, cfg.redlineRPM)) * 100));
-  const gearLabel = snap.speedKMH > 1 && snap.throttle < 0.05 && snap.brake > 0.2 ? 'R' : String(snap.gear);
-  const displaySpeed = speedUnit === 'mph' ? Math.round(snap.speedKMH * 0.621371) : Math.round(snap.speedKMH);
-  const maxDmg = Math.max(snap.damage.front, snap.damage.rear, snap.damage.left, snap.damage.right, snap.damage.suspension);
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const find = (name: string) => el.querySelector<HTMLElement>(`[data-hud="${name}"]`);
+    const ui = Object.fromEntries(['speed', 'unit', 'gear', 'arc', 'dial', 'lap', 'last', 'best', 'gap', 'place', 'count', 'note', 'me'].map((n) => [n, find(n)])) as Record<string, HTMLElement | null>;
+    const dots = Array.from(el.querySelectorAll<SVGElement>('[data-rival]'));
+    const text = (n: string, v: string) => { const e = ui[n]; if (e && e.textContent !== v) e.textContent = v; };
+    let frame = 0;
+    let noteUntil = 0;
+    let slow = 0;
+    const draw = (t: number) => {
+      frame = requestAnimationFrame(draw);
+      const s = stateRef.current;
+      const { rivals: others, race: racing, totalLaps: laps, unit: u, timer: clock } = latest.current;
+      const now = timeRef.current;
+      const gap = clock?.update(s, now) ?? null;
+      const share = Math.min(1, s.rpm / (cfg.redlineRPM * 1.04));
+      ui.arc?.setAttribute('stroke-dasharray', `${(share * SWEEP * ROUND).toFixed(1)} ${ROUND}`);
+      const shiftNow = cfg.gearRatios.length > 1 && s.rpm > cfg.redlineRPM * 0.93;
+      ui.arc?.setAttribute('stroke', shiftNow ? '#f4efe3' : 'var(--accent-metal)');
+      text('speed', String(Math.round(s.speedKMH * (u === 'mph' ? 0.621371 : 1))));
+      text('unit', u === 'mph' ? 'mph' : 'km/h');
+      text('gear', s.gear === 0 ? 'R' : s.speedMS < 0.3 && s.throttle < 0.05 ? 'N' : cfg.gearRatios.length === 1 ? 'D' : String(s.gear));
+      const [x, y] = MAP.at(s.x, s.z);
+      ui.me?.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+      others.forEach((o, i) => {
+        const [ox, oy] = MAP.at(o.stateRef.current.x, o.stateRef.current.z);
+        dots[i]?.setAttribute('transform', `translate(${ox.toFixed(1)} ${oy.toFixed(1)})`);
+      });
+      if (t - slow < 60) return;
+      slow = t;
+      text('lap', s.lapStarted ? formatLap(now - s.lapStartSec) : formatLap(0));
+      text('last', formatLap(s.lastLapSec));
+      text('best', formatLap(clock?.best?.time ?? s.bestLapSec));
+      const g = ui.gap;
+      if (g) {
+        g.style.opacity = gap === null ? '0' : '1';
+        if (gap !== null) text('gap', `${gap > 0 ? '+' : '−'}${Math.abs(gap).toFixed(2)}`);
+        g.style.color = gap !== null && gap <= 0 ? 'var(--text-ivory)' : 'var(--text-muted)';
+      }
+      if (racing) {
+        text('place', String(1 + others.filter((o) => o.stateRef.current.progressScore > s.progressScore).length));
+        text('count', `Lap ${Math.min(s.lap, laps)} of ${laps}`);
+      }
+      const note = ui.note;
+      if (note) {
+        if (clock?.fresh) {
+          note.textContent = clock.fresh.gain === null ? `First lap, ${formatLap(clock.fresh.time)}` : `New best, ${formatLap(clock.fresh.time)}`;
+          clock.fresh = null;
+          noteUntil = t + 4200;
+        }
+        const facing = Math.sin(s.yaw) * PROVING_CIRCUIT.samples[Math.floor(s.trackS * PROVING_CIRCUIT.samples.length) % PROVING_CIRCUIT.samples.length].tx
+          + Math.cos(s.yaw) * PROVING_CIRCUIT.samples[Math.floor(s.trackS * PROVING_CIRCUIT.samples.length) % PROVING_CIRCUIT.samples.length].tz;
+        if (t > noteUntil && facing < -0.5 && s.speedMS > 4 && s.gear > 0) { note.textContent = 'Wrong way'; noteUntil = t + 300; }
+        note.style.opacity = t < noteUntil ? '1' : '0';
+      }
+    };
+    frame = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(frame);
+  }, [cfg, stateRef, timeRef, rivals.length, race]);
 
+  const shade = { textShadow: '0 1px 14px rgba(14,13,11,0.75), 0 0 2px rgba(14,13,11,0.6)' };
   return (
-    <div className="pointer-events-none fixed inset-0 z-30 flex flex-col justify-between p-4 sm:p-6 font-sans text-ivory">
-      {/* Top status bar: vehicle, race position, lap, timer, quick tools */}
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="pointer-events-auto border border-surface-border bg-surface px-3.5 py-2 space-y-0.5">
-          <div className="flex items-center gap-2">
-            <span className="font-serif text-base text-ivory">{cfg.make} {cfg.model}</span>
-            <span className="border border-surface-border px-1.5 py-0.5 font-mono text-[10px] text-stone">
-              {cfg.powertrain} · {cfg.drivetrain}
-            </span>
-          </div>
-          <p className="text-[10px] text-stone">
-            {'Our own model · Estimated handling physics'}
+    <div ref={root} className="pointer-events-none fixed inset-0 z-20 select-none text-ivory" style={shade}>
+      {/* Lap times */}
+      <div className="absolute left-1/2 top-4 -translate-x-1/2 text-center sm:top-5">
+        {race && <p className="font-sans text-[13px]"><span data-hud="count">Lap 1</span></p>}
+        <p className="font-mono text-[26px] leading-tight tabular-nums sm:text-[32px]" data-hud="lap">0:00.00</p>
+        <p className="h-6 font-mono text-[17px] tabular-nums transition-opacity duration-300" data-hud="gap" style={{ opacity: 0 }} aria-label="Gap to your best lap" />
+        {!race && (
+          <p className="mt-0.5 hidden whitespace-nowrap font-sans text-[13px] sm:block">
+            Last <span className="font-mono tabular-nums" data-hud="last">–</span>
+            <span className="inline-block w-4" />
+            Best <span className="font-mono tabular-nums" data-hud="best">–</span>
           </p>
-        </div>
-
-        <div className="pointer-events-auto flex flex-wrap items-center gap-2">
-          {isRace && (
-            <div className="flex items-center gap-3 border border-surface-border bg-surface px-3 py-1.5 font-mono text-xs">
-              <span>P{position}/{totalCars}</span>
-              <span className="text-stone">Lap {Math.min(snap.lap, totalLaps)}/{totalLaps}</span>
-              <span className="text-titanium">{fmtTime(raceTimeSec)}</span>
-            </div>
-          )}
-          <button
-            onClick={onCycleCamera}
-            className="inline-flex items-center gap-1.5 border border-surface-border bg-surface px-2.5 py-1.5 text-xs hover:border-titanium transition-colors"
-            title="Switch camera (C)"
-          >
-            <Camera size={13} aria-hidden />
-            <span>{CAM_LABELS[cameraMode]} (C)</span>
-          </button>
-          {onCycleEnvironment && (
-            <button
-              onClick={onCycleEnvironment}
-              className="hidden sm:inline-flex items-center gap-1 border border-surface-border bg-surface px-2.5 py-1.5 text-xs hover:border-titanium transition-colors"
-              title="Cycle driving environment (Proving / Circuit / Scenic / Studio)"
-            >
-              <span>{ENVIRONMENT_PROFILES[envProfile]?.label ?? 'Proving'}</span>
-            </button>
-          )}
-          {onCycleQuality && (
-            <button
-              onClick={onCycleQuality}
-              className="hidden sm:inline-flex items-center gap-1.5 border border-surface-border bg-surface px-2.5 py-1.5 text-xs hover:border-titanium transition-colors"
-              title="Cycle visual quality preset"
-            >
-              <span>{qualityTier === 'high' ? 'High' : qualityTier === 'balanced' ? 'Balanced' : 'Perf'}</span>
-              {fps !== null && <span className="font-mono text-[10px] text-stone">{fps} fps</span>}
-            </button>
-          )}
-          <button
-            onClick={onToggleSound}
-            className="inline-flex items-center gap-1 border border-surface-border bg-surface px-2.5 py-1.5 text-xs hover:border-titanium transition-colors"
-            title="Toggle synthesized engine sound"
-          >
-            {soundOn ? <Volume2 size={13} aria-hidden /> : <VolumeX size={13} aria-hidden />}
-            <span>{soundOn ? 'Sound' : 'Muted'}</span>
-          </button>
-          <button
-            onClick={onReset}
-            className="inline-flex items-center gap-1 border border-surface-border bg-surface px-2.5 py-1.5 text-xs hover:border-titanium transition-colors"
-            title="Reset to track (R)"
-          >
-            <RotateCcw size={13} aria-hidden />
-            <span className="hidden sm:inline">Reset (R)</span>
-          </button>
-          <button
-            onClick={onTogglePause}
-            className="inline-flex items-center gap-1 border border-surface-border bg-surface px-2.5 py-1.5 text-xs hover:border-titanium transition-colors"
-            title="Pause (Esc)"
-          >
-            {paused ? <Play size={13} aria-hidden /> : <Pause size={13} aria-hidden />}
-            <span className="hidden sm:inline">{paused ? 'Resume' : 'Pause'}</span>
-          </button>
-        </div>
+        )}
       </div>
+      <p data-hud="note" role="status" className="absolute left-1/2 top-[24%] -translate-x-1/2 whitespace-nowrap font-serif text-4xl transition-opacity duration-500 sm:text-5xl" style={{ opacity: 0 }} />
 
-      {/* Race start countdown */}
-      {countdownSec !== null && countdownSec > 0 && (
-        <div className="self-center border border-titanium bg-surface px-8 py-4 text-center">
-          <div className="font-mono text-4xl text-ivory">{countdownSec}</div>
-          <div className="text-[11px] text-stone uppercase tracking-widest mt-1">Starting grid</div>
-        </div>
+      {race && (
+        <p className="absolute left-5 top-20 font-serif leading-none sm:left-7 sm:top-24">
+          <span className="text-6xl sm:text-7xl" data-hud="place">1</span>
+          <span className="ml-1 text-2xl text-ivory-muted">/{rivals.length + 1}</span>
+        </p>
       )}
 
-      {/* Bottom cluster: touch controls on narrow screens + precision instruments */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-3">
-        {/* Touch controls (shown on touch / small screens) */}
-        <div className="pointer-events-auto flex sm:hidden items-center justify-between gap-2">
-          <div className="flex gap-1.5">
-            <button
-              onPointerDown={() => onTouchInput({ steer: 1 })}
-              onPointerUp={() => onTouchInput({ steer: 0 })}
-              onPointerLeave={() => onTouchInput({ steer: 0 })}
-              className="border border-surface-border bg-surface px-4 py-3 font-mono text-sm"
-            >
-              Left
-            </button>
-            <button
-              onPointerDown={() => onTouchInput({ steer: -1 })}
-              onPointerUp={() => onTouchInput({ steer: 0 })}
-              onPointerLeave={() => onTouchInput({ steer: 0 })}
-              className="border border-surface-border bg-surface px-4 py-3 font-mono text-sm"
-            >
-              Right
-            </button>
-          </div>
-          <div className="flex gap-1.5">
-            <button
-              onPointerDown={() => onTouchInput({ brake: 1 })}
-              onPointerUp={() => onTouchInput({ brake: 0 })}
-              onPointerLeave={() => onTouchInput({ brake: 0 })}
-              className="border border-surface-border bg-surface px-3.5 py-3 font-mono text-sm"
-            >
-              Brake
-            </button>
-            <button
-              onPointerDown={() => onTouchInput({ throttle: 1 })}
-              onPointerUp={() => onTouchInput({ throttle: 0 })}
-              onPointerLeave={() => onTouchInput({ throttle: 0 })}
-              className="border border-titanium bg-surface-elevated px-4 py-3 font-mono text-sm"
-            >
-              Drive
-            </button>
-          </div>
-        </div>
+      {/* Map */}
+      <svg width={MAP.w} height={MAP.h} className="absolute bottom-7 left-7 hidden overflow-visible [@media(min-height:520px)_and_(min-width:640px)]:block" aria-hidden>
+        <path d={MAP.path} fill="none" stroke="rgba(14,13,11,0.55)" strokeWidth={6} strokeLinejoin="round" />
+        <path d={MAP.path} fill="none" stroke="rgba(241,239,232,0.85)" strokeWidth={2} strokeLinejoin="round" />
+        {rivals.map((r) => <circle key={r.id} data-rival r={3.2} fill="#8b8778" stroke="#0E0D0B" />)}
+        <circle data-hud="me" r={4.6} fill="var(--accent-metal-bright)" stroke="#0E0D0B" strokeWidth={1.4} />
+      </svg>
 
-        {cameraMode !== 'cockpit' ? (
-          <div className="hidden sm:block pointer-events-auto border border-surface-border/70 bg-surface/85 px-2.5 py-1 font-mono text-[10px] text-stone">
-            WASD · Space · C · R · Esc
+      {/* Speed, gear and revs */}
+      <div data-hud="dial" className="absolute bottom-3 right-1/2 origin-bottom translate-x-1/2 sm:bottom-6 [@media(max-height:520px)]:bottom-2 [@media(max-height:520px)]:scale-[0.56] [@media(pointer:fine)]:right-7 [@media(pointer:fine)]:translate-x-0">
+        <div className="relative h-[150px] w-[150px] sm:h-[216px] sm:w-[216px]">
+          <svg viewBox="-108 -108 216 216" className="absolute inset-0" aria-hidden>
+            <circle r={104} fill="rgba(14,13,11,0.42)" />
+            <g transform={`rotate(${90 + ((1 - SWEEP) / 2) * 360})`}>
+              <circle r={R} fill="none" stroke="rgba(241,239,232,0.2)" strokeWidth={3} strokeDasharray={`${SWEEP * ROUND} ${ROUND}`} />
+              <circle data-hud="arc" r={R} fill="none" stroke="var(--accent-metal)" strokeWidth={7} strokeDasharray={`0 ${ROUND}`} />
+            </g>
+            {cfg.powertrain !== 'EV' && ticks.map(({ k, x, y }) => (
+              <text key={k} x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={10} fill="rgba(241,239,232,0.72)" style={{ textShadow: 'none' }}>{k}</text>
+            ))}
+          </svg>
+          <div className="absolute inset-0 flex flex-col items-center justify-center">
+            <span className="font-sans text-[46px] font-light leading-none tracking-tight tabular-nums sm:text-[66px]" data-hud="speed">0</span>
+            <span className="mt-1 font-sans text-[12px] text-ivory-muted sm:text-[13px]" data-hud="unit">km/h</span>
           </div>
-        ) : (
-          <div className="hidden sm:block" />
-        )}
-
-        {/* Driver Instruments Cluster */}
-        <div className="pointer-events-auto border border-surface-border bg-surface px-4 py-3 w-full sm:w-80 space-y-2">
-          <div className="flex items-baseline justify-between">
-            <div className="flex items-baseline gap-1.5">
-              <span className="font-mono text-3xl text-ivory">{displaySpeed}</span>
-              <button
-                type="button"
-                onClick={onToggleUnit}
-                className="font-mono text-[11px] text-stone hover:text-ivory"
-                title="Toggle km/h / mph (U)"
-              >
-                {speedUnit === 'mph' ? 'mph' : 'km/h'}
-              </button>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="border border-titanium bg-surface-elevated px-2 py-0.5 font-mono text-sm text-ivory">
-                {cfg.powertrain === 'EV' ? (snap.brake > 0.3 && snap.speedKMH < 2 ? 'R' : 'D') : `G${gearLabel}`}
-              </span>
-              <span className="font-mono text-xs text-stone">{Math.round(snap.rpm).toLocaleString()} rpm</span>
-            </div>
-          </div>
-
-          <div className="h-1.5 w-full bg-surface-elevated border border-surface-border overflow-hidden">
-            <div
-              className={`h-full transition-all duration-75 ${rpmPct >= 88 ? 'bg-ivory' : 'bg-titanium'}`}
-              style={{ width: `${rpmPct}%` }}
-            />
-          </div>
-
-          <div className="flex items-center justify-between gap-2 pt-0.5 text-[11px]">
-            <button
-              onClick={onToggleIgnition}
-              className={`inline-flex items-center gap-1 border px-2 py-0.5 transition-colors ${
-                snap.engineRunning ? 'border-titanium bg-surface-elevated text-ivory' : 'border-surface-border text-stone'
-              }`}
-            >
-              <Flame size={11} aria-hidden />
-              <span>{snap.engineRunning ? 'Ignition on' : 'Start engine'}</span>
-            </button>
-            <button
-              onClick={onToggleHeadlights}
-              className={`inline-flex items-center gap-1 border px-2 py-0.5 transition-colors ${
-                snap.headlightsOn ? 'border-titanium bg-surface-elevated text-ivory' : 'border-surface-border text-stone'
-              }`}
-            >
-              <Lightbulb size={11} aria-hidden />
-              <span>Lights</span>
-            </button>
-            {onToggleIndicator && (
-              <div className="inline-flex items-center gap-1">
-                <button
-                  onClick={() => onToggleIndicator(-1)}
-                  title="Left indicator (Q)"
-                  className={`border px-1.5 py-0.5 font-mono transition-colors ${
-                    snap.indicators === -1 ? 'border-ivory bg-surface-elevated text-ivory' : 'border-surface-border text-stone'
-                  }`}
-                >
-                  ◀
-                </button>
-                <button
-                  onClick={() => onToggleIndicator(1)}
-                  title="Right indicator (E)"
-                  className={`border px-1.5 py-0.5 font-mono transition-colors ${
-                    snap.indicators === 1 ? 'border-ivory bg-surface-elevated text-ivory' : 'border-surface-border text-stone'
-                  }`}
-                >
-                  ▶
-                </button>
-              </div>
-            )}
-            <span className={`font-mono text-[10px] ${snap.handbrake ? 'text-ivory' : 'text-stone'}`}>
-              {snap.handbrake ? 'PARK BRAKE' : snap.bestLapSec ? `Best ${fmtTime(snap.bestLapSec)}` : `${(snap.distanceM / 1000).toFixed(2)} km`}
-            </span>
-          </div>
-          {maxDmg > 0.05 && (
-            <div className="flex items-center justify-between gap-2 pt-1 border-t border-surface-border font-mono text-[10px] text-stone">
-              <span>DMG</span>
-              <span>F:{Math.round(snap.damage.front * 100)}%</span>
-              <span>R:{Math.round(snap.damage.rear * 100)}%</span>
-              <span>S:{Math.round(snap.damage.suspension * 100)}%</span>
-            </div>
-          )}
+          <span className="absolute bottom-0 left-1/2 -translate-x-1/2 font-serif text-3xl leading-none sm:bottom-2 sm:text-[42px]" data-hud="gear">N</span>
         </div>
       </div>
     </div>

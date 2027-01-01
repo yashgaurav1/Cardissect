@@ -3,7 +3,8 @@
  * Web Audio implementation for all 60 catalog vehicle architectures.
  */
 
-import { getFiringConfiguration, getFundamentalFiringFrequency, FiringConfiguration } from './firingModels';
+import { computeEqualPowerGains, getFiringConfiguration, FiringConfiguration } from './firingModels';
+import { engineCycles, LOOP_RPM } from './engineCycles';
 
 export interface SynthParams {
   architecture: string;
@@ -24,21 +25,14 @@ export class PowertrainSynthEngine {
   private params: SynthParams;
   private firingConfig: FiringConfiguration;
 
-  // Synthesis sub-graphs
-  // 1. Combustion harmonic oscillators
-  private fundamentalOsc: OscillatorNode;
-  private subHarmonicOsc: OscillatorNode; // For crossplane V8 rumble / half-order sub-harmonics
-  private harmonic2Osc: OscillatorNode;
-  private harmonic3Osc: OscillatorNode;
-  private harmonic4Osc: OscillatorNode;
-
+  // 1. Exhaust: two loops of real firing pulses, one for an open throttle and one for a closed one
+  private loadLoop: AudioBufferSourceNode | null = null;
+  private coastLoop: AudioBufferSourceNode | null = null;
+  private loadGain: GainNode;
+  private coastGain: GainNode;
   private combustionGain: GainNode;
   private exhaustFilter: BiquadFilterNode;
   private mufflerFilter: BiquadFilterNode;
-
-  // 1.5 Low-RPM firing-order pulse envelope (gives idle distinct cylinder-by-cylinder throb)
-  private pulseLfo: OscillatorNode | null = null;
-  private pulseDepth: GainNode | null = null;
 
   // 2. Throttle induction / intake noise
   private intakeNoiseNode: AudioBufferSourceNode | null = null;
@@ -52,7 +46,6 @@ export class PowertrainSynthEngine {
   // 4. Turbocharger whistle & blow-off
   private turboOsc: OscillatorNode | null = null;
   private turboGain: GainNode | null = null;
-  private prevThrottle = 0;
 
   // 5. Electric drive (EV / Hybrid)
   private evInverterOsc: OscillatorNode | null = null;
@@ -75,66 +68,52 @@ export class PowertrainSynthEngine {
 
     const t = ctx.currentTime;
 
-    // --- 1. Combustion Pulse Train ---
+    // --- 1. Exhaust pulses ---
     this.combustionGain = ctx.createGain();
     this.combustionGain.gain.setValueAtTime(0.0, t);
+    this.loadGain = ctx.createGain();
+    this.coastGain = ctx.createGain();
+    this.loadGain.gain.setValueAtTime(0.0, t);
+    this.coastGain.gain.setValueAtTime(1.0, t);
 
-    // Fundamental combustion frequency
-    this.fundamentalOsc = ctx.createOscillator();
-    this.fundamentalOsc.type = 'sawtooth';
-    this.fundamentalOsc.frequency.setValueAtTime(45, t);
+    if (!params.isElectric) {
+      const loop = (pulseDeg: number, into: GainNode) => {
+        const data = engineCycles(this.firingConfig, ctx.sampleRate, pulseDeg);
+        const buffer = ctx.createBuffer(1, data.length, ctx.sampleRate);
+        buffer.getChannelData(0).set(data);
+        const src = ctx.createBufferSource();
+        src.buffer = buffer;
+        src.loop = true;
+        src.connect(into).connect(this.combustionGain);
+        return src;
+      };
+      this.loadLoop = loop(11, this.loadGain);
+      this.coastLoop = loop(30, this.coastGain);
+    }
 
-    // Sub-harmonic for crossplane rumble or engine order roughness
-    this.subHarmonicOsc = ctx.createOscillator();
-    this.subHarmonicOsc.type = 'triangle';
-    this.subHarmonicOsc.frequency.setValueAtTime(22.5, t);
+    // The pipe saturates when the engine works hard
+    const pipe = ctx.createWaveShaper();
+    pipe.curve = Float32Array.from({ length: 1025 }, (_, i) => Math.tanh(((i - 512) / 512) * 2.2) / 1.1);
+    pipe.oversample = '2x';
 
-    this.harmonic2Osc = ctx.createOscillator();
-    this.harmonic2Osc.type = 'sine';
-    this.harmonic2Osc.frequency.setValueAtTime(90, t);
+    const body = ctx.createBiquadFilter();
+    body.type = 'peaking';
+    body.frequency.setValueAtTime(135, t);
+    body.Q.setValueAtTime(0.9, t);
+    body.gain.setValueAtTime(5.0, t);
 
-    this.harmonic3Osc = ctx.createOscillator();
-    this.harmonic3Osc.type = 'sine';
-    this.harmonic3Osc.frequency.setValueAtTime(135, t);
-
-    this.harmonic4Osc = ctx.createOscillator();
-    this.harmonic4Osc.type = 'sine';
-    this.harmonic4Osc.frequency.setValueAtTime(180, t);
-
-    // Acoustic Exhaust Biquad Filters
     this.exhaustFilter = ctx.createBiquadFilter();
     this.exhaustFilter.type = 'peaking';
     this.exhaustFilter.frequency.setValueAtTime(420, t);
-    this.exhaustFilter.Q.setValueAtTime(2.5, t);
+    this.exhaustFilter.Q.setValueAtTime(1.6, t);
     this.exhaustFilter.gain.setValueAtTime(6.0, t);
 
     this.mufflerFilter = ctx.createBiquadFilter();
     this.mufflerFilter.type = 'lowpass';
-    this.mufflerFilter.frequency.setValueAtTime(3200, t);
+    this.mufflerFilter.frequency.setValueAtTime(1500, t);
 
-    // Connect combustion chain
-    this.fundamentalOsc.connect(this.combustionGain);
-    if (!this.firingConfig.isEvenFiring) {
-      // Accentuate sub-harmonic on uneven-fire engines (cross-plane V8)
-      this.subHarmonicOsc.connect(this.combustionGain);
-    }
-    this.harmonic2Osc.connect(this.combustionGain);
-    this.harmonic3Osc.connect(this.combustionGain);
-    this.harmonic4Osc.connect(this.combustionGain);
-
-    if (!params.isElectric) {
-      this.pulseLfo = ctx.createOscillator();
-      this.pulseLfo.type = 'sine';
-      this.pulseLfo.frequency.setValueAtTime(22.5, t);
-      this.pulseDepth = ctx.createGain();
-      this.pulseDepth.gain.setValueAtTime(0.08, t);
-      this.pulseLfo.connect(this.pulseDepth);
-      this.pulseDepth.connect(this.combustionGain.gain);
-    }
-
-    this.combustionGain.connect(this.exhaustFilter);
-    this.exhaustFilter.connect(this.mufflerFilter);
-    this.mufflerFilter.connect(this.outputNode);
+    this.combustionGain.connect(pipe);
+    pipe.connect(body).connect(this.exhaustFilter).connect(this.mufflerFilter).connect(this.outputNode);
 
     // --- 2. Induction / Intake Noise ---
     this.intakeGain = ctx.createGain();
@@ -214,12 +193,8 @@ export class PowertrainSynthEngine {
     this.isStarted = true;
     const t = this.ctx.currentTime;
 
-    this.fundamentalOsc.start(t);
-    this.subHarmonicOsc.start(t);
-    this.harmonic2Osc.start(t);
-    this.harmonic3Osc.start(t);
-    this.harmonic4Osc.start(t);
-    if (this.pulseLfo) this.pulseLfo.start(t);
+    this.loadLoop?.start(t);
+    this.coastLoop?.start(t);
     if (this.intakeNoiseNode) this.intakeNoiseNode.start(t);
     if (this.turboOsc) this.turboOsc.start(t);
     if (this.evInverterOsc) this.evInverterOsc.start(t);
@@ -242,30 +217,25 @@ export class PowertrainSynthEngine {
     const effectiveRpm = Math.max(0, rpm);
     const clampedThrottle = Math.max(0, Math.min(1, throttle));
 
-    // 1. Calculate fundamental firing frequency
-    const f0 = getFundamentalFiringFrequency(effectiveRpm, this.params.cylinders);
     const tc = 0.03; // Smoothing time constant
 
     if (!this.params.isElectric) {
-      this.fundamentalOsc.frequency.setTargetAtTime(Math.max(10, f0), t, tc);
-      this.subHarmonicOsc.frequency.setTargetAtTime(Math.max(5, f0 * 0.5), t, tc);
-      this.harmonic2Osc.frequency.setTargetAtTime(f0 * 2, t, tc);
-      this.harmonic3Osc.frequency.setTargetAtTime(f0 * 3, t, tc);
-      this.harmonic4Osc.frequency.setTargetAtTime(f0 * 4, t, tc);
+      const rate = Math.max(0.05, effectiveRpm / LOOP_RPM);
+      const revs = Math.min(1, effectiveRpm / this.params.redlineRpm);
+      this.loadLoop?.playbackRate.setTargetAtTime(rate, t, tc);
+      this.coastLoop?.playbackRate.setTargetAtTime(rate, t, tc);
+      const { gain1, gain2 } = computeEqualPowerGains(clampedThrottle);
+      this.coastGain.gain.setTargetAtTime(gain1, t, 0.05);
+      this.loadGain.gain.setTargetAtTime(gain2, t, 0.05);
 
-      // Exhaust resonance shifts slightly with gas velocity / RPM
-      const exhaustFreq = 350 + (effectiveRpm / this.params.redlineRpm) * 280;
-      this.exhaustFilter.frequency.setTargetAtTime(exhaustFreq, t, tc);
+      // The pipe rings higher, and opens up, as the gas moves faster; turbines in the way muffle it
+      const open = (this.params.turboCount ?? 0) > 0 ? 0.68 : 1;
+      this.exhaustFilter.frequency.setTargetAtTime(330 + revs * 620, t, tc);
+      this.mufflerFilter.frequency.setTargetAtTime((900 + revs * 3200 + clampedThrottle * 3600) * open, t, 0.06);
 
-      // Combustion gain scales with load & RPM; low-RPM pulse LFO emphasizes firing cadence at idle
-      const loadFactor = 0.35 + clampedThrottle * 0.65;
+      const loadFactor = 0.42 + clampedThrottle * 0.58;
       const rpmFactor = Math.min(1.0, effectiveRpm / (this.params.idleRpm || 900));
-      this.combustionGain.gain.setTargetAtTime(0.5 * loadFactor * rpmFactor, t, tc);
-      if (this.pulseLfo && this.pulseDepth) {
-        const pulseFade = Math.max(0, 1 - Math.max(0, effectiveRpm - 900) / 1400);
-        this.pulseLfo.frequency.setTargetAtTime(Math.max(4, f0 * 0.5), t, tc);
-        this.pulseDepth.gain.setTargetAtTime(0.14 * loadFactor * pulseFade, t, tc);
-      }
+      this.combustionGain.gain.setTargetAtTime((0.75 + revs * 0.45) * loadFactor * rpmFactor, t, tc);
 
       // Intake roar increases dramatically under throttle
       this.intakeGain.gain.setTargetAtTime(0.25 * clampedThrottle * rpmFactor, t, tc);
@@ -300,6 +270,5 @@ export class PowertrainSynthEngine {
       this.evGain.gain.setTargetAtTime(evVolume, t, tc);
     }
 
-    this.prevThrottle = clampedThrottle;
   }
 }

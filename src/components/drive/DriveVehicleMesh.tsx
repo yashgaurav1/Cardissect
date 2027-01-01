@@ -10,12 +10,13 @@ import { createFleetMaterials, inferPaintPreset } from '../../vehicles/fleet/fle
 import { fleetPaint } from '../../vehicles/fleet/carStyle';
 import { hasBlenderBody, isBodywork } from '../../vehicles/fleet/blenderBodies';
 import { bodyMaterials, createClearGlass, inPartFrame, useBlenderBody, type BlenderBody } from '../../vehicles/fleet/blenderBody';
-import { makeContactShadowTexture } from '../../driving/trackMaterials';
+import { makeContactShadowTexture } from '../../driving/trackTextures';
 import { getVehicleAssetManifest, getVersionedAssetUrl } from '../../data/vehicleAssetManifest';
 import type { DrivingVehicleConfig } from '../../driving/vehicleConfig';
 import type { VehicleDynamicState } from '../../driving/vehicleDynamics';
-import { CockpitAssembly } from './CockpitAssembly';
+import { FleetCabin } from './FleetCabin';
 import { Porsche911DriveMesh } from './Porsche911DriveMesh';
+import { poseCar } from '../../driving/carPose';
 import { publicUrl } from '../../utils/publicUrl';
 
 interface DriveVehicleMeshProps {
@@ -89,21 +90,7 @@ function FleetDriveMesh({ slug, cfg, record, stateRef, tintHex, cockpitActive = 
   useFrame(() => {
     const s = stateRef.current;
     if (!rootRef.current) return;
-    const bumpY =
-      s.speedMS > 3
-        ? s.surface === 'kerb'
-          ? Math.sin(s.distanceM * 18) * 0.012
-          : s.surface === 'grass'
-          ? Math.sin(s.distanceM * 9) * 0.018
-          : 0
-        : 0;
-    rootRef.current.position.set(s.x, s.y + bumpY, s.z);
-    // Fleet geometry faces -Z forward; offset yaw by PI so physics forward (+Z at yaw=0) aligns cleanly
-    rootRef.current.rotation.set(0, s.yaw + Math.PI, 0);
-    if (bodyTiltRef.current) {
-      bodyTiltRef.current.rotation.x = THREE.MathUtils.degToRad(-s.pitchDeg);
-      bodyTiltRef.current.rotation.z = THREE.MathUtils.degToRad(-s.rollDeg);
-    }
+    poseCar(rootRef.current, bodyTiltRef.current, s);
     materials.tail.emissiveIntensity = s.brake > 0.1 || s.handbrake ? 3.5 : 0.9;
     materials.lamp.emissiveIntensity = s.headlightsOn ? 1.0 : 0.08;
     parts.forEach((item, idx) => {
@@ -120,14 +107,14 @@ function FleetDriveMesh({ slug, cfg, record, stateRef, tintHex, cockpitActive = 
 
   return (
     <group ref={rootRef}>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.085, 0]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.035, 0]}>
         <planeGeometry args={[2.45, 5.0]} />
         <meshBasicMaterial map={shadowTex} transparent depthWrite={false} />
       </mesh>
       <group ref={bodyTiltRef}>
         {parts.map((item, idx) => {
           const p = item.part;
-          if (cockpitActive && p.system === '80') return null;
+          if (cockpitActive && p.system !== '55') return null;
           const pid = p.id.toLowerCase();
           const mat =
             p.system === '55'
@@ -150,6 +137,7 @@ function FleetDriveMesh({ slug, cfg, record, stateRef, tintHex, cockpitActive = 
               key={p.id}
               geometry={item.geo}
               material={item.look ?? mat}
+              castShadow={mat !== materials.glass}
               position={p.pos}
               rotation={p.rot ?? [0, 0, 0]}
               ref={(el) => {
@@ -159,7 +147,7 @@ function FleetDriveMesh({ slug, cfg, record, stateRef, tintHex, cockpitActive = 
             />
           );
         })}
-        {cockpitActive && cfg && <CockpitAssembly cfg={cfg} stateRef={stateRef} unit={speedUnit} />}
+        {cockpitActive && cfg && <FleetCabin model={model} body={body} paint={materials.paint} cfg={cfg} stateRef={stateRef} unit={speedUnit} />}
       </group>
     </group>
   );
@@ -167,11 +155,13 @@ function FleetDriveMesh({ slug, cfg, record, stateRef, tintHex, cockpitActive = 
 
 function BentleyBlenderDriveMesh({
   cfg,
+  record,
   stateRef,
   cockpitActive = false,
   speedUnit = 'kmh',
 }: {
   cfg?: DrivingVehicleConfig;
+  record?: any;
   stateRef: React.MutableRefObject<VehicleDynamicState>;
   cockpitActive?: boolean;
   speedUnit?: 'kmh' | 'mph';
@@ -181,6 +171,10 @@ function BentleyBlenderDriveMesh({
   const gltf = useGLTF(glbUrl, false, true);
   const rootRef = useRef<THREE.Group>(null);
   const bodyTiltRef = useRef<THREE.Group>(null);
+  const inside = useMemo(
+    () => (cockpitActive && cfg && record ? { model: getFleetModel(record), paint: new THREE.MeshPhysicalMaterial({ color: fleetPaint('bentley-continental-gt-speed'), roughness: 0.4, clearcoat: 1 }) } : null),
+    [cockpitActive, cfg, record]
+  );
 
   const { scene, wheelsF, wheelsR, tailMats, headMats, shadowTex, cockpitHide } = useMemo(() => {
     const clone = gltf.scene.clone(true);
@@ -236,20 +230,7 @@ function BentleyBlenderDriveMesh({
     const s = stateRef.current;
     const g = rootRef.current;
     if (!g) return;
-    const bumpY =
-      s.speedMS > 3
-        ? s.surface === 'kerb'
-          ? Math.sin(s.distanceM * 18) * 0.012
-          : s.surface === 'grass'
-          ? Math.sin(s.distanceM * 9) * 0.018
-          : 0
-        : 0;
-    g.position.set(s.x, s.y + bumpY, s.z);
-    g.rotation.set(0, s.yaw + Math.PI, 0);
-    if (bodyTiltRef.current) {
-      bodyTiltRef.current.rotation.x = THREE.MathUtils.degToRad(-s.pitchDeg);
-      bodyTiltRef.current.rotation.z = THREE.MathUtils.degToRad(-s.rollDeg);
-    }
+    poseCar(g, bodyTiltRef.current, s);
     for (const w of wheelsF) {
       w.rotation.order = 'YXZ';
       w.rotation.z = 0;
@@ -269,15 +250,13 @@ function BentleyBlenderDriveMesh({
 
   return (
     <group ref={rootRef}>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.085, 0]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.035, 0]}>
         <planeGeometry args={manifest.shadowFootprintM} />
         <meshBasicMaterial map={shadowTex} transparent depthWrite={false} />
       </mesh>
       <group ref={bodyTiltRef}>
-        <group position={[0, manifest.groundLiftM, 0]}>
-          <primitive object={scene} />
-        </group>
-        {cockpitActive && cfg && <CockpitAssembly cfg={cfg} stateRef={stateRef} unit={speedUnit} />}
+        <primitive object={scene} visible={!inside} />
+        {inside && <FleetCabin model={inside.model} paint={inside.paint} cfg={cfg!} stateRef={stateRef} unit={speedUnit} />}
       </group>
     </group>
   );
@@ -288,7 +267,7 @@ export function DriveVehicleMesh({ slug, cfg, record, stateRef, tintHex, cockpit
     return <Porsche911DriveMesh cfg={cfg} stateRef={stateRef} cockpitActive={cockpitActive} speedUnit={speedUnit} />;
   }
   if (slug === 'bentley-continental-gt-speed') {
-    return <BentleyBlenderDriveMesh cfg={cfg} stateRef={stateRef} cockpitActive={cockpitActive} speedUnit={speedUnit} />;
+    return <BentleyBlenderDriveMesh cfg={cfg} record={record} stateRef={stateRef} cockpitActive={cockpitActive} speedUnit={speedUnit} />;
   }
   if (hasBlenderBody(slug)) {
     return <ModelledFleetDriveMesh slug={slug} cfg={cfg} record={record} stateRef={stateRef} tintHex={tintHex} cockpitActive={cockpitActive} speedUnit={speedUnit} />;

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { VEHICLE_REGISTRY } from '../data/vehicleRegistry';
 import { buildDrivingConfig } from './vehicleConfig';
 import { PROVING_CIRCUIT, gridSpawnPose, projectOntoTrack } from './trackModel';
-import { createInitialVehicleState, resolveCarCollision, stepVehicleDynamics } from './vehicleDynamics';
+import { createInitialVehicleState, putOnTrack, resolveCarCollision, stepVehicleDynamics } from './vehicleDynamics';
+import { formatLap, LapTimer } from './lapTimer';
 import { computeAIControl } from './aiDriver';
 import { getFleetReadinessSummary, getVehicleReadiness } from './readinessRegistry';
 
@@ -32,7 +33,8 @@ test('stepVehicleDynamics accelerates, brakes, reverses, steers, and clamps insi
   for (let i = 0; i < 180; i++) {
     state = stepVehicleDynamics(state, { throttle: 1, brake: 0, steer: 0, handbrake: false }, cfg, PROVING_CIRCUIT, 1 / 60, i / 60);
   }
-  assert.ok(state.speedKMH > 100, `Expected >100 km/h after 3s, got ${state.speedKMH.toFixed(1)}`);
+  // This car's record is 3.2 s to 100 km/h, so after 3.0 s it must be close to, but not past, 100
+  assert.ok(state.speedKMH > 92 && state.speedKMH < 102, `Expected just under 100 km/h after 3s, got ${state.speedKMH.toFixed(1)}`);
   assert.ok(state.rpm > cfg.idleRPM, 'RPM rises under throttle');
   assert.ok(state.wheelSpinRad > 0, 'Wheels rotate');
 
@@ -129,4 +131,71 @@ test('Simulated odometer distance, surface detection, and thermal progression up
   const grassCar = createInitialVehicleState(spawn.x + PROVING_CIRCUIT.roadHalfM + 2.0, spawn.z, spawn.yaw, cfg);
   const grassAfter = stepVehicleDynamics(grassCar, { throttle: 0.5, brake: 0, steer: 0, handbrake: false }, cfg, PROVING_CIRCUIT, 1 / 60, 0);
   assert.equal(grassAfter.surface, 'grass', 'Off-track surface detected as grass');
+});
+
+/** A level, endless straight, so a launch is measured without corners or hills. */
+const STRAIGHT = {
+  ...PROVING_CIRCUIT,
+  samples: Array.from({ length: 3 }, (_, i) => ({ ...PROVING_CIRCUIT.samples[0], s: i / 3, x: 0, y: 0, z: i * 4000 - 3000, tx: 0, tz: 1, nx: -1, nz: 0, curvature: 0, slope: 0, barrierHalf: 12 })),
+};
+const coast = { throttle: 0, brake: 0, steer: 0, handbrake: false };
+
+test('Every car reaches 100 km/h in its recorded time', () => {
+  for (const [slug, record] of Object.entries(VEHICLE_REGISTRY as Record<string, any>)) {
+    const recorded = record.performance?.acceleration0to100KMH?.value;
+    if (!recorded) continue;
+    const cfg = buildDrivingConfig(record);
+    let s = createInitialVehicleState(0, 0, 0, cfg);
+    let t = 0;
+    while (s.speedKMH < 100 && t < 20) {
+      s = stepVehicleDynamics(s, { ...coast, throttle: 1 }, cfg, STRAIGHT, 1 / 60, t);
+      t += 1 / 60;
+    }
+    assert.ok(Math.abs(t - recorded) < 0.25, `${slug}: recorded ${recorded} s, drives ${t.toFixed(2)} s`);
+  }
+});
+
+test('Throttle while rolling backwards stops the car and drives it forward', () => {
+  const cfg = buildDrivingConfig(VEHICLE_REGISTRY['porsche-911-gt3-rs-992']);
+  let s = { ...createInitialVehicleState(0, 0, 0, cfg), vz: -4, speedMS: 4, gear: 0 };
+  for (let i = 0; i < 120; i++) s = stepVehicleDynamics(s, { ...coast, throttle: 1 }, cfg, STRAIGHT, 1 / 60, i / 60);
+  assert.ok(s.vz > 2 && s.gear > 0, `moving forward after 2 s (v=${s.vz.toFixed(1)}, gear ${s.gear})`);
+});
+
+test('Full steering lock at speed turns the car without spinning it', () => {
+  const cfg = buildDrivingConfig(VEHICLE_REGISTRY['porsche-911-gt3-rs-992']);
+  let s = { ...createInitialVehicleState(0, 0, 0, cfg), vz: 30, speedMS: 30, gear: 3 };
+  for (let i = 0; i < 20; i++) s = stepVehicleDynamics(s, { ...coast, throttle: 0.5, steer: 1 }, cfg, STRAIGHT, 1 / 60, i / 60);
+  const heading = Math.atan2(s.vx, s.vz);
+  assert.ok(Math.abs(s.yaw) > 0.03, 'it turns');
+  assert.ok(Math.abs(s.yaw - heading) < 0.2, `nose stays near the direction of travel (${(s.yaw - heading).toFixed(2)} rad)`);
+});
+
+test('Back on track puts the car at rest on the road, facing forward', () => {
+  const cfg = buildDrivingConfig(VEHICLE_REGISTRY['porsche-911-gt3-rs-992']);
+  const at = PROVING_CIRCUIT.samples[200];
+  const lost = { ...createInitialVehicleState(at.x + at.nx * 11, at.z + at.nz * 11, 2, cfg), vx: 9, speedMS: 9, trackS: at.s };
+  const s = putOnTrack(lost, PROVING_CIRCUIT, true);
+  const p = projectOntoTrack(PROVING_CIRCUIT, s.x, s.z);
+  assert.ok(Math.abs(p.lateral) < PROVING_CIRCUIT.roadHalfM - 1, 'on the road');
+  assert.equal(s.speedMS, 0);
+  assert.ok(Math.sin(s.yaw) * at.tx + Math.cos(s.yaw) * at.tz > 0.95, 'facing along the track');
+});
+
+test('Lap timer keeps the best lap and reports the gap to it', () => {
+  const cfg = buildDrivingConfig(VEHICLE_REGISTRY['porsche-911-gt3-rs-992']);
+  const clock = new LapTimer('test');
+  const car = { ...createInitialVehicleState(0, 0, 0, cfg), lapStarted: true, lapStartSec: 0 };
+  const lap = (from: number, secs: number) => {
+    let gap: number | null = null;
+    for (let i = 0; i < 600; i++) gap = clock.update({ ...car, lapStartSec: from, trackS: i / 600 }, from + (i / 600) * secs) ?? gap;
+    return gap;
+  };
+  lap(0, 90);
+  clock.update({ ...car, lapStartSec: 90, lastLapSec: 90, trackS: 0 }, 90);
+  assert.equal(clock.best?.time, 90);
+  const gap = lap(90, 80);
+  assert.ok(gap !== null && gap < -8 && gap > -11, `ahead by about ten seconds at the end (${gap})`);
+  assert.equal(formatLap(83.456), '1:23.46');
+  assert.equal(formatLap(null), '–');
 });

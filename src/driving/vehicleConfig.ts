@@ -1,3 +1,5 @@
+import { fitLaunch, type PullFigures } from './powertrain';
+
 export type DrivetrainKind = 'RWD' | 'AWD' | 'FWD';
 export type PowertrainKind = 'ICE' | 'Hybrid' | 'EV';
 
@@ -32,6 +34,12 @@ export interface DrivingVehicleConfig {
   suspTravelM: number;
   topSpeedKMH: number;
   cockpitEye: [number, number, number];
+  /** From the middle of the car to just ahead of its nose. */
+  noseM: number;
+  /** Seconds without drive while a gear changes. */
+  shiftTimeS: number;
+  /** Fitted so that full throttle from rest reaches 100 km/h in the recorded time. */
+  launchScale: number;
   /** Provenance flag: core specs come from VEHICLE_REGISTRY; handling tuning is estimated gameplay physics. */
   isEstimatedHandling: boolean;
 }
@@ -90,11 +98,20 @@ export function buildDrivingConfig(vehicle: any): DrivingVehicleConfig {
     ? [1.0]
     : DEFAULT_ICE_RATIOS;
 
-  const finalDrive = readNum(vehicle?.transmission?.finalDriveRatio, isEV ? 9.0 : 3.7);
   const dragCoeffCd = readNum(vehicle?.aerodynamics?.dragCoefficientCd, 0.34);
   const frontalAreaM2 = readNum(vehicle?.aerodynamics?.frontalAreaM2, 2.08);
   const downforceMaxKG = readNum(vehicle?.aerodynamics?.downforceMaxKG, 220);
   const topSpeedKMH = readNum(vehicle?.performance?.topSpeedKMH, 300);
+  // Where the recorded gearing could not reach the recorded top speed, the final drive gives way
+  const wheelRadiusM = 0.345;
+  const cgHeightM = 0.44;
+  const tallest = Math.min(...gearRatios);
+  const finalDrive = Math.min(
+    readNum(vehicle?.transmission?.finalDriveRatio, isEV ? 9.0 : 3.7),
+    (redlineRPM * 0.985 * 2 * Math.PI * wheelRadiusM) / (60 * tallest * (topSpeedKMH / 3.6))
+  );
+  const box = String(vehicle?.transmission?.type ?? '');
+  const shiftTimeS = gearRatios.length < 2 ? 0 : /manual/i.test(box) ? 0.28 : /converter/i.test(box) ? 0.16 : 0.09;
 
   const isTrack = slug.includes('gt3') || slug.includes('sto') || slug.includes('valkyrie') || slug.includes('jesko') || slug.includes('t50');
   const tyreMu = isTrack ? 1.44 : isEV ? 1.32 : 1.26;
@@ -103,6 +120,11 @@ export function buildDrivingConfig(vehicle: any): DrivingVehicleConfig {
   const cockpitEye: [number, number, number] = slug === 'porsche-911-gt3-rs-992'
     ? [0.375, 1.14, -0.02] // the real cabin's driver, above the 7.5 cm road surface
     : [0.34, 1.06, -0.52];
+
+  const peakPowerKW = Math.max(80, rawPowerKW);
+  const peakTorqueNM = Math.max(180, rawTorqueNM);
+  const pull: PullFigures = { powertrain, drivetrain, massKG, peakPowerKW, peakTorqueNM, redlineRPM, idleRPM, gearRatios, finalDrive, wheelRadiusM, dragCoeffCd, frontalAreaM2, topSpeedKMH, shiftTimeS, frontWeightPct, cgHeightM, wheelbaseM };
+  const launchScale = fitLaunch(pull, tyreMu, readNum(vehicle?.performance?.acceleration0to100KMH, 0) || null);
 
   return {
     slug,
@@ -114,12 +136,15 @@ export function buildDrivingConfig(vehicle: any): DrivingVehicleConfig {
     wheelbaseM,
     trackFrontM,
     trackRearM,
-    wheelRadiusM: 0.345,
-    cgHeightM: 0.44,
+    wheelRadiusM,
+    shiftTimeS,
+    launchScale,
+    noseM: readNum(vehicle?.dimensions?.lengthMM, 4500) / 2000 + 0.08,
+    cgHeightM,
     powertrain,
     drivetrain,
-    peakPowerKW: Math.max(80, rawPowerKW),
-    peakTorqueNM: Math.max(180, rawTorqueNM),
+    peakPowerKW,
+    peakTorqueNM,
     redlineRPM,
     idleRPM,
     gearRatios,
