@@ -379,7 +379,7 @@
     "rearSuspension": "Double wishbones with inclined subframe mounting, coil springs, coaxial Bilstein dampers",
     "damperType": "Bilstein monotube motorsport dampers",
     "antiRollBarFront": "Tubular steel anti-roll bar",
-    "antiRollBarRear": "Tubular steel anti-roll bar",
+    "antiRollBarRear": "None",
     "steeringType": "Unassisted rack and pinion (2.8 turns lock-to-lock)",
     "steeringRatio": {
       "value": 15,
@@ -440,8 +440,8 @@
       "caliperPistons": 4,
       "material": "Cast Iron Ventilated Rotor with Billet Aluminum Brembo Caliper"
     },
-    "wheelsFront": "17 x 9.0J O.Z. Racing 5-spoke forged magnesium alloy with central locking nut",
-    "wheelsRear": "17 x 11.5J O.Z. Racing 5-spoke forged magnesium alloy with central locking nut",
+    "wheelsFront": "17 x 9.0J O.Z. Racing 5-spoke cast magnesium alloy with central locking nut",
+    "wheelsRear": "17 x 11.5J O.Z. Racing 5-spoke cast magnesium alloy with central locking nut",
     "tyresFront": "Goodyear Eagle F1 / Michelin Pilot SX MXX3 235/45 ZR17",
     "tyresRear": "Goodyear Eagle F1 / Michelin Pilot SX MXX3 315/45 ZR17"
   },
@@ -683,8 +683,8 @@
       "systemCode": "55",
       "subCode": "10",
       "side": "FL",
-      "name": "17\" 5-Spoke Forged Magnesium Center-Lock Road Wheel",
-      "material": "Forged Magnesium Alloy",
+      "name": "17\" 5-Spoke Cast Magnesium Center-Lock Road Wheel",
+      "material": "Cast Magnesium Alloy",
       "massKG": {
         "value": 13.8,
         "unit": "kg",

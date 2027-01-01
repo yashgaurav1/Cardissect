@@ -20,7 +20,7 @@ export const blenderBodyOf = (slug: unknown): BlenderBodyEntry | null => BODIES[
 export const hasBlenderBody = (slug: string | null | undefined): boolean => !!slug && slug in BODIES;
 
 /** Cars whose engine, gearbox, suspension, brakes and cooling were modelled one by one (see scripts/blender-build.ts). */
-export const MECHANICS_SLUGS: readonly string[] = ['ferrari-f40'];
+export const MECHANICS_SLUGS: readonly string[] = ['ferrari-f40', 'mclaren-f1'];
 export const hasMechanics = (slug: unknown): boolean => MECHANICS_SLUGS.includes(String(slug));
 
 export function mechanicsUrl(slug: string, low: boolean): string {
@@ -28,7 +28,7 @@ export function mechanicsUrl(slug: string, low: boolean): string {
 }
 
 /** Bodywork and wings come from the Blender file; everything else is still the illustrative layout. */
-export const isBodywork = (p: FleetPart): boolean => p.system === '15' || p.system === '65';
+export const isBodywork = (p: Pick<FleetPart, 'system' | 'name'>): boolean => p.system === '15' || (p.system === '65' && !/^Underbody fan/.test(p.name)); // the fans sit among the mechanics
 
 export function blenderBodyUrl(slug: string, low: boolean): string {
   return publicUrl(`/models/${slug}/body${low ? '.low' : ''}.glb?v=${BODIES[slug].version}`);

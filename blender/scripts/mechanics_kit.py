@@ -1,7 +1,7 @@
-"""What both halves of the F40's mechanics share: the app's part list, and parts made of several materials.
+"""What the cars with their own mechanics share: the app's part list, and parts made of several materials.
 
-blender/specs/mechanics-ferrari-f40.json is written by scripts/blender-build.ts from src/vehicles/fleet/f40Mechanics.ts,
-so a part's place and turn are decided once, in the app.
+blender/specs/mechanics-<car>.json is written by scripts/blender-build.ts from the car's layout in src/vehicles/fleet,
+so a part's place and turn are decided once, in the app. The car's build script names it in MECHANICS_CAR.
 """
 
 import json
@@ -15,7 +15,8 @@ import mesh_kit
 from mesh_kit import TAU, loft, move, orient, part
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-with open(os.path.join(ROOT, "blender", "specs", "mechanics-ferrari-f40.json"), encoding="utf8") as f:
+CAR = os.environ.get("MECHANICS_CAR", "ferrari-f40")
+with open(os.path.join(ROOT, "blender", "specs", f"mechanics-{CAR}.json"), encoding="utf8") as f:
     SPEC = json.load(f)
 ENGINE = SPEC["engine"]
 PARTS = {p["id"]: p for p in SPEC["parts"]}
@@ -26,7 +27,7 @@ SIDES = (("L", "left", -1), ("R", "right", 1))
 
 def extra_materials():
     for name, colour, metal, rough in (("Bright", (.62, .61, .58), .92, .24), ("Iron", (.27, .265, .26), .75, .5), ("Rubber", (.022, .022, .021), 0, .75), ("Heat", (.33, .28, .23), .85, .42),
-                                       ("Core", (.17, .17, .165), .7, .55), ("Brass", (.34, .26, .15), .85, .4), ("Kevlar", (.098, .088, .068), .05, .6), ("Glow", (.75, .73, .68), .2, .1)):
+                                       ("Core", (.17, .17, .165), .7, .55), ("Brass", (.34, .26, .15), .85, .4), ("Kevlar", (.098, .088, .068), .05, .6), ("Glow", (.75, .73, .68), .2, .1), ("Gold", (.52, .36, .13), .95, .3), ("Magnesium", (.36, .345, .315), .55, .52)):
         mat = bpy.data.materials.new(name)
         mat.use_nodes = True
         b = mat.node_tree.nodes["Principled BSDF"]
@@ -45,7 +46,7 @@ def lathe(profile, c=(0, 0, 0), axis="z", segs=40):
 def asm(pid, *pieces):
     """One part of the app from pieces in the car's frame: (shape, material) or (shape, material, {cut, fuse, sharp})."""
     if pid not in PARTS:
-        raise RuntimeError(f"{pid} is not a part of the F40 in the app")
+        raise RuntimeError(f"{pid} is not a part of {CAR} in the app")
     if pid in MADE:
         raise RuntimeError(f"{pid} is built twice")
     MADE.add(pid)
@@ -75,9 +76,9 @@ def turned(r):
 
 def bank(shape, s):
     """From a bank's own frame (u outboard, v up the cylinder from the crank, z) into the car; s is -1 for the left bank."""
-    k = math.sqrt(.5)
-    y = ENGINE["crankY"]
-    return [(s * k * (v + u), y + k * (v - u), z) for u, v, z in shape[0]], shape[1]
+    a = math.radians(ENGINE["bankAngle"] / 2)
+    k, q, y = math.sin(a), math.cos(a), ENGINE["crankY"]
+    return [(s * (k * v + q * u), y + q * v - k * u, z) for u, v, z in shape[0]], shape[1]
 
 
 def side(shape, s):
@@ -88,3 +89,25 @@ def ring_of(n, r, shape, axis="z", c=(0, 0, 0), start=0.0):
     """The same shape n times round an axis."""
     from mesh_kit import join, spin
     return move(join(*[spin(move(shape, *({"z": (r, 0, 0), "x": (0, r, 0), "y": (r, 0, 0)}[axis])), axis, start + 360 * i / n) for i in range(n)]), *c)
+
+
+def along(shape, a, b):
+    """A shape drawn on the y axis from its origin, turned to start at a and point towards b."""
+    d = (Vector(b) - Vector(a)).normalized()
+    m = Matrix.Translation(Vector(a)) @ Vector((0, 1, 0)).rotation_difference(d).to_matrix().to_4x4()
+    return [tuple(m @ Vector(v)) for v in shape[0]], shape[1]
+
+
+def finish(views, lights, only):
+    """Exports everything built and, when asked to, draws the check pictures."""
+    import sys
+    for mat in [m for m in bpy.data.materials if not m.users]:
+        bpy.data.materials.remove(mat)
+    for o in bpy.data.objects:
+        o.select_set(o.type == "MESH")
+    bpy.ops.export_scene.gltf(filepath=os.path.join(ROOT, "blender", "exports", f"mechanics-{CAR}.raw.glb"), export_format="GLB", export_yup=True, export_apply=True, export_normals=True, use_selection=True)
+    left = sorted(p["id"] for p in SPEC["parts"] if p["id"] not in MADE)
+    print(f"[BUILD] {CAR} mechanics: {len(MADE)} parts, {sum(len(p.vertices) - 2 for o in bpy.data.objects if o.type == 'MESH' for p in o.data.polygons)} triangles")
+    print("[BUILD] still generic:", ", ".join(left))
+    if "--render" in sys.argv:
+        mesh_kit.render(os.path.join(ROOT, "blender", "renders", f"mechanics_{CAR}"), [v for v in views if not only or v[0] in only], lights, (0, .4, .6))

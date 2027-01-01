@@ -2,6 +2,14 @@ import { CYLINDERS, deg, fig, parseTyre, slugify, type FleetPart, type Rec, type
 import { cowlShare } from './fleetBody';
 import { getVehicleOverride } from './overrides';
 
+/**
+ * Engines drawn closer to the real one than the generic block: cylinder spacing, block length, crank height, and room for a
+ * fuel tank between the seats and the engine, in metres. Drawn by eye. The F1's 200 mm flywheel is what lets its crank sit so low.
+ */
+const ENGINE_FIT: Record<string, { pitch: number; engLen: number; crankY: number; tankBay: number }> = {
+  'mclaren-f1': { pitch: 0.092, engLen: 0.6, crankY: 0.26, tankBay: 0.2 },
+};
+
 /** Every dimension and layout decision derived from one car's record, shared by the part builders. */
 export function deriveContext(record: Rec) {
   const defaults: string[] = [];
@@ -99,12 +107,14 @@ export function deriveContext(record: Rec) {
     banks = [-half - deg(7.5), -half + deg(7.5), half - deg(7.5), half + deg(7.5)].map((a) => ({ a, cyl: 4 }));
   } else banks = [-bankAngle / 2, bankAngle / 2].map((a) => ({ a, cyl: nCyl / 2 }));
 
-  const pitch = bore * 1.24;
+  const fit = ENGINE_FIT[slug];
+  const pitch = fit?.pitch ?? bore * 1.24;
   const perBank = Math.max(...banks.map((b) => b.cyl));
-  const engLen = electric ? 0 : perBank * pitch + 0.16;
+  const engLen = electric ? 0 : fit?.engLen ?? perBank * pitch + 0.16;
+  const endGap = (engLen - perBank * pitch) / 2; // from each end of the block to its first cylinder
   const rodLen = stroke * 1.65;
   const deckD = stroke / 2 + rodLen + bore * 0.32 + 0.012;
-  const crankY = gc + (isSuv ? 0.3 : 0.22);
+  const crankY = fit?.crankY ?? gc + (isSuv ? 0.3 : 0.22);
 
   const gearSide = enginePos === 'rear' ? -1 : 1; // gearbox toward +Z except in rear-engined cars
   const zE =
@@ -122,7 +132,7 @@ export function deriveContext(record: Rec) {
   const cowlZ = nose + (tail - nose) * cowlShare({ record, H, isSuv, isLimo, enginePos, layout });
   const cabinFront = Math.max(cowlZ - 0.05, enginePos === 'front' || enginePos === 'front-mid' ? zE + engLen / 2 + 0.12 : enginePos === 'mid' && !electric ? zF + 0.42 : zF + 0.6);
   const cabinRear =
-    enginePos === 'mid' ? zE - engLen / 2 - 0.12 : enginePos === 'rear' ? zR - 0.2 : isSuv || isLimo ? zR + 0.35 : zR - 0.05;
+    enginePos === 'mid' ? zE - engLen / 2 - 0.12 - (fit?.tankBay ?? 0) : enginePos === 'rear' ? zR - 0.2 : isSuv || isLimo ? zR + 0.35 : zR - 0.05;
   const fourSeats = !electric && enginePos === 'mid' ? false : cabinRear - cabinFront > 1.75;
 
   const engineSys: Vec3 = [0, 0.85, gearSide * 0.35];
@@ -132,7 +142,7 @@ export function deriveContext(record: Rec) {
     record, defaults, val, category, isSuv, isLimo, L, W, H, WB, tF, tR, gc, oF, zF, zR, nose, tail,
     ch, tyreF, tyreR, discF, discR, discTF, discTR, layout, engine, ev, electric, hybrid, awd, enginePos,
     override, engineOrientation, isTransverseEngine, isRearTransaxle, isTransverseGearbox, driverPosition, isCentreDriver, soloSeat,
-    parts, push, id, arch, nCyl, dispL, bore, stroke, bankAngle, banks, pitch, perBank, engLen, rodLen, deckD,
+    parts, push, id, arch, nCyl, dispL, bore, stroke, bankAngle, banks, pitch, perBank, engLen, endGap, rodLen, deckD,
     crankY, gearSide, zE, tr, speeds, gLen, zG, cabinFront, cabinRear, fourSeats, engineSys, tailward,
   };
 }

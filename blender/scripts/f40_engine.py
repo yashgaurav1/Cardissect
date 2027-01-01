@@ -5,7 +5,7 @@ Bore, stroke, bank angle and firing order come from the car's record. The castin
 
 import math
 
-from f40_kit import ENGINE, PARTS, SIDES, asm, bank, lathe, placed, ring_of, side
+from mechanics_kit import ENGINE, PARTS, SIDES, asm, bank, lathe, placed, ring_of, side
 from mesh_kit import TAU, bolt, box, circle, coil, gear, hull, join, loft, move, pipe, prism, resample, ring, rod, rrect, spin
 
 CY, ZE, LEN = ENGINE["crankY"], ENGINE["zE"], ENGINE["engLen"]
@@ -104,30 +104,34 @@ def build_crank():
     groove = [(z - .016, .014), (z - .016, .056), (z - .013, .062)] + [q for i in range(5) for q in ((z - .011 + i * .005, .0620), (z - .0085 + i * .005, .0580))] + [(z + .015, .062), (z + .016, .054), (z + .016, .014)]
     asm("20-24-C-crankshaft-pulley", (lathe(groove, (0, CY, 0), segs=64), "Steel"), (bolt((0, CY, z - .016), "z", .013, .010, -1), "Coat"))
 
-    crown = .0355
     for tag, _, s in SIDES:
         for k in range(4):
-            n, r = number(k, s), BORE / 2
-            pid = f"20-50-{tag}-piston-{n}"
-            body = lathe([(crown, 0), (crown, r - .0016), (crown - .0012, r - .0004), (crown - .006, r - .0004), (crown - .006, r - .0030), (crown - .0078, r - .0030), (crown - .0078, r - .0004), (crown - .0115, r - .0004),
-                          (crown - .0115, r - .0030), (crown - .0133, r - .0030), (crown - .0133, r - .0004), (crown - .017, r - .0004), (crown - .017, r - .0034), (crown - .0200, r - .0034), (crown - .0200, r - .0003),
-                          (-.0210, r - .0003), (-.0220, r - .0020), (-.0220, r - .0040), (.0080, r - .0045), (.0150, r - .011), (.0150, 0)], axis="y", segs=48)
-            reliefs = [rod((u * .019, 0, d * .018), "y", crown - .0016, .06, .0160, 32, .0001) for u in (-1, 1) for d in (-1, 1)]
-            sides = [box((0, -.012, d * .040), (.046, .030, .020), .008) for d in (-1, 1)]
-            bosses = join(*[ring(min(d * .012, d * .029), max(d * .012, d * .029), .0100, .0165, axis="z", segs=28) for d in (-1, 1)])
-            rings = join(*[ring(a, a + .0014, r - .0032, r, axis="y", segs=48, bevel=.0002) for a in (crown - .0076, crown - .0131)])
-            pin = ring(-.0270, .0270, .0060, .0100, axis="z", segs=28)
-            asm(pid, (placed(pid, body), "Alu", {"cut": [placed(pid, t) for t in (*reliefs, *sides)]}), (placed(pid, bosses), "Alu"), (placed(pid, join(rings, pin)), "Steel"))
+            piston_and_rod(tag, number(k, s), .0355)
 
-            pid = f"20-52-{tag}-connecting-rod-{n}"
-            big = prism(hull([(ROD, 0, .0320), (ROD, .025, .011), (ROD, -.025, .011)], 44), "z", -.0095, .0095, .0012)
-            small = prism(circle(.0150, 36), "z", -.0095, .0095, .0010)
-            shank = prism([(.008, -.0095), (ROD - .018, -.0165), (ROD - .018, .0165), (.008, .0095)], "z", -.0075, .0075, .0010)
-            flute = [prism([(.022, -.0052), (ROD - .036, -.0095), (ROD - .036, .0095), (.022, .0052)], "z", a, b) for a, b in ((.0030, .02), (-.02, -.0030))]
-            eyes = [rod((0, 0, 0), "z", -.02, .02, .0101, 28, .0001), rod((ROD, 0, 0), "z", -.02, .02, .0236, 40, .0001)]
-            split = box((ROD + .001, 0, 0), (.0008, .12, .05), .0001)
-            caps = [bolt((ROD + .018, d * .0300, 0), "x", .0045, .006) for d in (-1, 1)]
-            asm(pid, (placed(pid, shank), "Steel", {"fuse": [placed(pid, big), placed(pid, small)], "cut": [placed(pid, t) for t in (*flute, *eyes, split)]}), (placed(pid, join(*caps)), "Coat"))
+
+def piston_and_rod(tag, n, crown):
+    """Cylinder n's piston, with its rings, pin and valve pockets, and its rod. crown is the height above the pin."""
+    r = BORE / 2
+    pid = f"20-50-{tag}-piston-{n}"
+    body = lathe([(crown, 0), (crown, r - .0016), (crown - .0012, r - .0004), (crown - .006, r - .0004), (crown - .006, r - .0030), (crown - .0078, r - .0030), (crown - .0078, r - .0004), (crown - .0115, r - .0004),
+                  (crown - .0115, r - .0030), (crown - .0133, r - .0030), (crown - .0133, r - .0004), (crown - .017, r - .0004), (crown - .017, r - .0034), (crown - .0200, r - .0034), (crown - .0200, r - .0003),
+                  (-.0210, r - .0003), (-.0220, r - .0020), (-.0220, r - .0040), (.0080, r - .0045), (.0150, r - .011), (.0150, 0)], axis="y", segs=48)
+    reliefs = [rod((u * .019, 0, d * .018), "y", crown - .0016, .06, .0160, 32, .0001) for u in (-1, 1) for d in (-1, 1)]
+    sides = [box((0, -.012, d * .040), (.046, .030, .020), .008) for d in (-1, 1)]
+    bosses = join(*[ring(min(d * .012, d * .029), max(d * .012, d * .029), .0100, .0165, axis="z", segs=28) for d in (-1, 1)])
+    rings = join(*[ring(a, a + .0014, r - .0032, r, axis="y", segs=48, bevel=.0002) for a in (crown - .0076, crown - .0131)])
+    pin = ring(-.0270, .0270, .0060, .0100, axis="z", segs=28)
+    asm(pid, (placed(pid, body), "Alu", {"cut": [placed(pid, t) for t in (*reliefs, *sides)]}), (placed(pid, bosses), "Alu"), (placed(pid, join(rings, pin)), "Steel"))
+
+    pid = f"20-52-{tag}-connecting-rod-{n}"
+    big = prism(hull([(ROD, 0, .0320), (ROD, .025, .011), (ROD, -.025, .011)], 44), "z", -.0095, .0095, .0012)
+    small = prism(circle(.0150, 36), "z", -.0095, .0095, .0010)
+    shank = prism([(.008, -.0095), (ROD - .018, -.0165), (ROD - .018, .0165), (.008, .0095)], "z", -.0075, .0075, .0010)
+    flute = [prism([(.022, -.0052), (ROD - .036, -.0095), (ROD - .036, .0095), (.022, .0052)], "z", a, b) for a, b in ((.0030, .02), (-.02, -.0030))]
+    eyes = [rod((0, 0, 0), "z", -.02, .02, .0101, 28, .0001), rod((ROD, 0, 0), "z", -.02, .02, .0236, 40, .0001)]
+    split = box((ROD + .001, 0, 0), (.0008, .12, .05), .0001)
+    caps = [bolt((ROD + .018, d * .0300, 0), "x", .0045, .006) for d in (-1, 1)]
+    asm(pid, (placed(pid, shank), "Steel", {"fuse": [placed(pid, big), placed(pid, small)], "cut": [placed(pid, t) for t in (*flute, *eyes, split)]}), (placed(pid, join(*caps)), "Coat"))
 
 
 def lobe(peak, z, half=.0062):
@@ -139,6 +143,21 @@ def lobe(peak, z, half=.0062):
         a = math.pi / 2 - peak - math.radians(i * 4)
         pts.append(((BASE_R + lift) * math.cos(a), (BASE_R + lift) * math.sin(a)))
     return prism(pts[::-1], "z", z - half, z + half, .0006)
+
+
+def valves(tag, s, n, z, r_in=.0148, r_out=.0135):
+    """Two intake and two exhaust valves of cylinder n, with their springs and buckets."""
+    for kind, u, sub, r in (("intake", -1, "41", r_in), ("exhaust", 1, "42", r_out)):
+        lean = math.degrees(math.atan2(CAM_U - .019, .0615))
+        place = lambda sh: bank(move(spin(sh, "z", -u * lean), u * .019, DECK - .001, z), s)
+        L = math.hypot(CAM_U - .019, .0615)
+        stem = lathe([(0, 0), (0, r - .0006), (.0010, r), (.0022, r - .0004), (.0050, r * .52), (.0100, .0042), (.0160, .0031), (L - .008, .0031), (L - .008, 0)], axis="y", segs=32)
+        bucket = lathe([(L - .014, .0128), (L - .0005, .0132), (L, .0126), (L, 0)], axis="y", segs=32)
+        pair = lambda sh: join(*[place(move(sh, 0, 0, d * .018)) for d in (-1, 1)])
+        asm(f"20-{sub}-{tag}-{kind}-valves-cylinder-{n}", (pair(stem), "Steel" if u < 0 else "Heat"), (pair(bucket), "Bright"))
+        spring = coil((0, 0, 0), "y", .0200, L - .0035, .0092, .0015, 5, 11, 5)
+        seat = ring(.0175, .0200, .0040, .0115, axis="y", segs=24)
+        asm(f"20-{sub}-{tag}-{kind}-valve-springs-cylinder-{n}", (pair(join(spring, seat)), "Steel"))
 
 
 def build_heads():
@@ -190,17 +209,7 @@ def build_heads():
 
         for k in range(4):
             n = number(k, s)
-            for kind, u, sub, r in (("intake", -1, "41", .0148), ("exhaust", 1, "42", .0135)):
-                lean = math.degrees(math.atan2(CAM_U - .019, .0615))
-                place = lambda sh: bank(move(spin(sh, "z", -u * lean), u * .019, DECK - .001, zc(k, s)), s)
-                L = math.hypot(CAM_U - .019, .0615)
-                stem = lathe([(0, 0), (0, r - .0006), (.0010, r), (.0022, r - .0004), (.0050, r * .52), (.0100, .0042), (.0160, .0031), (L - .008, .0031), (L - .008, 0)], axis="y", segs=32)
-                bucket = lathe([(L - .014, .0128), (L - .0005, .0132), (L, .0126), (L, 0)], axis="y", segs=32)
-                pair = lambda sh: join(*[place(move(sh, 0, 0, d * .018)) for d in (-1, 1)])
-                asm(f"20-{sub}-{tag}-{kind}-valves-cylinder-{n}", (pair(stem), "Steel" if u < 0 else "Heat"), (pair(bucket), "Bright"))
-                spring = coil((0, 0, 0), "y", .0200, L - .0035, .0092, .0015, 5, 11, 5)
-                seat = ring(.0175, .0200, .0040, .0115, axis="y", segs=24)
-                asm(f"20-{sub}-{tag}-{kind}-valve-springs-cylinder-{n}", (pair(join(spring, seat)), "Steel"))
+            valves(tag, s, n, zc(k, s))
             # Plug at the foot of its well, lead and boot above it
             plug = lathe([(v + .004, 0), (v + .004, .0045), (v + .022, .0050), (v + .022, .0090), (v + .032, .0090), (v + .032, .0055), (v + .060, .0048), (v + .060, 0)], axis="y", segs=20)
             boot = lathe([(v + .050, .0070), (v + .100, .0085), (v + .112, .0115), (v + .126, .0110), (v + .132, .0060), (v + .132, 0)], axis="y", segs=24)

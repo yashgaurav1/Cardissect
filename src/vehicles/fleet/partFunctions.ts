@@ -7,6 +7,8 @@
 import { EXTRA_PRECISE } from './partFunctionExtras';
 
 export interface PartFunctionInfo {
+  /** True when the text was written for this very part, in plain words. */
+  ownText?: boolean;
   functionText: string;
   sizedBy?: string[];
 }
@@ -378,7 +380,7 @@ export function getPartFunction(
   const target = `${partIdOrName || ''} ${name || ''}`.toLowerCase().replace(/[^a-z0-9]+/g, ' ');
 
   const precise = PRECISE.find((r) => r.pattern.test(spoken)) ?? EXTRA_PRECISE.find((r) => r.pattern.test(spoken));
-  if (precise) return { functionText: precise.functionText };
+  if (precise) return { functionText: precise.functionText, ownText: true };
   if (spoken === 'steering wheel') return GEOMETRY_FUNCTIONS['steering-wheel'];
 
   if (/turbo|supercharger|compressor|blower/i.test(target)) {

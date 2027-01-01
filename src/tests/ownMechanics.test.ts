@@ -9,6 +9,7 @@ import { buildFleetModel } from '../vehicles/fleet/fleetModel';
 import { deriveContext } from '../vehicles/fleet/fleetContext';
 import { crankThrows, firesSideToSide, valveOpening, wristDistance } from '../vehicles/fleet/engineMotion';
 import { turnWithEngine } from '../vehicles/fleet/partMotion';
+import { F1_SHAFTS } from '../vehicles/fleet/f1Mechanics';
 import { MECHANICS_SLUGS, blenderBodyOf } from '../vehicles/fleet/blenderBodies';
 import { getPartFunction } from '../vehicles/fleet/partFunctions';
 
@@ -40,28 +41,56 @@ test('the F40 fires left and right in turn, so its crank pins lie in one plane',
   assert.equal(firesSideToSide('1-8-4-3-6-5-7-2'), false);
 });
 
-test('every piston is at the top of its stroke when its cylinder fires, and no valve touches it', () => {
-  const { deckD, banks } = deriveContext(record);
-  const pistons = model.parts.filter((p) => p.motion?.role === 'piston');
-  assert.equal(pistons.length, 8);
-  const order = String(record.engine.firingOrder).split('-').map(Number);
+/** Every piston at the top of its stroke when its cylinder fires, and clear of its valves all the way round. */
+function checkTiming(slug: string, cylinders: number, crownHeight: number) {
+  const car = read(slug);
+  const { deckD, banks } = deriveContext(car);
+  const { parts } = buildFleetModel(car, blenderBodyOf(slug));
+  const pistons = parts.filter((p) => p.motion?.role === 'piston');
+  assert.equal(pistons.length, cylinders);
+  const order = String(car.engine.firingOrder).split('-').map(Number);
   for (const piston of pistons) {
     const n = Number(/(\d+)$/.exec(piston.name)![1]);
     const { phase = 0, throw: r = 0, rodLen: l = 0 } = piston.motion!;
-    const fires = banks[0].a + order.indexOf(n) * (Math.PI / 2);
-    assert.ok(Math.abs(wristDistance(fires + phase, r, l) - (r + l)) < 1e-6, `cylinder ${n}`);
-    const valves = model.parts.filter((p) => p.motion?.role === 'valve' && p.name.endsWith(`cylinder ${n}`));
+    const fires = banks[0].a + (order.indexOf(n) * 2 * TURN) / cylinders;
+    assert.ok(Math.abs(wristDistance(fires + phase, r, l) - (r + l)) < 1e-6, `${slug} cylinder ${n}`);
+    const valves = parts.filter((p) => p.motion?.role === 'valve' && p.name.endsWith(`cylinder ${n}`));
     assert.equal(valves.length, 2);
     for (const v of valves) {
       assert.equal(valveOpening(fires, v.motion!.phase!), 0, `${v.name} is shut at the firing point`);
       for (let d = 0; d < 720; d += 2) {
         const at = (d * Math.PI) / 180;
-        const crown = wristDistance(at + phase, r, l) + 0.0355 - 0.0016; // the pockets cut for the valves
+        const crown = wristDistance(at + phase, r, l) + crownHeight - 0.0016; // the pockets cut for the valves
         const valve = deckD - 0.001 - v.motion!.lift! * valveOpening(at, v.motion!.phase!);
-        assert.ok(valve - crown > 0, `${v.name} meets the piston at ${d} degrees`);
+        assert.ok(valve - crown > 0, `${slug}: ${v.name} meets the piston at ${d} degrees`);
       }
     }
   }
+}
+
+test('every piston is at the top of its stroke when its cylinder fires, and no valve touches it', () => {
+  checkTiming('ferrari-f40', 8, 0.0355);
+  checkTiming('mclaren-f1', 12, 0.0368);
+});
+
+test('the F1 has the layout its makers described, and its gears reach each other', () => {
+  const parts = buildFleetModel(read('mclaren-f1'), blenderBodyOf('mclaren-f1')).parts;
+  const named = (re: RegExp) => parts.filter((p) => re.test(p.baseName ?? p.name));
+  assert.equal(named(/^Catalytic converter/).length, 4);
+  assert.equal(named(/^Water pump/).length, 2);
+  assert.equal(named(/^Underbody fan/).length, 2);
+  assert.equal(named(/^Timing chain/).length, 2);
+  assert.equal(named(/^Anti-roll bar/).length, 1);
+  assert.equal(named(/^Brake disc/).every((p) => !/airbrake/i.test(p.name)), true);
+  assert.ok(Math.abs(named(/^Differential ring gear/)[0].pos[0]) > 0.1, 'the final drive sits to one side');
+  const { input, output } = F1_SHAFTS;
+  const pairs = named(/^Gear pair/).map((p) => p.pos[0]);
+  assert.equal(pairs.length, 6);
+  const gap = Math.hypot(input.y - output.y, input.z - output.z);
+  assert.ok(gap > 0.07 && gap < 0.1);
+  pairs.sort((a, b) => a - b).forEach((x, i) => i && assert.ok(x - pairs[i - 1] > 0.033, 'gears must not overlap'));
+  for (const p of parts.filter((q) => ['20', '30', '35', '60', '70'].includes(q.system))) assert.ok(getPartFunction(p.genericId, p.name, p.geomKind)?.functionText, p.name);
+  for (const re of [/^Timing chain/, /^Transverse gear shaft/, /^Underbody fan/]) assert.equal(getPartFunction(named(re)[0].genericId, named(re)[0].name, null)?.ownText, true);
 });
 
 test('a valve moves down its stem by its lift and comes back', () => {
@@ -76,7 +105,7 @@ test('a valve moves down its stem by its lift and comes back', () => {
 });
 
 test('the F40 has its own text for the parts only it has, and other cars keep the generic layout', () => {
-  for (const [name, word] of [['Cylinder liner, cylinder 1', /sleeve/], ['Intake valves, cylinder 1', /let compressed air/], ['Exhaust valve springs, cylinder 3', /Close the valves/], ['Turbocharger rotor 1', /one shaft/], ['Limited-slip clutch plates', /rear wheel/], ['Centre-lock nut (front left)', /One large nut/], ['Brake pads (front left)', /friction/], ['Gearbox input shaft', /clutch/]] as const) {
+  for (const [name, word] of [['Cylinder liner, cylinder 1', /sleeve/], ['Intake valves, cylinder 1', /let air and fuel/], ['Exhaust valve springs, cylinder 3', /Close the valves/], ['Turbocharger rotor 1', /one shaft/], ['Limited-slip clutch plates', /rear wheel/], ['Centre-lock nut (front left)', /One large nut/], ['Brake pads (front left)', /friction/], ['Gearbox input shaft', /clutch/]] as const) {
     assert.match(getPartFunction(name)?.functionText ?? '', word, name);
   }
   assert.ok(!buildFleetModel(read('ferrari-458-speciale'), null).parts.some((p) => p.motion?.role === 'valve'));

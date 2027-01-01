@@ -62,7 +62,7 @@ function FleetDriveMesh({ slug, cfg, record, stateRef, tintHex, cockpitActive = 
 
   const parts = useMemo(() => {
     const visible = model.parts.filter(
-      (p) => p.system === '15' || (!!body && p.system === '65') || p.system === '55' || (p.system === '80' && (p.shape.kind === 'ring' || p.shape.kind === 'seat'))
+      (p) => p.system === '15' || (!!body && isBodywork(p)) || p.system === '55' || (p.system === '80' && (p.shape.kind === 'ring' || p.shape.kind === 'seat'))
     );
     return visible.map((p) => {
       const made = isBodywork(p) ? body?.parts.get(p.genericId ?? p.id) : undefined;

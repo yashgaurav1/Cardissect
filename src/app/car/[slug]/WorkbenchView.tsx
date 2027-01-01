@@ -1,11 +1,11 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { useQueryState, parseAsString, parseAsInteger, parseAsFloat } from 'nuqs';
 import { SiteHeader } from '../../../components/SiteHeader';
 import { WorkbenchControls } from '../../../components/WorkbenchControls';
 import { PartsDrawer } from '../../../components/PartsDrawer';
-import { PartInspector } from '../../../components/PartInspector';
 import { PartBreadcrumbs } from '../../../components/PartBreadcrumbs';
 import { DriverClusterDock } from '../../../components/DriverClusterDock';
 import { MovingMechanismDock } from '../../../components/MovingMechanismDock';
@@ -29,6 +29,10 @@ import { getFleetModel } from '../../../vehicles/fleet/fleetModel';
 import { hasDedicatedModule } from '../../../vehicles/dedicated';
 import { useEngineAudio } from '../../../audio/useEngineAudio';
 import { getVehicleAudioConfig } from '../../../audio/EngineAudio';
+
+/** The part panel arrives just after the page, so the first click on a part still opens it at once. */
+const loadInspector = () => import('../../../components/PartInspector').then((m) => m.PartInspector);
+const PartInspector = dynamic(loadInspector, { ssr: false });
 
 export function WorkbenchView({ slug, vehicle }: { slug: string; vehicle: VehicleRecord }) {
   // nuqs URL State: Single source of truth for workbench parameters
@@ -54,6 +58,10 @@ export function WorkbenchView({ slug, vehicle }: { slug: string; vehicle: Vehicl
   const fleet = useMemo(() => (dedicated ? null : getFleetModel(vehicle)), [dedicated, vehicle]);
   const [porscheAnatomy, setPorscheAnatomy] = useState<AnatomyNode | null>(null);
 
+  useEffect(() => {
+    const t = setTimeout(loadInspector, 1500);
+    return () => clearTimeout(t);
+  }, []);
   useEffect(() => {
     if (dedicated && !porscheAnatomy) {
       import('../../../vehicles/porsche-911-gt3-rs-992/anatomy.json').then((m) => {

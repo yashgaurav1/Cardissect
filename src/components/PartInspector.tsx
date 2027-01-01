@@ -196,7 +196,7 @@ export function PartInspector({ part, onClose }: PartInspectorProps) {
               ))}
             </div>
             <p className="text-[14px] leading-[22px] text-ivory">
-              {mode === 'beginner' ? encyclopedia.beginner : encyclopedia.engineering}
+              {mode === 'engineering' ? encyclopedia.engineering : partFunction?.ownText ? partFunction.functionText : encyclopedia.beginner}
             </p>
           </div>
         )}

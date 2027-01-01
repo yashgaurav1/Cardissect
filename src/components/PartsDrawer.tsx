@@ -6,7 +6,6 @@ import { PART_STORIES } from '../data/partStories';
 import { useVehicleStore } from '../stores/vehicleStore';
 import { AnatomyNode, flattenAnatomyTree } from '../types/anatomy';
 
-export { PartInspector } from './PartInspector';
 
 interface PartsDrawerProps {
   /** The car's parts tree: car, system, assembly, part. */

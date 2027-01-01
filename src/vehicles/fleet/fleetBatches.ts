@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import type { FleetPart } from './fleetTypes';
 import type { FleetMaterials } from './fleetMaterials';
 import { partTone } from './fleetTones';
+import { isBodywork } from './blenderBodies';
 
 export interface PartRef {
   part: FleetPart;
@@ -40,7 +41,7 @@ export function classifyParts(parts: FleetPart[], modelledBody = false, modelled
     const own = !!modelled?.has(part.genericId ?? part.id); // carries its own materials, so it always goes in the main batch
     if (part.system === '15') {
       (part.shape.kind === 'grid' || part.assembly === 'Glazing' ? glassParts : bodyParts).push({ part, originalIndex });
-    } else if (modelledBody && part.system === '65') {
+    } else if (modelledBody && isBodywork(part)) {
       aeroParts.push({ part, originalIndex });
     } else if (part.shape.kind === 'tyre') {
       partToTyreIndex[part.id] = tyreParts.length;

@@ -25,6 +25,13 @@ const THROWS: Record<number, number[]> = {
   8: [0, 90, 270, 180, 180, 270, 90, 0],
 };
 
+/** Crank pins that bring every cylinder to the top of its stroke as the record's firing order reaches it, from the left bank's turns. */
+function throwsFromOrder(order: unknown, perBank: number): number[] | null {
+  const seq = String(order ?? '').split('-').map(Number);
+  if (seq.length !== perBank * 2 || new Set(seq).size !== seq.length) return null;
+  return Array.from({ length: perBank }, (_, k) => (720 - (seq.indexOf(k + 1) * 720) / seq.length) % 360);
+}
+
 /** A V8 that fires left, right, left, right all the way round has a flat-plane crank; a cross-plane one fires twice running on a bank. */
 export function firesSideToSide(order: unknown): boolean {
   const left = String(order ?? '').split('-').map((n) => Number(n) <= 4);
@@ -43,8 +50,9 @@ export function valveOpening(crank: number, peak: number): number {
 
 /** Crank pin angles along the shaft, one per cylinder in a bank. Opposite cylinders of a V share a pin. */
 export function crankThrows(perBank: number, record: Rec): number[] {
-  const flatPlane = perBank === 4 && (/flat.?plane/i.test(JSON.stringify([record.engine, record.partsTree])) || (hasMechanics(record.id) && firesSideToSide(record.engine?.firingOrder)));
-  const t = flatPlane ? [0, 180, 180, 0] : THROWS[perBank] ?? Array.from({ length: perBank }, (_, i) => (360 / perBank) * i);
+  const own = hasMechanics(record.id) ? throwsFromOrder(record.engine?.firingOrder, perBank) : null;
+  const flatPlane = perBank === 4 && /flat.?plane/i.test(JSON.stringify([record.engine, record.partsTree]));
+  const t = own ?? (flatPlane ? [0, 180, 180, 0] : THROWS[perBank] ?? Array.from({ length: perBank }, (_, i) => (360 / perBank) * i));
   return t.map((d) => d * T);
 }
 

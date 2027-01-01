@@ -204,7 +204,7 @@ function FleetAssembly({ model, paint, displayOnly, body, mechanics }: FleetAsse
 
       // Determine visibility
       const isBody = p.system === '15';
-      const ownMesh = isBody || (!!body && p.system === '65'); // drawn by itself, not in a batch
+      const ownMesh = isBody || (!!body && isBodywork(p)); // drawn by itself, not in a batch
       const isHidden = v.hiddenPartIds.includes(p.id) || (p.recordId ? v.hiddenPartIds.includes(p.recordId) : false);
       const filterBlocks = v.activeSystemFilters.length > 0 && !v.activeSystemFilters.includes(p.system);
       let isVisible: boolean;

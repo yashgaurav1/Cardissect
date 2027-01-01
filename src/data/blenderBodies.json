@@ -1242,7 +1242,8 @@
   "poke": [
    "80-30-L-door-card-left",
    "80-30-R-door-card-right"
-  ]
+  ],
+  "mechanics": "d9c113d1"
  },
  "mclaren-f1-gtr": {
   "version": "88562041",

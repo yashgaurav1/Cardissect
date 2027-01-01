@@ -4,7 +4,7 @@
  *   npm run blender:build                 every assembly
  *   npm run blender:build -- suspension   one assembly
  *   npm run blender:build -- fleet        every car except the 911 and the F40 (car:<slug> for one of them)
- *   npm run blender:build -- f40-mechanics   the F40's engine, gearbox, suspension and the rest under its skin
+ *   npm run blender:build -- f40-mechanics   the F40's engine, gearbox, suspension and the rest under its skin (f1-mechanics for the McLaren F1)
  *   npm run blender:build -- --render     also write the benchmark renders
  *   npm run blender:build -- --publish-only   skip Blender, republish blender/exports/*.raw.glb
  *
@@ -22,9 +22,9 @@ import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extension
 import { cloneDocument, compactPrimitive, prune, quantize, reorder, simplifyPrimitive, weld } from '@gltf-transform/functions';
 import { pokingParts } from './cabin-fit';
 import { deriveContext } from '../src/vehicles/fleet/fleetContext';
-import { VALVE_LIFT } from '../src/vehicles/fleet/f40Mechanics';
+import { VALVE_LIFT } from '../src/vehicles/fleet/mechanicsLayout';
 import { buildFleetModel } from '../src/vehicles/fleet/fleetModel';
-import type { BlenderBodyEntry } from '../src/vehicles/fleet/blenderBodies';
+import { isBodywork, type BlenderBodyEntry } from '../src/vehicles/fleet/blenderBodies';
 import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 
 const ROOT = path.resolve(__dirname, '..');
@@ -38,7 +38,7 @@ const OWN_SCRIPT = ['porsche-911-gt3-rs-992', 'ferrari-f40'];
 /** Blender processes, and body compressors, that run side by side. */
 const LANES = 4;
 /** Assemblies that are the mechanical parts of one fleet car. */
-const MECHANICS: Record<string, string> = { 'f40-mechanics': 'ferrari-f40' };
+const MECHANICS: Record<string, string> = { 'f40-mechanics': 'ferrari-f40', 'f1-mechanics': 'mclaren-f1' };
 
 const ASSEMBLIES: Record<string, { script: string; systems: string[]; car?: string }> = {
   wheels: { script: 'build_992_wheels_brakes.py', systems: ['50', '55'] },
@@ -49,6 +49,7 @@ const ASSEMBLIES: Record<string, { script: string; systems: string[]; car?: stri
   fleet: { script: FLEET_SCRIPT, systems: [] },
   f40: { script: 'build_f40_body.py', systems: [], car: 'ferrari-f40' },
   'f40-mechanics': { script: 'build_f40_mechanics.py', systems: [] },
+  'f1-mechanics': { script: 'build_f1_mechanics.py', systems: [] },
 };
 
 function runBlender(script: string, render: boolean, cars: string[] = []): Promise<void> {
@@ -89,13 +90,13 @@ function partBounds(doc: Document): Map<string, THREE.Box3> {
 /** Tells the Blender script where the app puts each part, and the engine's own figures. */
 function writeMechanicsSpec(slug: string) {
   const record = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/vehicles', `${slug}.json`), 'utf8'));
-  const { crankY, zE, engLen, deckD, bore, stroke, rodLen, pitch } = deriveContext(record);
+  const { crankY, zE, engLen, deckD, bore, stroke, rodLen, pitch, endGap, bankAngle } = deriveContext(record);
   const tidy = (_: string, v: unknown) => (typeof v === 'number' ? Math.round(v * 1e6) / 1e6 : v);
   const parts = mechanicalParts(record).map((p) => ({ id: p.genericId, pos: p.pos, rot: p.rot, shape: p.shape, motion: p.motion }));
-  fs.writeFileSync(path.join(ROOT, 'blender/specs', `mechanics-${slug}.json`), `${JSON.stringify({ engine: { crankY, zE, engLen, deckD, bore, stroke, rodLen, pitch, valveLift: VALVE_LIFT }, gearRatios: record.transmission.gearRatios.map((g: { ratio: number }) => g.ratio), parts }, tidy, 1)}\n`);
+  fs.writeFileSync(path.join(ROOT, 'blender/specs', `mechanics-${slug}.json`), `${JSON.stringify({ engine: { crankY, zE, engLen, deckD, bore, stroke, rodLen, pitch, endGap, bankAngle: (bankAngle * 180) / Math.PI, valveLift: VALVE_LIFT }, gearRatios: record.transmission.gearRatios.map((g: { ratio: number }) => g.ratio), finalDrive: record.transmission.finalDriveRatio?.value ?? null, parts }, tidy, 1)}\n`);
 }
 
-const mechanicalParts = (record: Parameters<typeof buildFleetModel>[0]) => buildFleetModel(record, null).parts.filter((p) => !['15', '65'].includes(p.system));
+const mechanicalParts = (record: Parameters<typeof buildFleetModel>[0]) => buildFleetModel(record, null).parts.filter((p) => !isBodywork(p));
 
 /** A fleet car's own mechanical parts, drawn in the car's frame and named after the app's part ids. */
 async function publishMechanics(slug: string): Promise<string> {
@@ -212,7 +213,7 @@ async function publishFleetBody(slug: string): Promise<BlenderBodyEntry> {
   const all = buildFleetModel(record, null).parts;
   const source = await io.readBinary(raw);
   const poke = pokingParts(source, all);
-  const drawn = all.filter((p) => p.system === '15' || p.system === '65').map((p) => p.genericId!);
+  const drawn = all.filter(isBodywork).map((p) => p.genericId!);
   const nodes = source.getRoot().listScenes()[0].listChildren().map((n) => n.getName());
   const unknown = nodes.filter((n) => !drawn.includes(n));
   if (unknown.length) throw new Error(`${slug}: these are not parts of this car in the app: ${unknown.join(', ')}`);

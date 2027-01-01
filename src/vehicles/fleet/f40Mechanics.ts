@@ -1,5 +1,6 @@
 import type { FleetContext } from './fleetContext';
-import { add, scale, type FleetPart, type ShapeSpec, type Side, type Vec3 } from './fleetTypes';
+import { add, scale } from './fleetTypes';
+import { addCornerParts, addValves, bankFrame, layoutTools } from './mechanicsLayout';
 
 /**
  * The F40's own mechanical layout: what it adds to, moves in or takes out of the generic drawing.
@@ -8,57 +9,21 @@ import { add, scale, type FleetPart, type ShapeSpec, type Side, type Vec3 } from
  * between them is drawn by eye. It is not Ferrari CAD.
  */
 
-const DEG = Math.PI / 180;
-const CYCLE = 4 * Math.PI;
-/** Crank angle from a cylinder's firing point to its valves' greatest lift. */
-const PEAK = { intake: 470 * DEG, exhaust: 250 * DEG };
-export const VALVE_LIFT = 0.0085;
-
-/** Crank angle at which cylinder `n` fires: the record's order, 90 degrees apart, with cylinder 1 first. */
-export function firingAngle(order: string, n: number, first: number): number {
-  return first + order.split('-').map(Number).indexOf(n) * 90 * DEG;
-}
-
 const GONE = /^(Fuel tank|Fuel pump module|Fuel feed line|Radiator \(right\)|Cooling fan \(right\))$/;
 
 export function fitF40(c: FleetContext): void {
-  const { parts, banks, crankY, deckD, zE, engLen, pitch, bore, zF, zR } = c;
-  const order = String(c.record.engine.firingOrder);
-  const sys: Vec3 = [0, 0, 0]; // set for every system by separateSystems
-
-  const made = (code: string, sub: string, side: Side, name: string, assembly: string, shape: ShapeSpec, pos: Vec3, part: Vec3, more: Partial<FleetPart> = {}) =>
-    c.push({ id: c.id(code, sub, side, name), name, system: code, assembly, side, shape, pos, sys, part, ...more });
-  const edit = (name: RegExp, fn: (p: FleetPart) => void) => parts.filter((p) => name.test(p.name)).forEach(fn);
-
-  parts.splice(0, parts.length, ...parts.filter((p) => !GONE.test(p.name)));
+  const { banks, crankY, deckD, zE, engLen, bore, zF, zR } = c;
+  const { made, edit, remove } = layoutTools(c);
+  remove(GONE);
 
   // ---------------------------------------------------------------- engine, one cylinder at a time
   let n = 0;
   banks.forEach((b, bi) => {
-    const side: Side = b.a < 0 ? 'L' : 'R';
-    const label = b.a < 0 ? '(left bank)' : '(right bank)';
-    const s = b.a < 0 ? -1 : 1;
-    const dir: Vec3 = [Math.sin(b.a), Math.cos(b.a), 0];
-    const out: Vec3 = [Math.cos(b.a) * s, -Math.sin(b.a) * s, 0];
-    const zBank = zE + (bi % 2) * 0.022;
-    const at = (dist: number, lat: number, z: number): Vec3 => [dir[0] * dist + out[0] * lat, crankY + dir[1] * dist + out[1] * lat, z];
-    const rot: Vec3 = [0, 0, -b.a];
+    const { side, label, s, dir, rot, zBank, at, zOf } = bankFrame(c, bi);
     for (let k = 0; k < b.cyl; k++) {
       n++;
-      const z = zBank - engLen / 2 + 0.08 + pitch * (k + 0.5);
-      const fires = firingAngle(order, n, banks[0].a);
-      made('20', '32', side, `Cylinder liner, cylinder ${n}`, 'Block', { kind: 'pipe', r: bore / 2 + 0.004, len: deckD - 0.07, wall: 0.004 }, at((deckD + 0.07) / 2, 0, z), scale(dir, 0.22), { rot });
-      for (const [sub, kind, lat] of [['41', 'intake', -1], ['42', 'exhaust', 1]] as const) {
-        // The valves lean a little, from the chamber roof out to the camshaft above them
-        const foot = at(deckD - 0.001, lat * 0.019, z);
-        const top = at(deckD + 0.0605, lat * bore * 0.32, z);
-        const down = scale(add(foot, scale(top, -1)), 1 / Math.hypot(...add(foot, scale(top, -1))));
-        const mid = scale(add(foot, top), 0.5);
-        const spread = add(scale(dir, 0.52), scale(out, lat * 0.07));
-        const Kind = kind === 'intake' ? 'Intake' : 'Exhaust';
-        made('20', sub, side, `${Kind} valves, cylinder ${n}`, 'Valvetrain', { kind: 'block', w: 0.032, h: 0.066, d: 0.068 }, mid, spread, { rot, motion: { role: 'valve', dir: down, phase: (fires + PEAK[kind]) % CYCLE, lift: VALVE_LIFT } });
-        made('20', sub, side, `${Kind} valve springs, cylinder ${n}`, 'Valvetrain', { kind: 'block', w: 0.026, h: 0.04, d: 0.062 }, add(mid, scale(down, -0.008)), add(spread, scale(dir, 0.05)), { rot });
-      }
+      made('20', '32', side, `Cylinder liner, cylinder ${n}`, 'Block', { kind: 'pipe', r: bore / 2 + 0.004, len: deckD - 0.07, wall: 0.004 }, at((deckD + 0.07) / 2, 0, zOf(k)), scale(dir, 0.22), { rot });
+      addValves(c, bi, n, zOf(k));
     }
     made('20', '48', side, `Cam pulleys ${label}`, 'Timing drive', { kind: 'block', w: 0.12, h: 0.06, d: 0.02 }, at(deckD + 0.075, 0, zE - engLen / 2 - 0.012), add(scale(dir, 0.3), [0, 0, -0.34]), { rot });
     made('20', '61', side, `Timing belt ${label}`, 'Timing drive', { kind: 'block', w: 0.1, h: 0.28, d: 0.02 }, at(deckD * 0.65, 0, zE - engLen / 2 - 0.012), add(scale(dir, 0.12), [0, 0, -0.26]), { rot });
@@ -110,13 +75,7 @@ export function fitF40(c: FleetContext): void {
   }
 
   // ---------------------------------------------------------------- corners
-  for (const p of parts.filter((q) => q.system === '50' && /^Brake disc/.test(q.name))) {
-    const where = p.name.replace('Brake disc ', '');
-    const s = Math.sign(p.pos[0]);
-    made('50', '22', p.side, `Brake pads ${where}`, p.assembly, { kind: 'block', w: 0.06, h: 0.08, d: 0.12 }, p.pos, [s * 0.12, 0.2, 0], { rot: [p.pos[2] < 0 ? 0.5 : -0.5, 0, 0] });
-    made('40', '12', p.side, `Wheel hub and bearing ${where}`, p.assembly, { kind: 'disc', r: 0.07, t: 0.09 }, [p.pos[0] - s * 0.01, p.pos[1], p.pos[2]], [s * 0.1, 0, 0], { motion: { role: 'wheel' } });
-    made('55', '30', p.side, `Centre-lock nut ${where}`, p.assembly, { kind: 'disc', r: 0.035, t: 0.05 }, [s * (Math.abs(p.pos[0]) + 0.17), p.pos[1], p.pos[2]], [s * 0.5, 0, 0], { motion: { role: 'wheel' } });
-  }
+  addCornerParts(c);
   edit(/^Brake master cylinder and booster$/, (p) => { p.name = 'Brake master cylinder'; }); // drawn without a booster
   made('10', '42', 'C', 'Front subframe', 'Front structure', { kind: 'block', w: 0.8, h: 0.5, d: 0.5 }, [0, 0.4, zF], [0, 0.3, 0]);
   made('10', '52', 'C', 'Engine bay cross-tubes', 'Rear structure', { kind: 'block', w: 0.84, h: 0.4, d: 1.1 }, [0, 0.45, 1.1], [0, 0.35, 0]);

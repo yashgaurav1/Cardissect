@@ -1,15 +1,19 @@
 import type { AnatomyNode } from '../../types/anatomy';
 import { add, fig, scale, slugify, FLEET_SYSTEM_NAMES, type FleetGeometryKind, type FleetModel, type FleetPart, type Rec, type Vec3 } from './fleetTypes';
-import { deriveContext } from './fleetContext';
+import { deriveContext, type FleetContext } from './fleetContext';
 import { addPowertrain } from './fleetPowertrain';
 import { addChassis } from './fleetChassis';
 import { addAeroAndClosures } from './fleetAero';
 import { applyPeriod } from './fleetPeriod';
+import { fitF1 } from './f1Mechanics';
 import { fitF40 } from './f40Mechanics';
-import { blenderBodyOf, hasMechanics, keepBlenderParts, type BlenderBodyEntry } from './blenderBodies';
+import { blenderBodyOf, keepBlenderParts, type BlenderBodyEntry } from './blenderBodies';
 import { separateSystems } from './fleetSeparation';
 
 export * from './fleetTypes';
+
+/** Cars whose mechanical parts are laid out one by one. */
+const OWN_LAYOUT: Record<string, (c: FleetContext) => void> = { 'ferrari-f40': fitF40, 'mclaren-f1': fitF1 };
 
 /**
  * Illustrative dissection for any car in the fleet, built only from its own record.
@@ -20,7 +24,7 @@ export function buildFleetModel(record: Rec, body: BlenderBodyEntry | null = ble
   addPowertrain(c);
   addAeroAndClosures(c, addChassis(c));
   applyPeriod(c.parts, record);
-  if (hasMechanics(record.id)) fitF40(c);
+  OWN_LAYOUT[String(record.id)]?.(c);
   keepBlenderParts(c.parts, body);
   separateSystems(c.parts, c);
   const { parts, electric, hybrid, defaults, ev, awd, arch, dispL, enginePos, L } = c;
@@ -56,7 +60,7 @@ export function buildFleetModel(record: Rec, body: BlenderBodyEntry | null = ble
   // motor entries come before the gearbox ("Transmission-Integrated ... Motor", id "transmission-tunnel-battery"),
   // and suspension before the engine internals ("Twin-Valve ... Damping").
   const rules: [RegExp, (p: FleetPart, side: string) => boolean, FleetGeometryKind][] = [
-    [/(?<!air)brake|rotor|\bdisc|ccb|carbon.ceramic|csic/, (p, s) => p.system === '50' && p.shape.kind === 'disc' && (s === 'C' || p.side === s || (s.length === 1 && p.side.endsWith(s))), 'brake-disc'],
+    [/^(?!.*(aerofoil|airbrake)).*((?<!air)brake|rotor|\bdisc|ccb|carbon.ceramic|csic)/, (p, s) => p.system === '50' && p.shape.kind === 'disc' && (s === 'C' || p.side === s || (s.length === 1 && p.side.endsWith(s))), 'brake-disc'],
     [/exhaust|silencer|muffler|tailpipe/, (p) => p.system === '35' && p.shape.kind === 'silencer' && p.side === 'C', 'exhaust-silencer'],
     [/steering wheel/, (p) => p.system === '80' && /steering wheel/i.test(p.name), 'steering-wheel'],
     [/instrument|cluster|gauge|binnacle|tft|\bdisplay|touch ?screen|\bhmi\b/, (p) => p.system === '75' && /instrument|central display/i.test(p.name), 'instrument-cluster'],

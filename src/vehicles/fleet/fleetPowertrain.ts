@@ -5,7 +5,7 @@ import { addEngineDetails, addEvPackDetails } from './fleetEngineDetails';
 
 /** Engine (by architecture), electric drive, transmission, axles and exhaust. */
 export function addPowertrain(c: FleetContext) {
-  const { defaults, W, WB, tF, tR, gc, zF, zR, tail, tyreF, tyreR, layout, engine, ev, electric, hybrid, awd, enginePos, push, id, arch, nCyl, bore, stroke, bankAngle, banks, pitch, engLen, rodLen, deckD, crankY, gearSide, zE, tr, speeds, gLen, zG, engineSys, tailward, isTransverseEngine, isRearTransaxle, override } = c;
+  const { defaults, W, WB, tF, tR, gc, zF, zR, tail, tyreF, tyreR, layout, engine, ev, electric, hybrid, awd, enginePos, push, id, arch, nCyl, bore, stroke, bankAngle, banks, pitch, engLen, endGap, rodLen, deckD, crankY, gearSide, zE, tr, speeds, gLen, zG, engineSys, tailward, isTransverseEngine, isRearTransaxle, override } = c;
   // ---------------------------------------------------------------- 20 engine
   if (engine) {
     const ccW = Math.max(0.3, stroke * 2 + 0.16);
@@ -13,7 +13,7 @@ export function addPowertrain(c: FleetContext) {
     const trans = false; // built lengthwise; transverse engines are turned as a whole below
     const throws = crankThrows(Math.max(...banks.map((b) => b.cyl)), c.record);
     const opposed = arch === 'Flat-6'; // a boxer gives each piston its own throw; other engines share pins across the V
-    const cylZ = (k: number) => -engLen / 2 + 0.08 + pitch * (k + 0.5);
+    const cylZ = (k: number) => -engLen / 2 + endGap + pitch * (k + 0.5);
     const pinOf = (k: number, bi: number) => throws[k] + (opposed && bi === 1 ? Math.PI : 0);
     push({ id: id('20', '10', 'C', 'Crankcase'), name: 'Crankcase', system: '20', assembly: 'Block', side: 'C', shape: { kind: 'block', w: trans ? engLen : ccW, h: ccH, d: trans ? ccW : engLen, r: 0.04 }, pos: [0, crankY, zE], sys: engineSys, part: [0, -0.32, 0] });
     push({ id: id('20', '12', 'C', 'Oil sump'), name: 'Oil sump', system: '20', assembly: 'Block', side: 'C', shape: { kind: 'block', w: (trans ? engLen : ccW) * 0.82, h: 0.08, d: (trans ? ccW : engLen) * 0.8, r: 0.02 }, pos: [0, crankY - ccH / 2 - 0.045, zE], sys: engineSys, part: [0, -0.6, 0] });
@@ -45,7 +45,7 @@ export function addPowertrain(c: FleetContext) {
       }
       const exPts: Vec3[] = [];
       for (let c = 0; c < b.cyl; c++) {
-        const z = zE + zOff - engLen / 2 + 0.08 + pitch * (c + 0.5);
+        const z = zE + zOff - engLen / 2 + endGap + pitch * (c + 0.5);
         const n = cylIndex + 1;
         const phase = pinOf(c, bi) - b.a;
         cylIndex++;

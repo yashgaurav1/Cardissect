@@ -5,7 +5,7 @@ Disc, wheel and tyre sizes come from the car's record; the layout between them i
 
 import math
 
-from f40_kit import PARTS, SIDES, SPEC, asm, lathe, placed, ring_of, side
+from mechanics_kit import PARTS, SIDES, SPEC, asm, lathe, placed, ring_of, side
 from mesh_kit import TAU, beam, bolt, box, circle, coil, gear, hull, join, loft, move, pipe, prism, ring, rod, rrect, spin
 
 GEARS = SPEC["gearRatios"]
@@ -105,7 +105,8 @@ def build_exhaust():
     asm("35-20-C-rear-silencer", (loft(can), "Heat"), (join(loft(bands[:2]), loft(bands[2:]), loft(seams[:2]), loft(seams[2:]), *hang), "Steel"))
 
 
-def build_corners():
+def build_corners(wheel=None, drilled=True):
+    """Brakes, uprights, arms, springs and wheels; a car without a rear anti-roll bar simply has no part for it."""
     for tag, word, s, front in CORNERS:
         d = PARTS[f"50-10-{tag}-brake-disc-{word}"]
         x, y, z = d["pos"]
@@ -117,7 +118,7 @@ def build_corners():
         vanes = ring_of(30, (r + hole) / 2 + .005, box((0, 0, 0), (t - .014, r - hole - .020, .0045), .0005), "x", (x, y, z))
         bell = lathe([(-t / 2 + .004, hole + .018), (-t / 2 + .004, hole - .002), (.040, hole - .010), (.044, hole - .014), (.044, .032), (.039, .032), (.037, hole - .018), (-t / 2 + .010, hole - .010), (-t / 2 + .010, hole + .018)], (x, y, z), "x", 64)
         pins = ring_of(10, hole + .010, rod((0, 0, 0), "x", -t / 2 - .002, -t / 2 + .014, .0055, 14), "x", (x, y, z))
-        asm(f"50-10-{tag}-brake-disc-{word}", *[(S(f), "Bright", {"cut": [S(join(*drill))]}) for f in faces], (S(vanes), "Iron"), (S(bell), "Coat"), (S(pins), "Steel"))
+        asm(f"50-10-{tag}-brake-disc-{word}", *[(S(f), "Bright", {"cut": [S(join(*drill))]} if drilled else {}) for f in faces], (S(vanes), "Iron"), (S(bell), "Coat"), (S(pins), "Steel"))
 
         # Caliper behind (front axle) or ahead (rear axle) of the disc, drawn upright and turned into place
         lean = math.degrees(PARTS[f"50-20-{tag}-brake-caliper-{word}"]["rot"][0])
@@ -171,9 +172,11 @@ def build_corners():
         h = PARTS[f"50-24-{tag}-brake-hose-{word}"]
         pts = [(abs(h["pos"][0]) - abs(q[0]) - .010, h["pos"][1] + q[1], h["pos"][2] - q[2] * front) for q in h["shape"]["pts"]]
         asm(f"50-24-{tag}-brake-hose-{word}", (S(pipe(pts, .0045, 12, 20)), "Steel"), (S(join(*[tube([p_[k] for k in range(3)], (p_[0] - .012, p_[1] + .006, p_[2]), .0075, 6) for p_ in (pts[0], pts[-1])])), "Brass"))
-        build_wheel(tag, word, S)
+        (wheel or build_wheel)(tag, word, S)
     for tag, sgn in (("FL", -1), ("RL", 1)):
-        pid = next(p for p in PARTS if p.startswith(f"40-40-{tag}"))
+        pid = next((p for p in PARTS if p.startswith(f"40-40-{tag}")), None)
+        if not pid:
+            continue
         y, z = PARTS[pid]["pos"][1], PARTS[pid]["pos"][2]
         zb = z + (.235 if sgn < 0 else .265)
         bar = pipe([(-.560, y + .010, z + .055), (-.545, y + .012, z + .15), (-.49, y + .008, zb - .01), (-.40, y, zb), (0, y, zb), (.40, y, zb), (.49, y + .008, zb - .01), (.545, y + .012, z + .15), (.560, y + .010, z + .055)], .0095, 18, 70)
@@ -278,9 +281,9 @@ def build_fuel():
     asm(pid, (pipe([(.61, .595, .57), (.66, .66, .565), (.76, .75, .54), (.86, .80, .52)], .0230, 24, 24), "Rubber"), (join(pipe([(.845, .793, .523), (.875, .808, .517)], [.031, .031], 28, 4)), "Alu"))
 
 
-def build_steering():
+def build_steering(pinion=-.15):
     r = PARTS["45-10-C-steering-rack"]["pos"]
-    asm("45-10-C-steering-rack", (join(rod(r, "x", -.285, .285, .0225, 32, .002), rod((-.15, r[1] + .012, r[2]), "y", -.045, .045, .024, 28, .002), *[box((s * .20, r[1] - .020, r[2]), (.036, .024, .066), .005) for s in (-1, 1)]), "Alu"), (rod(r, "x", -.44, .44, .0110, 24), "Bright"),
+    asm("45-10-C-steering-rack", (join(rod(r, "x", -.285, .285, .0225, 32, .002), rod((pinion, r[1] + .012, r[2]), "y", -.045, .045, .024, 28, .002), *[box((s * .20, r[1] - .020, r[2]), (.036, .024, .066), .005) for s in (-1, 1)]), "Alu"), (rod(r, "x", -.44, .44, .0110, 24), "Bright"),
         (join(*[side(lathe([(.285, .024), (.305, .030), (.315, .022), (.328, .028), (.340, .020), (.352, .025), (.366, .016), (.385, .0125), (.385, .0112), (.285, .0112)], r, "x", 30), s) for s in (-1, 1)]), "Rubber"))
     low, mid, top = [tuple(q) for q in PARTS["45-30-C-steering-column"]["shape"]["pts"]]
     joints = [rod(q, "z", -.026, .026, .0165, 20, .003) for q in (low, mid)]
@@ -346,10 +349,14 @@ def build_frame():
          pipe([(-.432, .685, 1.285), (-.36, .80, 1.285), (0, .825, 1.285), (.36, .80, 1.285), (.432, .685, 1.285)], R, 18, 34)), "Coat"))
 
 
-def build_electrics():
+def build_battery():
     b = PARTS["75-10-C-12-v-battery"]
     x, y, z = b["pos"]
     asm("75-10-C-12-v-battery", (box((x, y - .01, z), (.235, .150, .165), .008), "Polymer"), (box((x, y + .070, z), (.240, .020, .170), .006), "Coat"), (join(*[lathe([(.078, 0), (.078, .009), (.096, .008), (.096, 0)], (x + s * .085, y, z + .05), "y", 20) for s in (-1, 1)], box((x, y + .084, z - .01), (.022, .006, .185), .002)), "Bright"))
+
+
+def build_electrics():
+    build_battery()
     for tag, word, s in SIDES:
         x, y, z = PARTS[f"75-40-{tag}-headlight-{word}"]["pos"]
         x = abs(x)
