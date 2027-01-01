@@ -154,7 +154,7 @@ CARS = {
     "mclaren-f1": dict(
         lamps=[("oval", (.34, .74, .21, .125))], drl=False, grille=[box(-1, .10, .14, .34), [(.18, .10), (.58, .12), (.62, .42), (.24, .42)]], corner=[], intakes=[[(2.66, .26), (2.84, .26), (2.90, .46), (2.74, .48)]], lamp_red=[], round_lamps=[(.74, -.11, .062), (.55, -.11, .062)], tail_panel=[box(-1, .88, -.20, -.02)],
         pipes=[(.07, .30, .040), (.19, .30, .040)], slats=3, cover_width=(.22, .30), scoop=(1.95, .105, .050, .9), bonnet_vents=[[(.72, .52), (.96, .48), (.98, .60), (.78, .66)]], dark_lower=False),
-    "mclaren-f1-gtr": dict(
+    "mclaren-f1-gtr": dict(plate=False, reflectors=False, 
         lamps=[("oval", (.34, .74, .21, .125))], drl=False, grille=[box(-1, .50, .10, .46)], corner=[box(.62, .84, .14, .48)], intakes=[[(2.62, .26), (2.84, .26), (2.90, .50), (2.72, .50)], box(2.60, 2.78, .62, .72)], lamp_red=[], round_lamps=[(.74, -.11, .062), (.55, -.11, .062)], tail_panel=[box(-1, .90, -.22, -.02)],
         pipes=[(.10, .26, .050)], slats=5, cover_width=(.24, .32), scoop=(1.95, .12, .060, .9), wing=dict(d=3.96, h=1.05, half=.90, struts=.28, chord=.30), bonnet_vents=[[(.56, .10), (.80, .10), (.82, .44), (.60, .46)]], diffuser=(.74, .24)),
     "mclaren-p1": dict(
@@ -206,7 +206,7 @@ CARS |= {
         drop=.050, pull=.075,
         lamps=[("strip", [(.30, .70), (.38, .62), (.64, .74), (.82, .88), (.56, .93)])], grille=[box(-1, .46, .06, .30)], corner=[[(.56, .06), (.90, .12), (.90, .56), (.62, .42)]], bonnet_vents=[[(.62, .10), (.92, .08), (.96, .36), (.70, .42)]], intakes=[[(2.50, .26), (3.02, .22), (3.10, .56), (2.90, .78), (2.66, .70)]],
         tail_panel=[box(-1, .50, -.24, -.06)], lamp_red=[], round_lamps=[(.72, -.15, .092)], round_plain=True, pipes=[(.10, .60, .060)], slats=3, cover_width=(.18, .22), diffuser=(.80, .32), roof_look="paint", lip_spoiler=(.24, .24, .030, .86)),
-    "ford-gt40-mk2": dict(
+    "ford-gt40-mk2": dict(plate=False, reflectors=False, 
         drop=.095, pull=.02,
         lamps=[("twin", [(.34, .60), (.56, .58), (.72, .80), (.66, .90), (.42, .88)])], drl=False, grille=[box(-1, .40, .22, .48)], corner=[box(.54, .74, .22, .46)], bonnet_vents=[[(.62, .08), (.84, .08), (.84, .44), (.62, .40)]], intakes=[[(2.38, .28), (2.58, .28), (2.62, .46), (2.44, .46)], box(2.44, 2.60, .58, .70)],
         tail_panel=[box(-1, .92, -.24, -.04)], lamp_red=[], round_lamps=[(.72, -.12, .052)], round_plain=True, pipes=[(.07, .50, .050)], slats=3, cover_width=(.30, .36), dark_lower=False, strakes=(), lip_spoiler=(.10, .10, .030, .90), side_trim=[box(1.45, 2.95, .17, .20)], flap=None),
@@ -245,11 +245,11 @@ CARS |= {
     "toyota-gt-one-ts020": dict(
         lamps=[("twin", [(.30, .70), (.38, .64), (.62, .72), (.72, .86), (.48, .90)])], drl=False, grille=[box(-1, .46, .06, .46)], corner=[], bonnet_vents=[[(.50, .12), (1.10, .10), (1.16, .50), (.60, .54)]], intakes=[[(2.30, .24), (2.96, .22), (3.06, .48), (2.66, .56)]], tail_panel=[box(-1, .94, -.24, -.03)], lamp_red=[box(.74, .92, -.15, -.09)], pipes=[(.44, .20, .050)], slats=3, cover_width=(.18, .24),
         scoop=(2.0, .13, .080, 1.2), wing=dict(d=4.50, h=1.03, half=.94, struts=.24, chord=.30, look="paint"), diffuser=(.86, .30), handles=False, flap=None),
-    "porsche-917k": dict(
+    "porsche-917k": dict(plate=False, reflectors=False, 
         drop=.110, pull=.02,
         lamps=[("twin", [(.34, .60), (.60, .56), (.78, .74), (.66, .88), (.42, .84)])], drl=False, grille=[box(-1, .36, .16, .44)], corner=[], bonnet_vents=[[(.56, .08), (.78, .08), (.80, .40), (.58, .40)]], intakes=[[(2.32, .44), (2.50, .44), (2.54, .60), (2.38, .62)]], tail_panel=[box(-1, .90, -.28, -.06)], lamp_red=[], round_lamps=[(.74, -.12, .048)], round_plain=True,
         pipes=[(.48, .26, .046), (.34, .26, .046)], slats=7, cover_width=(.30, .46), cover_look="trim", dark_lower=False, strakes=(), lip_spoiler=(.34, .34, .060, .88), handles=False, flap=None),
-    "sauber-mercedes-c9": dict(
+    "sauber-mercedes-c9": dict(plate=False, reflectors=False, 
         lamps=[("twin", [(.24, .62), (.42, .60), (.52, .84), (.34, .88)])], drl=False, grille=[box(-1, .44, .10, .44)], corner=[], intakes=[[(2.44, .36), (2.72, .34), (2.80, .54), (2.56, .56)]], tail_panel=[box(-1, .94, -.28, -.04)], lamp_red=[box(.72, .90, -.16, -.09)], pipes=[(.40, .24, .060)], slats=4, cover_width=(.20, .28), dark_lower=False, handles=False, flap=None,
         lip_spoiler=(.34, .34, .100, .94), diffuser=(.84, .24)),
 }

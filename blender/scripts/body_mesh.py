@@ -222,6 +222,7 @@ def car_materials():
         "tail": material("BodyLampRed", (0.42, 0.004, 0.004), 0.0, 0.25, 0.5, 1.0, 0.3),
         "amber": material("BodyLampAmber", (0.62, 0.17, 0.012), 0.0, 0.22, 0.6),
         "clear": material("BodyLampClear", (0.62, 0.61, 0.56), 0.0, 0.25, 0.6),
+        "numberplate": material("BodyPlate", (0.50, 0.49, 0.45), 0.0, 0.5),
         "chrome": material("BodyReflector", (0.62, 0.63, 0.65), 0.95, 0.16),
         "carbon": material("BodyCarbon", (0.018, 0.018, 0.019), 0.0, 0.42, 0.6),
         "bulkhead": material("BodyBulkhead", (0.020, 0.019, 0.018), 0.0, 0.9),

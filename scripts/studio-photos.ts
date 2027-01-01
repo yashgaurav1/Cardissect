@@ -46,11 +46,12 @@ async function photographDrive(browser: Browser) {
   await page.goto(`${BASE}/drive/${HERO}?tier=high`, { waitUntil: 'load', timeout: 30_000 });
   await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => undefined);
   await page.waitForTimeout(2500);
+  await page.click('[data-start]:not([disabled])', { timeout: 30_000 });
   await page.keyboard.down('w');
-  await page.waitForTimeout(3500);
+  await page.waitForTimeout(6500);
   await page.addStyleTag({ content: ONLY_CANVAS });
   // The car stands right of the middle, clear of the words on the homepage.
-  await sharp(await page.screenshot({ clip: { x: 130, y: 230, width: 1000, height: 562 } })).webp({ quality: 78 }).toFile(path.join(OUT, 'drive.webp'));
+  await sharp(await page.screenshot({ clip: { x: 60, y: 130, width: 1200, height: 675 } })).webp({ quality: 78 }).toFile(path.join(OUT, 'drive.webp'));
   await page.close();
 }
 

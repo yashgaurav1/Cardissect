@@ -150,7 +150,7 @@ export function separateSystems(parts: FleetPart[], c: FleetContext): void {
               zShift = maxAllowedZ - s20.max[2];
             }
           } else {
-            const minAllowedZ = cabinRear + 0.20;
+            const minAllowedZ = cabinRear + 0.75; // clear of the seats as seen from the front
             if (s20 && s20.min[2] < minAllowedZ) {
               zShift = minAllowedZ - s20.min[2];
             }

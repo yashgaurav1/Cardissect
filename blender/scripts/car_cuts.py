@@ -152,6 +152,23 @@ def cut(c):
         take(f"tail_vent{i}", lambda q: most(polygon(q.x, q.h, [(x * HW, ty(y)) for x, y in pts], .016), behind(q)), 0.0)
     for i, (x, y, r) in enumerate(o.get("pipes", [])):
         take(f"pipe_well{i}", lambda q: most(ellipse(q.x, q.h, x * HW, y, r + .012, r + .012), behind(q)), 0.0)
+    # A blank number plate in a shallow pocket, and reflectors low on the corners, wherever the tail has room
+    busy = [(x * HW - r, x * HW + r, y - r, y + r) for x, y, r in [*rounds, *o.get("pipes", [(.30, c.gc + .17, .042)])]]
+    busy += [(float(q.x.min()), float(q.x.max()), float(q.h.min()), float(q.h.max())) for k, q in out.items() if k.startswith(("lamp_red", "tail_panel", "tail_vent")) and len(q.tri)]
+    def free(x0, x1, y0, y1):
+        return not any(x0 < b + .02 and x1 > a - .02 and y0 < d + .02 and y1 > e - .02 for a, b, e, d in busy)
+    def pocket(name, x0, x1, heights, half):
+        for y in heights:
+            if free(x0, x1, y - half, y + half):
+                shape = lambda q: polygon(q.x, q.h, [(x0, y - half), (x1, y - half), (x1, y + half), (x0, y + half)], .008)
+                take(name, lambda q: most(shape(q), behind(q)), 0.0)
+                out[name + "_blank"] = split(out[name], shape(out[name]) + .013)[0]
+                return
+    low = c.gc + .30
+    if o.get("plate", True):
+        pocket("plate", -1, .275, sorted(np.arange(low + .02, T - .10, .01), key=lambda y: abs(y - (low + (T - low) * (.42 if mid else .55)))), .066)
+    if o.get("reflectors", True):
+        pocket("reflector", .70 * HW, .86 * HW, np.arange(low - .06, low + .12, .01), .013)
     w, rise = o.get("diffuser", (.66, .20) if mid else (.50, .13))
     take("diffuser", lambda q: most(q.h - c.gc - .03 - rise * ramp(w * HW + .07 - q.x, 0, .11), L - .42 - q.d, q.x - w * HW - .07), 0.0)
 
@@ -191,7 +208,13 @@ def cut(c):
     take("lip", lambda q: most(q.h - c.gc - .045, q.d - c.axF + .3), 0.0)
     lid0, lid1, lw = o.get("lid", (c.roof_end + .01, L - .07, .68) if mid else (rw1 + .03, L - .05, .70))
     if lid1 > lid0 + .12:
-        take("decklid", lambda q: most(polygon(q.d, q.x, [(lid0, -1.5), (lid0, lw * HW), (lid1, lw * HW), (lid1, -1.5)], .05), top(q)))
+        flat = lambda q: most(polygon(q.d, q.x, [(lid0, -1.5), (lid0, lw * HW), (lid1, lw * HW), (lid1, -1.5)], .05), top(q))
+        if mid or o.get("hatch"):
+            take("decklid", flat)
+        else:  # a boot lid folds over the tail edge and ends above the bumper
+            sill_h = low + .10
+            over = lambda q: most(polygon(q.d, q.x, [(lid0, -1.5), (lid0, lw * HW), (L + .3, lw * HW), (L + .3, -1.5)], .05), sill_h + .04 * (q.x / HW) ** 2 - q.h, L - .5 - q.d - np.where(q.n[:, 2] > .15, 9, 0))
+            take("decklid", over)
     take("roof", lambda q: most((roofline - q.t) * .08, c.header - .1 - q.d, q.d - lid0 - .4), 0.0)
     for cd, w, r, name in ((c.axF, c.front, c.archF, "arch_f"), (c.axR, c.rear, c.archR, "arch_r")):
         if o.get("arch_trim"):

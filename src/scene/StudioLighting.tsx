@@ -162,8 +162,9 @@ export function StudioLighting({ showReflectiveFloor = false, showRing = true }:
     <>
       <ambientLight intensity={cfg.ambient} color="#faf4ea" />
       <directionalLight position={[6, 8, 5]} intensity={cfg.key} color={cfg.keyColor} />
-      <directionalLight position={[-6, 4, 3]} intensity={cfg.fill} color={cfg.fillColor} />
-      <directionalLight position={[0, 3.4, -7.2]} intensity={cfg.rim * 0.3} color={cfg.rimColor} />
+      {/* Soft fill from the sky: a lamp here would mirror in the bonnet as a white patch */}
+      <hemisphereLight intensity={cfg.fill * 1.1} color={cfg.fillColor} groundColor="#3a342c" />
+      <directionalLight position={[0, 3.4, -7.2]} intensity={cfg.rim * 0.12} color={cfg.rimColor} />
       <directionalLight position={[0, -2, 0]} intensity={cfg.bounce} color="#ffffff" />
 
       {/* Grounded Studio Floor Stage Glow (dark modes), Contact Shadow & Architectural Turntable Ring */}
@@ -210,7 +211,7 @@ export function StudioLighting({ showReflectiveFloor = false, showRing = true }:
         <Lightformer form="rect" intensity={0} color="#000000" position={[-6.2, 0.82, 0]} scale={[1.2, 14, 1]} rotation-y={Math.PI / 2} />
         <Lightformer form="rect" intensity={0} color="#000000" position={[6.2, 0.82, 0]} scale={[1.2, 14, 1]} rotation-y={-Math.PI / 2} />
         {/* Rear silhouette halo kicker */}
-        <Lightformer form="ring" intensity={cfg.rim * 0.4} color={cfg.rimColor} position={[0, 2.1, -7.5]} scale={[9.5, 3.6, 1]} target={[0, 0.5, 0]} />
+        <Lightformer form="ring" intensity={cfg.rim * 0.26} color={cfg.rimColor} position={[0, 2.1, -7.5]} scale={[9.5, 3.6, 1]} target={[0, 0.5, 0]} />
         {/* Low front specular fill for splitter, grille vanes & wheel rims */}
         <Lightformer form="rect" intensity={studioBackdrop === 'dramatic' ? 0.6 : 1.05} color="#ffffff" position={[0, 0.65, 6.4]} scale={[6.5, 1.4, 1]} target={[0, 0.5, 0]} />
       </Environment>

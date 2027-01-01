@@ -27,13 +27,12 @@ export function SiteHeader({ make, model, standIn = false, illustrative = false,
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { toggleCommandPalette } = useUIStore();
 
+  const onCar = pathname.match(/^\/car\/([^/]+)/)?.[1]; // from a car's page, Drive means that car
   const links = [
-    { href: '/car/porsche-911-gt3-rs-992', label: '911 GT3 RS' },
     { href: '/garage', label: 'Garage' },
-    { href: '/drive/porsche-911-gt3-rs-992', label: 'Drive' },
-    { href: '/multiplayer', label: 'Multiplayer' },
+    { href: `/drive/${onCar ?? 'porsche-911-gt3-rs-992'}`, label: 'Drive' },
     { href: '/compare', label: 'Compare' },
-    { href: '/coding-system', label: 'Systems' },
+    { href: '/coding-system', label: 'Part codes' },
     { href: '/about', label: 'About' },
   ];
 

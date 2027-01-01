@@ -1,8 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowUpRight } from 'lucide-react';
 import { SiteHeader } from '../../components/SiteHeader';
+import { SpecTable, type SpecRow } from '../../components/SpecTable';
 import { VEHICLE_REGISTRY } from '../../data/vehicleRegistry';
 
 export const metadata: Metadata = {
@@ -51,14 +51,14 @@ function massLabel(v: any): string {
 
 function ArchitectureDiagram({ kind }: { kind: ComparisonGroup['diagram'] }) {
   return (
-    <svg viewBox="0 0 360 54" className="w-full max-w-md h-auto bg-surface border border-surface-border px-2 py-1 text-ivory-muted" role="img" aria-label={`Architecture schematic: ${kind}`}>
+    <svg viewBox="0 0 360 54" className="w-full max-w-md h-auto text-ivory-muted" role="img" aria-label={`Architecture schematic: ${kind}`}>
       {kind === 'flat-inline' && (
         <>
-          <text x="14" y="14" fill="var(--text-muted)" fontSize="8" fontFamily="monospace">FLAT-6 (180°)</text>
+          <text x="14" y="14" fill="var(--text-muted)" fontSize="10.5" fontFamily="monospace">FLAT-6 (180°)</text>
           <rect x="30" y="22" width="16" height="20" fill="none" stroke="var(--accent-metal)" strokeWidth="1.2" />
           <line x1="12" y1="32" x2="30" y2="32" stroke="var(--text-ivory)" strokeWidth="2.5" />
           <line x1="46" y1="32" x2="64" y2="32" stroke="var(--text-ivory)" strokeWidth="2.5" />
-          <text x="200" y="14" fill="var(--text-muted)" fontSize="8" fontFamily="monospace">INLINE-6 (0°)</text>
+          <text x="200" y="14" fill="var(--text-muted)" fontSize="10.5" fontFamily="monospace">INLINE-6 (0°)</text>
           <rect x="202" y="24" width="110" height="14" fill="none" stroke="var(--accent-metal)" strokeWidth="1.2" />
           {[214, 232, 250, 268, 286, 304].map((x) => (
             <circle key={x} cx={x} cy={31} r="4.5" fill="none" stroke="var(--text-ivory)" strokeWidth="1.2" />
@@ -67,10 +67,10 @@ function ArchitectureDiagram({ kind }: { kind: ComparisonGroup['diagram'] }) {
       )}
       {kind === 'na-turbo' && (
         <>
-          <text x="14" y="14" fill="var(--text-muted)" fontSize="8" fontFamily="monospace">NA INTAKE</text>
+          <text x="14" y="14" fill="var(--text-muted)" fontSize="10.5" fontFamily="monospace">NA INTAKE</text>
           <line x1="14" y1="32" x2="115" y2="32" stroke="var(--text-ivory)" strokeWidth="1.5" />
           <rect x="115" y="22" width="34" height="20" fill="none" stroke="var(--accent-metal)" strokeWidth="1.2" />
-          <text x="200" y="14" fill="var(--text-muted)" fontSize="8" fontFamily="monospace">TURBO BOOST</text>
+          <text x="200" y="14" fill="var(--text-muted)" fontSize="10.5" fontFamily="monospace">TURBO BOOST</text>
           <circle cx="222" cy="32" r="9" fill="none" stroke="var(--accent-metal)" strokeWidth="1.3" />
           <line x1="231" y1="32" x2="295" y2="32" stroke="var(--text-ivory)" strokeWidth="1.8" />
           <rect x="295" y="22" width="34" height="20" fill="none" stroke="var(--accent-metal)" strokeWidth="1.2" />
@@ -79,11 +79,11 @@ function ArchitectureDiagram({ kind }: { kind: ComparisonGroup['diagram'] }) {
       )}
       {kind === 'rwd-awd' && (
         <>
-          <text x="14" y="14" fill="var(--text-muted)" fontSize="8" fontFamily="monospace">RWD</text>
+          <text x="14" y="14" fill="var(--text-muted)" fontSize="10.5" fontFamily="monospace">RWD</text>
           <line x1="40" y1="32" x2="120" y2="32" stroke="var(--accent-metal)" strokeWidth="1.6" />
           <line x1="120" y1="20" x2="120" y2="44" stroke="var(--accent-metal)" strokeWidth="2.2" />
           <line x1="40" y1="20" x2="40" y2="44" stroke="var(--text-muted)" strokeOpacity="0.4" strokeWidth="1.5" />
-          <text x="200" y="14" fill="var(--text-muted)" fontSize="8" fontFamily="monospace">AWD</text>
+          <text x="200" y="14" fill="var(--text-muted)" fontSize="10.5" fontFamily="monospace">AWD</text>
           <line x1="224" y1="32" x2="314" y2="32" stroke="var(--accent-metal)" strokeWidth="1.8" />
           <line x1="224" y1="20" x2="224" y2="44" stroke="var(--accent-metal)" strokeWidth="2.2" />
           <line x1="314" y1="20" x2="314" y2="44" stroke="var(--accent-metal)" strokeWidth="2.2" />
@@ -91,13 +91,13 @@ function ArchitectureDiagram({ kind }: { kind: ComparisonGroup['diagram'] }) {
       )}
       {kind === 'ice-ev' && (
         <>
-          <text x="14" y="14" fill="var(--text-muted)" fontSize="8" fontFamily="monospace">ICE: FUEL → PISTONS → GBX</text>
+          <text x="14" y="14" fill="var(--text-muted)" fontSize="10.5" fontFamily="monospace">ICE: FUEL → PISTONS → GBX</text>
           <rect x="14" y="24" width="36" height="16" fill="none" stroke="var(--text-muted)" strokeWidth="1.2" />
           <line x1="50" y1="32" x2="72" y2="32" stroke="var(--accent-metal)" strokeWidth="1.4" />
           <rect x="72" y="24" width="36" height="16" fill="none" stroke="var(--text-ivory)" strokeWidth="1.2" />
           <line x1="108" y1="32" x2="130" y2="32" stroke="var(--accent-metal)" strokeWidth="1.4" />
           <rect x="130" y="24" width="28" height="16" fill="none" stroke="var(--accent-metal)" strokeWidth="1.2" />
-          <text x="196" y="14" fill="var(--text-muted)" fontSize="8" fontFamily="monospace">EV: PACK → INV → MOTOR</text>
+          <text x="196" y="14" fill="var(--text-muted)" fontSize="10.5" fontFamily="monospace">EV: PACK → INV → MOTOR</text>
           <rect x="196" y="24" width="52" height="16" fill="none" stroke="var(--text-muted)" strokeWidth="1.2" />
           <line x1="248" y1="32" x2="268" y2="32" stroke="var(--accent-metal)" strokeWidth="1.4" />
           <rect x="268" y="24" width="28" height="16" fill="none" stroke="var(--accent-metal)" strokeWidth="1.2" />
@@ -107,13 +107,13 @@ function ArchitectureDiagram({ kind }: { kind: ComparisonGroup['diagram'] }) {
       )}
       {kind === 'tx' && (
         <>
-          <text x="14" y="14" fill="var(--text-muted)" fontSize="8" fontFamily="monospace">DCT: TWIN LAYSHAFT</text>
+          <text x="14" y="14" fill="var(--text-muted)" fontSize="10.5" fontFamily="monospace">DCT: TWIN LAYSHAFT</text>
           <line x1="14" y1="27" x2="98" y2="27" stroke="var(--accent-metal)" strokeWidth="1.8" />
           <line x1="14" y1="37" x2="98" y2="37" stroke="var(--text-ivory)" strokeWidth="1.8" />
-          <text x="135" y="14" fill="var(--text-muted)" fontSize="8" fontFamily="monospace">MANUAL: 1 CLUTCH</text>
+          <text x="135" y="14" fill="var(--text-muted)" fontSize="10.5" fontFamily="monospace">MANUAL: 1 CLUTCH</text>
           <line x1="135" y1="32" x2="220" y2="32" stroke="var(--text-ivory)" strokeWidth="1.8" />
           <rect x="155" y="24" width="8" height="16" fill="none" stroke="var(--accent-metal)" strokeWidth="1.2" />
-          <text x="248" y="14" fill="var(--text-muted)" fontSize="8" fontFamily="monospace">AUTO: PLANETARY</text>
+          <text x="248" y="14" fill="var(--text-muted)" fontSize="10.5" fontFamily="monospace">AUTO: PLANETARY</text>
           <circle cx="290" cy="32" r="10" fill="none" stroke="var(--accent-metal)" strokeWidth="1.2" />
           <circle cx="290" cy="32" r="4" fill="none" stroke="var(--text-ivory)" strokeWidth="1.2" />
         </>
@@ -122,75 +122,20 @@ function ArchitectureDiagram({ kind }: { kind: ComparisonGroup['diagram'] }) {
   );
 }
 
-function CarCard({ item }: { item: ComparisonCardData }) {
-  const v = car(item.id);
-  if (!v) return null;
-  const eng = v.engine;
-  const tx = v.transmission;
-  return (
-    <div className="bg-surface border border-surface-border p-5 flex flex-col gap-3">
-      <div className="flex items-start justify-between gap-2 border-b border-surface-border pb-3">
-        <div>
-          <span className="font-mono text-[10px] uppercase tracking-wider text-stone block">{item.label}</span>
-          <h3 className="font-serif text-2xl text-ivory">
-            {v.make} <em className="italic">{v.model}</em>
-          </h3>
-        </div>
-        <Link
-          href={`/car/${v.id}`}
-          className="inline-flex items-center gap-1 border border-surface-border px-2.5 py-1 text-[12px] text-ivory hover:border-titanium transition-colors shrink-0"
-        >
-          <span>Dissect</span>
-          <ArrowUpRight size={12} aria-hidden />
-        </Link>
-      </div>
-
-      <p className="font-sans text-[13px] leading-relaxed text-ivory-muted">{item.summary}</p>
-
-      <table className="w-full border-collapse text-[13px] font-sans">
-        <tbody>
-          <tr className="border-b border-surface-border">
-            <td className="py-1.5 text-stone">Layout</td>
-            <td className="py-1.5 text-right font-mono text-ivory">{v.layout ?? '—'}</td>
-          </tr>
-          <tr className="border-b border-surface-border">
-            <td className="py-1.5 text-stone">Architecture</td>
-            <td className="py-1.5 text-right font-mono text-ivory">{eng?.architecture ?? 'Electric drive'}</td>
-          </tr>
-          <tr className="border-b border-surface-border">
-            <td className="py-1.5 text-stone">Aspiration</td>
-            <td className="py-1.5 text-right font-mono text-ivory">{eng?.aspiration ?? '—'}</td>
-          </tr>
-          <tr className="border-b border-surface-border">
-            <td className="py-1.5 text-stone">Displacement</td>
-            <td className="py-1.5 text-right font-mono text-ivory">{fmt(eng?.displacementCC, ' cc')}</td>
-          </tr>
-          <tr className="border-b border-surface-border">
-            <td className="py-1.5 text-stone">Peak power</td>
-            <td className="py-1.5 text-right font-mono text-ivory">{powerLabel(v)}</td>
-          </tr>
-          <tr className="border-b border-surface-border">
-            <td className="py-1.5 text-stone">Redline</td>
-            <td className="py-1.5 text-right font-mono text-ivory">{fmt(eng?.redlineRPM, ' RPM')}</td>
-          </tr>
-          <tr className="border-b border-surface-border">
-            <td className="py-1.5 text-stone">Transmission</td>
-            <td className="py-1.5 text-right font-mono text-ivory">
-              {tx ? `${tx.speeds ? `${tx.speeds}-spd ` : ''}${tx.type}` : '—'}
-            </td>
-          </tr>
-          <tr>
-            <td className="py-1.5 text-stone">Mass</td>
-            <td className="py-1.5 text-right font-mono text-ivory">{massLabel(v)}</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <p className="text-[12px] leading-snug text-stone border-t border-surface-border pt-2.5">
-        <strong className="text-ivory-muted font-medium">Engineering tradeoff:</strong> {item.tradeoff}
-      </p>
-    </div>
-  );
+function rowsFor(ids: string[]): SpecRow[] {
+  const all = ids.map(car);
+  const row = (label: string, of: (v: any) => string): SpecRow => ({ label, values: all.map(of) });
+  return [
+    row('Engine', (v) => v.engine?.architecture ?? 'Electric drive'),
+    row('Breathing', (v) => v.engine?.aspiration ?? '—'),
+    row('Displacement', (v) => fmt(v.engine?.displacementCC, ' cc')),
+    row('Peak power', powerLabel),
+    row('Redline', (v) => fmt(v.engine?.redlineRPM, ' rpm')),
+    row('0–100 km/h', (v) => fmt(v.performance?.acceleration0to100KMH, ' s')),
+    row('Gearbox', (v) => (v.transmission ? `${v.transmission.speeds ? `${v.transmission.speeds}-speed ` : ''}${v.transmission.type}` : '—')),
+    row('Layout', (v) => v.layout ?? '—'),
+    row('Mass', massLabel),
+  ];
 }
 
 const GROUPS: ComparisonGroup[] = [
@@ -307,29 +252,30 @@ export default function ComparePage() {
     <div className="min-h-screen flex flex-col bg-background text-ivory pointer-events-auto">
       <SiteHeader />
 
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 py-12 space-y-12">
-        <section className="space-y-3 border-b border-surface-border pb-8">
-          <h1 className="font-serif text-4xl sm:text-5xl text-ivory tracking-tight">
-            Engineering <span className="italic">comparisons</span>
+      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 py-14 lg:py-20 space-y-24">
+        <section className="space-y-4">
+          <h1 className="font-serif text-[52px] lg:text-[76px] leading-[0.95] text-ivory">
+            Side <em className="italic">by side</em>
           </h1>
           <p className="font-sans text-base text-ivory-muted leading-relaxed max-w-2xl">
-            Side-by-side architectural pairings drawn directly from Car Dissect&apos;s vehicle records. Fields without a
-            sourced figure show a dash; estimated and derived figures are labelled inline.
+            Five engineering choices, each shown with the cars that made them. Bright figures differ, dim ones match. A dash
+            means no sourced figure; estimates are marked.
           </p>
         </section>
 
         {GROUPS.map((g) => (
-          <section key={g.id} id={g.id} className="space-y-4">
+          <section key={g.id} id={g.id} className="space-y-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="space-y-1">
-                <h2 className="font-serif text-3xl text-ivory">{g.title}</h2>
+                <h2 className="font-serif text-[36px] lg:text-[48px] leading-none text-ivory">{g.title}</h2>
                 <p className="font-sans text-sm text-stone">{g.subtitle}</p>
               </div>
               <ArchitectureDiagram kind={g.diagram} />
             </div>
-            <div className={`grid grid-cols-1 gap-4 ${g.cards.length === 3 ? 'lg:grid-cols-3' : 'md:grid-cols-2'}`}>
-              {g.cards.map((c) => <CarCard key={c.id + c.label} item={c} />)}
-            </div>
+            <SpecTable
+              cars={g.cards.map((c) => ({ id: c.id, make: car(c.id).make, model: car(c.id).model, tag: c.label }))}
+              rows={[...rowsFor(g.cards.map((c) => c.id)), { label: 'How it works', values: g.cards.map((c) => c.summary) }, { label: 'What it costs', values: g.cards.map((c) => c.tradeoff) }]}
+            />
           </section>
         ))}
 
@@ -344,7 +290,6 @@ export default function ComparePage() {
               Garage
             </Link>.
           </span>
-          <span className="font-mono text-[11px] text-stone">Data grounded in src/data/vehicles/*.json</span>
         </section>
       </main>
     </div>

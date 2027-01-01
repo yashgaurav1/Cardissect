@@ -161,7 +161,7 @@ export function CameraRig({ controlsRef, framing, modelSlug }: CameraRigProps) {
     const cam = controls.camera as THREE.PerspectiveCamera;
 
     if (landingWide) {
-      cam.setViewOffset(size.width, size.height, -size.width * 0.16, -size.height * 0.02, size.width, size.height);
+      cam.setViewOffset(size.width, size.height, 0, -size.height * 0.1, size.width, size.height);
     } else if (landingNarrow) {
       cam.setViewOffset(size.width, size.height, 0, size.height * 0.20, size.width, size.height);
     } else {
@@ -242,11 +242,11 @@ export function CameraRig({ controlsRef, framing, modelSlug }: CameraRigProps) {
     const isDedicated = modelSlug ? hasDedicatedModule(modelSlug) : false;
     const explodePullback = isDedicated
       ? (1 + 0.35 * Math.min(1, Math.max(0, settledExplode)))
-      : (1 + 1.15 * Math.min(1, settledExplode / 0.45) + 0.35 * Math.max(0, (settledExplode - 0.45) / 0.55));
+      : (1 + 0.92 * Math.min(1, settledExplode / 0.45) + 0.35 * Math.max(0, (settledExplode - 0.45) / 0.55));
     // On a tablet the label columns need room beside the exploded car.
     const labelRoom = isExploded && size.width >= 640 && size.width < 1024 ? 1.2 : 1;
-    // The landing car stands clear of the text column on wide screens.
-    const k = narrowPullback * lengthScale * explodePullback * (landingWide ? 1.5 : landingNarrow ? 0.98 : labelRoom);
+    // The landing car sits below the headline, as large as the window allows.
+    const k = narrowPullback * lengthScale * explodePullback * (landingWide ? 1.3 : landingNarrow ? 0.76 : labelRoom);
 
     controls.setLookAt(
       targetPos[0] * k,

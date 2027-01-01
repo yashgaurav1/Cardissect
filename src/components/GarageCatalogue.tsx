@@ -2,10 +2,11 @@
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { Search, ArrowRight, X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import type { ReviewStatus } from '@/types/vehicle';
 import type { Silhouette } from '@/vehicles/fleet/silhouette';
 import { CarPhoto } from './CarPhoto';
+import { SpecTable } from './SpecTable';
 import { hasMechanics } from '../vehicles/fleet/blenderBodies';
 
 export interface GarageRowItem {
@@ -35,6 +36,9 @@ interface GarageCatalogueProps {
 /** The one car whose mechanical parts are modelled in detail. */
 const DETAILED = 'porsche-911-gt3-rs-992';
 
+/** Opening row: the two cars with their own engines and mechanical parts. */
+const FEATURED = [DETAILED, 'ferrari-f40'];
+
 type SortKey = 'name' | 'power' | 'accel' | 'newest' | 'oldest' | 'length' | 'published';
 
 export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
@@ -47,12 +51,6 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
 
   const makes = useMemo(() => Array.from(new Set(initialRows.map((r) => r.make))).sort(), [initialRows]);
 
-  const counts = useMemo(() => {
-    const ev = initialRows.filter((r) => r.powertrain.toLowerCase().includes('electric') || r.layout.includes('Motor')).length;
-    const rear = initialRows.filter((r) => r.layout.startsWith('Rear')).length;
-    const mid = initialRows.filter((r) => r.layout.startsWith('Mid')).length;
-    return { total: initialRows.length, ev, rear, mid };
-  }, [initialRows]);
 
   const toggleCompare = (id: string) => {
     setComparedIds((prev) => {
@@ -102,8 +100,50 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
     });
   }, [initialRows, search, makeFilter, eraFilter, layoutFilter, sortBy]);
 
+  const browsing = !search.trim() && makeFilter === 'all' && eraFilter === 'all' && layoutFilter === 'all' && sortBy === 'name';
+  const groups = browsing
+    ? [
+        { title: '2010 to today', from: 2010, to: 9999 },
+        { title: '1990 to 2009', from: 1990, to: 2010 },
+        { title: 'Before 1990', from: 0, to: 1990 },
+      ].map(({ title, from, to }) => {
+        const rows = filteredRows.filter((r) => (r.year ?? 2000) >= from && (r.year ?? 2000) < to && !FEATURED.includes(r.id));
+        return { title, note: `${rows.length} cars`, rows };
+      }).filter((g) => g.rows.length)
+    : [{ title: '', note: '', rows: filteredRows }];
+
+  const card = (r: GarageRowItem, lead = false) => {
+    const compared = comparedIds.includes(r.id);
+    return (
+      <li key={r.id} className="garage-card">
+        <Link href={`/car/${r.id}`} className="group block">
+          <div className={`overflow-hidden bg-surface ${compared ? 'outline outline-1 outline-titanium' : ''}`}>
+            <CarPhoto slug={r.id} label={`${r.make} ${r.model}, our 3D model`} eager={lead} className="car-photo" />
+          </div>
+          <span className={`mt-4 block font-serif leading-tight text-ivory group-hover:underline decoration-1 underline-offset-4 ${lead ? 'text-[32px] lg:text-[44px]' : 'text-[25px]'}`}>
+            {r.make} <em className="italic">{r.model}</em>
+          </span>
+          <span className="mt-1.5 block text-[14px] text-ivory-muted">
+            {[r.year, r.powertrain, r.powerKW && `${r.powerKW} kW`, r.accel0to100 && `0–100 km/h in ${r.accel0to100} s`].filter(Boolean).join(', ')}
+          </span>
+        </Link>
+        <div className="mt-3 flex items-center gap-5 text-[14px] text-ivory-muted">
+          <Link href={`/drive/${r.id}`} className="inline-flex min-h-[40px] items-center border border-[rgba(241,239,232,0.28)] px-5 text-ivory transition-colors hover:border-ivory" aria-label={`Drive the ${r.make} ${r.model}`}>Drive</Link>
+          <Link href={`/car/${r.id}/specs`} className="inline-flex items-center min-h-[40px] hover:text-ivory transition-colors" aria-label={`Specifications of the ${r.make} ${r.model}`}>Specifications</Link>
+          <label className="ml-auto inline-flex items-center gap-2 min-h-[40px] cursor-pointer hover:text-ivory">
+            <input type="checkbox" checked={compared} onChange={() => toggleCompare(r.id)} className="accent-ivory cursor-pointer" aria-label={`Compare ${r.make} ${r.model}`} />
+            Compare
+          </label>
+        </div>
+      </li>
+    );
+  };
+
   return (
     <div className="space-y-8">
+      {browsing && (
+        <ul className="grid gap-x-5 gap-y-10 pb-6 lg:grid-cols-2">{FEATURED.map((id) => initialRows.find((r) => r.id === id)).map((r) => r && card(r, true))}</ul>
+      )}
       {/* Search, Filters & Sort Toolbar */}
       <div className="space-y-4">
         <div className="flex flex-col md:flex-row gap-3">
@@ -175,10 +215,7 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
         <div className="flex flex-wrap justify-between items-center gap-3 text-[14px] text-ivory-muted">
           <div className="flex flex-wrap items-center gap-4">
             <span>
-              Showing <strong className="font-mono text-ivory">{filteredRows.length}</strong> of {counts.total} vehicles
-            </span>
-            <span className="hidden sm:inline font-mono text-[11px] text-stone">
-              {counts.mid} mid · {counts.rear} rear · {counts.ev} electric
+              Showing <strong className="font-mono text-ivory">{filteredRows.length}</strong> of {initialRows.length} cars
             </span>
           </div>
           <div className="flex items-center gap-4">
@@ -221,54 +258,15 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
               <X size={16} />
             </button>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
-            {comparedCars.map((c) => (
-              <div key={c.id} className="space-y-3">
-                <CarPhoto slug={c.id} label={`${c.make} ${c.model}, our 3D model`} />
-                <div className="border-b border-surface-border pb-2">
-                  <h4 className="font-serif text-xl text-ivory">
-                    {c.make} <span className="italic">{c.model}</span>
-                  </h4>
-                  <p className="text-xs text-stone font-mono">{c.year ?? '—'} · {c.layout}</p>
-                </div>
-                <table className="w-full text-xs">
-                  <tbody className="divide-y divide-surface-border">
-                    <tr>
-                      <td className="py-1.5 text-stone">Powertrain</td>
-                      <td className="py-1.5 text-right font-mono text-ivory">{c.powertrain}</td>
-                    </tr>
-                    <tr>
-                      <td className="py-1.5 text-stone">Overall length</td>
-                      <td className="py-1.5 text-right font-mono text-ivory">{c.lengthMM ? `${c.lengthMM} mm` : '—'}</td>
-                    </tr>
-                    <tr>
-                      <td className="py-1.5 text-stone">Wheelbase</td>
-                      <td className="py-1.5 text-right font-mono text-ivory">{c.wheelbaseMM ? `${c.wheelbaseMM} mm` : '—'}</td>
-                    </tr>
-                    <tr>
-                      <td className="py-1.5 text-stone">Published / derived / est.</td>
-                      <td className="py-1.5 text-right font-mono text-ivory">
-                        {c.evidence.published} / {c.evidence.derived} / {c.evidence.estimated}
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="py-1.5 text-stone">Model basis</td>
-                      <td className="py-1.5 text-right text-ivory">
-                        {c.id === DETAILED ? 'Detailed model' : hasMechanics(c.id) ? 'Own body and mechanical parts' : 'Own body, illustrative inside'}
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-                <Link
-                  href={`/car/${c.id}`}
-                  className="inline-flex items-center gap-1 text-xs text-titanium hover:underline pt-1"
-                >
-                  <span>Open 3D workbench</span>
-                  <ArrowRight size={11} />
-                </Link>
-              </div>
-            ))}
-          </div>
+          <SpecTable
+            cars={comparedCars}
+            rows={([
+              ['Year', (c) => c.year ?? '—'], ['Engine', (c) => c.powertrain], ['Layout', (c) => c.layout],
+              ['Peak power', (c) => (c.powerKW ? `${c.powerKW} kW` : '—')], ['0–100 km/h', (c) => (c.accel0to100 ? `${c.accel0to100} s` : '—')],
+              ['Length', (c) => (c.lengthMM ? `${c.lengthMM.toLocaleString('en-GB')} mm` : '—')], ['Wheelbase', (c) => (c.wheelbaseMM ? `${c.wheelbaseMM.toLocaleString('en-GB')} mm` : '—')],
+              ['Our model', (c) => (c.id === DETAILED ? 'Detailed' : hasMechanics(c.id) ? 'Own body and mechanical parts' : 'Own body, illustrative inside')],
+            ] as [string, (c: GarageRowItem) => string | number][]).map(([label, of]) => ({ label, values: comparedCars.map(of) }))}
+          />
         </div>
       )}
 
@@ -281,34 +279,14 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
           </p>
         </div>
       ) : (
-        <ul className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredRows.map((r, i) => {
-            const compared = comparedIds.includes(r.id);
-            return (
-              <li key={r.id} className="garage-card">
-                <Link href={`/car/${r.id}`} className="group block">
-                  <div className={`overflow-hidden bg-surface ${compared ? 'outline outline-1 outline-titanium' : ''}`}>
-                    <CarPhoto slug={r.id} label={`${r.make} ${r.model}, our 3D model`} eager={i < 6} className="car-photo" />
-                  </div>
-                  <span className="mt-4 block font-serif text-[25px] leading-tight text-ivory group-hover:underline decoration-1 underline-offset-4">
-                    {r.make} <em className="italic">{r.model}</em>
-                  </span>
-                  <span className="mt-1.5 block text-[14px] text-ivory-muted">
-                    {[r.year, r.powertrain, r.powerKW && `${r.powerKW} kW`, r.accel0to100 && `0–100 km/h in ${r.accel0to100} s`].filter(Boolean).join(', ')}
-                  </span>
-                </Link>
-                <div className="mt-2 flex items-center gap-6 text-[14px] text-ivory-muted">
-                  <Link href={`/drive/${r.id}`} className="inline-flex items-center min-h-[40px] hover:text-ivory transition-colors" aria-label={`Drive the ${r.make} ${r.model}`}>Drive</Link>
-                  <Link href={`/car/${r.id}/specs`} className="inline-flex items-center min-h-[40px] hover:text-ivory transition-colors" aria-label={`Specifications of the ${r.make} ${r.model}`}>Specifications</Link>
-                  <label className="ml-auto inline-flex items-center gap-2 min-h-[40px] cursor-pointer hover:text-ivory">
-                    <input type="checkbox" checked={compared} onChange={() => toggleCompare(r.id)} className="accent-ivory cursor-pointer" aria-label={`Compare ${r.make} ${r.model}`} />
-                    Compare
-                  </label>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+        <div className="space-y-20">
+          {groups.map(({ title, note, rows }) => (
+            <section key={title || 'all'}>
+              {title && <h2 className="mb-7 flex flex-wrap items-baseline gap-x-5 border-t border-surface-border pt-6 font-serif text-[36px] leading-none text-ivory lg:text-[48px]">{title}<span className="font-sans text-[14px] text-ivory-muted">{note}</span></h2>}
+              <ul className="grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{rows.map((r) => card(r))}</ul>
+            </section>
+          ))}
+        </div>
       )}
     </div>
   );

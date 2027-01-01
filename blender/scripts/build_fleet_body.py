@@ -213,7 +213,8 @@ def build(slug):
             lamp_unit(part, c, g[name], name, o)
     for k in (k for k in g if k.startswith("lamp_red")):
         pid = "15-62-{s}-tail-lamp-{word}"
-        part.sides(pid, k, "tail", halves(g[k], .012))
+        part.put(BODY, k + "Seat", "dark", recess(g[k], .022))
+        part.sides(pid, k, "tail", halves(inset(g[k], .005), .012))
     back = np.concatenate([q.p[(q.n[:, 0] > .35) & (q.d > L - .5)] for k, q in g.items() if k != "underside" and len(q.tri)])
 
     def face(x, y, r):
@@ -228,6 +229,12 @@ def build(slug):
         part.sides(pid, f"Round{i}", "tail", pair(drum((d - .05, x * HW, y), look, r, .050)))
         part.sides(pid, f"RoundCentre{i}", "tail" if o.get("round_plain") else "clear", pair(drum((d, x * HW, y), look, r * .42, .006)))
         part.sides(pid, f"RoundRing{i}", "chrome", pair(drum((d - .05, x * HW, y), look, r * 1.07, .044)))
+
+    if "reflector" in g and len(g["reflector"].tri):
+        part.put(BODY, "Reflectors", "tail", solid(g["reflector"], .004))
+    if "plate" in g and len(g["plate"].tri) and len(g["plate_blank"].tri):
+        part.put(BODY, "PlatePocket", "dark", recess(g["plate"], .020))
+        part.put(BODY, "PlateBlank", "numberplate", solid(inset(g["plate_blank"], .008), .004))
 
     # ── Openings
     for k in (k for k in g if k.startswith(("well", "pipe_well")) and len(g[k].tri)):

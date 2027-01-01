@@ -14,10 +14,10 @@ const records = Object.values(VEHICLE_REGISTRY as Record<string, any>);
 const total = records.length;
 
 const CHAPTERS: Chapter[] = [
-  { level: 1, view: 'three_quarter', title: 'Lift the body away', copy: 'The shell fades and the structure shows: cabin, roll hoops, suspension and engine, each where it sits in the car.' },
-  { level: 2, view: 'three_quarter', title: 'Pull the systems apart', copy: 'Engine, gearbox, brakes, cooling and fuel move clear of each other, so you can see what belongs to what.' },
-  { level: 3, view: 'rear_three_quarter', title: 'Down to single parts', copy: 'Pistons, valves, gear sets, springs. Pick any one to see its name, what it does and what it connects to.' },
-  { level: 4, view: 'rear_three_quarter', title: 'Then watch it run', copy: 'Crankshaft, rods, pistons and valves turn together, in firing order, at the speed you set.' },
+  { level: 1, view: 'three_quarter', mark: 'Body off', title: 'Lift the body away', copy: 'The shell fades and the structure shows: cabin, roll hoops, suspension and engine, each where it sits in the car.' },
+  { level: 2, view: 'three_quarter', mark: 'Systems', title: 'Pull the systems apart', copy: 'Engine, gearbox, brakes, cooling and fuel move clear of each other, so you can see what belongs to what.' },
+  { level: 3, view: 'rear_three_quarter', mark: 'Parts', title: 'Down to single parts', copy: 'Pistons, valves, gear sets, springs. Pick any one to see its name, what it does and what it connects to.' },
+  { level: 4, view: 'rear_three_quarter', mark: 'Running', title: 'Then watch it run', copy: 'Crankshaft, rods, pistons and valves turn together, in firing order, at the speed you set.' },
 ];
 
 const SHOWN = [
@@ -42,12 +42,6 @@ const LABELS = [
   { key: 'estimated', name: 'Estimated', copy: 'Our own approximation, and marked as one.', bar: 'bg-ivory-dim' },
 ] as const;
 
-const DRIVES = [
-  { href: `/drive/${HERO}`, title: 'Drive the circuit' },
-  { href: `/drive/${HERO}?cockpit=1`, title: 'Sit in the cockpit' },
-  { href: `/drive/${HERO}?mode=race`, title: 'Race the computer' },
-];
-
 const wrap = 'w-full max-w-7xl mx-auto px-5 sm:px-8';
 const primary = 'inline-flex items-center gap-2 px-6 min-h-[48px] bg-ivory text-background text-[15px] font-medium transition-opacity hover:opacity-90';
 const textLink = 'inline-flex items-center gap-2 min-h-[44px] text-[15px] text-ivory underline decoration-ivory-dim decoration-1 underline-offset-[6px] hover:decoration-ivory transition-colors';
@@ -60,18 +54,20 @@ export default function HomePage() {
       <main className="flex-1">
         <div className={wrap}>
           <DissectionStory chapters={CHAPTERS}>
-            <section className="min-h-[calc(100svh-56px)] flex flex-col justify-end lg:justify-center pb-10 lg:pb-16 max-w-xl">
-              <h1 className="font-serif text-[58px] sm:text-[84px] lg:text-[108px] leading-[0.9] tracking-tight">
+            <section className="flex h-full flex-col justify-end pb-9 lg:justify-between lg:pb-28 lg:pt-10">
+              <h1 className="font-serif text-[62px] leading-[0.86] tracking-tight sm:text-[92px] lg:whitespace-nowrap lg:text-[min(11.6vw,172px)]">
                 {total} cars, <em className="italic">taken apart</em>
               </h1>
-              <p className="mt-6 text-[17px] leading-[1.6] text-ivory/80 max-w-md">
-                Open any of them in 3D, lift off the bodywork and see the machinery underneath, one part at a time.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-                <Link href={WORKBENCH} className={primary}>
-                  Take apart the 911 GT3 RS <ArrowRight size={16} aria-hidden />
-                </Link>
-                <Link href="/garage" className={textLink}>See all {total} cars</Link>
+              <div className="mt-6 flex flex-col gap-x-10 gap-y-6 lg:mt-0 lg:flex-row lg:items-end lg:justify-between">
+                <p className="max-w-[300px] text-[16px] leading-[1.55] text-ivory/80 lg:text-[17px]">
+                  Open any of them in 3D, lift off the bodywork and see the machinery underneath.
+                </p>
+                <div className="flex flex-wrap items-center gap-x-7 gap-y-2">
+                  <Link href={WORKBENCH} className={primary}>
+                    Take apart the 911 <ArrowRight size={16} aria-hidden />
+                  </Link>
+                  <Link href="/garage" className={textLink}>See all {total} cars</Link>
+                </div>
               </div>
             </section>
           </DissectionStory>
@@ -106,15 +102,16 @@ export default function HomePage() {
           <section className="relative border-y border-surface-border overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={publicUrl('/photos/drive.webp')} alt="The 911 on the circuit, seen from behind" width={1600} height={900} loading="lazy" decoding="async" className="block w-full h-[78vh] min-h-[460px] object-cover object-[72%_center] lg:object-center" />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-[rgba(14,13,11,0.35)] to-transparent" />
             <div className="absolute inset-x-0 bottom-0">
               <div className={`${wrap} pb-12 lg:pb-16`}>
                 <h2 className="font-serif text-[44px] lg:text-[72px] leading-[0.95]">Put it back together <em className="italic">and drive it</em></h2>
                 <p className="mt-4 text-[16px] leading-[1.6] text-ivory/85 max-w-lg">
-                  Every car runs on the test circuit, with handling estimated from its weight, power and tyres.
+                  Three kilometres of circuit, for every car here. Each reaches 100 km/h in its recorded time. Set a lap, or race three rivals of the same pace.
                 </p>
-                <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2">
-                  {DRIVES.map((d) => <Link key={d.title} href={d.href} className={textLink}>{d.title}</Link>)}
+                <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-2">
+                  <Link href={`/drive/${HERO}`} className={primary}>Drive the 911 <ArrowRight size={16} aria-hidden /></Link>
+                  <Link href="/garage" className={textLink}>Choose another car</Link>
                 </div>
               </div>
             </div>
@@ -157,7 +154,7 @@ export default function HomePage() {
                 The 3D models are our own, drawn by eye to recorded dimensions. They are not manufacturer CAD, and Car Dissect is not connected with any car maker.
               </p>
               <nav aria-label="Footer" className="flex flex-wrap gap-x-7 gap-y-2">
-                {[['/garage', 'Garage'], ['/compare', 'Compare'], ['/multiplayer', 'Multiplayer'], ['/coding-system', 'Part codes'], ['/about', 'Sources and licences']].map(([href, label]) => (
+                {[['/garage', 'Garage'], ['/compare', 'Compare'], ['/coding-system', 'Part codes'], ['/about', 'Sources and licences']].map(([href, label]) => (
                   <Link key={href} href={href} className="hover:text-ivory min-h-[32px]">{label}</Link>
                 ))}
               </nav>

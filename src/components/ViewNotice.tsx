@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { useUIStore } from '../stores/uiStore';
 
 interface ViewNoticeProps {
   slug: string;
@@ -17,28 +18,28 @@ interface ViewNoticeProps {
 
 /** Says what the 3D view is and links to the car's sourced specifications. */
 export function ViewNotice({ slug, carName, illustrative, ownBody = false, ownMechanics = false, hidden = false, brief = false }: ViewNoticeProps) {
+  const backdrop = useUIStore((s) => s.studioBackdrop);
   const specs = (
     <Link href={`/car/${slug}/specs`} className="text-ivory underline underline-offset-2">
       <span className="sm:hidden">Sources</span>
       <span className="hidden sm:inline">Specifications and sources</span>
     </Link>
   );
+  const first = !illustrative
+    ? 'Our own model, built to published dimensions. Not manufacturer CAD.'
+    : ownMechanics ? 'Our own model of this car, drawn by eye. The cabin is illustrative.' : ownBody ? 'Our own body, drawn by eye. What is inside is illustrative.' : 'Illustrative, not a model of the real car.';
   return (
-    <div className={`absolute bottom-3 left-3 z-20 max-w-[calc(100%-1.5rem)] border border-surface-border bg-surface px-3 py-2 text-[13px] leading-snug text-ivory-muted pointer-events-auto sm:left-4 sm:max-w-2xl ${hidden ? 'hidden' : ''}`}>
-      {illustrative ? (
-        <p>
-          {ownMechanics ? 'Our own model of the body and the mechanical parts, drawn by eye to the car\u2019s dimensions. The cabin is illustrative. Not manufacturer CAD.' : ownBody ? 'Body: our own model, drawn by eye to the car\u2019s dimensions. What is inside is illustrative.' : 'Illustrative, not a model of the real car.'}{' '}
-          <span className={brief ? 'hidden' : 'hidden sm:inline'}>
-            {ownBody ? 'The layout is drawn' : 'Drawn'} from the {carName}&apos;s dimensions and layout ({illustrative.summary}).
-            {illustrative.defaultsUsed.length > 0 && <> Typical values stand in for {illustrative.defaultsUsed.join(', ').toLowerCase()}.</>}{' '}
-          </span>
-          {specs}
-        </p>
-      ) : (
-        <p>
-          Our own model, built to published dimensions. Not manufacturer CAD. {specs}
-        </p>
+    <div data-studio={backdrop} className={`pointer-events-auto absolute bottom-2 left-4 z-20 max-w-[calc(100%-2rem)] text-[13px] leading-snug text-ivory-muted sm:bottom-3 sm:left-7 sm:max-w-xl ${hidden ? 'hidden' : ''}`}>
+      {illustrative && !brief && (
+        <details className="group">
+          <summary className="inline cursor-pointer list-none">{first} <span className="underline underline-offset-2">How it was drawn</span></summary>
+          <p className="mt-1.5 border border-surface-border bg-surface p-3 text-ivory-muted">
+            Not manufacturer CAD. {ownBody ? 'The layout is drawn' : 'Drawn'} from the {carName}&apos;s dimensions and layout ({illustrative.summary}).
+            {illustrative.defaultsUsed.length > 0 && <> Typical values stand in for {illustrative.defaultsUsed.join(', ').toLowerCase()}.</>}{' '}{specs}
+          </p>
+        </details>
       )}
+      {(!illustrative || brief) && <p>{first} {specs}</p>}
     </div>
   );
 }
