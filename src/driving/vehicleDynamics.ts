@@ -164,25 +164,38 @@ function slice(s: VehicleDynamicState, input: VehicleControlInput, cfg: DrivingV
   s.pitchDeg = clamp(s.pitchDeg + s.pitchRate * h, -5, 5);
   s.rollDeg = clamp(s.rollDeg + s.rollRate * h, -6, 6);
 
-  meetBarrier(s, track);
+  meetBarrier(s, track, h);
 }
 
 /** Half a car's width, so paint meets the rail rather than the middle of the car. */
 const SIDE_M = 0.95;
 
-function meetBarrier(s: VehicleDynamicState, track: TrackDefinition): void {
+/** What rubbing along a rail takes off a car's speed each second, in m/s. */
+const RAIL_DRAG = 7.5;
+
+function meetBarrier(s: VehicleDynamicState, track: TrackDefinition, h: number): void {
   const road = projectOntoTrack(track, s.x, s.z);
   const sp = road.sample;
   s.y = sp.y;
   s.trackS = road.s;
   const facing = Math.sin(s.yaw) * sp.tx + Math.cos(s.yaw) * sp.tz;
   s.slopeRad = Math.atan(sp.slope) * facing;
+  s.scrapeMS *= Math.exp(-12 * h);
   const wall = sp.barrierHalf - SIDE_M;
   if (Math.abs(road.lateral) <= wall) return;
   const side = Math.sign(road.lateral);
   s.x = sp.x + sp.nx * side * wall;
   s.z = sp.z + sp.nz * side * wall;
   const into = (s.vx * sp.nx + s.vz * sp.nz) * side;
+  const rub = s.vx * sp.tx + s.vz * sp.tz;
+  if (into > 0) {
+    const drag = Math.min(Math.abs(rub), RAIL_DRAG * h) * Math.sign(rub);
+    s.vx -= drag * sp.tx;
+    s.vz -= drag * sp.tz;
+    s.scrapeMS = Math.abs(rub);
+    s.scrapeX = s.x + sp.nx * side * SIDE_M;
+    s.scrapeZ = s.z + sp.nz * side * SIDE_M;
+  }
   if (into <= 0.15) return;
   const bounce = Math.abs(sp.curvature) > 0.0065 ? 0.1 : 0.2; // tyre wall or steel rail
   s.vx -= (1 + bounce) * into * side * sp.nx;
@@ -210,21 +223,28 @@ function meetBarrier(s: VehicleDynamicState, track: TrackDefinition): void {
   s.damage.lastImpactZone = zone;
 }
 
-/** Counts laps. Every checkpoint has to be passed in order, so a lap cannot be cut short. */
-function countLap(s: VehicleDynamicState, track: TrackDefinition, raceTimeSec: number, totalLaps: number): void {
+/** A wheel's width past the kerb, measured at the middle of the car: beyond this all four wheels are off the road. */
+const OFF_ROAD_M = 1.9;
+
+/** Counts laps. Every checkpoint has to be passed in order, so a lap cannot be cut short; `before` is where the car was a moment ago. */
+function countLap(s: VehicleDynamicState, track: TrackDefinition, before: number, raceTimeSec: number, totalLaps: number): void {
+  if (s.lapCounts && Math.abs(projectOntoTrack(track, s.x, s.z).lateral) > track.roadHalfM + OFF_ROAD_M) s.lapCounts = false;
   const at = Math.floor(s.trackS * track.checkpointCount) % track.checkpointCount;
-  if (at === s.nextCheckpoint) {
+  // The first lap begins at the line itself, wherever the car was put down
+  if (at === s.nextCheckpoint && (s.lapStarted || (before > 0.9 && s.trackS < 0.1))) {
     if (at === 0) {
       if (!s.lapStarted) s.lapStarted = true;
       else {
         s.lastLapSec = raceTimeSec - s.lapStartSec;
-        s.bestLapSec = s.bestLapSec === null ? s.lastLapSec : Math.min(s.bestLapSec, s.lastLapSec);
+        s.lastLapCounts = s.lapCounts;
+        if (s.lapCounts) s.bestLapSec = s.bestLapSec === null ? s.lastLapSec : Math.min(s.bestLapSec, s.lastLapSec);
         if (s.lap >= totalLaps && !s.finished) {
           s.finished = true;
           s.finishTimeSec = raceTimeSec;
         } else s.lap += 1;
       }
       s.lapStartSec = raceTimeSec;
+      s.lapCounts = true;
     }
     s.nextCheckpoint = (at + 1) % track.checkpointCount;
   }
@@ -257,7 +277,7 @@ export function stepVehicleDynamics(
   }
   const slices = clamp(Math.ceil(dt * 120 - 1e-6), 1, 40);
   for (let k = 0; k < slices; k++) slice(s, input, cfg, track, dt / slices);
-  countLap(s, track, raceTimeSec, totalLaps);
+  countLap(s, track, state.trackS, raceTimeSec, totalLaps);
 
   // Heat and fuel
   const load = s.throttle * (s.rpm / Math.max(1, cfg.redlineRPM));
@@ -327,6 +347,6 @@ export function putOnTrack(s: VehicleDynamicState, track: TrackDefinition, keepL
   return {
     ...s, x: sample.x, y: sample.y, z: sample.z, yaw: Math.atan2(sample.tx, sample.tz), vx: 0, vz: 0, speedMS: 0, speedKMH: 0, yawRate: 0, gear: 1, shiftLeftS: 0,
     steerAngleRad: 0, pitchDeg: 0, rollDeg: 0, pitchRate: 0, rollRate: 0, latG: 0, longG: 0, slipFront: 0, slipRear: 0, damage: createZeroDamage(),
-    ...(keepLap ? {} : { lapStarted: false, nextCheckpoint: 0 }),
+    ...(keepLap ? {} : { lapStarted: false, nextCheckpoint: 0, lapCounts: true }),
   };
 }

@@ -9,7 +9,7 @@
   "category": "electric",
   "assemblyLocation": "Zuffenhausen, Stuttgart, Germany",
   "layout": "Rear-AWD",
-  "structureType": "aluminum_spaceframe",
+  "structureType": "steel_aluminum_monocoque",
   "torsionalRigidityNMPerDeg": {
     "value": 42000,
     "unit": "Nm/deg",

@@ -92,7 +92,7 @@
     }
   },
   "templateAudit": {
-    "synthesizedPartsCount": 281,
+    "synthesizedPartsCount": 244,
     "usesSharedFleetShell": true,
     "defaultsUsed": [],
     "bespokeSubsystems": [],
@@ -188,7 +188,7 @@
       "id": "dissection",
       "dimension": "Exploded assembly & separation",
       "status": "pass",
-      "note": "281 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+      "note": "244 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
     },
     {
       "id": "intelligence",

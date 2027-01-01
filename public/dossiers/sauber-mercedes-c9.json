@@ -11,7 +11,7 @@
     "productionEnd": 1990,
     "category": "icon",
     "layout": "Mid-RWD",
-    "structureType": "aluminum_spaceframe",
+    "structureType": "aluminum_monocoque",
     "assemblyLocation": "Hinwil, Zurich, Switzerland / Stuttgart, Germany",
     "torsionalRigidityNMPerDeg": 18500
   },
@@ -84,7 +84,7 @@
     }
   },
   "templateAudit": {
-    "synthesizedPartsCount": 243,
+    "synthesizedPartsCount": 215,
     "usesSharedFleetShell": true,
     "defaultsUsed": [
       "Front tyre size",
@@ -136,7 +136,7 @@
       "id": "chassis",
       "dimension": "Chassis & structural frame",
       "status": "partial",
-      "note": "Documented structure: aluminum_spaceframe. Rendered as procedural rails/floor/bulkheads."
+      "note": "Documented structure: aluminum_monocoque. Rendered as procedural rails/floor/bulkheads."
     },
     {
       "id": "powertrain",
@@ -184,7 +184,7 @@
       "id": "dissection",
       "dimension": "Exploded assembly & separation",
       "status": "pass",
-      "note": "243 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+      "note": "215 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
     },
     {
       "id": "intelligence",

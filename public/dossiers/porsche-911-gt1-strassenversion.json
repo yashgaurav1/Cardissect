@@ -11,7 +11,7 @@
     "productionEnd": 1998,
     "category": "icon",
     "layout": "Mid-RWD",
-    "structureType": "carbon_monocoque",
+    "structureType": "steel_monocoque",
     "assemblyLocation": "Weissach, Baden-Württemberg, Germany",
     "torsionalRigidityNMPerDeg": 16000
   },
@@ -84,7 +84,7 @@
     }
   },
   "templateAudit": {
-    "synthesizedPartsCount": 245,
+    "synthesizedPartsCount": 218,
     "usesSharedFleetShell": true,
     "defaultsUsed": [],
     "bespokeSubsystems": [],
@@ -133,7 +133,7 @@
       "id": "chassis",
       "dimension": "Chassis & structural frame",
       "status": "partial",
-      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+      "note": "Documented structure: steel_monocoque. Rendered as procedural rails/floor/bulkheads."
     },
     {
       "id": "powertrain",
@@ -181,7 +181,7 @@
       "id": "dissection",
       "dimension": "Exploded assembly & separation",
       "status": "pass",
-      "note": "245 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+      "note": "218 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
     },
     {
       "id": "intelligence",

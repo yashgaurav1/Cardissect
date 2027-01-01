@@ -9,7 +9,7 @@
   "category": "icon",
   "assemblyLocation": "Maranello, Modena, Italy",
   "layout": "Mid-RWD",
-  "structureType": "carbon_monocoque",
+  "structureType": "tubular_spaceframe",
   "torsionalRigidityNMPerDeg": {
     "value": 11000,
     "unit": "Nm/deg",

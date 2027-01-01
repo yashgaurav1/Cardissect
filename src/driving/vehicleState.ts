@@ -57,6 +57,13 @@ export interface VehicleDynamicState {
   lapStartSec: number;
   lastLapSec: number | null;
   bestLapSec: number | null;
+  /** False once all four wheels have left the road in this lap; such a lap is timed but never kept as a best. */
+  lapCounts: boolean;
+  lastLapCounts: boolean;
+  /** Speed along a barrier the car is rubbing, and where they touch. */
+  scrapeMS: number;
+  scrapeX: number;
+  scrapeZ: number;
   finished: boolean;
   finishTimeSec: number | null;
   progressScore: number;
@@ -118,6 +125,11 @@ export function createInitialVehicleState(x: number, z: number, yaw: number, cfg
     lapStartSec: 0,
     lastLapSec: null,
     bestLapSec: null,
+    lapCounts: true,
+    lastLapCounts: true,
+    scrapeMS: 0,
+    scrapeX: 0,
+    scrapeZ: 0,
     finished: false,
     finishTimeSec: null,
     progressScore: 0,

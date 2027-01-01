@@ -11,7 +11,7 @@
     "productionEnd": 1994,
     "category": "icon",
     "layout": "Mid-RWD",
-    "structureType": "carbon_monocoque",
+    "structureType": "aluminum_monocoque",
     "assemblyLocation": "Bloxham, Oxfordshire, England",
     "torsionalRigidityNMPerDeg": 12500
   },
@@ -84,7 +84,7 @@
     }
   },
   "templateAudit": {
-    "synthesizedPartsCount": 236,
+    "synthesizedPartsCount": 212,
     "usesSharedFleetShell": true,
     "defaultsUsed": [],
     "bespokeSubsystems": [],
@@ -132,7 +132,7 @@
       "id": "chassis",
       "dimension": "Chassis & structural frame",
       "status": "partial",
-      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+      "note": "Documented structure: aluminum_monocoque. Rendered as procedural rails/floor/bulkheads."
     },
     {
       "id": "powertrain",
@@ -180,7 +180,7 @@
       "id": "dissection",
       "dimension": "Exploded assembly & separation",
       "status": "pass",
-      "note": "236 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+      "note": "212 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
     },
     {
       "id": "intelligence",

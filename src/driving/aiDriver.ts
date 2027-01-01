@@ -28,7 +28,9 @@ export function computeAIControl(
   track: TrackDefinition,
   difficulty: AIDifficulty,
   others: VehicleDynamicState[],
-  laneOffsetM = 0
+  laneOffsetM = 0,
+  /** 1 = drives as well as it can; a little less when the player has dropped far behind. */
+  effort = 1
 ): VehicleControlInput {
   const here = projectOntoTrack(track, state.x, state.z);
   const list = track.samples;
@@ -54,7 +56,7 @@ export function computeAIControl(
   const angle = -soon.lineCurvature * cfg.wheelbaseM * 1.15 + nose * 0.75 + Math.atan((wide * 0.9) / (6 + state.speedMS));
   const steer = Math.max(-1, Math.min(1, angle / steerLimit(cfg, state.speedMS)));
 
-  const spare = safeSpeed(cfg, track, here.index, state.speedMS, NERVE[difficulty]) - state.speedMS;
+  const spare = safeSpeed(cfg, track, here.index, state.speedMS, NERVE[difficulty] * effort) - state.speedMS;
   const throttle = spare > 0 ? Math.min(1, 0.25 + spare / 5) * (1 - Math.min(0.5, Math.abs(steer) * 0.35)) : 0;
   const brake = spare < -0.8 ? Math.min(1, (-spare - 0.5) / 5) : 0;
   return { throttle, brake, steer, handbrake: false };

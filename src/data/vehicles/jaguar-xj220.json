@@ -9,7 +9,7 @@
   "category": "icon",
   "assemblyLocation": "Bloxham, Oxfordshire, England",
   "layout": "Mid-RWD",
-  "structureType": "carbon_monocoque",
+  "structureType": "aluminum_monocoque",
   "torsionalRigidityNMPerDeg": {
     "value": 12500,
     "unit": "Nm/deg",

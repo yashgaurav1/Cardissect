@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "slug": "porsche-911-gt3-rs-992",
   "classification": "Stand-in + Procedural",
-  "assetSource": "Stand-in shell (CarConcept (stand-in geometry, not a Porsche), CC BY 4.0) + 9 bespoke procedural system GLBs (298 indexed nodes)",
+  "assetSource": "Stand-in shell (CarDissect 911 GT3 RS study, Original work) + 9 bespoke procedural system GLBs (298 indexed nodes)",
   "identity": {
     "make": "Porsche",
     "model": "911 GT3 RS",

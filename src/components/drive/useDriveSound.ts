@@ -33,7 +33,7 @@ export function useDriveSound(cfg: VehicleAudioConfig, on: boolean) {
       if (s.damage.lastImpactMS > 1.8) world.current?.playCollisionImpact(s.damage.lastImpactMS);
     }
     gear.current = s.gear;
-    const slide = Math.max(0, Math.max(s.slipFront, s.slipRear) - 0.8) * 0.75 + (s.absActive ? 0.25 : 0);
+    const slide = Math.max(0, Math.max(s.slipFront, s.slipRear) - 0.8) * 0.75 + (s.absActive ? 0.25 : 0) + Math.min(1, s.scrapeMS / 25);
     world.current?.update(s.speedKMH, Math.min(1, slide), 0.55, silent, s.surface, seated);
   }, [on, cfg]);
 

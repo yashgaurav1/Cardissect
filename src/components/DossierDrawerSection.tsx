@@ -67,13 +67,13 @@ export function DossierDrawerSection() {
           {data && data.slug === slug && (
             <>
               <div className="flex items-center justify-between gap-2 border-b border-surface-border pb-1.5">
-                <span className="font-mono text-[10px] uppercase text-stone">Asset class</span>
-                <span className="border border-titanium px-1.5 py-0.5 font-mono text-[10px] text-ivory">
+                <span className="font-mono text-[12px] uppercase text-stone">Asset class</span>
+                <span className="border border-titanium px-1.5 py-0.5 font-mono text-[12px] text-ivory">
                   {data.classification}
                 </span>
               </div>
               <p className="text-[11px] leading-snug text-ivory-muted">{data.assetSource}</p>
-              <div className="grid grid-cols-3 gap-1 pt-0.5 font-mono text-[10px] text-center">
+              <div className="grid grid-cols-3 gap-1 pt-0.5 font-mono text-[12px] text-center">
                 <div className="border border-surface-border py-1">
                   <div className="text-ivory">{data.provenance.published}</div>
                   <div className="text-stone">pub</div>
@@ -87,12 +87,12 @@ export function DossierDrawerSection() {
                   <div className="text-stone">est</div>
                 </div>
               </div>
-              <div className="flex items-center justify-between text-[10px] font-mono text-stone">
+              <div className="flex items-center justify-between text-[12px] font-mono text-stone">
                 <span>15 gates: {data.gateCounts.pass} pass · {data.gateCounts.partial} partial · {data.gateCounts.gap} gap</span>
               </div>
               <ul className="space-y-1 max-h-36 overflow-y-auto border-t border-surface-border pt-1.5 pr-1">
                 {data.qualityGates.map((g) => (
-                  <li key={g.id} className="flex items-start justify-between gap-2 text-[10px] leading-tight">
+                  <li key={g.id} className="flex items-start justify-between gap-2 text-[12px] leading-tight">
                     <span className="text-ivory-muted">{g.dimension}</span>
                     <span className={`font-mono uppercase shrink-0 ${g.status === 'pass' ? 'text-ivory' : 'text-stone'}`}>
                       {g.status}
@@ -101,7 +101,7 @@ export function DossierDrawerSection() {
                 ))}
               </ul>
               {data.templateAudit.limitations.length > 0 && (
-                <p className="text-[10px] leading-snug text-stone border-t border-surface-border pt-1.5">
+                <p className="text-[12px] leading-snug text-stone border-t border-surface-border pt-1.5">
                   {data.templateAudit.limitations[0]}
                 </p>
               )}

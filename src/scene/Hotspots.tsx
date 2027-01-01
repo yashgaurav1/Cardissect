@@ -6,6 +6,7 @@ import { Html } from '@react-three/drei';
 import * as THREE from 'three';
 import { useVehicleStore } from '../stores/vehicleStore';
 import { isLightStudio, useUIStore } from '../stores/uiStore';
+import { visibleAnchor } from './visibleAnchor';
 import { FEATURED_PART_ID } from '../data/partStories';
 import { hasDedicatedModule } from '../vehicles/dedicated';
 import { getFleetModel } from '../vehicles/fleet/fleetModel';
@@ -230,7 +231,12 @@ export function Hotspots() {
 
     for (const item of items3D) {
       const live = liveMeshes.get(item.id);
-      if (live) {
+      // A system's label may point at any of its parts, so pick one that can be seen
+      const seen = level <= 2 ? visibleAnchor(item.id, liveMeshes, scene, camera) : null;
+      if (!seen && level === 1 && live) continue; // behind the cabin from here: no label rather than a wrong one
+      if (seen) {
+        v.copy(seen);
+      } else if (live) {
         box.setFromObject(live);
         box.getCenter(v);
       } else {
@@ -268,7 +274,7 @@ export function Hotspots() {
     });
 
     setPlacedLabels(placed);
-  }, [items3D, size.width, size.height, camera, scene, selectedPartId]);
+  }, [items3D, size.width, size.height, camera, scene, selectedPartId, level]);
 
   // Parts keep moving for up to ~1.6 s after a level or explode change: lay out again once they settle.
   useEffect(() => {

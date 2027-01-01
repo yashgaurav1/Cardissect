@@ -242,7 +242,7 @@ export function CameraRig({ controlsRef, framing, modelSlug }: CameraRigProps) {
     const isDedicated = modelSlug ? hasDedicatedModule(modelSlug) : false;
     const explodePullback = isDedicated
       ? (1 + 0.35 * Math.min(1, Math.max(0, settledExplode)))
-      : (1 + 0.92 * Math.min(1, settledExplode / 0.45) + 0.35 * Math.max(0, (settledExplode - 0.45) / 0.55));
+      : (1 + 0.92 * Math.min(1, settledExplode / 0.45) + 0.15 * Math.max(0, (settledExplode - 0.45) / 0.55));
     // On a tablet the label columns need room beside the exploded car.
     const labelRoom = isExploded && size.width >= 640 && size.width < 1024 ? 1.2 : 1;
     // The landing car sits below the headline, as large as the window allows.

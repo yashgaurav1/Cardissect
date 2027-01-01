@@ -27,7 +27,7 @@ export function VehicleContextCard({ vehicle, partName, systemCode }: VehicleCon
               <dd className="text-right font-mono text-ivory leading-snug">
                 {line.value}
                 {line.confidence && (
-                  <span className="ml-1.5 text-[10px] text-stone lowercase">({line.confidence})</span>
+                  <span className="ml-1.5 text-[12px] text-stone lowercase">({line.confidence})</span>
                 )}
               </dd>
             </div>

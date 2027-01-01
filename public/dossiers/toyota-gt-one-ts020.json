@@ -84,7 +84,7 @@
     }
   },
   "templateAudit": {
-    "synthesizedPartsCount": 245,
+    "synthesizedPartsCount": 219,
     "usesSharedFleetShell": true,
     "defaultsUsed": [
       "Front tyre size",
@@ -184,7 +184,7 @@
       "id": "dissection",
       "dimension": "Exploded assembly & separation",
       "status": "pass",
-      "note": "245 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+      "note": "219 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
     },
     {
       "id": "intelligence",

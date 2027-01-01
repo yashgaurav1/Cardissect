@@ -12,13 +12,15 @@ const angle = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
  * The follow cameras stay a fixed distance from the car and only swing round it late, so the car keeps its size
  * and a slide shows its side. Speed widens the lens and lowers the view; forces nudge it.
  */
-export function DriveCamera({ mode, stateRef, eye, noseM }: {
+export function DriveCamera({ mode, stateRef, eye, noseM, roofM }: {
   mode: DriveCameraMode;
   stateRef: React.MutableRefObject<VehicleDynamicState>;
   /** Driver's eye in the car's own frame: right, up, back. */
   eye: [number, number, number];
   /** Centre of the car to just ahead of its nose. */
   noseM: number;
+  /** The car's height: the follow cameras look over the roof, so it never covers the road ahead. */
+  roofM: number;
 }) {
   const swing = useRef<number | null>(null);
   const lastMode = useRef(mode);
@@ -63,7 +65,7 @@ export function DriveCamera({ mode, stateRef, eye, noseM }: {
       swing.current += angle(target - swing.current) * (1 - Math.exp(-(3.4 + fast * 3.2) * dt));
       const close = mode === 'close';
       const back = (close ? 4.5 : 5.7) + fast * 0.35 + pull.current * (close ? 0.18 : 0.32);
-      const up = (close ? 1.15 : 1.45) - fast * 0.2;
+      const up = roofM + (close ? 0.36 : 0.66) - fast * 0.1;
       const [f0, f1] = [Math.sin(swing.current), Math.cos(swing.current)];
       const drift = side.current * 0.16;
       const ground = s.y - Math.sin(s.slopeRad) * back;

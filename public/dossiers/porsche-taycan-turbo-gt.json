@@ -11,7 +11,7 @@
     "productionEnd": null,
     "category": "electric",
     "layout": "Rear-AWD",
-    "structureType": "aluminum_spaceframe",
+    "structureType": "steel_aluminum_monocoque",
     "assemblyLocation": "Zuffenhausen, Stuttgart, Germany",
     "torsionalRigidityNMPerDeg": 42000
   },
@@ -78,7 +78,7 @@
     }
   },
   "templateAudit": {
-    "synthesizedPartsCount": 187,
+    "synthesizedPartsCount": 176,
     "usesSharedFleetShell": true,
     "defaultsUsed": [],
     "bespokeSubsystems": [],
@@ -126,7 +126,7 @@
       "id": "chassis",
       "dimension": "Chassis & structural frame",
       "status": "partial",
-      "note": "Documented structure: aluminum_spaceframe. Rendered as procedural rails/floor/bulkheads."
+      "note": "Documented structure: steel_aluminum_monocoque. Rendered as procedural rails/floor/bulkheads."
     },
     {
       "id": "powertrain",
@@ -174,7 +174,7 @@
       "id": "dissection",
       "dimension": "Exploded assembly & separation",
       "status": "pass",
-      "note": "187 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+      "note": "176 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
     },
     {
       "id": "intelligence",

@@ -38,7 +38,7 @@ export class LapTimer {
       return null;
     }
     if (s.lapStartSec !== this.lapStart) {
-      if (this.lapStart >= 0 && s.lastLapSec && this.splits.length > MARKS * 0.9) this.finish(s.lastLapSec);
+      if (this.lapStart >= 0 && s.lastLapSec && s.lastLapCounts && this.splits.length > MARKS * 0.9) this.finish(s.lastLapSec);
       this.splits = [];
       this.lapStart = s.lapStartSec;
     }

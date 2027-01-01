@@ -54,11 +54,11 @@ function ArchitectureDiagram({ kind }: { kind: ComparisonGroup['diagram'] }) {
     <svg viewBox="0 0 360 54" className="w-full max-w-md h-auto text-ivory-muted" role="img" aria-label={`Architecture schematic: ${kind}`}>
       {kind === 'flat-inline' && (
         <>
-          <text x="14" y="14" fill="var(--text-muted)" fontSize="10.5" fontFamily="monospace">FLAT-6 (180°)</text>
+          <text x="14" y="14" fill="var(--text-muted)" fontSize="12" fontFamily="var(--font-sans), sans-serif">FLAT-6 (180°)</text>
           <rect x="30" y="22" width="16" height="20" fill="none" stroke="var(--accent-metal)" strokeWidth="1.2" />
           <line x1="12" y1="32" x2="30" y2="32" stroke="var(--text-ivory)" strokeWidth="2.5" />
           <line x1="46" y1="32" x2="64" y2="32" stroke="var(--text-ivory)" strokeWidth="2.5" />
-          <text x="200" y="14" fill="var(--text-muted)" fontSize="10.5" fontFamily="monospace">INLINE-6 (0°)</text>
+          <text x="200" y="14" fill="var(--text-muted)" fontSize="12" fontFamily="var(--font-sans), sans-serif">INLINE-6 (0°)</text>
           <rect x="202" y="24" width="110" height="14" fill="none" stroke="var(--accent-metal)" strokeWidth="1.2" />
           {[214, 232, 250, 268, 286, 304].map((x) => (
             <circle key={x} cx={x} cy={31} r="4.5" fill="none" stroke="var(--text-ivory)" strokeWidth="1.2" />
@@ -67,10 +67,10 @@ function ArchitectureDiagram({ kind }: { kind: ComparisonGroup['diagram'] }) {
       )}
       {kind === 'na-turbo' && (
         <>
-          <text x="14" y="14" fill="var(--text-muted)" fontSize="10.5" fontFamily="monospace">NA INTAKE</text>
+          <text x="14" y="14" fill="var(--text-muted)" fontSize="12" fontFamily="var(--font-sans), sans-serif">NA INTAKE</text>
           <line x1="14" y1="32" x2="115" y2="32" stroke="var(--text-ivory)" strokeWidth="1.5" />
           <rect x="115" y="22" width="34" height="20" fill="none" stroke="var(--accent-metal)" strokeWidth="1.2" />
-          <text x="200" y="14" fill="var(--text-muted)" fontSize="10.5" fontFamily="monospace">TURBO BOOST</text>
+          <text x="200" y="14" fill="var(--text-muted)" fontSize="12" fontFamily="var(--font-sans), sans-serif">TURBO BOOST</text>
           <circle cx="222" cy="32" r="9" fill="none" stroke="var(--accent-metal)" strokeWidth="1.3" />
           <line x1="231" y1="32" x2="295" y2="32" stroke="var(--text-ivory)" strokeWidth="1.8" />
           <rect x="295" y="22" width="34" height="20" fill="none" stroke="var(--accent-metal)" strokeWidth="1.2" />
@@ -79,11 +79,11 @@ function ArchitectureDiagram({ kind }: { kind: ComparisonGroup['diagram'] }) {
       )}
       {kind === 'rwd-awd' && (
         <>
-          <text x="14" y="14" fill="var(--text-muted)" fontSize="10.5" fontFamily="monospace">RWD</text>
+          <text x="14" y="14" fill="var(--text-muted)" fontSize="12" fontFamily="var(--font-sans), sans-serif">RWD</text>
           <line x1="40" y1="32" x2="120" y2="32" stroke="var(--accent-metal)" strokeWidth="1.6" />
           <line x1="120" y1="20" x2="120" y2="44" stroke="var(--accent-metal)" strokeWidth="2.2" />
           <line x1="40" y1="20" x2="40" y2="44" stroke="var(--text-muted)" strokeOpacity="0.4" strokeWidth="1.5" />
-          <text x="200" y="14" fill="var(--text-muted)" fontSize="10.5" fontFamily="monospace">AWD</text>
+          <text x="200" y="14" fill="var(--text-muted)" fontSize="12" fontFamily="var(--font-sans), sans-serif">AWD</text>
           <line x1="224" y1="32" x2="314" y2="32" stroke="var(--accent-metal)" strokeWidth="1.8" />
           <line x1="224" y1="20" x2="224" y2="44" stroke="var(--accent-metal)" strokeWidth="2.2" />
           <line x1="314" y1="20" x2="314" y2="44" stroke="var(--accent-metal)" strokeWidth="2.2" />
@@ -91,13 +91,13 @@ function ArchitectureDiagram({ kind }: { kind: ComparisonGroup['diagram'] }) {
       )}
       {kind === 'ice-ev' && (
         <>
-          <text x="14" y="14" fill="var(--text-muted)" fontSize="10.5" fontFamily="monospace">ICE: FUEL → PISTONS → GBX</text>
+          <text x="14" y="14" fill="var(--text-muted)" fontSize="12" fontFamily="var(--font-sans), sans-serif">ICE: FUEL → PISTONS → GBX</text>
           <rect x="14" y="24" width="36" height="16" fill="none" stroke="var(--text-muted)" strokeWidth="1.2" />
           <line x1="50" y1="32" x2="72" y2="32" stroke="var(--accent-metal)" strokeWidth="1.4" />
           <rect x="72" y="24" width="36" height="16" fill="none" stroke="var(--text-ivory)" strokeWidth="1.2" />
           <line x1="108" y1="32" x2="130" y2="32" stroke="var(--accent-metal)" strokeWidth="1.4" />
           <rect x="130" y="24" width="28" height="16" fill="none" stroke="var(--accent-metal)" strokeWidth="1.2" />
-          <text x="196" y="14" fill="var(--text-muted)" fontSize="10.5" fontFamily="monospace">EV: PACK → INV → MOTOR</text>
+          <text x="196" y="14" fill="var(--text-muted)" fontSize="12" fontFamily="var(--font-sans), sans-serif">EV: PACK → INV → MOTOR</text>
           <rect x="196" y="24" width="52" height="16" fill="none" stroke="var(--text-muted)" strokeWidth="1.2" />
           <line x1="248" y1="32" x2="268" y2="32" stroke="var(--accent-metal)" strokeWidth="1.4" />
           <rect x="268" y="24" width="28" height="16" fill="none" stroke="var(--accent-metal)" strokeWidth="1.2" />
@@ -107,13 +107,13 @@ function ArchitectureDiagram({ kind }: { kind: ComparisonGroup['diagram'] }) {
       )}
       {kind === 'tx' && (
         <>
-          <text x="14" y="14" fill="var(--text-muted)" fontSize="10.5" fontFamily="monospace">DCT: TWIN LAYSHAFT</text>
+          <text x="14" y="14" fill="var(--text-muted)" fontSize="12" fontFamily="var(--font-sans), sans-serif">DCT: TWIN LAYSHAFT</text>
           <line x1="14" y1="27" x2="98" y2="27" stroke="var(--accent-metal)" strokeWidth="1.8" />
           <line x1="14" y1="37" x2="98" y2="37" stroke="var(--text-ivory)" strokeWidth="1.8" />
-          <text x="135" y="14" fill="var(--text-muted)" fontSize="10.5" fontFamily="monospace">MANUAL: 1 CLUTCH</text>
+          <text x="135" y="14" fill="var(--text-muted)" fontSize="12" fontFamily="var(--font-sans), sans-serif">MANUAL: 1 CLUTCH</text>
           <line x1="135" y1="32" x2="220" y2="32" stroke="var(--text-ivory)" strokeWidth="1.8" />
           <rect x="155" y="24" width="8" height="16" fill="none" stroke="var(--accent-metal)" strokeWidth="1.2" />
-          <text x="248" y="14" fill="var(--text-muted)" fontSize="10.5" fontFamily="monospace">AUTO: PLANETARY</text>
+          <text x="248" y="14" fill="var(--text-muted)" fontSize="12" fontFamily="var(--font-sans), sans-serif">AUTO: PLANETARY</text>
           <circle cx="290" cy="32" r="10" fill="none" stroke="var(--accent-metal)" strokeWidth="1.2" />
           <circle cx="290" cy="32" r="4" fill="none" stroke="var(--text-ivory)" strokeWidth="1.2" />
         </>

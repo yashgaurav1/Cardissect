@@ -53,7 +53,7 @@ export function DrivingHud({ cfg, stateRef, timeRef, rivals, race, totalLaps, un
     const el = root.current;
     if (!el) return;
     const find = (name: string) => el.querySelector<HTMLElement>(`[data-hud="${name}"]`);
-    const ui = Object.fromEntries(['speed', 'unit', 'gear', 'arc', 'dial', 'lap', 'last', 'best', 'gap', 'place', 'count', 'note', 'me'].map((n) => [n, find(n)])) as Record<string, HTMLElement | null>;
+    const ui = Object.fromEntries(['speed', 'unit', 'gear', 'arc', 'dial', 'lap', 'last', 'best', 'status', 'gap', 'place', 'count', 'note', 'me', 'ahead', 'behind', 'hurt'].map((n) => [n, find(n)])) as Record<string, HTMLElement | null>;
     const dots = Array.from(el.querySelectorAll<SVGElement>('[data-rival]'));
     const text = (n: string, v: string) => { const e = ui[n]; if (e && e.textContent !== v) e.textContent = v; };
     let frame = 0;
@@ -81,18 +81,30 @@ export function DrivingHud({ cfg, stateRef, timeRef, rivals, race, totalLaps, un
       if (t - slow < 60) return;
       slow = t;
       text('lap', s.lapStarted ? formatLap(now - s.lapStartSec) : formatLap(0));
+      const status = racing ? '' : !s.lapStarted ? 'Lap starts at the line' : s.lapCounts ? '' : 'Off the road, lap not counted';
+      text('status', status);
       text('last', formatLap(s.lastLapSec));
       text('best', formatLap(clock?.best?.time ?? s.bestLapSec));
       const g = ui.gap;
       if (g) {
-        g.style.opacity = gap === null ? '0' : '1';
+        g.style.opacity = gap === null || !s.lapCounts ? '0' : '1';
         if (gap !== null) text('gap', `${gap > 0 ? '+' : '−'}${Math.abs(gap).toFixed(2)}`);
         g.style.color = gap !== null && gap <= 0 ? 'var(--text-ivory)' : 'var(--text-muted)';
       }
       if (racing) {
         text('place', String(1 + others.filter((o) => o.stateRef.current.progressScore > s.progressScore).length));
+        // Time to the car in front and behind, at the speed of whichever is following
+        const byGap = others.map((o) => ({ name: o.label, by: o.stateRef.current.progressScore - s.progressScore, v: o.stateRef.current.speedMS })).sort((p, q) => p.by - q.by);
+        const secs = (by: number, v: number) => ((Math.abs(by) * PROVING_CIRCUIT.lengthM) / Math.max(12, v)).toFixed(1);
+        const front = byGap.find((o) => o.by > 0);
+        const back = byGap.filter((o) => o.by <= 0).pop();
+        text('ahead', front ? `+${secs(front.by, s.speedMS)}  ${front.name}` : '');
+        text('behind', back ? `−${secs(back.by, back.v)}  ${back.name}` : '');
         text('count', `Lap ${Math.min(s.lap, laps)} of ${laps}`);
       }
+      const d = s.damage;
+      const sides = (['front', 'rear', 'left', 'right'] as const).filter((k) => d[k] > 0.12);
+      text('hurt', sides.length ? `Damage: ${sides.join(', ')}. R repairs it` : '');
       const note = ui.note;
       if (note) {
         if (clock?.fresh) {
@@ -118,6 +130,7 @@ export function DrivingHud({ cfg, stateRef, timeRef, rivals, race, totalLaps, un
         {race && <p className="font-sans text-[13px]"><span data-hud="count">Lap 1</span></p>}
         <p className="font-mono text-[26px] leading-tight tabular-nums sm:text-[32px]" data-hud="lap">0:00.00</p>
         <p className="h-6 font-mono text-[17px] tabular-nums transition-opacity duration-300" data-hud="gap" style={{ opacity: 0 }} aria-label="Gap to your best lap" />
+        <p className="-mt-6 h-6 whitespace-nowrap font-sans text-[14px] leading-6" data-hud="status" />
         {!race && (
           <p className="mt-0.5 hidden whitespace-nowrap font-sans text-[13px] sm:block">
             Last <span className="font-mono tabular-nums" data-hud="last">–</span>
@@ -132,8 +145,12 @@ export function DrivingHud({ cfg, stateRef, timeRef, rivals, race, totalLaps, un
         <p className="absolute left-5 top-20 font-serif leading-none sm:left-7 sm:top-24">
           <span className="text-6xl sm:text-7xl" data-hud="place">1</span>
           <span className="ml-1 text-2xl text-ivory-muted">/{rivals.length + 1}</span>
+          <span className="mt-3 block whitespace-pre font-sans text-[14px] leading-6 tabular-nums" data-hud="ahead" />
+          <span className="block whitespace-pre font-sans text-[14px] leading-6 tabular-nums text-ivory-muted" data-hud="behind" />
         </p>
       )}
+
+      <p data-hud="hurt" className="absolute left-7 top-[46%] hidden font-sans text-[14px] sm:block" />
 
       {/* Map */}
       <svg width={MAP.w} height={MAP.h} className="absolute bottom-7 left-7 hidden overflow-visible [@media(min-height:520px)_and_(min-width:640px)]:block" aria-hidden>
@@ -144,7 +161,7 @@ export function DrivingHud({ cfg, stateRef, timeRef, rivals, race, totalLaps, un
       </svg>
 
       {/* Speed, gear and revs */}
-      <div data-hud="dial" className="absolute bottom-3 right-1/2 origin-bottom translate-x-1/2 sm:bottom-6 [@media(max-height:520px)]:bottom-2 [@media(max-height:520px)]:scale-[0.56] [@media(pointer:fine)]:right-7 [@media(pointer:fine)]:translate-x-0">
+      <div data-hud="dial" className="absolute bottom-3 right-1/2 origin-bottom translate-x-1/2 sm:bottom-6 [@media(max-height:520px)]:bottom-2 [@media(max-height:520px)]:scale-[0.56] [@media(max-height:520px)_and_(pointer:coarse)]:right-[150px] [@media(max-height:520px)_and_(pointer:coarse)]:translate-x-0 [@media(pointer:fine)]:right-7 [@media(pointer:fine)]:translate-x-0">
         <div className="relative h-[150px] w-[150px] sm:h-[216px] sm:w-[216px]">
           <svg viewBox="-108 -108 216 216" className="absolute inset-0" aria-hidden>
             <circle r={104} fill="rgba(14,13,11,0.42)" />

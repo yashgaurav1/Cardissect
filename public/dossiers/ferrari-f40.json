@@ -11,7 +11,7 @@
     "productionEnd": 1992,
     "category": "icon",
     "layout": "Mid-RWD",
-    "structureType": "carbon_monocoque",
+    "structureType": "tubular_spaceframe",
     "assemblyLocation": "Maranello, Modena, Italy",
     "torsionalRigidityNMPerDeg": 11000
   },
@@ -84,7 +84,7 @@
     }
   },
   "templateAudit": {
-    "synthesizedPartsCount": 246,
+    "synthesizedPartsCount": 290,
     "usesSharedFleetShell": true,
     "defaultsUsed": [],
     "bespokeSubsystems": [],
@@ -94,9 +94,9 @@
     ]
   },
   "provenance": {
-    "published": 0,
+    "published": 7,
     "derived": 0,
-    "estimated": 49,
+    "estimated": 42,
     "deadLinks": 0,
     "nullFields": 0,
     "sourceHosts": [
@@ -132,7 +132,7 @@
       "id": "chassis",
       "dimension": "Chassis & structural frame",
       "status": "partial",
-      "note": "Documented structure: carbon_monocoque. Rendered as procedural rails/floor/bulkheads."
+      "note": "Documented structure: tubular_spaceframe. Rendered as procedural rails/floor/bulkheads."
     },
     {
       "id": "powertrain",
@@ -180,7 +180,7 @@
       "id": "dissection",
       "dimension": "Exploded assembly & separation",
       "status": "pass",
-      "note": "246 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+      "note": "290 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
     },
     {
       "id": "intelligence",
@@ -192,7 +192,7 @@
       "id": "provenance",
       "dimension": "Primary-source data provenance",
       "status": "partial",
-      "note": "0 published, 0 derived, 49 estimated, 0 dead source links, 0 null fields."
+      "note": "7 published, 0 derived, 42 estimated, 0 dead source links, 0 null fields."
     }
   ],
   "gateCounts": {

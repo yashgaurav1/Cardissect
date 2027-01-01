@@ -6,8 +6,8 @@
   "identity": {
     "make": "Bentley",
     "model": "Continental GT Speed",
-    "generation": "Generation 4 Hybrid",
-    "productionStart": 2024,
+    "generation": "Generation 4 (Ultra Performance Hybrid)",
+    "productionStart": 2025,
     "productionEnd": null,
     "category": "grand-tourer",
     "layout": "F-AWD",
@@ -92,7 +92,7 @@
     }
   },
   "templateAudit": {
-    "synthesizedPartsCount": 253,
+    "synthesizedPartsCount": 231,
     "usesSharedFleetShell": true,
     "defaultsUsed": [],
     "bespokeSubsystems": [],
@@ -188,7 +188,7 @@
       "id": "dissection",
       "dimension": "Exploded assembly & separation",
       "status": "pass",
-      "note": "253 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
+      "note": "231 procedural parts verified >= 0.15 m Systems separation with carbon/metal/solid/tyre batches."
     },
     {
       "id": "intelligence",

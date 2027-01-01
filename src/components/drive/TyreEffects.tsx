@@ -46,9 +46,9 @@ export function TyreEffects({ stateRef, cfg }: { stateRef: StateRef; cfg: Cfg })
     const m = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, uniforms: { tall: { value: 900 } },
       vertexShader: 'attribute vec3 look; varying vec3 vLook; uniform float tall; void main(){ vLook = look; vec4 p = modelViewMatrix * vec4(position,1.0); gl_Position = projectionMatrix * p; gl_PointSize = min(520.0, look.x * tall * projectionMatrix[1][1] * 0.5 / max(0.5, -p.z)); }',
-      fragmentShader: 'varying vec3 vLook; void main(){ float d = length(gl_PointCoord - 0.5) * 2.0; float a = vLook.y * smoothstep(1.0, 0.0, d); if (a < 0.004) discard; gl_FragColor = vec4(mix(vec3(0.62,0.61,0.59), vec3(0.34,0.28,0.19), vLook.z), a);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}',
+      fragmentShader: 'varying vec3 vLook; void main(){ float d = length(gl_PointCoord - 0.5) * 2.0; float a = vLook.y * smoothstep(1.0, 0.0, d); if (a < 0.004) discard; gl_FragColor = vec4(mix(vec3(0.62,0.61,0.59), vec3(0.34,0.28,0.19), min(vLook.z, 1.0)), a); if (vLook.z > 1.5) gl_FragColor = vec4(6.0, 2.6, 0.7, a);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}',
     });
-    return { g, m, list: Array.from({ length: PUFFS }, () => ({ v: new THREE.Vector3(), age: 9, life: 1, size: 0, power: 0 })), next: 0, due: 0 };
+    return { g, m, list: Array.from({ length: PUFFS }, () => ({ v: new THREE.Vector3(), age: 9, life: 1, size: 0, power: 0, ground: 0, spark: false })), next: 0, due: 0 };
   }, []);
   useEffect(() => () => { marks.g.dispose(); puffs.g.dispose(); puffs.m.dispose(); }, [marks, puffs]);
 
@@ -91,18 +91,29 @@ export function TyreEffects({ stateRef, cfg }: { stateRef: StateRef; cfg: Cfg })
         const [x, y, z] = wheelSpot(s, cfg, k);
         at.setXYZ(i, x, y + 0.15, z);
         p.v.set(s.vx * 0.22 + Math.random() - 0.5, 0.5 + Math.random() * 0.7, s.vz * 0.22 + Math.random() - 0.5);
-        Object.assign(p, { age: 0, life: dusty ? 1.3 : 1.7, size: dusty ? 0.9 : 0.7, power: dusty ? 0.3 : 0.34 * slide });
+        Object.assign(p, { age: 0, life: dusty ? 1.3 : 1.7, size: dusty ? 0.9 : 0.7, power: dusty ? 0.3 : 0.34 * slide, ground: y, spark: false });
         look.setZ(i, dusty ? 1 : 0);
       }
+    }
+    if (s.scrapeMS > 6) for (let n = 0; n < 2; n++) {
+      const i = puffs.next++ % PUFFS;
+      const p = puffs.list[i];
+      at.setXYZ(i, s.scrapeX, s.y + 0.35 + Math.random() * 0.25, s.scrapeZ);
+      p.v.set(s.vx * (0.35 + Math.random() * 0.4) + Math.random() * 3 - 1.5, 1 + Math.random() * 2.4, s.vz * (0.35 + Math.random() * 0.4) + Math.random() * 3 - 1.5);
+      Object.assign(p, { age: 0, life: 0.25 + Math.random() * 0.3, size: 0.05, power: 1, ground: s.y, spark: true });
+      look.setZ(i, 2);
     }
     for (let i = 0; i < PUFFS; i++) {
       const p = puffs.list[i];
       if (p.age > p.life) { look.setY(i, 0); continue; }
       p.age += dt;
       p.v.multiplyScalar(1 - dt * 1.4);
-      at.setXYZ(i, at.getX(i) + p.v.x * dt, at.getY(i) + p.v.y * dt, at.getZ(i) + p.v.z * dt);
       const f = p.age / p.life;
-      look.setX(i, p.size * (1 + f * 3.4));
+      const wide = p.spark ? p.size : p.size * (1 + f * 3.4);
+      if (p.spark) p.v.y -= 9.8 * dt;
+      // A puff that grows into the road would be cut off in a straight line, so it rises as it spreads
+      at.setXYZ(i, at.getX(i) + p.v.x * dt, Math.max(p.ground + wide * 0.42, at.getY(i) + p.v.y * dt), at.getZ(i) + p.v.z * dt);
+      look.setX(i, wide);
       look.setY(i, p.power * Math.min(1, f * 8) * (1 - f) ** 1.5);
     }
     at.needsUpdate = look.needsUpdate = true;

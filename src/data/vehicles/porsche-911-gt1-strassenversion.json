@@ -9,7 +9,7 @@
   "category": "icon",
   "assemblyLocation": "Weissach, Baden-Württemberg, Germany",
   "layout": "Mid-RWD",
-  "structureType": "carbon_monocoque",
+  "structureType": "steel_monocoque",
   "torsionalRigidityNMPerDeg": {
     "value": 16000,
     "unit": "Nm/deg",

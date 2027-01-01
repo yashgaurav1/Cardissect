@@ -9,7 +9,7 @@
   "category": "icon",
   "assemblyLocation": "Hinwil, Zurich, Switzerland / Stuttgart, Germany",
   "layout": "Mid-RWD",
-  "structureType": "aluminum_spaceframe",
+  "structureType": "aluminum_monocoque",
   "torsionalRigidityNMPerDeg": {
     "value": 18500,
     "unit": "Nm/deg",

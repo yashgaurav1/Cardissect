@@ -105,7 +105,7 @@ export default function HomePage() {
             <div className="absolute inset-0 bg-gradient-to-t from-background via-[rgba(14,13,11,0.35)] to-transparent" />
             <div className="absolute inset-x-0 bottom-0">
               <div className={`${wrap} pb-12 lg:pb-16`}>
-                <h2 className="font-serif text-[44px] lg:text-[72px] leading-[0.95]">Put it back together <em className="italic">and drive it</em></h2>
+                <h2 className="font-serif text-[44px] lg:text-[72px] leading-[0.95]">Put it back together <em className="block italic">and drive it</em></h2>
                 <p className="mt-4 text-[16px] leading-[1.6] text-ivory/85 max-w-lg">
                   Three kilometres of circuit, for every car here. Each reaches 100 km/h in its recorded time. Set a lap, or race three rivals of the same pace.
                 </p>

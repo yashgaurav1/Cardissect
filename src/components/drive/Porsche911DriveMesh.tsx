@@ -12,6 +12,7 @@ import type { DrivingVehicleConfig } from '../../driving/vehicleConfig';
 import type { VehicleDynamicState } from '../../driving/vehicleDynamics';
 import { createInstrumentClusterCanvas } from '../../driving/instrumentCluster';
 import { poseCar } from '../../driving/carPose';
+import { calmPaint } from '../../driving/calmPaint';
 import { publicUrl } from '../../utils/publicUrl';
 
 const BASE = publicUrl('/models/porsche-911-gt3-rs-992');
@@ -118,10 +119,11 @@ export function Porsche911DriveMesh({
     for (const o of cockpitHide) o.visible = !cockpitActive;
   }, [cockpitActive, cockpitHide]);
 
-  useFrame((_, delta) => {
+  useFrame(({ scene }, delta) => {
     const s = stateRef.current;
     const root = rootRef.current;
     if (!root) return;
+    calmPaint(owned.BodyPaint as THREE.MeshStandardMaterial, scene);
     poseCar(root, tiltRef.current, s);
     // Turning left is anticlockwise as the driver sees it.
     steering.quaternion.setFromAxisAngle(COLUMN, s.steerAngleRad * 2.8);

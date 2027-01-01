@@ -125,9 +125,13 @@ function CircuitWorld(p: CircuitWorldProps) {
     const me = now.playerStateRef.current;
     const controls = me.finished ? computeAIControl(me, now.playerCfg, PROVING_CIRCUIT, 'beginner', []) : now.inputRef.current;
     now.playerStateRef.current = stepVehicleDynamics(me, controls, now.playerCfg, PROVING_CIRCUIT, dt, time, now.totalLaps);
+    const lengthM = PROVING_CIRCUIT.lengthM;
     for (const o of now.opponents) {
+      // On the two easier levels a rival more than about four seconds ahead lifts a little, so the race stays a race
+      const ahead = ((o.stateRef.current.progressScore - me.progressScore) * lengthM) / Math.max(20, me.speedMS);
+      const effort = now.difficulty !== 'expert' && ahead > 4 ? 0.88 : 1;
       const others = everyone.filter((r) => r !== o.stateRef).map((r) => r.current);
-      const ctrl = computeAIControl(o.stateRef.current, o.cfg, PROVING_CIRCUIT, o.stateRef.current.finished ? 'beginner' : now.difficulty, others, o.laneOffsetM);
+      const ctrl = computeAIControl(o.stateRef.current, o.cfg, PROVING_CIRCUIT, o.stateRef.current.finished ? 'beginner' : now.difficulty, others, o.laneOffsetM, effort);
       o.stateRef.current = stepVehicleDynamics(o.stateRef.current, ctrl, o.cfg, PROVING_CIRCUIT, dt, time, now.totalLaps);
     }
     const mass = [now.playerCfg.massKG, ...now.opponents.map((o) => o.cfg.massKG)];
@@ -145,6 +149,7 @@ function CircuitWorld(p: CircuitWorldProps) {
     const [x, y, z] = playerCfg.cockpitEye;
     return [-x, y, z];
   }, [playerRecord, playerSlug, playerCfg]);
+  const roofM = (playerRecord?.dimensions?.heightMM?.value ?? 1250) / 1000;
   const shadows = qualityTier !== 'performance';
   const haze = useMemo(() => new THREE.Color().setRGB(...profile.horizon), [profile]);
 
@@ -164,7 +169,7 @@ function CircuitWorld(p: CircuitWorldProps) {
 
       <DriveVehicleMesh slug={playerSlug} cfg={playerCfg} record={playerRecord} stateRef={playerStateRef} cockpitActive={cameraMode === 'cockpit'} speedUnit={speedUnit} />
       {opponents.map((o) => <DriveVehicleMesh key={o.id} slug={o.slug} cfg={o.cfg} record={o.record} stateRef={o.stateRef} />)}
-      <DriveCamera mode={cameraMode} stateRef={playerStateRef} eye={eye} noseM={playerCfg.noseM} />
+      <DriveCamera mode={cameraMode} stateRef={playerStateRef} eye={eye} noseM={playerCfg.noseM} roofM={roofM} />
       {shadows && (
         <EffectComposer multisampling={qualityTier === 'high' ? 4 : 2}>
           <Bloom intensity={0.22} luminanceThreshold={1.25} luminanceSmoothing={0.3} mipmapBlur />

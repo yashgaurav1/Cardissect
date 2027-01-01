@@ -13,7 +13,7 @@ Every individual JSON dossier lives at `public/dossiers/<slug>.json` (lazy-fetch
 ## Fleet Provenance & Architectural Cohorts
 
 - **Vehicles catalogued:** 60
-- **Field provenance totals:** 1520 published · 155 derived · 1315 estimated · 262 dead URLs
+- **Field provenance totals:** 1527 published · 155 derived · 1308 estimated · 262 dead URLs
 - **Pure EV (3):** porsche-taycan-turbo-gt, rimac-nevera, rolls-royce-spectre
 - **Hybrid (15):** aston-martin-valkyrie, bentley-continental-gt-speed, bentley-flying-spur-speed, bugatti-tourbillon, ferrari-296-gtb, ferrari-f80, ferrari-laferrari, ferrari-sf90-stradale, lamborghini-revuelto, mclaren-artura, mclaren-p1, mclaren-w1, mercedes-amg-one, mercedes-amg-sl-63-e-perf, porsche-918-spyder
 - **Front-mid rear transaxle w/ rigid torque tube (5):** aston-martin-one-77, aston-martin-vanquish-2025, ferrari-12cilindri, ferrari-purosangue, lexus-lfa
@@ -39,7 +39,7 @@ Every individual JSON dossier lives at `public/dossiers/<slug>.json` (lazy-fetch
 | [Ferrari 288 GTO](public/dossiers/ferrari-288-gto.json) | Mid-RWD | V8 2.9L Twin-Turbo | Manual | Educational approximation | 0/0/50 | 3/11/1 | 0 |
 | [Ferrari 296 GTB](public/dossiers/ferrari-296-gtb.json) | Mid-RWD | V6 3.0L Twin-Turbo | DCT | Educational approximation | 0/0/56 | 3/11/1 | 0 |
 | [Ferrari 458 Speciale](public/dossiers/ferrari-458-speciale.json) | Mid-RWD | V8 4.5L Naturally Aspirated | DCT | Educational approximation | 35/3/7 | 4/10/1 | 0 |
-| [Ferrari F40](public/dossiers/ferrari-f40.json) | Mid-RWD | V8 2.9L Twin-Turbo | Manual | Educational approximation | 0/0/49 | 3/11/1 | 0 |
+| [Ferrari F40](public/dossiers/ferrari-f40.json) | Mid-RWD | V8 2.9L Twin-Turbo | Manual | Educational approximation | 7/0/42 | 3/11/1 | 0 |
 | [Ferrari F80](public/dossiers/ferrari-f80.json) | Mid-AWD | V6 3.0L Twin-Turbo | DCT | Educational approximation | 36/13/4 | 4/10/1 | 0 |
 | [Ferrari LaFerrari](public/dossiers/ferrari-laferrari.json) | Mid-RWD | V12 6.3L Naturally Aspirated | DCT | Educational approximation | 46/3/6 | 4/10/1 | 0 |
 | [Ferrari Purosangue](public/dossiers/ferrari-purosangue.json) | F-Mid-AWD | V12 6.5L Naturally Aspirated | DCT (rear transaxle) | Educational approximation | 43/2/4 | 4/10/1 | 0 |

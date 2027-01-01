@@ -199,3 +199,48 @@ test('Lap timer keeps the best lap and reports the gap to it', () => {
   assert.equal(formatLap(83.456), '1:23.46');
   assert.equal(formatLap(null), '–');
 });
+
+test('A lap put back on the track starts again only at the line', () => {
+  const cfg = buildDrivingConfig(VEHICLE_REGISTRY['ferrari-f40']);
+  const at = PROVING_CIRCUIT.samples[Math.floor(PROVING_CIRCUIT.samples.length * 0.06)];
+  let s = putOnTrack({ ...createInitialVehicleState(at.x, at.z, 0, cfg), lapStarted: true, nextCheckpoint: 1, trackS: 0.06 }, PROVING_CIRCUIT, false);
+  let t = 20;
+  for (let i = 0; i < 60; i++, t += 1 / 60) s = stepVehicleDynamics(s, { throttle: 0.5, brake: 0, steer: 0, handbrake: false }, cfg, PROVING_CIRCUIT, 1 / 60, t, 99);
+  assert.equal(s.lapStarted, false, 'No lap begins part way round');
+  for (let i = 0; i < 60 * 180 && !s.lapStarted; i++, t += 1 / 60) s = stepVehicleDynamics(s, computeAIControl(s, cfg, PROVING_CIRCUIT, 'expert', []), cfg, PROVING_CIRCUIT, 1 / 60, t, 99);
+  assert.ok(s.lapStarted && s.trackS < 0.02, `The lap begins at the line (${s.trackS.toFixed(3)})`);
+});
+
+test('A lap with all four wheels off the road is timed but never becomes the best', () => {
+  const cfg = buildDrivingConfig(VEHICLE_REGISTRY['porsche-911-gt3-rs-992']);
+  const spawn = gridSpawnPose(PROVING_CIRCUIT, 0);
+  let s = createInitialVehicleState(spawn.x, spawn.z, spawn.yaw, cfg);
+  let t = 0;
+  let cut = false;
+  for (let i = 0; i < 60 * 260 && s.lap < 3; i++, t += 1 / 60) {
+    s = stepVehicleDynamics(s, computeAIControl(s, cfg, PROVING_CIRCUIT, 'expert', []), cfg, PROVING_CIRCUIT, 1 / 60, t, 99);
+    if (!cut && s.lap === 2 && s.trackS > 0.3) { // one trip across the grass in the second lap
+      cut = true;
+      const p = PROVING_CIRCUIT.samples[Math.floor(s.trackS * PROVING_CIRCUIT.samples.length)];
+      const out = PROVING_CIRCUIT.roadHalfM + 2.5;
+      const off = stepVehicleDynamics({ ...s, x: p.x + p.nx * out, z: p.z + p.nz * out }, { throttle: 0, brake: 0, steer: 0, handbrake: false }, cfg, PROVING_CIRCUIT, 1 / 60, t, 99);
+      assert.equal(off.lapCounts, false);
+      s = { ...s, lapCounts: off.lapCounts };
+    }
+    if (s.lap === 2 && !cut) assert.ok(s.bestLapSec !== null, 'The clean first lap is kept');
+  }
+  assert.ok(cut && s.lap === 3, 'Two laps driven');
+  assert.equal(s.lastLapCounts, false);
+  assert.ok(s.bestLapSec !== null && s.bestLapSec !== s.lastLapSec, 'The best is still the clean lap');
+});
+
+test('Leaning on the barrier costs real speed', () => {
+  const cfg = buildDrivingConfig(VEHICLE_REGISTRY['porsche-911-gt3-rs-992']);
+  const p = PROVING_CIRCUIT.samples[10];
+  const side = p.barrierHalf - 1;
+  const v = 87 / 3.6;
+  let s = { ...createInitialVehicleState(p.x - p.nx * side, p.z - p.nz * side, Math.atan2(p.tx, p.tz), cfg), vx: p.tx * v, vz: p.tz * v, speedMS: v };
+  for (let i = 0; i < 150; i++) s = stepVehicleDynamics(s, { throttle: 1, brake: 0, steer: 1, handbrake: false }, cfg, PROVING_CIRCUIT, 1 / 60, 0);
+  assert.ok(s.speedKMH < 62, `87 km/h falls well away in 2.5 s of scraping (${s.speedKMH.toFixed(0)})`);
+  assert.ok(s.scrapeMS > 1, 'The scrape is reported for sparks and sound');
+});

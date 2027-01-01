@@ -98,7 +98,8 @@ export const VehicleRecordSchema = z.object({
     'FR', 'F-AWD', 'F-Mid-RWD', 'F-Mid-AWD', 'Mid-RWD', 'Mid-AWD', 'Rear-RWD', 'Rear-AWD', 'Quad-Motor-AWD'
   ]),
   structureType: z.enum([
-    'carbon_monocoque', 'aluminum_spaceframe', 'steel_monocoque', 'carbon_titanium_tub', 'tubular_spaceframe'
+    'carbon_monocoque', 'aluminum_spaceframe', 'steel_monocoque', 'carbon_titanium_tub', 'tubular_spaceframe',
+    'aluminum_monocoque', 'steel_aluminum_monocoque'
   ]),
   torsionalRigidityNMPerDeg: SourcedNumberSchema,
 

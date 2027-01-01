@@ -3,7 +3,6 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
-import { useGLTF } from '@react-three/drei';
 import { getFleetModel } from '../../vehicles/fleet/fleetModel';
 import { buildShape } from '../../vehicles/fleet/fleetGeometry';
 import { createFleetMaterials, inferPaintPreset } from '../../vehicles/fleet/fleetMaterials';
@@ -11,13 +10,12 @@ import { fleetPaint } from '../../vehicles/fleet/carStyle';
 import { hasBlenderBody, isBodywork } from '../../vehicles/fleet/blenderBodies';
 import { bodyMaterials, createClearGlass, inPartFrame, useBlenderBody, type BlenderBody } from '../../vehicles/fleet/blenderBody';
 import { makeContactShadowTexture } from '../../driving/trackTextures';
-import { getVehicleAssetManifest, getVersionedAssetUrl } from '../../data/vehicleAssetManifest';
 import type { DrivingVehicleConfig } from '../../driving/vehicleConfig';
 import type { VehicleDynamicState } from '../../driving/vehicleDynamics';
 import { FleetCabin } from './FleetCabin';
 import { Porsche911DriveMesh } from './Porsche911DriveMesh';
 import { poseCar } from '../../driving/carPose';
-import { publicUrl } from '../../utils/publicUrl';
+import { calmPaint } from '../../driving/calmPaint';
 
 interface DriveVehicleMeshProps {
   slug: string;
@@ -87,9 +85,10 @@ function FleetDriveMesh({ slug, cfg, record, stateRef, tintHex, cockpitActive = 
   const wheelRefs = useRef<(THREE.Mesh | null)[]>([]);
   const steerRefs = useRef<(THREE.Mesh | null)[]>([]);
 
-  useFrame(() => {
+  useFrame(({ scene }) => {
     const s = stateRef.current;
     if (!rootRef.current) return;
+    calmPaint(materials.paint, scene);
     poseCar(rootRef.current, bodyTiltRef.current, s);
     materials.tail.emissiveIntensity = s.brake > 0.1 || s.handbrake ? 3.5 : 0.9;
     materials.lamp.emissiveIntensity = s.headlightsOn ? 1.0 : 0.08;
@@ -153,121 +152,9 @@ function FleetDriveMesh({ slug, cfg, record, stateRef, tintHex, cockpitActive = 
   );
 }
 
-function BentleyBlenderDriveMesh({
-  cfg,
-  record,
-  stateRef,
-  cockpitActive = false,
-  speedUnit = 'kmh',
-}: {
-  cfg?: DrivingVehicleConfig;
-  record?: any;
-  stateRef: React.MutableRefObject<VehicleDynamicState>;
-  cockpitActive?: boolean;
-  speedUnit?: 'kmh' | 'mph';
-}) {
-  const manifest = getVehicleAssetManifest('bentley-continental-gt-speed');
-  const glbUrl = getVersionedAssetUrl(manifest.drivingModelPath, manifest.assetVersion) ?? publicUrl('/models/bentley-continental-gt-speed/model.glb?v=v3');
-  const gltf = useGLTF(glbUrl, false, true);
-  const rootRef = useRef<THREE.Group>(null);
-  const bodyTiltRef = useRef<THREE.Group>(null);
-  const inside = useMemo(
-    () => (cockpitActive && cfg && record ? { model: getFleetModel(record), paint: new THREE.MeshPhysicalMaterial({ color: fleetPaint('bentley-continental-gt-speed'), roughness: 0.4, clearcoat: 1 }) } : null),
-    [cockpitActive, cfg, record]
-  );
-
-  const { scene, wheelsF, wheelsR, tailMats, headMats, shadowTex, cockpitHide } = useMemo(() => {
-    const clone = gltf.scene.clone(true);
-    const shadowTex = makeContactShadowTexture();
-    const wF: THREE.Object3D[] = [];
-    const wR: THREE.Object3D[] = [];
-    const tMats: THREE.MeshStandardMaterial[] = [];
-    const hMats: THREE.MeshStandardMaterial[] = [];
-    const cockpitHide: THREE.Object3D[] = [];
-
-    clone.traverse((o) => {
-      if (o.name === 'WheelFrontL' || o.name === 'WheelFrontR') {
-        wF.push(o);
-      } else if (o.name === 'WheelRearL' || o.name === 'WheelRearR') {
-        wR.push(o);
-      }
-      if (manifest.cockpitHidePrefixes.some((pfx) => o.name.startsWith(pfx))) {
-        cockpitHide.push(o);
-      }
-      if ((o as THREE.Mesh).isMesh) {
-        const mesh = o as THREE.Mesh;
-        mesh.castShadow = !o.name.includes('Glass');
-        mesh.receiveShadow = true;
-        if (o.name.startsWith('Taillight') && !o.name.includes('Bezel')) {
-          const mat = (mesh.material as THREE.MeshStandardMaterial).clone();
-          mat.emissive.setHex(0xc41e1a);
-          mat.emissiveIntensity = 1.6;
-          mesh.material = mat;
-          tMats.push(mat);
-        } else if (o.name.startsWith('Headlight') && !o.name.includes('Bezel')) {
-          const mat = (mesh.material as THREE.MeshStandardMaterial).clone();
-          mat.emissive.setHex(0xf2f6ff);
-          mat.emissiveIntensity = 0.2;
-          mesh.material = mat;
-          hMats.push(mat);
-        }
-      }
-    });
-    return { scene: clone, wheelsF: wF, wheelsR: wR, tailMats: tMats, headMats: hMats, shadowTex, cockpitHide };
-  }, [gltf.scene, manifest.cockpitHidePrefixes]);
-
-  useEffect(() => {
-    for (const o of cockpitHide) o.visible = !cockpitActive;
-  }, [cockpitActive, cockpitHide]);
-
-  useEffect(() => () => {
-    shadowTex.dispose();
-    tailMats.forEach((m) => m.dispose());
-    headMats.forEach((m) => m.dispose());
-  }, [shadowTex, tailMats, headMats]);
-
-  useFrame(() => {
-    const s = stateRef.current;
-    const g = rootRef.current;
-    if (!g) return;
-    poseCar(g, bodyTiltRef.current, s);
-    for (const w of wheelsF) {
-      w.rotation.order = 'YXZ';
-      w.rotation.z = 0;
-      w.rotation.y = s.steerAngleRad * 0.85;
-      w.rotation.x = -s.wheelSpinRad;
-    }
-    for (const w of wheelsR) {
-      w.rotation.order = 'YXZ';
-      w.rotation.z = 0;
-      w.rotation.x = -s.wheelSpinRad;
-    }
-    const tailPower = s.brake > 0.1 || s.handbrake ? 3.2 : 0.65;
-    for (const m of tailMats) m.emissiveIntensity = tailPower;
-    const headPower = s.headlightsOn ? 2.2 : 0.18;
-    for (const m of headMats) m.emissiveIntensity = headPower;
-  });
-
-  return (
-    <group ref={rootRef}>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.035, 0]}>
-        <planeGeometry args={manifest.shadowFootprintM} />
-        <meshBasicMaterial map={shadowTex} transparent depthWrite={false} />
-      </mesh>
-      <group ref={bodyTiltRef}>
-        <primitive object={scene} visible={!inside} />
-        {inside && <FleetCabin model={inside.model} paint={inside.paint} cfg={cfg!} stateRef={stateRef} unit={speedUnit} />}
-      </group>
-    </group>
-  );
-}
-
 export function DriveVehicleMesh({ slug, cfg, record, stateRef, tintHex, cockpitActive = false, speedUnit = 'kmh' }: DriveVehicleMeshProps) {
   if (slug === 'porsche-911-gt3-rs-992') {
     return <Porsche911DriveMesh cfg={cfg} stateRef={stateRef} cockpitActive={cockpitActive} speedUnit={speedUnit} />;
-  }
-  if (slug === 'bentley-continental-gt-speed') {
-    return <BentleyBlenderDriveMesh cfg={cfg} record={record} stateRef={stateRef} cockpitActive={cockpitActive} speedUnit={speedUnit} />;
   }
   if (hasBlenderBody(slug)) {
     return <ModelledFleetDriveMesh slug={slug} cfg={cfg} record={record} stateRef={stateRef} tintHex={tintHex} cockpitActive={cockpitActive} speedUnit={speedUnit} />;
