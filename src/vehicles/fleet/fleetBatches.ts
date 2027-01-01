@@ -24,7 +24,8 @@ export function normalizeGeometryForBatch(g: THREE.BufferGeometry): THREE.Buffer
 }
 
 /** Splits parts by how they are drawn: batched mechanical, carbon-trim aero, brushed metal, tyres, and separate body/glass meshes. */
-export function classifyParts(parts: FleetPart[]) {
+export function classifyParts(parts: FleetPart[], modelledBody = false) {
+  const aeroParts: PartRef[] = []; // only when the body was modelled in Blender; otherwise aero is batched
   const mechParts: PartRef[] = [];
   const carbonParts: PartRef[] = [];
   const metalParts: PartRef[] = [];
@@ -38,6 +39,8 @@ export function classifyParts(parts: FleetPart[]) {
   parts.forEach((part, originalIndex) => {
     if (part.system === '15') {
       (part.shape.kind === 'grid' || part.assembly === 'Glazing' ? glassParts : bodyParts).push({ part, originalIndex });
+    } else if (modelledBody && part.system === '65') {
+      aeroParts.push({ part, originalIndex });
     } else if (part.shape.kind === 'tyre') {
       partToTyreIndex[part.id] = tyreParts.length;
       tyreParts.push({ part, originalIndex });
@@ -52,7 +55,7 @@ export function classifyParts(parts: FleetPart[]) {
       mechParts.push({ part, originalIndex });
     }
   });
-  return { mechParts, carbonParts, metalParts, tyreParts, bodyParts, glassParts, partToMechIndex, partToCarbonIndex, partToMetalIndex, partToTyreIndex };
+  return { mechParts, carbonParts, metalParts, tyreParts, bodyParts, glassParts, aeroParts, partToMechIndex, partToCarbonIndex, partToMetalIndex, partToTyreIndex };
 }
 
 function batch(refs: PartRef[], geometries: THREE.BufferGeometry[], material: THREE.Material, tint: boolean): THREE.BatchedMesh {

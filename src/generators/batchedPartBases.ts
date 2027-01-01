@@ -29,9 +29,12 @@ export function restorePartBases(
     const batchId = toBatch[p.id];
     if (batchId === undefined) continue;
     const base = new THREE.Matrix4().multiplyMatrices(rootInverse, p.mesh.matrixWorld);
-    bases.set(batchId, { base, centre: new THREE.Vector3().setFromMatrixPosition(base) });
+    const centre = new THREE.Vector3().setFromMatrixPosition(base);
+    bases.set(batchId, { base, centre });
     // Hidden proxies (used for camera framing and QA bounding boxes) need real-world geometry.
-    proxies.push({ id: p.id, mesh: new THREE.Mesh(worldGeometry(p.mesh.geometry, base)) });
+    const geometry = worldGeometry(p.mesh.geometry, base);
+    geometry.userData.pivot = centre;
+    proxies.push({ id: p.id, mesh: new THREE.Mesh(geometry) });
   }
 
   const original = bm.setMatrixAt.bind(bm);
@@ -57,7 +60,7 @@ export function restorePartBases(
   return proxies;
 }
 
-/** Float32 copy of a (possibly quantised) geometry with `matrix` applied. Position and index only. */
+/** Float32 copy of a (possibly quantised) geometry with `matrix` applied: position, normal and index. */
 function worldGeometry(source: THREE.BufferGeometry, matrix: THREE.Matrix4): THREE.BufferGeometry {
   const pos = source.attributes.position;
   const arr = new Float32Array(pos.count * 3);
@@ -68,8 +71,20 @@ function worldGeometry(source: THREE.BufferGeometry, matrix: THREE.Matrix4): THR
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+  const normal = source.attributes.normal;
+  if (normal) {
+    // Keep the authored normals: recomputing them would facet every smooth part when it is selected.
+    const n = new Float32Array(normal.count * 3);
+    for (let i = 0; i < normal.count; i++) {
+      n[i * 3] = normal.getX(i);
+      n[i * 3 + 1] = normal.getY(i);
+      n[i * 3 + 2] = normal.getZ(i);
+    }
+    g.setAttribute('normal', new THREE.BufferAttribute(n, 3));
+  }
   if (source.index) g.setIndex(source.index);
   g.applyMatrix4(matrix);
+  g.userData.batchProxy = true;
   g.computeBoundingBox();
   g.computeBoundingSphere();
   return g;

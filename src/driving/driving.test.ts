@@ -81,7 +81,7 @@ test('Readiness registry classifies all 60 vehicles honestly', () => {
   assert.equal(getVehicleReadiness('porsche-911-gt3-rs-992').tier, 'Multiplayer Ready');
   assert.equal(getVehicleReadiness('lamborghini-huracan-sto').tier, 'Multiplayer Ready');
   assert.equal(getVehicleReadiness('rimac-nevera').tier, 'Multiplayer Ready');
-  assert.equal(getVehicleReadiness('porsche-911-gt3-rs-992').exteriorKind, 'Stand-in + Procedural');
+  assert.equal(getVehicleReadiness('porsche-911-gt3-rs-992').exteriorKind, 'Detailed model');
 });
 
 test('Crash & damage scenarios: low vs high-speed barrier impacts, alignment pull, and car-to-car collision', () => {

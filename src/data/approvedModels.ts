@@ -9,6 +9,8 @@ export interface ApprovedModel {
   slug: string;
   /** True when the geometry is not the named car. The UI must say so wherever the model appears. */
   standIn: boolean;
+  /** True when the shape is our own drawing from published dimensions. The UI must say so too. */
+  illustrative: boolean;
   geometryTitle: string;
   author: string;
   licence: string;
@@ -19,6 +21,7 @@ export interface ApprovedModel {
 interface ManifestLike {
   slug: string;
   standIn?: boolean;
+  illustrative?: boolean;
   source: { title: string; author: string; licence: string; attribution: string; url: string };
 }
 
@@ -26,6 +29,7 @@ function fromManifest(m: ManifestLike): ApprovedModel {
   return {
     slug: m.slug,
     standIn: m.standIn === true,
+    illustrative: m.illustrative === true,
     geometryTitle: m.source.title,
     author: m.source.author,
     licence: m.source.licence,

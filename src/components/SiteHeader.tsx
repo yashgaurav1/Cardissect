@@ -15,7 +15,7 @@ interface SiteHeaderProps {
   model?: string;
   /** Shows a stand-in tag beside the car name when the 3D body is not this car. */
   standIn?: boolean;
-  /** Shows an "Illustrative layout" tag when the 3D view is generated from the record. */
+  /** Shows an "Illustrative inside" tag: the mechanical parts are laid out from the record. */
   illustrative?: boolean;
   /** Parts the search can jump to (car pages only). */
   parts?: AnatomyNode[];
@@ -68,7 +68,7 @@ export function SiteHeader({ make, model, standIn = false, illustrative = false,
           )}
           {illustrative && (
             <span className="ml-2.5 hidden 2xl:inline shrink-0 font-sans text-[12px] text-ivory-muted border border-surface-border px-2 py-0.5">
-              Illustrative layout
+              Illustrative inside
             </span>
           )}
         </div>
@@ -129,7 +129,7 @@ export function SiteHeader({ make, model, standIn = false, illustrative = false,
             <div className="px-3 py-2 border-b border-surface-border mb-1 text-center font-serif text-sm text-ivory">
               {make} <em className="italic">{model}</em>
               {standIn && <span className="block font-sans text-[12px] text-ivory-muted mt-1">Stand-in body</span>}
-              {illustrative && <span className="block font-sans text-[12px] text-ivory-muted mt-1">Illustrative layout</span>}
+              {illustrative && <span className="block font-sans text-[12px] text-ivory-muted mt-1">Illustrative inside</span>}
             </div>
           )}
           {links.map((link) => {

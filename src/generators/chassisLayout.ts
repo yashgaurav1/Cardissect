@@ -5,7 +5,7 @@ export type V3 = [number, number, number];
 /**
  * Positions the procedural systems use, in vehicle space (x right, y up, front at -z, metres).
  * Everything is anchored to hardpoints measured from the model, so parts sit inside the body
- * the model actually has. With a stand-in body these follow the stand-in, not the real car.
+ * the model actually has.
  */
 export interface ChassisLayout {
   wheelFL: V3;

@@ -237,7 +237,7 @@ export function PartInspector({ part, onClose }: PartInspectorProps) {
               {mass?.source && (
                 <p className="text-[13px] leading-[19px] text-stone pt-1">
                   <strong className="text-ivory font-mono mr-1">{story.detail ? '2.' : '1.'}</strong>
-                  Mass figure: {massDead ? 'Page dead' : 'Homologation entry'}. <SourceLink url={mass.source} label={safeHostname(mass.source)} />
+                  {massDead ? 'Mass figure: its source page is no longer online, so it cannot be re-checked.' : 'Mass figure: homologation entry.'} <SourceLink url={mass.source} label={safeHostname(mass.source)} />
                 </p>
               )}
             </div>

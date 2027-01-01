@@ -23,15 +23,15 @@ describe('Part Inspector Logic & Footnotes (T1)', () => {
     assert.strictEqual(wingKind, 'none', 'Rear wing geometry must be "none"');
     assert.strictEqual(
       GEOMETRY_NOTE[wingKind],
-      'Not modelled: the stand-in body has no geometry for this part.',
+      'Not modelled: the body model has no geometry for this part.',
       'Must give honest not modelled note'
     );
   });
 
-  it('maps stand-in and procedural illustration geometry kinds correctly', () => {
+  it('maps modelled body parts and procedural parts to the illustration kind', () => {
     const hoodKind = geometryKindFor('15-10-C-bonnet-carbon');
-    assert.strictEqual(hoodKind, 'stand-in');
-    assert.ok(GEOMETRY_NOTE[hoodKind].includes('stand-in geometry'));
+    assert.strictEqual(hoodKind, 'illustration');
+    assert.ok(GEOMETRY_NOTE[hoodKind].length > 0);
 
     const crankcaseKind = geometryKindFor('20-10-C-boxer6-crankcase');
     assert.strictEqual(crankcaseKind, 'illustration');

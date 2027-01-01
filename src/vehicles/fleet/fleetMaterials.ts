@@ -106,3 +106,10 @@ export function createFleetMaterials(
 
   return { solid, dim, tyre, tyreDim, paint, glass, ghost, selected, trim, metal, seam, lamp, tail };
 }
+
+export function disposeFleetMaterials(materials: FleetMaterials): void {
+  Object.values(materials).forEach((m: THREE.Material) => {
+    (m as THREE.MeshStandardMaterial).bumpMap?.dispose();
+    m.dispose();
+  });
+}

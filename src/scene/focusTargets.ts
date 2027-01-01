@@ -53,7 +53,7 @@ export function resolveSmartFocus(
 
   if (preset === 'wheel_brake') {
     if (isHeroStandIn) {
-      return { pos: [2.42, 0.48, -1.68], target: [0.96, 0.36, -1.45] };
+      return { pos: [2.20, 0.46, -1.68], target: [0.84, 0.34, -1.437] };
     }
     const rim = parts.find((p) => p.system === '55' && p.side === 'FR' && p.shape.kind === 'rim');
     if (!rim) return null;

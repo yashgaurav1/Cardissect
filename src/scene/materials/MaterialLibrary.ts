@@ -245,7 +245,7 @@ export class MaterialLibrary {
   public createTaillightEmissive(intensity = 2.2) {
     return new THREE.MeshStandardMaterial({
       color: 0x880808,
-      emissive: 0xff1414,
+      emissive: 0xff0602,
       emissiveIntensity: intensity,
       roughness: 0.12,
       toneMapped: false,

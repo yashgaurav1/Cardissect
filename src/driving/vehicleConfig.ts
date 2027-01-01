@@ -101,7 +101,7 @@ export function buildDrivingConfig(vehicle: any): DrivingVehicleConfig {
   const brakeForceN = Math.round(massKG * 9.81 * (isTrack ? 1.45 : 1.22));
   // +X is driver-left in world frame when facing +Z (yaw = 0); ez=-0.66 clears seat headrest/bolster
   const cockpitEye: [number, number, number] = slug === 'porsche-911-gt3-rs-992'
-    ? [0.36, 1.09, -0.66]
+    ? [0.375, 1.14, -0.02] // the real cabin's driver, above the 7.5 cm road surface
     : [0.34, 1.06, -0.52];
 
   return {

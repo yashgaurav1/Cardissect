@@ -16,8 +16,8 @@ export interface VehicleReadinessEntry {
   model: string;
   year: number | null;
   powertrain: 'ICE' | 'Hybrid' | 'EV';
-  exteriorKind: 'Stand-in + Procedural' | 'Educational approximation';
-  cockpitKind: 'Stand-in interior' | 'Illustrative cockpit';
+  exteriorKind: 'Detailed model' | 'Educational approximation';
+  cockpitKind: 'Detailed cabin' | 'Illustrative cockpit';
   audioKind: 'Synthesized Web Audio';
   tier: ReadinessTier;
   flags: {
@@ -52,8 +52,8 @@ export function getVehicleReadiness(id: string): VehicleReadinessEntry {
     model: String(v?.model ?? id),
     year: v?.year ?? null,
     powertrain,
-    exteriorKind: dedicated ? 'Stand-in + Procedural' : 'Educational approximation',
-    cockpitKind: dedicated ? 'Stand-in interior' : 'Illustrative cockpit',
+    exteriorKind: dedicated ? 'Detailed model' : 'Educational approximation',
+    cockpitKind: dedicated ? 'Detailed cabin' : 'Illustrative cockpit',
     audioKind: 'Synthesized Web Audio',
     tier,
     flags: {

@@ -3,7 +3,7 @@ CarDissect Blender 5.3.1 — Porsche 911 GT3 RS (992) Assembly 1: Wheels & PCCB 
 Reusable bpy builder for:
   - System 55 (55.glb): Forged 20"/21" Center-Lock 10-Y-Spoke Wheel, Fluted Center-Lock Nut,
                         5-Pin Drive Flange, Contoured Cup 2R Tyre w/ 3D Tread Grooves
-  - System 50 (50.glb): 408mm/380mm Floating Two-Piece PCCB Ceramic Rotor (hat, 10 floating
+  - System 50 (50.glb): 410mm/390mm Floating Two-Piece PCCB Ceramic Rotor (hat, 10 floating
                         bobbins, vented vanes, cross-drilled surface), 6/4-Piston Sculpted
                         Monobloc Red Caliper (piston humps, bridge bolts, bleed nipples),
                         Curved Brake Pads, Braided Stainless Line, preserved master/ABS nodes.
@@ -23,14 +23,13 @@ from mathutils import Vector, Matrix
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 BLEND_OUT = os.path.join(ROOT, "blender", "sources", "992_wheels_brakes.blend")
-SYS_DIR = os.path.join(ROOT, "public", "models", "porsche-911-gt3-rs-992", "systems")
-GLB_50_OUT = os.path.join(SYS_DIR, "50.glb")
-GLB_55_OUT = os.path.join(SYS_DIR, "55.glb")
+SYS_DIR = os.path.join(ROOT, "blender", "exports")  # published by scripts/blender-build.ts
+GLB_50_OUT = os.path.join(SYS_DIR, "50.raw.glb")
+GLB_55_OUT = os.path.join(SYS_DIR, "55.raw.glb")
 RENDER_DIR = os.path.join(ROOT, "blender", "renders", "assembly1_wheels_brakes")
-TEX_DIR = os.path.join(ROOT, "blender", "textures", "assembly1")
 DO_RENDER = "--render" in sys.argv
 
-for d in (os.path.dirname(BLEND_OUT), RENDER_DIR, TEX_DIR):
+for d in (os.path.dirname(BLEND_OUT), SYS_DIR, RENDER_DIR):
     os.makedirs(d, exist_ok=True)
 
 # Import existing 50.glb auxiliary parts (master cylinder, booster, reservoir, ABS, hall sensors)
@@ -96,6 +95,9 @@ def make_obj(name, bm, mat, loc=(0, 0, 0), rot=(0, 0, 0), smooth=True, collectio
         obj.data.materials.append(mat)
     for p in obj.data.polygons:
         p.use_smooth = smooth
+    if smooth:
+        # Smooth curved surfaces, but keep machined edges and flat ends crisp.
+        obj.data.set_sharp_from_angle(angle=math.radians(38))
     return obj
 
 
@@ -136,7 +138,7 @@ def build_forged_wheel_rim(front, side):
     """20" (front, 9.5J) / 21" (rear, 12J) Porsche 992 GT3 RS split-Y 10-pair forged magnesium wheel."""
     bm = bmesh.new()
     rim_r = 0.258 if front else 0.272
-    w = 0.245 if front else 0.320
+    w = 0.245 if front else 0.302
     hw = w / 2.0
     hub_r = 0.080
     bore_r = 0.044
@@ -158,7 +160,7 @@ def build_forged_wheel_rim(front, side):
         (rim_r - 0.038, 0.0),
         (rim_r - 0.016, side * hw),
     ]
-    lathe_x(bm, barrel_prof, segs=56)
+    lathe_x(bm, barrel_prof, segs=96)
 
     # Concave machined center-lock hub pocket
     hub_prof = [
@@ -178,30 +180,30 @@ def build_forged_wheel_rim(front, side):
     inner_x = side * (hw - 0.056)
     outer_x = side * (hw - 0.018)
 
-    def add_curved_arm(a_start, a_end, r_start, r_end, x_start, x_end, w_start, w_end, t_start, t_end, segs=6):
+    def smoothstep(t):
+        t = max(0.0, min(1.0, t))
+        return t * t * (3.0 - 2.0 * t)
+
+    def add_curved_arm(a_start, a_end, segs=14):
+        """One forged half-spoke: chamfered section, flared where it meets the hub and the rim."""
         rings = []
         for s in range(segs + 1):
             u = s / segs
-            # Smooth ease-out curve so stem flows organically into split Y-arm!
-            u_ang = u ** 1.65
-            a = a_start + (a_end - a_start) * u_ang
-            r = r_start + (r_end - r_start) * u
-            x = x_start + (x_end - x_start) * (u ** 1.15)
-            hw_s = w_start + (w_end - w_start) * u
-            ht_s = t_start + (t_end - t_start) * u
+            a = a_start + (a_end - a_start) * (u ** 1.65)
+            r = hub_r * 0.78 + (outer_r - hub_r * 0.78) * u
+            x = inner_x + (outer_x - inner_x) * (u ** 1.15)
+            foot = smoothstep((u - 0.78) / 0.22)
+            root = 1.0 - smoothstep(u / 0.28)
+            half_w = 0.0125 - 0.0025 * u + 0.0120 * foot + 0.0050 * root
+            half_t = 0.0130 - 0.0025 * u + 0.0030 * foot
             p = Vector((x, math.cos(a) * r, math.sin(a) * r))
             tang = Vector((0.0, -math.sin(a), math.cos(a)))
             norm = Vector((side, 0.0, 0.0))
-            rings.append([
-                bm.verts.new(p - tang * hw_s - norm * ht_s),
-                bm.verts.new(p + tang * hw_s - norm * ht_s),
-                bm.verts.new(p + tang * (hw_s * 0.72) + norm * ht_s),
-                bm.verts.new(p - tang * (hw_s * 0.72) + norm * ht_s),
-            ])
-        for s in range(segs):
-            r0, r1 = rings[s], rings[s + 1]
-            for j in range(4):
-                jn = (j + 1) % 4
+            section = ((-1.0, -1.0), (1.0, -1.0), (1.0, 0.35), (0.66, 1.0), (-0.66, 1.0), (-1.0, 0.35))
+            rings.append([bm.verts.new(p + tang * (half_w * w_) + norm * (half_t * t_)) for w_, t_ in section])
+        for r0, r1 in zip(rings, rings[1:]):
+            for j in range(6):
+                jn = (j + 1) % 6
                 bm.faces.new((r0[j], r0[jn], r1[jn], r1[j]))
         bm.faces.new(reversed(rings[0]))
         bm.faces.new(rings[-1])
@@ -209,8 +211,7 @@ def build_forged_wheel_rim(front, side):
     for i in range(n_pairs):
         a = (i / n_pairs) * math.pi * 2.0
         for s_off in (-0.185, 0.185):
-            # Each half-Y sweeps continuously from the hub collar all the way into the outer rim lip!
-            add_curved_arm(a, a + s_off, hub_r * 0.78, outer_r, inner_x, outer_x, 0.0155, 0.0095, 0.012, 0.0095, segs=7)
+            add_curved_arm(a, a + s_off)
 
     # Small sculpted valve stem detail
     add_cylinder_x(bm, side * (hw - 0.036), side * (hw - 0.020), 0.0045, 0.0035, segs=10, cy=outer_r - 0.018, cz=0.0)
@@ -222,7 +223,7 @@ def build_cup2r_tyre(front, side):
     bm = bmesh.new()
     rim_r = 0.258 if front else 0.272
     outer_r = 0.350 if front else 0.367
-    w = 0.298 if front else 0.358
+    w = 0.266 if front else 0.314  # drawn to stay inside the published 1,900 mm body width
     hw = w / 2.0
     g_d = 0.0065  # 6.5mm crisp 3D tread groove depth
 
@@ -252,7 +253,7 @@ def build_cup2r_tyre(front, side):
         (rim_r + 0.010, hw * 0.74),
         (rim_r + 0.010, -hw * 0.74),
     ]
-    lathe_x(bm, prof, segs=64)
+    lathe_x(bm, prof, segs=96)
     return bm
 
 
@@ -290,48 +291,80 @@ def build_hub_drive_pins(side):
 
 # ─── SYSTEM 50 BUILDERS (Floating PCCB Rotor, Monobloc Caliper, Pads, Line) ────────────
 def build_pccb_rotor(front, side):
-    """408mm (front) / 380mm (rear) two-piece floating Porsche Ceramic Composite Brake disc."""
-    bm = bmesh.new()
-    outer_r = 0.204 if front else 0.190
-    inner_r = 0.120 if front else 0.112
-    ht = (0.034 if front else 0.030) / 2.0
+    """410 mm (front) / 390 mm (rear) floating PCCB disc: two drilled plates, cooling vanes, aluminium hat."""
+    outer_r = 0.205 if front else 0.195
+    inner_r = 0.122 if front else 0.116
+    ht = (0.036 if front else 0.034) / 2.0
+    plate = 0.0115
+    ch = 0.0012
     hat_d = 0.032 if front else 0.028
 
-    # Stepped floating aluminum hat + inner/outer vented ceramic friction rings
-    prof = [
-        (0.036, side * hat_d),
-        (inner_r * 0.72, side * hat_d),
-        (inner_r * 0.72, side * (hat_d - 0.008)),
-        (inner_r * 0.94, side * 0.006),
-        (inner_r, -ht),
-        (outer_r - 0.004, -ht),
-        (outer_r, -ht + 0.004),
-        (outer_r, ht - 0.004),
-        (outer_r - 0.004, ht),
-        (inner_r, ht),
-        (inner_r, ht - 0.007),
-        (inner_r + 0.012, 0.0),
-        (inner_r, -ht + 0.007),
-        (inner_r - 0.006, -ht),
-        (0.044, side * (hat_d - 0.009)),
-        (0.036, side * (hat_d - 0.009)),
-    ]
-    lathe_x(bm, prof, segs=56)
+    def to_object(bm, name):
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        mesh = bpy.data.meshes.new(name)
+        bm.to_mesh(mesh)
+        bm.free()
+        obj = bpy.data.objects.new(name, mesh)
+        scene.collection.objects.link(obj)
+        return obj
 
-    # 10 precision floating bobbin fasteners around hat perimeter
+    # Two friction plates with chamfered edges
+    plates = bmesh.new()
+    for x0, x1 in ((-ht, -ht + plate), (ht - plate, ht)):
+        lathe_x(plates, [
+            (inner_r, x0 + ch), (inner_r + ch, x0), (outer_r - ch, x0), (outer_r, x0 + ch),
+            (outer_r, x1 - ch), (outer_r - ch, x1), (inner_r + ch, x1), (inner_r, x1 - ch),
+        ], segs=96)
+    disc = to_object(plates, "tmp_rotor_plates")
+
+    # Real cross-drilled holes, in 12 swept rows
+    drills = bmesh.new()
+    for i in range(12):
+        for j in range(5):
+            rr = inner_r + 0.013 + j * ((outer_r - inner_r - 0.026) / 4.0)
+            a = (i / 12.0) * math.pi * 2.0 + j * 0.088 * side
+            add_cylinder_x(drills, -ht - 0.004, ht + 0.004, 0.0036, segs=12, cy=math.cos(a) * rr, cz=math.sin(a) * rr)
+    cutter = to_object(drills, "tmp_rotor_drills")
+    mod = disc.modifiers.new("Drill", "BOOLEAN")
+    mod.operation = "DIFFERENCE"
+    mod.solver = "EXACT"
+    mod.object = cutter
+    evaluated = disc.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    bm = bmesh.new()
+    bm.from_mesh(evaluated.to_mesh())
+    evaluated.to_mesh_clear()
+    for tmp in (disc, cutter):
+        bpy.data.objects.remove(tmp, do_unlink=True)
+
+    # Curved cooling vanes between the plates, visible at the disc edge
+    gap = ht - plate + 0.0005
+    n_vanes = 40
+    for i in range(n_vanes):
+        base = (i / n_vanes) * math.pi * 2.0
+        rings = []
+        for s in range(5):
+            u = s / 4.0
+            rr = inner_r + 0.004 + (outer_r - inner_r - 0.009) * u
+            a = base + 0.20 * u * side
+            half = 0.0022 / rr
+            rings.append([bm.verts.new((x, math.cos(a + da) * rr, math.sin(a + da) * rr)) for x, da in ((-gap, -half), (gap, -half), (gap, half), (-gap, half))])
+        for r0, r1 in zip(rings, rings[1:]):
+            for j in range(4):
+                bm.faces.new((r0[j], r0[(j + 1) % 4], r1[(j + 1) % 4], r1[j]))
+        bm.faces.new(reversed(rings[0]))
+        bm.faces.new(rings[-1])
+
+    # Aluminium hat, stepping from the hub face to the friction ring
+    hat_r = inner_r - 0.006
+    lathe_x(bm, [
+        (0.036, side * hat_d), (hat_r * 0.74, side * hat_d), (hat_r * 0.80, side * (hat_d - 0.005)),
+        (hat_r * 0.86, side * 0.006), (hat_r, side * 0.004), (hat_r, side * -0.004),
+        (hat_r * 0.80, side * -0.004), (hat_r * 0.74, side * (hat_d - 0.009)), (0.036, side * (hat_d - 0.009)),
+    ], segs=64)
+    # 10 floating bobbins bridging hat and ring
     for i in range(10):
         a = (i / 10.0) * math.pi * 2.0
-        add_cylinder_x(bm, -ht * 0.85, ht * 1.15, 0.0085, 0.0085, segs=12, cy=math.cos(a) * (inner_r + 0.002), cz=math.sin(a) * (inner_r + 0.002))
-
-    # Crisp 3D cross-drilled cooling hole studs on BOTH outboard & inboard faces (zero flat disc!)
-    n_rows = 12
-    for i in range(n_rows):
-        base = (i / n_rows) * math.pi * 2.0
-        for j in range(3):
-            rr = inner_r + 0.020 + j * ((outer_r - inner_r - 0.036) / 2.0)
-            a = base + j * 0.09
-            cy, cz = math.cos(a) * rr, math.sin(a) * rr
-            add_cylinder_x(bm, -ht - 0.0018, ht + 0.0018, 0.0048, 0.0048, segs=8, cy=cy, cz=cz)
+        add_cylinder_x(bm, -0.009, 0.009, 0.0085, segs=16, cy=math.cos(a) * (inner_r - 0.003), cz=math.sin(a) * (inner_r - 0.003))
     return bm
 
 
@@ -441,10 +474,10 @@ scene.collection.children.link(col_50)
 scene.collection.children.link(col_55)
 
 CORNERS = [
-    ("FL", True,  -1, (-0.815,  1.437, 0.33), (-0.793,  1.437, 0.33), (-0.800,  1.377, 0.494), (-0.922,  1.437, 0.33), (-0.880,  1.437, 0.33), (-0.604,  1.354, 0.478)),
-    ("FR", True,   1, ( 0.815,  1.437, 0.33), ( 0.793,  1.437, 0.33), ( 0.800,  1.377, 0.494), ( 0.922,  1.437, 0.33), ( 0.880,  1.437, 0.33), ( 0.604,  1.354, 0.478)),
-    ("RL", False, -1, (-0.791, -1.020, 0.34), (-0.770, -1.020, 0.34), (-0.776, -0.963, 0.495), (-0.936, -1.020, 0.34), (-0.893, -1.020, 0.34), (-0.594, -0.930, 0.467)),
-    ("RR", False,  1, ( 0.791, -1.020, 0.34), ( 0.770, -1.020, 0.34), ( 0.776, -0.963, 0.495), ( 0.936, -1.020, 0.34), ( 0.893, -1.020, 0.34), ( 0.594, -0.930, 0.467)),
+    ("FL", True,  -1, (-0.815,  1.437, 0.33), (-0.793,  1.437, 0.33), (-0.800,  1.377, 0.494), (-0.902,  1.437, 0.33), (-0.872,  1.437, 0.33), (-0.604,  1.354, 0.478)),
+    ("FR", True,   1, ( 0.815,  1.437, 0.33), ( 0.793,  1.437, 0.33), ( 0.800,  1.377, 0.494), ( 0.902,  1.437, 0.33), ( 0.872,  1.437, 0.33), ( 0.604,  1.354, 0.478)),
+    ("RL", False, -1, (-0.791, -1.020, 0.34), (-0.770, -1.020, 0.34), (-0.776, -0.963, 0.495), (-0.908, -1.020, 0.34), (-0.878, -1.020, 0.34), (-0.594, -0.930, 0.467)),
+    ("RR", False,  1, ( 0.791, -1.020, 0.34), ( 0.770, -1.020, 0.34), ( 0.776, -0.963, 0.495), ( 0.908, -1.020, 0.34), ( 0.878, -1.020, 0.34), ( 0.594, -0.930, 0.467)),
 ]
 
 for (key, front, side, wheel_loc, rotor_loc, cal_loc, nut_loc, pin_loc, line_loc) in CORNERS:
@@ -455,7 +488,7 @@ for (key, front, side, wheel_loc, rotor_loc, cal_loc, nut_loc, pin_loc, line_loc
     make_obj(f"55-35-{key}-hub-drive-pins", build_hub_drive_pins(side), mat_steel, loc=pin_loc, collection=col_55)
 
     # System 50 — PCCB Brakes (smooth blended monobloc caliper + sharp rotor)
-    make_obj(f"50-10-{key}-rotor-pccb", build_pccb_rotor(front, side), mat_rotor, loc=rotor_loc, smooth=False, collection=col_50)
+    make_obj(f"50-10-{key}-rotor-pccb", build_pccb_rotor(front, side), mat_rotor, loc=rotor_loc, collection=col_50)
     cal_name = f"50-20-{key}-{'caliper-6piston-monobloc' if front else 'caliper-4piston-monobloc'}"
     cal_obj = make_obj(cal_name, build_monobloc_caliper(front, side), mat_caliper, loc=cal_loc, rot=(0.25 if front else -0.25, 0.0, 0.0), smooth=True, collection=col_50)
     cal_mod = cal_obj.modifiers.new("Bevel", "BEVEL")
@@ -489,7 +522,7 @@ def export_collection(col, out_path):
         export_format="GLB",
         use_selection=True,
         export_yup=True,
-        export_apply=False,
+        export_apply=True,
         export_materials="EXPORT",
         export_normals=True,
     )

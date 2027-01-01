@@ -167,14 +167,14 @@ function buildEngineParts(): AnatomyNode[] {
       part('20-30-R-cylinder-head-bank2', '4-Valve DOHC Cylinder Head Bank 2 (Right)', '20', 'asm-20-block', { source: 'generator', generator: 'cylinderHead' }, { axis: [0.5, 0, 0], distance: 0.4, order: 2 }),
       part('20-35-L-cam-cover-bank1', 'Lightweight Magnesium Camshaft Cover Bank 1', '20', 'asm-20-block', { source: 'generator', generator: 'camCover' }, { axis: [-0.65, 0, 0], distance: 0.5, order: 1 }),
       part('20-35-R-cam-cover-bank2', 'Lightweight Magnesium Camshaft Cover Bank 2', '20', 'asm-20-block', { source: 'generator', generator: 'camCover' }, { axis: [0.65, 0, 0], distance: 0.5, order: 1 }),
-      part('20-38-C-timing-chain-cover', 'Front Engine Timing Chain Enclosure', '20', 'asm-20-block', { source: 'generator', generator: 'timingCover' }, { axis: [0, 0, 0.4], distance: 0.3, order: 2 }),
+      part('20-38-C-timing-chain-cover', 'Engine Timing Chain Enclosure', '20', 'asm-20-block', { source: 'generator', generator: 'timingCover' }, { axis: [0, 0, 0.4], distance: 0.3, order: 2 }),
     ])
   );
 
   // 2. Cranktrain (7 parts)
   assemblies.push(
     assembly('asm-20-cranktrain', 'Cranktrain & Rotating Assembly', '20', 'sys-20', { axis: [0, 0, 0], distance: 0.3, order: 2 }, [
-      part('20-20-C-crankshaft-flat6', 'Forged Steel Flat-Plane Crankshaft with 8 Counterweights', '20', 'asm-20-cranktrain', { source: 'generator', generator: 'crankshaft' }, { axis: [0, 0, 0], distance: 0, order: 0 }, 3, 'illustrative', '20-20-C-crankshaft-flat6'),
+      part('20-20-C-crankshaft-flat6', 'Forged Steel Crankshaft with 8 Counterweights', '20', 'asm-20-cranktrain', { source: 'generator', generator: 'crankshaft' }, { axis: [0, 0, 0], distance: 0, order: 0 }, 3, 'illustrative', '20-20-C-crankshaft-flat6'),
       part('20-22-C-crankshaft-main-bearings', 'Multi-Layer Polymer Coated Main Bearings Set', '20', 'asm-20-cranktrain', { source: 'generator', generator: 'mainBearings' }, { axis: [0, 0.1, 0], distance: 0.15, order: 3 }),
       part('20-24-C-flywheel-dual-mass', 'Lightweight Single-Mass Sports Flywheel', '20', 'asm-20-cranktrain', { source: 'generator', generator: 'flywheel' }, { axis: [0, 0, -0.3], distance: 0.3, order: 2 }),
       part('20-26-C-harmonic-damper-pulley', 'Crankshaft Torsional Vibration Harmonic Damper', '20', 'asm-20-cranktrain', { source: 'generator', generator: 'damperPulley' }, { axis: [0, 0, 0.3], distance: 0.3, order: 2 }),
@@ -397,10 +397,10 @@ const steeringSystem: AnatomyNode[] = [
 // -------------------------------------------------------------
 const brakesSystem: AnatomyNode[] = [
   assembly('asm-50-rotors', 'Carbon-Ceramic Discs (PCCB)', '50', 'sys-50', { axis: [0, 0, 0], distance: 0.5, order: 1 }, [
-    part('50-10-FL-rotor-pccb', 'Front Left 408 mm Carbon-Ceramic Internally Vented Disc', '50', 'asm-50-rotors', { source: 'generator', generator: 'brakeRotor' }, { axis: [-0.9, 0, 0.5], distance: 0.55, order: 2 }, 2, 'illustrative', '50-10-FL-rotor-pccb'),
-    part('50-10-FR-rotor-pccb', 'Front Right 408 mm Carbon-Ceramic Internally Vented Disc', '50', 'asm-50-rotors', { source: 'generator', generator: 'brakeRotor' }, { axis: [0.9, 0, 0.5], distance: 0.55, order: 2 }, 2, 'illustrative', '50-10-FR-rotor-pccb'),
-    part('50-10-RL-rotor-pccb', 'Rear Left 380 mm Carbon-Ceramic Internally Vented Disc', '50', 'asm-50-rotors', { source: 'generator', generator: 'brakeRotor' }, { axis: [-0.95, 0, -0.5], distance: 0.55, order: 2 }, 2, 'illustrative', '50-10-RL-rotor-pccb'),
-    part('50-10-RR-rotor-pccb', 'Rear Right 380 mm Carbon-Ceramic Internally Vented Disc', '50', 'asm-50-rotors', { source: 'generator', generator: 'brakeRotor' }, { axis: [0.95, 0, -0.5], distance: 0.55, order: 2 }, 2, 'illustrative', '50-10-RR-rotor-pccb'),
+    part('50-10-FL-rotor-pccb', 'Front Left 410 mm Carbon-Ceramic Internally Vented Disc', '50', 'asm-50-rotors', { source: 'generator', generator: 'brakeRotor' }, { axis: [-0.9, 0, 0.5], distance: 0.55, order: 2 }, 2, 'illustrative', '50-10-FL-rotor-pccb'),
+    part('50-10-FR-rotor-pccb', 'Front Right 410 mm Carbon-Ceramic Internally Vented Disc', '50', 'asm-50-rotors', { source: 'generator', generator: 'brakeRotor' }, { axis: [0.9, 0, 0.5], distance: 0.55, order: 2 }, 2, 'illustrative', '50-10-FR-rotor-pccb'),
+    part('50-10-RL-rotor-pccb', 'Rear Left 390 mm Carbon-Ceramic Internally Vented Disc', '50', 'asm-50-rotors', { source: 'generator', generator: 'brakeRotor' }, { axis: [-0.95, 0, -0.5], distance: 0.55, order: 2 }, 2, 'illustrative', '50-10-RL-rotor-pccb'),
+    part('50-10-RR-rotor-pccb', 'Rear Right 390 mm Carbon-Ceramic Internally Vented Disc', '50', 'asm-50-rotors', { source: 'generator', generator: 'brakeRotor' }, { axis: [0.95, 0, -0.5], distance: 0.55, order: 2 }, 2, 'illustrative', '50-10-RR-rotor-pccb'),
   ]),
   assembly('asm-50-calipers', 'Monobloc Calipers & Racing Pads', '50', 'sys-50', { axis: [0, 0, 0], distance: 0.6, order: 2 }, [
     part('50-20-FL-caliper-6piston-monobloc', 'Front Left 6-Piston Aluminum Monobloc Caliper (Red)', '50', 'asm-50-calipers', { source: 'generator', generator: 'brakeCaliper' }, { axis: [-0.95, 0.1, 0.5], distance: 0.6, order: 3 }, 2),
@@ -527,15 +527,15 @@ const interiorSystem: AnatomyNode[] = [
   assembly('asm-80-cockpit', 'Cockpit & Lightweight Interior', '80', 'sys-80', { axis: [0, 0.4, 0], distance: 0.4, order: 1 }, [
     part('80-10-L-carbon-bucket-seat', 'Driver Carbon-Fibre Full Bucket Racing Seat', '80', 'asm-80-cockpit', { source: 'glb', nodeNames: ['SeatLeft'] }, { axis: [-0.35, 0.5, -0.1], distance: 0.5, order: 2 }, 1, 'stand-in'),
     part('80-10-R-carbon-bucket-seat', 'Passenger Carbon-Fibre Full Bucket Racing Seat', '80', 'asm-80-cockpit', { source: 'glb', nodeNames: ['SeatRight'] }, { axis: [0.35, 0.5, -0.1], distance: 0.5, order: 2 }, 1, 'stand-in'),
-    part('80-15-L-racing-harness-6point', 'Driver FIA-Approved 6-Point Racing Harness (Red)', '80', 'asm-80-cockpit', { source: 'generator', generator: 'racingHarness' }, { axis: [-0.35, 0.55, -0.15], distance: 0.55, order: 3 }, 2),
+    part('80-15-L-racing-harness-6point', 'Driver FIA-Approved 6-Point Racing Harness', '80', 'asm-80-cockpit', { source: 'generator', generator: 'racingHarness' }, { axis: [-0.35, 0.55, -0.15], distance: 0.55, order: 3 }, 2),
     part('80-15-R-racing-harness-6point', 'Passenger FIA-Approved 6-Point Racing Harness', '80', 'asm-80-cockpit', { source: 'generator', generator: 'racingHarness' }, { axis: [0.35, 0.55, -0.15], distance: 0.55, order: 3 }, 2),
     part('80-20-C-gt-sports-steering-wheel', 'Race-Tex GT Sports Steering Wheel with Yellow 12 o Clock Mark', '80', 'asm-80-cockpit', { source: 'glb', nodeNames: ['SteeringWheel'] }, { axis: [-0.35, 0.45, 0.1], distance: 0.45, order: 2 }, 1, 'stand-in'),
     part('80-25-C-magnesium-shift-paddles', 'Magnetic Contact Magnesium PDK Paddle Shifters', '80', 'asm-80-cockpit', { source: 'generator', generator: 'shiftPaddles' }, { axis: [-0.35, 0.45, 0.08], distance: 0.45, order: 3 }, 2),
     part('80-30-C-pedal-box-assembly', 'Floor-Mounted Aluminum Throttle & Brake Pedal Box', '80', 'asm-80-cockpit', { source: 'generator', generator: 'pedalBox' }, { axis: [-0.35, -0.05, 0.35], distance: 0.35, order: 2 }, 2),
     part('80-40-C-lightweight-dashboard-carrier', 'Race-Tex Trimmed Lightweight Dashboard Top Carrier', '80', 'asm-80-cockpit', { source: 'glb', nodeNames: ['Dashboard'] }, { axis: [0, 0.4, 0.2], distance: 0.4, order: 2 }, 1, 'stand-in'),
     part('80-50-C-center-console-tunnel-trim', 'Carbon Fiber Minimalist Center Console Tunnel', '80', 'asm-80-cockpit', { source: 'glb', nodeNames: ['CenterConsole'] }, { axis: [0, 0.15, 0], distance: 0.3, order: 2 }, 1, 'stand-in'),
-    part('80-60-L-carbon-door-sill-guard', 'Driver Carbon Door Sill Guard with Illuminated GT3 RS Logo', '80', 'asm-80-cockpit', { source: 'generator', generator: 'doorSill' }, { axis: [-0.65, 0.05, 0], distance: 0.35, order: 3 }, 2),
-    part('80-60-R-carbon-door-sill-guard', 'Passenger Carbon Door Sill Guard with GT3 RS Logo', '80', 'asm-80-cockpit', { source: 'generator', generator: 'doorSill' }, { axis: [0.65, 0.05, 0], distance: 0.35, order: 3 }, 2),
+    part('80-60-L-carbon-door-sill-guard', 'Driver Carbon Door Sill Guard', '80', 'asm-80-cockpit', { source: 'generator', generator: 'doorSill' }, { axis: [-0.65, 0.05, 0], distance: 0.35, order: 3 }, 2),
+    part('80-60-R-carbon-door-sill-guard', 'Passenger Carbon Door Sill Guard', '80', 'asm-80-cockpit', { source: 'generator', generator: 'doorSill' }, { axis: [0.65, 0.05, 0], distance: 0.35, order: 3 }, 2),
   ]),
 ];
 

@@ -7,7 +7,7 @@ import { getStoriesForVehicle } from '../vehicles';
 import { PartStorySchema } from '../types/story';
 
 describe('Architecture & Vehicle Module Decoupling (A1-A8)', () => {
-  it('correctly maps geometry kind for GLB stand-in, procedural illustration, and unmodelled parts', () => {
+  it('correctly maps geometry kind for modelled body parts, procedural illustration, and unmodelled parts', () => {
     // 60-10-C central racing radiator is procedural illustration
     assert.strictEqual(geometryKindFor('60-10-C-central-racing-radiator'), 'illustration');
     assert.strictEqual(levelFor('60-10-C-central-racing-radiator'), 1);
@@ -17,7 +17,7 @@ describe('Architecture & Vehicle Module Decoupling (A1-A8)', () => {
     assert.strictEqual(levelFor('20-10-C-boxer6-crankcase'), 1);
 
     // 15-10-C carbon front hood / bonnet is in the GLB parts manifest
-    assert.strictEqual(geometryKindFor('15-10-C-bonnet-carbon'), 'stand-in');
+    assert.strictEqual(geometryKindFor('15-10-C-bonnet-carbon'), 'illustration');
     assert.strictEqual(levelFor('15-10-C-bonnet-carbon'), 0);
 
     // Unknown or unmodelled part returns 'none'

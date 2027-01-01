@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { useFrame, ThreeEvent } from '@react-three/fiber';
-import { useGLTF } from '@react-three/drei';
+import { useSystemGltf } from '../useSystemGltf';
 import { restorePartBases } from '../batchedPartBases';
 import { useVehicleStore } from '../../stores/vehicleStore';
 import { useSimulationStore } from '../../stores/simulationStore';
@@ -190,8 +190,8 @@ export function BatchedBrakes() {
       .catch((err) => console.error('Failed to load anatomy index in BatchedBrakes:', err));
   }, []);
 
-  const gltf50 = useGLTF(anatomyUrl('/models/porsche-911-gt3-rs-992/systems/50.glb'), false, true);
-  const gltf55 = useGLTF(anatomyUrl('/models/porsche-911-gt3-rs-992/systems/55.glb'), false, true);
+  const gltf50 = useSystemGltf('50');
+  const gltf55 = useSystemGltf('55');
 
   // Separate PBR material batches: perforated carbon-ceramic rotors, lacquered red calipers, steel hardware, jet-black tyres, forged rims & red center-lock nuts.
   const batches50 = useMemo(() => {
@@ -278,7 +278,7 @@ export function BatchedBrakes() {
     const brakeScale = Math.max(0.05, 1 - brake * 0.95);
     if (running) {
       const step = ((shaftRpm(rpm, ratio, FINAL_DRIVE) * brakeScale * 2 * Math.PI) / 60) * Math.min(delta, 0.05) * DISPLAY_TIME_SCALE * spd;
-      wheelAngle.current = (wheelAngle.current + step) % (2 * Math.PI);
+      wheelAngle.current = (wheelAngle.current - step) % (2 * Math.PI); // the car faces -Z, so rolling forward is negative about X
     }
 
     const steerRad = THREE.MathUtils.degToRad(steerDeg);

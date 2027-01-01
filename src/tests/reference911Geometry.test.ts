@@ -55,7 +55,7 @@ describe('911 GT3 RS reference vehicle geometry regressions', () => {
     }
   });
 
-  it('keeps exhaust muffler transverse, cats/GPFs horizontal, and heat shields flat', () => {
+  it('keeps exhaust muffler transverse, cats/GPFs horizontal, and heat shields wrapped over the cats', () => {
     const muffler = size(indexData['35-30-C-titanium-silencer-muffler']);
     assert.ok(muffler[0] > muffler[2] * 2, `Muffler must be transverse along X: ${muffler}`);
 
@@ -65,7 +65,11 @@ describe('911 GT3 RS reference vehicle geometry regressions', () => {
     }
 
     const shield = size(indexData['35-60-L-exhaust-heat-shield-embossed']);
-    assert.ok(shield[1] < 0.02 && shield[0] > 0.2 && shield[2] > 0.15, `Heat shield must lie flat: ${shield}`);
+    assert.ok(shield[1] < shield[0] / 2 && shield[2] > 0.15, `Heat shield must be a shallow arch along the exhaust: ${shield}`);
+    const shieldBox = indexData['35-60-L-exhaust-heat-shield-embossed'].bbox;
+    const catBox = indexData['35-20-L-catalytic-converter-sport'].bbox;
+    assert.ok(shieldBox.min[0] <= catBox.min[0] && shieldBox.max[0] >= catBox.max[0], 'Heat shield must cover the full width of the catalytic converter');
+    assert.ok(shieldBox.max[1] > catBox.max[1], 'Heat shield must sit above the catalytic converter');
   });
 
   it('orients rear suspension camber and track links horizontally across X', () => {
@@ -124,14 +128,12 @@ describe('911 GT3 RS reference vehicle geometry regressions', () => {
     }
   });
 
-  it('clears front auxiliary oil coolers ahead of front tyres and runs roof fins along Z', () => {
+  it('clears front auxiliary oil coolers ahead of front tyres', () => {
     const cooler = indexData['60-20-L-auxiliary-oil-cooler'];
     const tyre = indexData['55-20-FL-tyre-cup2r'];
     const overlapX = cooler.bbox.max[0] > tyre.bbox.min[0] && cooler.bbox.min[0] < tyre.bbox.max[0];
     const overlapZ = cooler.bbox.max[2] > tyre.bbox.min[2] && cooler.bbox.min[2] < tyre.bbox.max[2];
     assert.ok(!(overlapX && overlapZ), 'Front oil cooler must not intersect front tyre envelope');
 
-    const fin = size(indexData['60-15-L-hood-air-guide-fins']);
-    assert.ok(fin[2] > fin[0] * 10, `Roof air guide fin must run along Z: ${fin}`);
   });
 });

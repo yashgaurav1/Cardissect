@@ -17,6 +17,9 @@ const StudioCanvas = dynamic(
   }
 );
 
+/** Matches the sm:w-[320px] panel in PartInspector. */
+const INSPECTOR_WIDTH = 320;
+
 export function GlobalCanvas() {
   const pathname = usePathname() || '';
   const leftDockOpen = useUIStore((s) => s.leftDockOpen);
@@ -84,14 +87,14 @@ export function GlobalCanvas() {
     } else if (windowWidth < 1366) {
       // 1280 wide constraint: only one side panel may be open at any time
       if (selectedPartId) {
-        rightOffset = 360;
+        rightOffset = INSPECTOR_WIDTH;
       } else if (leftDockOpen) {
         leftOffset = 320;
       }
     } else {
       // 1440+ wide: both panels can push viewport concurrently
       if (leftDockOpen) leftOffset = 320;
-      if (selectedPartId) rightOffset = 360;
+      if (selectedPartId) rightOffset = INSPECTOR_WIDTH;
     }
   }
 
@@ -111,7 +114,7 @@ export function GlobalCanvas() {
       };
 
   const canvasAriaLabel = isInteractiveWorkbench
-    ? `Interactive 3D view${getApprovedModel(modelSlug)?.standIn ? ' (stand-in body, not the real car)' : getApprovedModel(modelSlug) ? '' : ' (illustrative layout from its dimensions, not a model of the real car)'}. Drag to orbit, scroll to zoom. Parts are also listed in the parts panel.`
+    ? `Interactive 3D view${getApprovedModel(modelSlug)?.standIn ? ' (stand-in body, not the real car)' : getApprovedModel(modelSlug) ? ' (our own model from published dimensions, not manufacturer CAD)' : ' (our own body drawn by eye to its dimensions, with an illustrative layout inside)'}. Drag to orbit, scroll to zoom. Parts are also listed in the parts panel.`
     : undefined;
 
   return (

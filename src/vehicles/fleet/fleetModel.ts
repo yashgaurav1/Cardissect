@@ -5,6 +5,7 @@ import { addPowertrain } from './fleetPowertrain';
 import { addChassis } from './fleetChassis';
 import { addAeroAndClosures } from './fleetAero';
 import { applyPeriod } from './fleetPeriod';
+import { blenderBodyOf, keepBlenderParts, type BlenderBodyEntry } from './blenderBodies';
 import { separateSystems } from './fleetSeparation';
 
 export * from './fleetTypes';
@@ -13,11 +14,12 @@ export * from './fleetTypes';
  * Illustrative dissection for any car in the fleet, built only from its own record.
  * See fleetTypes.ts for the frame and conventions.
  */
-export function buildFleetModel(record: Rec): FleetModel {
+export function buildFleetModel(record: Rec, body: BlenderBodyEntry | null = blenderBodyOf(record.id)): FleetModel {
   const c = deriveContext(record);
   addPowertrain(c);
   addAeroAndClosures(c, addChassis(c));
   applyPeriod(c.parts, record);
+  keepBlenderParts(c.parts, body);
   separateSystems(c.parts, c);
   const { parts, electric, hybrid, defaults, ev, awd, arch, dispL, enginePos, L } = c;
 

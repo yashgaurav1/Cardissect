@@ -11,6 +11,7 @@ import { MaterialLibrary } from './materials/MaterialLibrary';
 import { selectedLook } from './selectedLook';
 import { createFresnelGhostMaterial, ghostColours } from './ghostMaterial';
 import { usePrefersReducedMotion } from '../utils/environment';
+import { publicUrl } from '../utils/publicUrl';
 
 interface VehicleModelProps {
   slug: string;
@@ -32,29 +33,21 @@ const GHOSTED_ROLES = new Set([
   'lightEmissive', 'headlightEmissive', 'taillightEmissive', 'signalLens', 'underbody',
 ]);
 
-// Stand-in wheels, brakes & interior replaced by Blender/procedural systems when level >= 1 (true 992 2,457 mm wheelbase).
-// Kept visible on Outside (level 0) because the temporary CarConcept stand-in body has a 2,939 mm wheelbase.
+// Parts of a body GLB that the systems or chassis draw in more detail from Body off upwards.
 const STANDIN_REPLACED_NODES = new Set([
-  'WheelFrontL', 'WheelFrontR', 'WheelRearL', 'WheelRearR', 'WheelFrontLRim', 'WheelFrontRRim', 'WheelRearLRim', 'WheelRearRRim',
-  'WheelFrontLBrakeDisc', 'WheelFrontRBrakeDisc', 'WheelRearLBrakeDisc', 'WheelRearRBrakeDisc',
-  'WheelFrontLBrakePad', 'WheelFrontRBrakePad', 'WheelRearLBrakePad', 'WheelRearRBrakePad',
-  'Axles', 'InteriorCage', 'InteriorSeatsColor1', 'InteriorSeatsColor2', 'InteriorSeatsFrame1', 'InteriorSeatsFrame2',
-  'InteriorDashMid', 'InteriorDashSides', 'InteriorFloor', 'InteriorFloormats', 'InteriorMid',
-  'InteriorPedalAccel', 'InteriorPedalAccelArm', 'InteriorPedalBrake', 'InteriorPedalBrakeArm',
-  'InteriorPillar', 'InteriorSteeringBase', 'InteriorSteeringEmblem',
-  'InteriorSteeringWheel01', 'InteriorSteeringWheel02', 'InteriorSteeringWheel03', 'InteriorSteeringWheel04',
-  'InteriorSteeringDash', 'InteriorSteeringDashColumn', 'InteriorSteeringHandleL', 'InteriorSteeringHandleR',
-  'InteriorRearHatch', 'InteriorRearPanels',
-  'InteriorDoorR01', 'InteriorDoorR02', 'InteriorDoorR03', 'InteriorDoorR04', 'InteriorDoorR05', 'InteriorDoorR06',
-  'InteriorDoorL01', 'InteriorDoorL02', 'InteriorDoorL03', 'InteriorDoorL04', 'InteriorDoorL05', 'InteriorDoorL06',
+  'WheelFrontL', 'WheelFrontR', 'WheelRearL', 'WheelRearR', 'Axles', 'InteriorFloor', 'BodyLining', 'BodyWheelHousings',
+  'AeroTailpipes', 'AeroTailpipeBores', 'BodySeals', 'BodyHoodUnder', 'BodyEngineLidUnder', 'BodyDoorLColor2', 'BodyDoorRColor2',
+  'InteriorDoorL01', 'InteriorDoorL02', 'InteriorDoorL03', 'InteriorDoorR01', 'InteriorDoorR02', 'InteriorDoorR03',
 ]);
-function hasAncestorName(obj: THREE.Object3D, set: Set<string>, rx?: RegExp): boolean {
+function hasAncestorName(obj: THREE.Object3D, set: Set<string>): boolean {
   for (let cur: THREE.Object3D | null = obj; cur; cur = cur.parent) {
-    if (cur.name && (set.has(cur.name) || rx?.test(cur.name))) return true;
+    if (cur.name && set.has(cur.name)) return true;
   }
   return false;
 }
-const isReplacedStandIn = (obj: THREE.Object3D) => hasAncestorName(obj, STANDIN_REPLACED_NODES, /^InteriorSeats(Color|Frame)[12](_|$)/);
+const isReplacedStandIn = (obj: THREE.Object3D) => hasAncestorName(obj, STANDIN_REPLACED_NODES);
+/** The cabin and aero stay solid once the body is off: they are part of what the visitor came to see. */
+const staysSolid = (name: string | undefined) => !!name && /^(Interior|Aero)/.test(name);
 
 function isHiddenByManifest(obj: THREE.Object3D, hideSet: Set<string>): boolean {
   let cur: THREE.Object3D | null = obj;
@@ -95,7 +88,7 @@ function findOwner<T>(obj: THREE.Object3D, lookup: Map<string, T>): T | null {
 }
 
 export function VehicleModel({ slug, manifest, lowTier = false }: VehicleModelProps) {
-  const modelUrl = `/models/${slug}/${lowTier ? 'model.low.glb' : 'model.glb'}`;
+  const modelUrl = publicUrl(`/models/${slug}/${lowTier ? 'model.low.glb' : 'model.glb'}?v=${manifest.version}`);
   // drei enables three-stdlib's Meshopt decoder when the third argument is true.
   const gltf = useGLTF(modelUrl, false, true);
 
@@ -127,7 +120,7 @@ export function VehicleModel({ slug, manifest, lowTier = false }: VehicleModelPr
       lightLens: lib.createAutomotiveGlass(0x202226),
       lightEmissive: lib.createHeadlightEmissive(0xf2f6ff, 1.8),
       headlightEmissive: lib.createHeadlightEmissive(0xf2f6ff, 1.8),
-      taillightEmissive: lib.createTaillightEmissive(2.2),
+      taillightEmissive: lib.createTaillightEmissive(0.7),
       signalLens: lib.createAutomotiveGlass(0x3a2512),
       interior: lib.createAlcantara(0x1e1913),
       underbody: lib.createCarbonFiber(),
@@ -161,7 +154,6 @@ export function VehicleModel({ slug, manifest, lowTier = false }: VehicleModelPr
     const partByNode = new Map<string, PartEntry>();
     for (const p of manifest.parts) for (const n of p.nodeNames) partByNode.set(n, p);
 
-    // Pose corrections first, so the corrected pose becomes the rest pose for explode and closures.
     // Pose corrections first, so the corrected pose becomes the rest pose for explode and closures.
     // Guarded so a re-run of this memo (React strict mode) does not apply them twice to the same clone.
     if (!scene.userData.poseCorrected) {
@@ -243,12 +235,14 @@ export function VehicleModel({ slug, manifest, lowTier = false }: VehicleModelPr
         continue;
       }
 
+      const isShell = !staysSolid(mesh.name) && (!role || GHOSTED_ROLES.has(role));
       const pid = part?.partId ?? null;
       const isSelected = !!pid && pid === selectedPartId;
       const isIsolated = !!pid && pid === isolatedPartId;
 
-      // Stand-in wheels, brakes & interior are replaced by Blender 50.glb / 55.glb & procedural systems at level >= 1
-      if (isLevel1OrHigher && isReplaced && !isSelected && !isIsolated) {
+      // Wheels and brakes stay hidden even when selected: the rebuilt part is the one on show.
+      const drawnBySystemGlb = !!pid && /^5[05]-/.test(pid);
+      if (isLevel1OrHigher && isReplaced && (drawnBySystemGlb || (!isSelected && !isIsolated))) {
         mesh.visible = false;
         continue;
       }
@@ -260,7 +254,7 @@ export function VehicleModel({ slug, manifest, lowTier = false }: VehicleModelPr
       }
 
       // At level >= 2 (Systems, Parts, Moving), body shell is hidden unless explicitly selected/isolated
-      if (isLevel2OrHigher && (!role || GHOSTED_ROLES.has(role))) {
+      if (isLevel2OrHigher && isShell) {
         if (!isSelected && !isIsolated) {
           mesh.visible = false;
           continue;
@@ -271,7 +265,7 @@ export function VehicleModel({ slug, manifest, lowTier = false }: VehicleModelPr
       let mat: THREE.Material | THREE.Material[] = base;
       if (isolatedPartId) {
         mat = isIsolated ? base : ghostMat;
-      } else if (isLevel1OrHigher && (!role || GHOSTED_ROLES.has(role))) {
+      } else if (isLevel1OrHigher && isShell) {
         // At level 1, outer body shell turns transparent ghost
         mat = ghostMat;
       }
@@ -307,9 +301,9 @@ export function VehicleModel({ slug, manifest, lowTier = false }: VehicleModelPr
       const dist = easeOutCubic(cur) * part.explode.distance;
       const [ax, ay, az] = part.explode.axis;
 
-      let angle = 0;
-      const c = part.closure;
-      if (c) {
+      // Own hinge first, then the panel that carries the part.
+      const hinges = [part.closure, part.carrier].flatMap((c, i) => {
+        if (!c) return [];
         const open =
           c.type === 'door_left' || c.type === 'door_right' ? closures.doors
           : c.type === 'bonnet' ? closures.bonnet
@@ -317,11 +311,12 @@ export function VehicleModel({ slug, manifest, lowTier = false }: VehicleModelPr
           : c.type === 'wing' ? closures.activeWing
           : 0;
         // Weighted, non-bouncing motion toward the target (soft-close feel).
-        const key = `closure:${part.partId}`;
+        const key = `closure:${part.partId}:${i}`;
         const eased = reduceMotion ? open || 0 : THREE.MathUtils.damp(progress.current.get(key) ?? 0, open || 0, 3.5, delta);
         progress.current.set(key, eased);
-        angle = THREE.MathUtils.degToRad(c.minAngleDeg + (c.maxAngleDeg - c.minAngleDeg) * eased);
-      }
+        const angle = THREE.MathUtils.degToRad(c.minAngleDeg + (c.maxAngleDeg - c.minAngleDeg) * eased);
+        return angle === 0 ? [] : [{ c, angle }];
+      });
 
       for (const name of part.nodeNames) {
         const rec = index.nodes.get(name);
@@ -329,7 +324,7 @@ export function VehicleModel({ slug, manifest, lowTier = false }: VehicleModelPr
         const { node, pos, quat } = rec;
         node.position.copy(pos);
         node.quaternion.copy(quat);
-        if (c && angle !== 0) {
+        for (const { c, angle } of hinges) {
           // Hinge pivot and axis are in the model's native space (the GLB root frame).
           tmpPivot.set(...c.hingePivot);
           tmpAxis.set(...c.hingeAxis).normalize();

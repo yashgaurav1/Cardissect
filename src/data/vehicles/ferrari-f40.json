@@ -24,22 +24,22 @@
     "lengthMM": {
       "value": 4358,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/f40",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-01",
+      "quote": "Length 4358 mm",
+      "figureFound": true
     },
     "widthMM": {
       "value": 1970,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/f40",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-01",
+      "quote": "Width 1970 mm",
+      "figureFound": true
     },
     "widthWithMirrorsMM": {
       "value": 2010,
@@ -54,42 +54,42 @@
     "heightMM": {
       "value": 1124,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/f40",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-01",
+      "quote": "Height 1124 mm",
+      "figureFound": true
     },
     "wheelbaseMM": {
       "value": 2450,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/f40",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-01",
+      "quote": "Wheelbase 2450 mm",
+      "figureFound": true
     },
     "trackFrontMM": {
       "value": 1594,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/f40",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-01",
+      "quote": "Front track 1594 mm",
+      "figureFound": true
     },
     "trackRearMM": {
       "value": 1606,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/f40",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-01",
+      "quote": "Rear track 1606 mm",
+      "figureFound": true
     },
     "groundClearanceMM": {
       "value": 105,
@@ -136,12 +136,12 @@
     "dryWeightKG": {
       "value": 1100,
       "unit": "kg",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/f40",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-01",
+      "quote": "Weight 1100 kg (dry)",
+      "figureFound": true
     },
     "weightDistributionFront": {
       "value": 43,

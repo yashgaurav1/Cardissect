@@ -1,4 +1,5 @@
 import React from 'react';
+import { publicUrl } from '../utils/publicUrl';
 
 /**
  * Car Dissect signature from the brand kit (Edition 02): monogram plus "Car" in Instrument Serif
@@ -10,7 +11,7 @@ export function BrandMark({ wordmarkFrom = 'sm' }: { wordmarkFrom?: 'sm' | 'neve
   return (
     <span className="flex items-center gap-2.5">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/monogram-ivory.svg" alt="" width={32} height={32} className="w-8 h-8 shrink-0" />
+      <img src={publicUrl('/brand/monogram-ivory.svg')} alt="" width={32} height={32} className="w-8 h-8 shrink-0" />
       <span
         className={`font-serif text-[30px] leading-none text-ivory whitespace-nowrap ${wordmarkFrom === 'sm' ? 'hidden sm:inline' : 'sr-only'}`}
       >

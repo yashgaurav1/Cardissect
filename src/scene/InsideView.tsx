@@ -13,8 +13,8 @@ import { hasDedicatedModule } from '../vehicles/dedicated';
 
 const LENS = 27; // the studio lens (StudioCanvas)
 const WIDE = 64; // roughly what a driver takes in
-/** The 911's stand-in body has its own cabin, with the wheel in the middle. */
-const EYE_911: [number, number, number] = [0, 0.98, -0.22];
+/** Driver's eye in the 911's own left-hand-drive cabin. */
+const EYE_911: [number, number, number] = [-0.375, 1.045, -0.02];
 
 /** Where the driver's eyes are: above the driver's seat, a little ahead of its headrest. */
 export function driverEye(vehicle: VehicleRecord, slug: string): [number, number, number] {

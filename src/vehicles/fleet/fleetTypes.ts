@@ -106,6 +106,8 @@ export type FleetGeometryKind =
 
 export interface FleetPart {
   id: string;
+  /** The id before a record entry renamed it. Blender bodies name their nodes with this one. */
+  genericId?: string;
   name: string;
   system: string;
   assembly: string;

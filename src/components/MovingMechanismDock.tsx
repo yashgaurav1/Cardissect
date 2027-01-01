@@ -83,7 +83,7 @@ export function MovingMechanismDock({ redlineRPM = 9000 }: MovingMechanismDockPr
       data-testid="moving-mechanism-dock"
       className={`pointer-events-auto animate-fade bg-surface border border-surface-border shadow-none z-30 font-sans text-xs text-ivory ${
         tourOpen
-          ? `absolute bottom-full mb-3 p-2 w-auto max-w-[calc(100%-24px)] hidden lg:block ${selectedPartId ? 'right-[372px]' : 'right-3'}`
+          ? `absolute bottom-full mb-3 p-2 w-auto max-w-[calc(100%-24px)] hidden lg:block ${selectedPartId ? 'right-[332px]' : 'right-3'}`
           : 'absolute bottom-full mb-3 left-1/2 -translate-x-1/2 w-[94%] max-w-xl p-3'
       }`}
     >

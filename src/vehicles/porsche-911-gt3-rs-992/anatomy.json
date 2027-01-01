@@ -1626,7 +1626,7 @@
             },
             {
               "id": "20-38-C-timing-chain-cover",
-              "name": "Front Engine Timing Chain Enclosure",
+              "name": "Engine Timing Chain Enclosure",
               "systemCode": "20",
               "parentId": "asm-20-block",
               "kind": "part",
@@ -1674,7 +1674,7 @@
           "children": [
             {
               "id": "20-20-C-crankshaft-flat6",
-              "name": "Forged Steel Flat-Plane Crankshaft with 8 Counterweights",
+              "name": "Forged Steel Crankshaft with 8 Counterweights",
               "systemCode": "20",
               "parentId": "asm-20-cranktrain",
               "kind": "part",
@@ -7914,7 +7914,7 @@
           "children": [
             {
               "id": "50-10-FL-rotor-pccb",
-              "name": "Front Left 408 mm Carbon-Ceramic Internally Vented Disc",
+              "name": "Front Left 410 mm Carbon-Ceramic Internally Vented Disc",
               "systemCode": "50",
               "parentId": "asm-50-rotors",
               "kind": "part",
@@ -7938,7 +7938,7 @@
             },
             {
               "id": "50-10-FR-rotor-pccb",
-              "name": "Front Right 408 mm Carbon-Ceramic Internally Vented Disc",
+              "name": "Front Right 410 mm Carbon-Ceramic Internally Vented Disc",
               "systemCode": "50",
               "parentId": "asm-50-rotors",
               "kind": "part",
@@ -7962,7 +7962,7 @@
             },
             {
               "id": "50-10-RL-rotor-pccb",
-              "name": "Rear Left 380 mm Carbon-Ceramic Internally Vented Disc",
+              "name": "Rear Left 390 mm Carbon-Ceramic Internally Vented Disc",
               "systemCode": "50",
               "parentId": "asm-50-rotors",
               "kind": "part",
@@ -7986,7 +7986,7 @@
             },
             {
               "id": "50-10-RR-rotor-pccb",
-              "name": "Rear Right 380 mm Carbon-Ceramic Internally Vented Disc",
+              "name": "Rear Right 390 mm Carbon-Ceramic Internally Vented Disc",
               "systemCode": "50",
               "parentId": "asm-50-rotors",
               "kind": "part",
@@ -10252,7 +10252,7 @@
             },
             {
               "id": "80-15-L-racing-harness-6point",
-              "name": "Driver FIA-Approved 6-Point Racing Harness (Red)",
+              "name": "Driver FIA-Approved 6-Point Racing Harness",
               "systemCode": "80",
               "parentId": "asm-80-cockpit",
               "kind": "part",
@@ -10426,7 +10426,7 @@
             },
             {
               "id": "80-60-L-carbon-door-sill-guard",
-              "name": "Driver Carbon Door Sill Guard with Illuminated GT3 RS Logo",
+              "name": "Driver Carbon Door Sill Guard",
               "systemCode": "80",
               "parentId": "asm-80-cockpit",
               "kind": "part",
@@ -10450,7 +10450,7 @@
             },
             {
               "id": "80-60-R-carbon-door-sill-guard",
-              "name": "Passenger Carbon Door Sill Guard with GT3 RS Logo",
+              "name": "Passenger Carbon Door Sill Guard",
               "systemCode": "80",
               "parentId": "asm-80-cockpit",
               "kind": "part",

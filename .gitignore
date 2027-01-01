@@ -17,3 +17,9 @@ docs/reference/
 test-results/
 playwright-report/
 *.log
+__pycache__/
+# Large Blender output that `npm run blender:build` writes again
+blender/exports/
+*.blend1
+blender/sources/f40_body.blend
+blender/renders/fleet/

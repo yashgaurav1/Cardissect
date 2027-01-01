@@ -6,6 +6,9 @@ import { buildAeroGeometries } from './aeroGeometries';
 import type { ChassisLayout } from './chassisLayout';
 import { useVehicleStore } from '../stores/vehicleStore';
 
+/** Brings the wing to the car's published 1,322 mm overall height. */
+const STRUT_SCALE: [number, number, number] = [1, 0.77, 1];
+
 interface Props {
   layout: ChassisLayout;
 }
@@ -32,6 +35,7 @@ export function AeroSurfaces({ layout }: Props) {
           role="metal"
           geometry={geo.swanneckPylon}
           position={[-0.34, 0.89, 1.66]}
+          scale={STRUT_SCALE}
         />
         <PartMesh
           partId="15-80-L-wing-strut-swanneck"
@@ -39,6 +43,7 @@ export function AeroSurfaces({ layout }: Props) {
           role="darkMetal"
           geometry={geo.wingClevis}
           position={[-0.34, 0.89, 1.66]}
+          scale={STRUT_SCALE}
         />
         <PartMesh
           partId="15-80-R-wing-strut-swanneck"
@@ -46,6 +51,7 @@ export function AeroSurfaces({ layout }: Props) {
           role="metal"
           geometry={geo.swanneckPylon}
           position={[0.34, 0.89, 1.66]}
+          scale={STRUT_SCALE}
         />
         <PartMesh
           partId="15-80-R-wing-strut-swanneck"
@@ -53,6 +59,7 @@ export function AeroSurfaces({ layout }: Props) {
           role="darkMetal"
           geometry={geo.wingClevis}
           position={[0.34, 0.89, 1.66]}
+          scale={STRUT_SCALE}
         />
 
         {/* Integrated DRS Electro-Hydraulic Actuator Pod bridging main blade to DRS flap */}
@@ -61,11 +68,11 @@ export function AeroSurfaces({ layout }: Props) {
           system="15"
           role="metal"
           geometry={geo.drsActuator}
-          position={[0, 1.375, 1.98]}
+          position={[0, 1.262, 1.97]}
         />
 
         {/* Carbon Swan-Neck Rear Wing Main Blade + Sculpted Vertical Endplates */}
-        <group position={[0, 1.34, 1.92]} rotation={[-0.07, 0, 0]}>
+        <group position={[0, 1.235, 1.92]} rotation={[-0.07, 0, 0]}>
           <PartMesh
             partId="65-30-C-rear-wing-drs-assembly"
             system="15"
@@ -77,11 +84,12 @@ export function AeroSurfaces({ layout }: Props) {
             system="15"
             role="carbon"
             geometry={geo.wingEndplates}
+            scale={[1, 0.5, 1]}
           />
         </group>
 
         {/* Active DRS Upper Flap (Hydraulic Pivot) */}
-        <group position={[0, 1.39, 2.00]} rotation={[drsRotX, 0, 0]}>
+        <group position={[0, 1.28, 1.995]} rotation={[drsRotX, 0, 0]}>
           <PartMesh
             partId="15-80-C-rear-wing-flap-active"
             system="15"
@@ -99,14 +107,14 @@ export function AeroSurfaces({ layout }: Props) {
           system="15"
           role="carbon"
           geometry={geo.frontSplitter}
-          position={[0, 0.194, -2.14]}
+          position={[0, 0.106, -2.272]}
         />
         <PartMesh
           partId="15-85-C-front-splitter-carbon"
           system="15"
           role="metal"
           geometry={geo.splitterTieRod}
-          position={[-0.44, 0.215, -2.26]}
+          position={[-0.44, 0.135, -2.43]}
           rotation={[0.45, 0, 0.08]}
         />
         <PartMesh
@@ -114,7 +122,7 @@ export function AeroSurfaces({ layout }: Props) {
           system="15"
           role="metal"
           geometry={geo.splitterTieRod}
-          position={[0.44, 0.215, -2.26]}
+          position={[0.44, 0.135, -2.43]}
           rotation={[0.45, 0, -0.08]}
         />
         <PartMesh
@@ -122,7 +130,7 @@ export function AeroSurfaces({ layout }: Props) {
           system="15"
           role="carbon"
           geometry={geo.diffuserFlap}
-          position={[-0.38, 0.195, -1.96]}
+          position={[-0.38, 0.100, -1.98]}
           rotation={[0.18, 0, 0]}
         />
         <PartMesh
@@ -130,7 +138,7 @@ export function AeroSurfaces({ layout }: Props) {
           system="15"
           role="carbon"
           geometry={geo.diffuserFlap}
-          position={[0.38, 0.195, -1.96]}
+          position={[0.38, 0.100, -1.98]}
           rotation={[0.18, 0, 0]}
         />
       </group>
@@ -150,7 +158,7 @@ export function AeroSurfaces({ layout }: Props) {
             system="35"
             role="metal"
             geometry={geo.rearExhaustTips}
-            position={[0, 0.23, 2.115]}
+            position={[0, 0.345, 2.035]}
           />
         )}
         <PartMesh
@@ -169,7 +177,8 @@ export function AeroSurfaces({ layout }: Props) {
           system="15"
           role="carbon"
           geometry={geo.sideIntakeScoopL}
-          position={[-0.88, 0.56, 0.78]}
+          position={[-0.905, 0.75, 0.50]}
+          scale={[1, 0.72, 0.42]}
           rotation={[0, 0.14, 0]}
         />
       </group>
@@ -179,7 +188,8 @@ export function AeroSurfaces({ layout }: Props) {
           system="15"
           role="carbon"
           geometry={geo.sideIntakeScoopR}
-          position={[0.88, 0.56, 0.78]}
+          position={[0.905, 0.75, 0.50]}
+          scale={[1, 0.72, 0.42]}
           rotation={[0, -0.14, 0]}
         />
       </group>

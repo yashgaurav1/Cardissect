@@ -26,6 +26,7 @@ const nextConfig = {
   ...(isGhPages ? { output: 'export', basePath: '/Cardissect', images: { unoptimized: true } } : {}),
   env: {
     NEXT_PUBLIC_QA: process.env.NEXT_PUBLIC_QA || '',
+    NEXT_PUBLIC_BASE_PATH: isGhPages ? '/Cardissect' : '',
   },
   ...(isGhPages
     ? {}

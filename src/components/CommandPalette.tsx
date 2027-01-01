@@ -7,6 +7,7 @@ import { useUIStore } from '../stores/uiStore';
 import { useVehicleStore, type DissectionLevel } from '../stores/vehicleStore';
 import { useSimulationStore } from '../stores/simulationStore';
 import type { AnatomyNode } from '../types/anatomy';
+import { publicUrl } from '../utils/publicUrl';
 
 interface PaletteAction {
   id: string;
@@ -73,7 +74,7 @@ export function CommandPalette({ parts }: { parts?: AnatomyNode[] }) {
     setIndex(0);
     inputRef.current?.focus();
     // Fetched on first use: car data never ships inside the page code
-    if (!carNames.length) fetch('/car-index.json').then((r) => r.json()).then(setCarNames).catch(() => {});
+    if (!carNames.length) fetch(publicUrl('/car-index.json')).then((r) => r.json()).then(setCarNames).catch(() => {});
     return () => before?.focus?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only when it opens
   }, [open]);

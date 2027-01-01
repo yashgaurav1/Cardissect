@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { useFrame, ThreeEvent } from '@react-three/fiber';
-import { useGLTF } from '@react-three/drei';
+import { useSystemGltf } from '../useSystemGltf';
 import { restorePartBases } from '../batchedPartBases';
 import { useVehicleStore } from '../../stores/vehicleStore';
 import { useSimulationStore } from '../../stores/simulationStore';
@@ -23,6 +23,8 @@ import {
 
 const ARMS_ALU_40 = new THREE.Color('#B8B3AA');
 const SPRING_COAT_40 = new THREE.Color('#D4A418');
+const DAMPER_40 = new THREE.Color('#3A3A3D');
+const RUBBER_45 = new THREE.Color('#242220');
 const STEER_45 = new THREE.Color('#787570');
 const SELECTED_COLOR = new THREE.Color('#F2EDE4');
 const HOVER_COLOR = new THREE.Color('#D8D3CA');
@@ -74,6 +76,9 @@ function applyExplode(grp: BatchGroup, indexData: Record<string, SystemIndexEntr
   }
 }
 
+/** The steering column climbs at 45 degrees towards the driver. */
+const COLUMN_AXIS = new THREE.Vector3(0, Math.SQRT1_2, Math.SQRT1_2);
+
 export function BatchedSuspension() {
   const g = useGenerator();
   const selectPart = useVehicleStore((s) => s.selectPart);
@@ -93,22 +98,22 @@ export function BatchedSuspension() {
       .catch(() => {});
   }, []);
 
-  const gltf40 = useGLTF(anatomyUrl('/models/porsche-911-gt3-rs-992/systems/40.glb'), false, true);
-  const gltf45 = useGLTF(anatomyUrl('/models/porsche-911-gt3-rs-992/systems/45.glb'), false, true);
+  const gltf40 = useSystemGltf('40');
+  const gltf45 = useSystemGltf('45');
 
   // Differentiate forged aluminium control arms/uprights vs powder-coated coilover springs & damper bodies.
   const batches40 = useMemo(() => {
     const items = splitMeshes(gltf40.scene);
     const isSpringOrDamper = (id: string) => /spring|damper|coil|bush|boot/.test(id);
     return [
-      makeBatch(gltf40.scene, items.filter((m) => isSpringOrDamper(m.id)), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.34, metalness: 0.42, envMapIntensity: 0.72, side: THREE.DoubleSide }), () => SPRING_COAT_40),
+      makeBatch(gltf40.scene, items.filter((m) => isSpringOrDamper(m.id)), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.34, metalness: 0.42, envMapIntensity: 0.72, side: THREE.DoubleSide }), (id) => (/spring/.test(id) ? SPRING_COAT_40 : DAMPER_40)),
       makeBatch(gltf40.scene, items.filter((m) => !isSpringOrDamper(m.id)), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.36, metalness: 0.78, envMapIntensity: 0.95, side: THREE.DoubleSide }), () => ARMS_ALU_40),
     ];
   }, [gltf40.scene]);
 
   const steer = useMemo(() => {
     const items = splitMeshes(gltf45.scene);
-    return makeBatch(gltf45.scene, items, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.42, metalness: 0.68, envMapIntensity: 0.85, side: THREE.DoubleSide }), () => STEER_45);
+    return makeBatch(gltf45.scene, items, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.42, metalness: 0.68, envMapIntensity: 0.85, side: THREE.DoubleSide }), (id) => (/bellows|torque-sensor/.test(id) ? RUBBER_45 : STEER_45));
   }, [gltf45.scene]);
 
   const objectRefs = useRef<Map<string, THREE.Object3D>>(new Map());
@@ -152,7 +157,7 @@ export function BatchedSuspension() {
     const dt = Math.min(delta, 0.05) * spd;
     const brakeScale = Math.max(0.05, 1 - brake * 0.95);
     if (running) {
-      wheelAngleRef.current += ((shaftRpm(rpm, ratio, GT3_RS_FINAL_DRIVE) * brakeScale * 2 * Math.PI) / 60) * dt * DISPLAY_TIME_SCALE;
+      wheelAngleRef.current -= ((shaftRpm(rpm, ratio, GT3_RS_FINAL_DRIVE) * brakeScale * 2 * Math.PI) / 60) * dt * DISPLAY_TIME_SCALE;
       steerTimeRef.current += dt;
     }
 
@@ -194,12 +199,12 @@ export function BatchedSuspension() {
     const colId = '45-40-C-steering-column-intermediate';
     if (steer.idToBatchId[colId] !== undefined) {
       const [ox, oy, oz] = computeExplodeOffset(indexData?.[colId], colId, explodeAmount, true);
-      steer.batchedMesh.setMatrixAt(steer.idToBatchId[colId], new THREE.Matrix4().makeRotationZ(steerRad * 3.2).setPosition(ox, oy, oz));
+      steer.batchedMesh.setMatrixAt(steer.idToBatchId[colId], new THREE.Matrix4().makeRotationAxis(COLUMN_AXIS, steerRad * 3.2).setPosition(ox, oy, oz));
     }
     for (const tieId of ['45-30-L-tie-rod-inner-outer', '45-30-R-tie-rod-inner-outer']) {
       if (steer.idToBatchId[tieId] !== undefined) {
         const [ox, oy, oz] = computeExplodeOffset(indexData?.[tieId], tieId, explodeAmount, true);
-        steer.batchedMesh.setMatrixAt(steer.idToBatchId[tieId], new THREE.Matrix4().makeTranslation(ox + steerRad * 0.045, oy + compM * 0.3, oz));
+        steer.batchedMesh.setMatrixAt(steer.idToBatchId[tieId], new THREE.Matrix4().makeTranslation(ox + steerRad * 0.053, oy + compM * 0.3, oz));
       }
     }
     state.invalidate();

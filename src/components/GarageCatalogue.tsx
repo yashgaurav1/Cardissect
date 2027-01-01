@@ -115,7 +115,7 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
           <div className="lg:col-span-7 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono text-[10px] uppercase tracking-widest text-stone">
-                Showroom Spotlight · {spotlight.assetTierLabel ?? (spotlight.standIn ? 'Tier B · Stand-in GLB' : 'Tier C · Illustrative')}
+                Showroom Spotlight · {spotlight.assetTierLabel ?? (spotlight.standIn ? 'Tier B · Stand-in' : 'Tier C · Illustrative')}
               </span>
               {spotlight.readinessTier && (
                 <span className="border border-titanium bg-surface-elevated px-2 py-0.5 font-mono text-[10px] text-ivory">

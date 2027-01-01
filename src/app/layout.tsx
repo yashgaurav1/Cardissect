@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://cardissect.vercel.app'),
   openGraph: {
     title: 'Car Dissect',
-    description: 'Interactive 3D dissection of performance cars. The 3D body shown is a stand-in (CarConcept, CC BY 4.0).',
+    description: 'Interactive 3D dissection of performance cars. Models are drawn from published dimensions, not manufacturer CAD.',
     images: [{ url: '/og/default.png', width: 1200, height: 630 }],
   },
   twitter: { card: 'summary_large_image', images: ['/og/default.png'] },

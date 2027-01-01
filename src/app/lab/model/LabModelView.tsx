@@ -12,6 +12,7 @@ import { ModelManifest } from '../../../types/modelManifest';
 import { useVehicleStore } from '../../../stores/vehicleStore';
 import { SiteHeader } from '../../../components/SiteHeader';
 import { StudioLighting } from '../../../scene/StudioLighting';
+import { publicUrl } from '../../../utils/publicUrl';
 
 function LabModelContent() {
   const searchParams = useSearchParams();
@@ -40,7 +41,7 @@ function LabModelContent() {
   } = useVehicleStore();
 
   useEffect(() => {
-    fetch(`/models/${slug}/manifest.json`)
+    fetch(publicUrl(`/models/${slug}/manifest.json`))
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}: Failed to load manifest for ${slug}`);
         return r.json();

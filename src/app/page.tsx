@@ -6,6 +6,7 @@ import { CarSilhouette } from '../components/CarSilhouette';
 import { LandingScrollController } from '../components/landing/LandingScrollController';
 import { VEHICLE_REGISTRY } from '../data/vehicleRegistry';
 import { APPROVED_MODELS } from '../data/approvedModels';
+import { hasBlenderBody } from '../vehicles/fleet/blenderBodies';
 import { silhouetteOf } from '../vehicles/fleet/silhouette';
 
 const WORKBENCH = '/car/porsche-911-gt3-rs-992';
@@ -36,7 +37,7 @@ function featuredSummary(id: string) {
     layout: v.layout ?? '—',
     powertrain: `${arch}${asp}`,
     transmission: tx,
-    badge: id === 'porsche-911-gt3-rs-992' ? 'Stand-in + 9 system GLBs' : 'Illustrative layout',
+    badge: id === 'porsche-911-gt3-rs-992' ? 'Detailed model' : hasBlenderBody(id) ? 'Own body · illustrative inside' : 'Illustrative layout',
     silhouette: silhouetteOf(v as never),
   };
 }
@@ -69,7 +70,7 @@ export default function HomePage() {
           </p>
 
           <p className="text-[13px] leading-[20px] text-stone pt-2 border-t border-surface-border max-w-md">
-            Shown: stand-in body (CarConcept, © 2024 Darmstadt Graphics Group GmbH, CC BY 4.0) paired with 298 procedural mechanical components — not Porsche CAD.
+            Shown: our own model, built to the car&apos;s published dimensions, with 334 mechanical components inside. Surfaces are drawn by eye. It is not Porsche CAD.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-3">
@@ -223,7 +224,7 @@ export default function HomePage() {
             <h2 className="font-serif text-[28px] text-ivory font-normal">Evidence</h2>
             <div className="space-y-4 max-w-3xl">
               <p className="text-[16px] leading-[26px] text-ivory">
-                All {total} cars open in the 3D workbench. The 911 uses a licensed stand-in shell; the remaining {total - with3D} are illustrative parametric builds scaled from each car&apos;s own dimensions, layout, and drivetrain.
+                All {total} cars open in the 3D workbench. The 911 is our own detailed model, built to published dimensions; the other {total - with3D} have bodies we modelled by eye to each car&apos;s own dimensions, around an illustrative layout of the parts inside.
               </p>
               <div className="grid sm:grid-cols-3 gap-3 font-sans text-[13px] leading-[20px] text-ivory">
                 <div className="p-4 border border-surface-border bg-surface">

@@ -23,6 +23,7 @@ import { getApprovedModel } from '../../../data/approvedModels';
 import { ArrowLeft } from 'lucide-react';
 import { AnatomyNode, getAnatomyPath, findAnatomyNode, flattenAnatomyTree } from '../../../types/anatomy';
 import { resolveSelectedPart } from '../../../utils/partResolver';
+import { hasBlenderBody } from '../../../vehicles/fleet/blenderBodies';
 import { getFleetModel } from '../../../vehicles/fleet/fleetModel';
 import { hasDedicatedModule } from '../../../vehicles/dedicated';
 import { useEngineAudio } from '../../../audio/useEngineAudio';
@@ -302,15 +303,15 @@ export function WorkbenchView({ slug, vehicle }: { slug: string; vehicle: Vehicl
             <div data-testid="not-modelled-note" className="absolute top-14 left-1/2 -translate-x-1/2 z-20 pointer-events-none" aria-live="polite">
               <div className="bg-surface border border-surface-border px-3.5 py-1.5 text-center">
                 <p className="font-sans text-[13px] text-ivory">Not drawn in 3D</p>
-                <p className="font-sans text-[13px] text-stone">{fleet ? 'This part is in the car\u2019s record, but the drawing has no shape for it' : 'The stand-in body has no geometry for this part'}</p>
+                <p className="font-sans text-[13px] text-stone">{fleet ? 'This part is in the car\u2019s record, but the drawing has no shape for it' : 'The body model has no shape for this part'}</p>
               </div>
             </div>
           )}
 
-          <ViewNotice brief={cameraPreset === 'driver'} slug={slug} carName={`${vehicle.make} ${vehicle.model}`} illustrative={fleet} hidden={dissectionLevel === 4 || !!guidedTourId || (windowWidth < 768 && (!!sheet || !!selectedPartId))} />
+          <ViewNotice brief={cameraPreset === 'driver'} slug={slug} carName={`${vehicle.make} ${vehicle.model}`} illustrative={fleet} ownBody={hasBlenderBody(slug)} hidden={dissectionLevel === 4 || !!guidedTourId || (windowWidth < 768 && (!!sheet || !!selectedPartId))} />
         </div>
 
-        {/* Desktop Right Component Inspector (360px, appears only when part selected) */}
+        {/* Desktop Right Component Inspector (320px, appears only when part selected) */}
         <div className="hidden md:flex h-full">
           {selectedPart && (
             <PartInspector part={selectedPart} onClose={() => selectPart(null)} />

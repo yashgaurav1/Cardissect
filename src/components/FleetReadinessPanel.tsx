@@ -18,8 +18,8 @@ export function FleetReadinessPanel({ summary }: { summary: FleetReadinessSummar
 
   const metrics = [
     { label: 'Total Catalogue', value: summary.total, note: 'All vehicles' },
-    { label: 'Exterior Ready', value: summary.exteriorReady, note: '1 Stand-in · 59 Educational' },
-    { label: 'Cockpit Ready', value: summary.cockpitReady, note: '1 Stand-in · 59 Illustrative' },
+    { label: 'Exterior Ready', value: summary.exteriorReady, note: '1 Detailed · 59 Drawn by eye' },
+    { label: 'Cockpit Ready', value: summary.cockpitReady, note: '1 Detailed · 59 Illustrative' },
     { label: 'Audio Ready', value: summary.audioReady, note: 'Synthesized Web Audio' },
     { label: 'Drive Ready', value: summary.driveReady, note: 'Derived dynamics config' },
     { label: 'AI Race Ready', value: summary.aiRaceReady, note: '911 GT3 RS · Huracán STO · Nevera' },

@@ -95,7 +95,7 @@ export function DrivingHud({
             </span>
           </div>
           <p className="text-[10px] text-stone">
-            {cfg.slug === 'porsche-911-gt3-rs-992' ? 'Stand-in body · Estimated handling physics' : 'Illustrative model · Estimated handling physics'}
+            {'Our own model · Estimated handling physics'}
           </p>
         </div>
 

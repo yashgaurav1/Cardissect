@@ -6,6 +6,11 @@ import { EffectComposer, Bloom, ToneMapping, N8AO } from '@react-three/postproce
 import { ToneMappingMode } from 'postprocessing';
 import { getGPUTier } from 'detect-gpu';
 import { useUIStore, QualityTier } from '../stores/uiStore';
+import { chooseTier } from './chooseTier';
+import { clampHighlights } from './highlightClamp';
+import { publicUrl } from '../utils/publicUrl';
+
+clampHighlights();
 
 /**
  * Quality tiers.
@@ -53,21 +58,12 @@ export function useQualityTierDetection() {
     });
 
     Promise.race([
-      getGPUTier({ benchmarksURL: '/benchmarks' }),
+      getGPUTier({ benchmarksURL: publicUrl('/benchmarks') }),
       timeoutPromise,
     ])
       .then((gpu) => {
         if (!mounted) return;
-        // P6: phones (<768px or low-tier mobile) default to performance tier (model.low.glb)
-        const isPhone = typeof window !== 'undefined' && (window.innerWidth < 768 || (gpu.isMobile && gpu.tier < 3));
-        if (isPhone) {
-          setQualityTier('performance');
-          return;
-        }
-        // detect-gpu rates some integrated GPUs (e.g. Intel UHD) as tier 3; N8AO then drops them to ~12 fps.
-        const integrated = /intel|uhd|iris|apple m\d|adreno|mali/i.test(gpu.gpu ?? '');
-        const tier: QualityTier = gpu.tier >= 3 ? (integrated ? 'high' : 'ultra') : gpu.tier === 2 ? 'high' : 'performance';
-        setQualityTier(tier);
+        setQualityTier(chooseTier(gpu, window.innerWidth));
       })
       .catch(() => {
         if (!mounted) return;

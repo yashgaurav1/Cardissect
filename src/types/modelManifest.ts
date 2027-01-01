@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const AllowedLicenceSchema = z.enum(['CC0', 'CC BY', 'CC BY 4.0', 'CC BY 3.0', 'CC BY 2.0']);
+export const AllowedLicenceSchema = z.enum(['CC0', 'CC BY', 'CC BY 4.0', 'CC BY 3.0', 'CC BY 2.0', 'Original work']);
 
 export const ModelSourceSchema = z.object({
   title: z.string().min(1),
@@ -75,6 +75,8 @@ export const ModelPartMappingSchema = z.object({
     order: z.number().int().nonnegative(),
   }),
   closure: ModelClosureSchema.optional(),
+  /** The panel this part is bolted to, such as a wing on the engine lid. It follows that panel's hinge. */
+  carrier: ModelClosureSchema.optional(),
 });
 
 export const ModelManifestSchema = z.object({
@@ -98,6 +100,8 @@ export const ModelManifestSchema = z.object({
   poseCorrections: z.array(z.object({ nodeNames: z.array(z.string()).min(1), axis: Vector3TupleSchema, angleDeg: z.number() })).default([]),
   /** True when the geometry is not the car named by the slug. The UI must say so. */
   standIn: z.boolean().default(false),
+  /** True when the shape is drawn from published dimensions, not measured or CAD data. The UI must say so. */
+  illustrative: z.boolean().default(false),
 });
 
 export type ModelManifest = z.infer<typeof ModelManifestSchema>;

@@ -24,6 +24,7 @@
     "shots": "tsx scripts/shots.ts",
     "journey": "tsx scripts/journey.ts",
     "dissect:check": "tsx scripts/dissect-check.ts",
+    "blender:build": "tsx scripts/blender-build.ts",
     "start:verify": "node scripts/start-verify.mjs",
     "start:mp": "npx tsx server/multiplayer-server.ts"
   },

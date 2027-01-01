@@ -18,14 +18,10 @@ import { BatchedEngine } from '../../generators/engine/BatchedEngine';
 import { BatchedDriveline } from '../../generators/driveline/BatchedDriveline';
 import { BatchedSuspension } from '../../generators/suspension/BatchedSuspension';
 import { BatchedBrakes } from '../../generators/brakes/BatchedBrakes';
-import { BatchedThermalFuel } from '../../generators/thermal/BatchedThermalFuel';
-import { Chassis } from '../../generators/Chassis';
-import { ElectronicsHVAC } from '../../generators/ElectronicsHVAC';
-import { AeroSurfaces } from '../../generators/AeroSurfaces';
+import { BatchedServices, SERVICE_SYSTEMS } from '../../generators/services/BatchedServices';
 import { useDriveExplodeTween, useExplodeTween } from '../../generators/explodeTween';
 import { SelectedPart } from '../../generators/SelectedPart';
-import { MergedWhenIdle } from '../../generators/MergedWhenIdle';
-import { anatomyUrl } from '../../generators/anatomyVersion';
+import { systemUrl } from '../../generators/useSystemGltf';
 
 const SLUG = 'porsche-911-gt3-rs-992';
 export const manifest: ModelManifest = ModelManifestSchema.parse(rawManifest);
@@ -59,19 +55,21 @@ const IDS = {
 };
 
 /**
- * 911 GT3 RS generative assembly: stand-in model with procedural mechanical systems
+ * 911 GT3 RS assembly: our own body with procedural mechanical systems
  * anchored to manifest hardpoints and vehicle data.
  */
-const SYSTEM_GLBS = ['20', '30', '35', '40', '45', '50', '55', '60', '70'].map((c) => anatomyUrl(`/models/porsche-911-gt3-rs-992/systems/${c}.glb`));
+const SYSTEM_CODES = ['10', '20', '30', '35', '40', '45', '50', '55', '60', '70', '75', '85'];
 
 export function PorscheGenerators() {
   const level = useVehicleStore((s) => s.dissectionLevel);
+  const lowPoly = useUIStore((s) => s.lowPolyModel);
+  const tierResolved = useUIStore((s) => s.qualityTierResolved);
 
   // Warm the system GLBs while the visitor looks at the outside, so Body off opens without a wait.
   useEffect(() => {
     const idle = (window as any).requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 1500));
-    idle(() => SYSTEM_GLBS.forEach((p) => useGLTF.preload(p, false, true)));
-  }, []);
+    if (tierResolved) idle(() => SYSTEM_CODES.forEach((c) => useGLTF.preload(systemUrl(c, lowPoly), false, true)));
+  }, [tierResolved, lowPoly]);
   useDriveExplodeTween();
   const explode = useExplodeTween((s) => s.value);
   const selectedPartId = useVehicleStore((s) => s.selectedPartId);
@@ -80,8 +78,6 @@ export function PorscheGenerators() {
   const selectPart = useVehicleStore((s) => s.selectPart);
   const isolatePart = useVehicleStore((s) => s.isolatePart);
   const [hoveredPartId, setHovered] = useState<string | null>(null);
-  const lowPoly = useUIStore((s) => s.lowPolyModel);
-  const tierResolved = useUIStore((s) => s.qualityTierResolved);
 
   const record = porscheData as any;
   const layout = useMemo(() => layoutFromManifest(manifest), []);
@@ -127,45 +123,32 @@ export function PorscheGenerators() {
     if (hasFilter) return codes.some((c) => activeSystemFilters.includes(c));
     return true;
   };
-  const showChassis = sysOn(['10']);
   const showEngine = sysOn(['20']);
   const showDriveline = sysOn(['30', '35']);
   const showSuspension = sysOn(['40', '45']);
   const showBrakes = sysOn(['50', '55']);
-  const showThermalFuel = sysOn(['60', '70']);
-  const showElectronics = sysOn(['75', '80', '85']);
-  const showAero = !hasFilter && sysOn(['15']);
+  const showServices = sysOn([...SERVICE_SYSTEMS]);
   const showVehicleModel = isolatedSys ? ['10', '15', '00'].includes(isolatedSys) : level < 4;
 
   return (
     <group ref={chassisRef} name="Porsche_911_GT3_RS_Assembly">
       {tierResolved && showVehicleModel && <VehicleModel slug={SLUG} manifest={manifest} lowTier={lowPoly} />}
-      <SelectedPart partId={selectedPartId} onClear={() => selectPart(null)} />
+      <SelectedPart key={level >= 1 ? 'systems' : 'outside'} partId={selectedPartId} onClear={() => selectPart(null)} />
       <GeneratorProvider value={gen}>
-        {showAero && (
-          <MergedWhenIdle>
-            <AeroSurfaces layout={layout} />
-          </MergedWhenIdle>
-        )}
         {/* Own loading boundary: the system GLBs load on the first switch to Body off, and must not
             suspend (blank) the whole scene and remount the lighting while they do. */}
-        {level >= 1 && (
+        {/* The same wheels and brakes at every level: the body is modelled around their real positions. */}
+        {tierResolved && showBrakes && (
           <Suspense fallback={null}>
-            {showChassis && (
-              <MergedWhenIdle>
-                <Chassis layout={layout} ids={IDS.chassis} discRadius={[0.205, 0.195]} />
-              </MergedWhenIdle>
-            )}
+            <BatchedBrakes />
+          </Suspense>
+        )}
+        {tierResolved && level >= 1 && (
+          <Suspense fallback={null}>
             {showEngine && <BatchedEngine />}
             {showDriveline && <BatchedDriveline />}
             {showSuspension && <BatchedSuspension />}
-            {showBrakes && <BatchedBrakes />}
-            {showThermalFuel && <BatchedThermalFuel />}
-            {showElectronics && (
-              <MergedWhenIdle>
-                <ElectronicsHVAC layout={layout} />
-              </MergedWhenIdle>
-            )}
+            {showServices && <BatchedServices />}
           </Suspense>
         )}
       </GeneratorProvider>

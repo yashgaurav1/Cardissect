@@ -1,3 +1,5 @@
+import { publicUrl } from '../utils/publicUrl';
+
 export type AssetQualityTier = 'A' | 'B' | 'C';
 
 export interface VehicleAssetManifestEntry {
@@ -37,14 +39,14 @@ const DEDICATED_MANIFESTS: Record<string, VehicleAssetManifestEntry> = {
   'porsche-911-gt3-rs-992': {
     id: 'porsche-911-gt3-rs-992',
     assetTier: 'B',
-    tierLabel: 'Tier B · Stand-in + Procedural',
-    provenance: 'Multi-part stand-in GLB with 9 bespoke procedural mechanical assemblies',
+    tierLabel: 'Tier B · Detailed Blender model',
+    provenance: 'Original Blender body and cabin at published dimensions, with 9 mechanical assemblies',
     showroomModelPath: '/models/porsche-911-gt3-rs-992/model.glb',
     drivingModelPath: '/models/porsche-911-gt3-rs-992/model.glb',
-    blenderSourcePath: null,
-    assetVersion: 'v1',
+    blenderSourcePath: 'blender/sources/992_body.blend',
+    assetVersion: 'v2',
     groundLiftM: 0,
-    shadowFootprintM: [2.55, 5.15],
+    shadowFootprintM: [2.3, 4.9],
     isDedicatedGlb: true,
     interiorAvailable: true,
     cockpitHidePrefixes: ['Interior', 'WheelFrontL', 'WheelFrontR'],
@@ -74,7 +76,7 @@ export function getVehicleAssetManifest(id: string): VehicleAssetManifestEntry {
 
 export function getVersionedAssetUrl(path: string | null, version: string): string | null {
   if (!path) return null;
-  return `${path}?v=${encodeURIComponent(version)}`;
+  return `${publicUrl(path)}?v=${encodeURIComponent(version)}`;
 }
 
 export function getFleetAssetTierCounts(vehicleIds: string[]) {

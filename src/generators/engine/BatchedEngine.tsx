@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { ThreeEvent, useFrame } from '@react-three/fiber';
-import { useGLTF } from '@react-three/drei';
+import { useSystemGltf } from '../useSystemGltf';
 import { restorePartBases } from '../batchedPartBases';
 import { useVehicleStore } from '../../stores/vehicleStore';
 import { useSimulationStore } from '../../stores/simulationStore';
@@ -11,7 +11,7 @@ import { useUIStore } from '../../stores/uiStore';
 import { useGenerator } from '../GeneratorKit';
 import { useExplodeTween } from '../explodeTween';
 import { advanceCrank } from '../engineKinematics';
-import { evaluateFlat6Cylinder, FLAT6_ROD_LEN, FLAT6_THROW_R } from './flat6Kinematics';
+import { evaluateFlat6Cylinder } from './flat6Kinematics';
 import { anatomyUrl } from '../anatomyVersion';
 import {
   applyBatchedVisibilityAndStyle,
@@ -82,7 +82,7 @@ export function BatchedEngine() {
       .catch(() => {});
   }, []);
 
-  const gltf = useGLTF(anatomyUrl('/models/porsche-911-gt3-rs-992/systems/20.glb'), false, true);
+  const gltf = useSystemGltf('20');
 
   // Split into 3 authentic PBR finishes: forged steel/titanium internals, cast aluminium casings, satin carbon/polymer covers & plenum.
   const { internals, casings, polymers, allIds, proxies } = useMemo(() => {
@@ -136,14 +136,13 @@ export function BatchedEngine() {
 
   const scratchMat = useMemo(() => new THREE.Matrix4(), []);
   const scratchPos = useMemo(() => new THREE.Vector3(), []);
+  const scratchPivot = useMemo(() => new THREE.Vector3(), []);
   const scratchQuat = useMemo(() => new THREE.Quaternion(), []);
   const scratchScale = useMemo(() => new THREE.Vector3(1, 1, 1), []);
   const zAxis = useMemo(() => new THREE.Vector3(0, 0, 1), []);
 
   const writePose = (bm: THREE.BatchedMesh, toBatch: Record<string, number>, crankDeg: number) => {
     const crankRad = (crankDeg * Math.PI) / 180;
-    const camRad = crankRad * 0.5;
-    const moving = dissectionLevel === 4;
 
     for (const [id, batchId] of Object.entries(toBatch)) {
       const [ox, oy, oz] = computeExplodeOffset(indexData?.[id], id, explodeAmount);
@@ -151,48 +150,34 @@ export function BatchedEngine() {
       scratchQuat.identity();
       scratchScale.set(1, 1, 1);
 
-      const rodMatch = /rod-cyl-(\d+)/.exec(id);
       const cylMatch = /cyl-(\d+)/.exec(id);
       const cyl = cylMatch ? parseInt(cylMatch[1], 10) : 0;
       const bankSign = cyl >= 1 && cyl <= 3 ? 1 : -1;
 
-      if (rodMatch && cyl) {
-        if (moving) {
-          const pose = evaluateFlat6Cylinder(cyl, crankDeg);
-          const restPinX = bankSign * (FLAT6_THROW_R + FLAT6_ROD_LEN);
-          const curPinX = bankSign * pose.wristPinOutwardM;
-          const dTheta = Math.atan2(pose.crankPinYM, bankSign * (pose.crankPinOutwardM - pose.wristPinOutwardM)) - (bankSign === 1 ? Math.PI : 0);
-          scratchQuat.setFromAxisAngle(zAxis, dTheta);
-          const cx = indexData?.[id]?.centroid?.[0] ?? (bankSign * (FLAT6_THROW_R + FLAT6_ROD_LEN * 0.5));
-          const cy = indexData?.[id]?.centroid?.[1] ?? 0.45;
-          const relX = restPinX - cx;
-          const relY = 0.45 - cy;
-          const cosT = Math.cos(dTheta);
-          const sinT = Math.sin(dTheta);
-          scratchPos.x += curPinX - cx - (relX * cosT - relY * sinT);
-          scratchPos.y += 0.45 - cy - (relX * sinT + relY * cosT);
-        }
-      } else if (moving) {
-        if (id === '20-20-C-crankshaft-flat6' || id === '20-24-C-flywheel-dual-mass' || id === '20-26-C-harmonic-damper-pulley' || id === '20-28-C-timing-chain-drive-sprocket') {
-          scratchQuat.setFromAxisAngle(zAxis, -crankRad);
-        } else if (id.includes('camshaft-')) {
-          scratchQuat.setFromAxisAngle(zAxis, -camRad);
-        } else if (cyl && (id.includes('piston-cyl-') || id.includes('pin-cyl-') || id.includes('rings-cyl-'))) {
-          const pose = evaluateFlat6Cylinder(cyl, crankDeg);
+      // The parts are modelled with every piston at top dead centre, so the pose applies at every level,
+      // at rest too: that is what puts each rod on its crank pin.
+      if (/crankshaft-flat6|flywheel|damper-pulley|drive-sprocket/.test(id)) {
+        scratchQuat.setFromAxisAngle(zAxis, -crankRad);
+      } else if (id.includes('camshaft-')) {
+        scratchQuat.setFromAxisAngle(zAxis, -crankRad * 0.5);
+      } else if (cyl) {
+        const pose = evaluateFlat6Cylinder(cyl, crankDeg);
+        const lift = id.includes('exhaust') ? pose.exhaustLiftM : pose.intakeLiftM;
+        if (id.includes('rod-cyl-')) {
+          // Pivot is the gudgeon pin. Both banks share one crank, so both rods swing the same way.
           scratchPos.x += bankSign * pose.pistonTravelM;
-        } else if (cyl && (id.includes('valve-cyl-') || id.includes('follower-'))) {
-          const pose = evaluateFlat6Cylinder(cyl, crankDeg);
-          const lift = id.includes('exhaust') ? pose.exhaustLiftM : pose.intakeLiftM;
+          scratchQuat.setFromAxisAngle(zAxis, pose.rodSwingRad);
+        } else if (/(piston|pin|rings)-cyl-/.test(id)) {
+          scratchPos.x += bankSign * pose.pistonTravelM;
+        } else if (/valve-cyl-|follower-/.test(id)) {
           scratchPos.x -= bankSign * lift;
-        } else if (cyl && id.includes('spring-')) {
-          // Anchor outer spring seat end flush on cylinder head while retainer end compresses inward with valve.
-          const pose = evaluateFlat6Cylinder(cyl, crankDeg);
-          const lift = id.includes('exhaust') ? pose.exhaustLiftM : pose.intakeLiftM;
+        } else if (id.includes('spring-')) {
+          // The seat on the head stays put; the retainer end follows the valve inwards.
           const bb = indexData?.[id]?.bbox;
-          const halfLen = bb ? Math.max(0.014, (bb.max[0] - bb.min[0]) * 0.5) : 0.025;
-          const sX = Math.max(0.65, 1 - lift / (2 * halfLen));
+          const halfLen = bb ? Math.max(0.014, (bb.max[0] - bb.min[0]) * 0.5) : 0.02;
+          const sX = Math.max(0.6, 1 - lift / (2 * halfLen));
           scratchScale.set(sX, 1, 1);
-          scratchPos.x += bankSign * (1 - sX) * halfLen;
+          scratchPos.x -= bankSign * (1 - sX) * halfLen;
         }
       }
 
@@ -201,7 +186,10 @@ export function BatchedEngine() {
 
       const proxy = objectRefs.current.get(id);
       if (proxy) {
+        // Proxies hold car-space geometry, so turn them about the part's own pivot.
+        const pivot = (proxy as THREE.Mesh).geometry.userData.pivot as THREE.Vector3 | undefined;
         proxy.position.copy(scratchPos);
+        if (pivot) proxy.position.add(pivot).sub(scratchPivot.copy(pivot).applyQuaternion(scratchQuat));
         proxy.quaternion.copy(scratchQuat);
         proxy.updateMatrixWorld(true);
       }

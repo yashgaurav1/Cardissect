@@ -1,0 +1,362 @@
+"""
+CarDissect: bodywork of the fleet cars, drawn from each record's dimensions.
+
+Original geometry. Length, width, height, wheelbase, tracks and tyres come from the car's record; every surface
+between them is drawn by eye from car_shape.py and fleet_cars.py. Not manufacturer CAD, and no badges.
+
+  blender --background --python build_fleet_body.py -- <slug> [<slug> ...] [--render] [--views=01,02]
+
+Writes blender/exports/body-<slug>.raw.glb for scripts/blender-build.ts.
+"""
+
+import math
+import os
+import sys
+
+import bpy
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import body_mesh  # noqa: E402
+import body_surface  # noqa: E402
+from body_aero import slab  # noqa: E402
+from body_mesh import add, car_materials, drum, edge_only, halves, inside_out, material, merge, mirrored, plate, publish_parts, recess, review, setup, tube, wheel_housing  # noqa: E402
+from body_surface import Patch, cap, capped, inset, solid, split  # noqa: E402
+from car_cuts import cut  # noqa: E402
+from car_shape import ROOT, Shape  # noqa: E402
+from fleet_cars import CARS  # noqa: E402
+from fleet_extras import extras  # noqa: E402
+
+FOLD = .016
+
+
+class Parts:
+    """Objects sorted by app part id. A part this car does not list joins the body envelope."""
+
+    def __init__(self, ids):
+        self.ids, self.map = ids, {}
+
+    def put(self, part, name, mat, geo):
+        if not len(geo[2]):
+            return
+        part = part if part in self.ids else "15-10-C-body-envelope"
+        name = f"{part}|{name}"
+        add(name, mat, geo)
+        self.map.setdefault(part, []).append(name)
+
+    def sides(self, pattern, name, mat, pair):
+        for s, word, geo in zip("LR", ("left", "right"), pair):
+            self.put(pattern.format(s=s, word=word, low=s.lower()), name + s, mat, geo)
+
+
+def flip(geo):
+    p, n, t = geo
+    f = np.array([1, -1, 1])
+    return p * f, n * f, t[:, ::-1]
+
+
+def pair(geo):
+    return flip(geo), geo
+
+
+def one_side(patch, depth):
+    """recess() of the right-hand half only, then its mirror."""
+    p, n, t = recess(patch, depth)
+    right = (p, n, t[p[t].mean(1)[:, 1] > 0])
+    return pair(right)
+
+
+def scooped(patch, depth):
+    """A side intake: the panel ramps inwards from the front edge, painted, and ends in a dark mouth."""
+    k = (patch.d - patch.d.min()) / max(np.ptp(patch.d), 1e-6)
+    floor = Patch(patch.p - patch.n * (depth * np.clip(k / .8, 0, 1) ** 1.3)[:, None], patch.n, patch.st, patch.tri)
+    face = np.cross(floor.p[floor.tri[:, 1]] - floor.p[floor.tri[:, 0]], floor.p[floor.tri[:, 2]] - floor.p[floor.tri[:, 0]])
+    n = np.zeros_like(floor.p)
+    for i in range(3):
+        np.add.at(n, floor.tri[:, i], face)
+    size = np.linalg.norm(n, axis=1, keepdims=True)
+    n = np.where(size > 1e-14, n / np.maximum(size, 1e-14), patch.n)
+    n *= np.sign((n * patch.n).sum(1, keepdims=True) + 1e-9)
+    ramp, mouth = split(Patch(floor.p, n, patch.st, patch.tri), k - .66)
+    walls = solid(patch, depth)
+    full, half = len(walls[0]) // 2, len(patch.p)
+    walls = (walls[0], -walls[1], walls[2][~(walls[2] % full < half).all(1)])
+    right = (walls[0], walls[1], walls[2][walls[0][walls[2]].mean(1)[:, 1] > 0])
+    return halves(ramp, 0), [merge(a, b) for a, b in zip(halves(mouth, 0), pair(right))]
+
+
+def lining(patch):
+    return merge(solid(inset(patch, .017), 0), inside_out(solid(inset(patch, .0175), 0)))
+
+
+def lamp_unit(part, c, patch, name, o):
+    """Clear cover over a dark bowl, with round projectors and a thin light bar."""
+    field = patch.h - np.interp(patch.x, [patch.x.min(), patch.x.max()], [patch.h[np.argmin(patch.x)], patch.h[np.argmax(patch.x)]])
+    part.sides("15-60-{s}-headlamp-{word}", name + "Cover", "lens", halves(patch, .004))
+    part.sides("15-60-{s}-headlamp-bezel-{word}", name + "Bowl", "dark", one_side(patch, .060))
+    size = np.ptp(patch.p, axis=0)
+    look = np.average(patch.n, axis=0) * [1, .5, .6] + [-.5, 0, 0]
+    look /= np.linalg.norm(look)
+    n = o.get("projectors", 2 if max(size[1], size[0] * .6) > .16 else 1)
+    r = float(np.clip(min(size[1] / max(n, 1), size[0], .14) * .30, .014, .045))
+    drums, rings = [], []
+    for k in range(n):
+        f = (k + .5) / n
+        x = patch.x.min() + size[1] * (.18 + .64 * f)
+        near = np.abs(patch.x - x) < size[1] * .12 + .004
+        q = patch.p[near].mean(0) - np.average(patch.n[near], axis=0) * (.030 + r * .4)
+        drums.append(drum(q, look, r, .012))
+        rings.append(drum(q - look * .004, look, r * 1.28, .010))
+    if drums:
+        part.sides("15-60-{s}-headlamp-projector-{word}", name + "Projector", "lamp", pair(merge(*drums)))
+        part.sides("15-60-{s}-headlamp-bezel-{word}", name + "Ring", "chrome", pair(merge(*rings)))
+    if o.get("drl", "15-60-L-headlamp-drl-left" in c.ids):
+        # A thin lit line along the lamp's lower edge
+        xs = np.linspace(patch.x.min() + size[1] * .06, patch.x.max() - size[1] * .06, 14)
+        line = []
+        for x in xs:
+            near = np.nonzero(np.abs(patch.x - x) < size[1] * .05 + .003)[0]
+            if len(near):
+                k = near[np.argmin(patch.h[near] + patch.d[near] * .2)]
+                line.append(patch.p[k] - patch.n[k] * .012 + [.010, 0, .006])
+        if len(line) > 3:
+            line = np.array(line)
+            line[1:-1] = (line[:-2] + line[1:-1] * 2 + line[2:]) / 4
+            part.sides("15-60-{s}-headlamp-drl-{word}", name + "Light", "lamp", pair(tube(line, .0045, 8)))
+
+
+def mesh_wires(patch, back, step=.034):
+    """Crossing wires behind an opening in the nose or tail."""
+    x0, x1, h0, h1 = 0, patch.x.max(), patch.h.min(), patch.h.max()
+    wires = []
+    for s in (-1, 1):
+        for k in np.arange(-x1 - (h1 - h0), x1 + (h1 - h0), step):
+            run = []
+            for h in np.linspace(h0, h1, 9):
+                x = k + s * (h - h0)
+                near = np.hypot(patch.x - abs(x), patch.h - h)
+                i = int(np.argmin(near))
+                if near[i] < .016:
+                    run.append((patch.d[i] + back, x, h))
+            if len(run) > 1:
+                wires.append(tube([run[0], run[-1]], .0016, 4))
+    return merge(*wires) if wires else None
+
+
+def build(slug):
+    o = CARS.get(slug, {})
+    c = Shape(slug, o)
+    setup(c.nose)
+    car_materials()
+    g = cut(c)
+    part, ids, HW, L = Parts(c.ids), c.ids, c.HW, c.L
+    BODY = "15-10-C-body-envelope"
+    c.dark_tail = o.get("dark_tail", c.type == "mid" and o.get("diffuser", (0, 0))[1] >= .26)
+    carbon = "trim" if o.get("dark_lower", c.type == "mid") else "paint"
+
+    # ── Panels
+    def panel(pid, name, key, mat="paint"):
+        if key in g and len(g[key].tri):
+            part.put(pid, name, mat, solid(g[key], FOLD))
+            part.put(pid, name + "Under", "dark", lining(g[key]))
+    def simple(pid, name, key, mat="paint"):
+        if key in g and len(g[key].tri):
+            part.put(pid, name, mat, solid(g[key], 0))
+            part.put(BODY, name + "Edge", "dark", merge(edge_only(g[key], FOLD), lining(g[key])))
+    simple(BODY, "Shell", "shell")
+    simple("15-52-C-roof-panel", "Roof", "roof", o.get("roof_look", "paint"))
+    panel("15-50-C-bonnet", "Bonnet", "bonnet")
+    panel("15-54-C-decklid", "Decklid", "decklid")
+    simple("15-14-C-rear-valance", "Valance", "valance", "trim" if c.dark_tail else "paint")
+    simple("65-30-C-front-splitter", "Lip", "lip", carbon)
+    for key, word in (("door", "15-40-{s}-door-{word}"), ("rear_door", "15-42-R{s}-rear-door-{word}")):
+        if key in g:
+            part.sides(word, key, "paint", halves(g[key], FOLD))
+            inner = [merge(a, inside_out(b)) for a, b in zip(halves(inset(g[key], .017), 0), halves(inset(g[key], .0175), 0))]
+            part.sides(word, key + "Inner", "dark", inner)
+    part.sides("15-66-{s}-side-skirt-{word}", "Skirt", carbon, halves(g["skirt"], FOLD))
+    part.put(BODY, "Underside", "trim", solid(g["underside"], 0))
+    for key, word in (("arch_f", "15-68-F{s}-front-arch-trim"), ("arch_r", "15-69-R{s}-rear-arch-trim")):
+        if key in g:
+            part.sides(word, key, "trim", halves(g[key], FOLD))
+    if "stripe" in g:
+        part.put(BODY, "Waist", "trim", solid(inset(g["stripe"], .003), 0))
+    for k in (k for k in g if k.startswith("side_trim")):
+        part.sides("15-80-{s}-side-curve-{word}", k, o.get("side_trim_look", "chrome"), halves(g[k], .004))
+    for k in (k for k in g if k.startswith("band")):
+        part.put(BODY, k, "trim", solid(g[k], 0))
+    if "flap" in g:
+        p, n, t = solid(g["flap"], FOLD, mirror=False)
+        part.put("15-73-R-charging-port-flap" if "15-73-R-charging-port-flap" in ids else "15-73-R-fuel-filler-flap", "Flap", "paint", (p, n, t))
+        part.put(BODY, "FlapTwin", "paint", flip((p, n, t[(t < len(g["flap"].p)).all(1)])))
+    for key, word in (("handle", "15-70-{s}-door-handle-{word}"), ("handle_rear", "15-71-R{s}-rear-door-handle-{word}")):
+        if key in g:
+            part.sides(word, key, o.get("handle_look", "trim"), halves(g[key], .006))
+
+    # ── Glass
+    frame = o.get("frame_look", "trim")
+    part.put("15-20-C-windscreen", "Windscreen", "glass", solid(g["windscreen"], .005))
+    part.put("15-20-C-windscreen", "WindscreenFrame", "trim", solid(g["windscreen_frame"], .005))
+    for key in ("door_window", "rear_window_side", "quarter_window"):
+        if key in g and len(g[key].tri):
+            for s, word, a, b in zip("LR", ("15-22-L-side-windows-left", "15-24-R-side-windows-right"), halves(g[key], .004), halves(g[key + "_frame"], .005)):
+                part.put(word, key + s, "glass", a)
+                part.put(word, key + "Frame" + s, frame, b)
+    if "screen" in g and len(g["screen"].tri):
+        part.put("15-26-C-rear-window", "RearScreen", o.get("cover_look", "glass"), solid(g["screen"], .005))
+        if "screen_frame" in g:
+            part.put("15-26-C-rear-window", "RearScreenFrame", "trim", solid(g["screen_frame"], .005))
+
+    # ── Lamps
+    for name in c.lamp_names:
+        if t_ := len(g[name].tri):
+            lamp_unit(part, c, g[name], name, o)
+    for k in (k for k in g if k.startswith("lamp_red")):
+        pid = "15-62-{s}-tail-lamp-{word}"
+        part.sides(pid, k, "tail", halves(g[k], .012))
+    back = np.concatenate([q.p[(q.n[:, 0] > .35) & (q.d > L - .5)] for k, q in g.items() if k != "underside" and len(q.tri)])
+
+    def face(x, y, r):
+        """Distance of the tail's surface behind the nose, around a point seen from behind."""
+        near = np.hypot(back[:, 1] - abs(x), back[:, 2] - y) < r
+        return float(np.percentile(back[near, 0], 80)) if near.any() else L - .02
+
+    for i, (x, y, r) in enumerate(c.rounds):
+        d = face(x * HW, y, r * 1.2) + .008
+        pid = "15-62-{s}-tail-lamp-{word}" if i == 0 else "15-63-{s}-tail-lamp-{word}-inner"
+        look = np.array([1.0, 0, 0])
+        part.sides(pid, f"Round{i}", "tail", pair(drum((d - .05, x * HW, y), look, r, .050)))
+        part.sides(pid, f"RoundCentre{i}", "tail" if o.get("round_plain") else "clear", pair(drum((d, x * HW, y), look, r * .42, .006)))
+        part.sides(pid, f"RoundRing{i}", "chrome", pair(drum((d - .05, x * HW, y), look, r * 1.07, .044)))
+
+    # ── Openings
+    for k in (k for k in g if k.startswith(("well", "pipe_well")) and len(g[k].tri)):
+        part.put(BODY, k, "dark", recess(g[k], .03 if k[0] == "w" else .12))
+    for k in (k for k in g if k.startswith("grille")):
+        part.put("15-12-C-front-grille", k, "dark", recess(g[k], .075))
+        if o.get("grille_mesh", True):
+            w = mesh_wires(g[k], .022)
+            if w is not None:
+                part.put("15-12-C-front-grille", k + "Mesh", "trim", w)
+    bars = o.get("grille_bars")
+    if bars and "grille0" in g:  # upright polished bars, as on the big saloons
+        gp, rods = g["grille0"], []
+        for x in np.linspace(-gp.x.max() * .95, gp.x.max() * .95, bars):
+            near = np.abs(gp.x - abs(x)) < .014
+            if near.any():
+                q = gp.p[near]
+                a, b = q[np.argmin(q[:, 2])], q[np.argmax(q[:, 2])]
+                rods.append(tube([(a[0] + .010, x, a[2]), (b[0] + .010, x, b[2])], .0055, 8))
+        part.put("15-12-C-front-grille", "GrilleBars", "chrome", merge(*rods))
+    for k in (k for k in g if k.startswith("corner")):
+        part.sides("15-13-{s}-front-corner-intake-{word}", k, "dark", one_side(g[k], .065))
+    for k in (k for k in g if k.startswith("vent")):
+        part.sides("15-51-{s}-bonnet-vent-duct-{low}", k, "dark", one_side(g[k], .040))
+    for k in (k for k in g if k.startswith("intake")):
+        painted, dark = scooped(g[k], .085)
+        part.sides("15-80-{s}-side-intake-{word}", k + "Ramp", "paint", painted)
+        part.sides("15-80-{s}-side-intake-{word}", k, "dark", dark)
+    for k in (k for k in g if k.startswith(("tail_panel", "tail_vent"))):
+        part.put("15-16-C-rear-lamp-panel" if "panel" in k else BODY, k, "dark", recess(g[k], .050))
+        w = mesh_wires(g[k], -.025)
+        if w is not None:
+            part.put("15-16-C-rear-lamp-panel" if "panel" in k else BODY, k + "Mesh", "trim", w)
+    if o.get("splitter", c.type == "mid" and c.dark_tail) and "65-30-C-front-splitter" in ids:
+        xs, lip = np.linspace(0, HW * .90, 12), []
+        edge = [(float(c.bow(0, x)) * .96 - .022, x) for x in xs]
+        for (d0, x0), (d1, x1) in zip(edge[:-1], edge[1:]):
+            lip.append(plate([(d0, x0, c.gc + .018), (d0 + .16, x0, c.gc + .018), (d1 + .16, x1, c.gc + .018), (d1, x1, c.gc + .018)], .010))
+        part.put("65-30-C-front-splitter", "SplitterBlade", "dark", mirrored(merge(*lip)))
+        for s, k in (("L", -1), ("R", 1)):
+            d, x = edge[-1]
+            part.put(f"65-32-{s}-splitter-endplate-{'left' if k < 0 else 'right'}", f"SplitterEnd{s}", "trim", plate([(d, k * x, c.gc + .012), (d + .20, k * x, c.gc + .012), (d + .20, k * x, c.gc + .070), (d + .05, k * x, c.gc + .060)], .008))
+            d, x = edge[5]
+            part.put(f"65-34-{s}-splitter-tie-rod-{'left' if k < 0 else 'right'}", f"SplitterRod{s}", "steel", tube([(d + .012, k * x, c.gc + .020), (d + .060, k * x * .96, c.gc + .125)], .005, 10))
+    for s, k in (("L", -1), ("R", 1)):  # small fins on the bumper corners
+        if f"65-36-{s}-front-canard-{'left' if k < 0 else 'right'}" in ids and o.get("canards"):
+            d, y = o["canards"]
+            x = float(c.X(d))
+            part.put(f"65-36-{s}-front-canard-{'left' if k < 0 else 'right'}", f"Canard{s}", "trim", plate([(d - .10, k * (x - .09), y - .03), (d + .14, k * (x - .03), y + .03), (d + .14, k * (x + .035), y + .035), (d - .04, k * (x + .01), y - .012)], .007))
+    under = g["diffuser"]
+    part.put("65-20-C-diffuser", "Diffuser", "trim", merge(solid(inset(under, .045), 0), edge_only(under, .045)))
+    w, rise = o.get("diffuser", (.66, .20) if c.type == "mid" else (.50, .13))
+    for i, x in enumerate(o.get("strakes", (-.45, -.16, .16, .45) if c.type == "mid" else ())):
+        fin = slab([(L - .40, c.gc + .035), (L - .06, c.gc + .05), (L - .035, c.gc + rise * .85), (L - .10, c.gc + rise * .9), (L - .36, c.gc + .07)], x * HW, .010, merge)
+        part.put(f"65-22-{'L' if x < 0 else 'R'}-diffuser-strake-{i + 1}", f"Strake{i}", "trim", fin)
+
+    # ── Exhaust tips: share of half width, height, radius
+    for i, (x, y, r) in enumerate(o.get("pipes", [] if "15-73-R-charging-port-flap" in ids and c.type != "mid" else [(.30, c.gc + .17, .042)])):
+        a = np.linspace(0, 2 * math.pi, 40, endpoint=False)
+        out = min(face(x * HW, y, r * 1.3) + .022, L) - L
+        for s in ((-1, 1) if x else (1,)):
+            loop = lambda d, k: [(d + out, s * x * HW + (r + k) * math.cos(q), y + (r + k) * math.sin(q)) for q in a]
+            p, n, t = body_surface.sheet([loop(L - .006, -.002), loop(L - .010, -.004), loop(L - .11, -.004)], True)
+            hole = cap(np.array(loop(L - .10, -.003)), [1, 0, 0])
+            part.put(BODY, f"Pipe{i}{s}", "steel", merge(body_surface.sheet([loop(L - .13, 0), loop(L - .008, 0), loop(L - .006, -.002)], True), (p, -n, t)))
+            part.put(BODY, f"PipeHole{i}{s}", "dark", hole)
+
+    # ── Wheel housings, and the wall between the nose and the cabin
+    part.put(BODY, "Housings", "dark", mirrored(merge(
+        wheel_housing(c.axF, c.front["h"], c.archF, max(.56 * HW, c.front["x"] - c.front["w"] / 2 - .03), .45, float(c.X(c.axF)) - .03),
+        wheel_housing(c.axR, c.rear["h"], c.archR, max(.56 * HW, c.rear["x"] - c.rear["w"] / 2 - .03), .45, float(c.X(c.axR)) - .03))))
+    inner = c.front["x"] - c.front["w"] / 2 - .03 if c.base + .06 < c.axF + c.archF else 9
+    wall = [(min(x * .975, inner), h - .02) for x, h in c.rows(c.base + .06)]
+    loop = np.array([(c.base + .06, x, h) for x, h in wall] + [(c.base + .06, -x, h) for x, h in wall[::-1]])
+    part.put(BODY, "Bulkhead", "bulkhead", cap(loop, [-1, 0, 0]))
+
+    # ── Mirrors and wipers
+    surface = np.concatenate([g[k].p for k in g if k not in ("underside",) and len(g[k].tri)])
+
+    def lift(d, x):
+        """Height of the upper surface, averaged over its nearest points so that parts sit on it smoothly."""
+        far = (surface[:, 0] - d) ** 2 + (surface[:, 1] - abs(x)) ** 2
+        k = np.argpartition(far, 40)[:40]
+        k = k[surface[k, 2] > surface[k, 2].max() - .06]
+        w = 1 / (far[k] + 2e-5)
+        return float((surface[k, 2] * w).sum() / w.sum())
+
+    md, mh, mx, mw = o.get("mirror") or (lambda m: (m, float(c.K(m)) + .075, float(c.X(m)) + .015, .092))(max(c.base + .36, c.door[0] + .16))
+    rows = []
+    for dd, w, hh in ((-.085, .030, .016), (-.068, .060, .034), (-.030, .084, .050), (.022, .092, .056), (.050, .090, .055), (.056, .086, .051)):
+        t = np.linspace(0, 2 * math.pi, 40, endpoint=False)
+        u, v = (np.sign(a) * np.abs(a) ** (2 / 3) for a in (np.cos(t), np.sin(t)))
+        k = mw / .092
+        rows.append(np.stack([np.full(40, md + dd * k), mx + u * w * k, mh + v * hh * k], 1))
+    part.sides("15-64-{s}-exterior-mirror-{word}", "Mirror", "paint", pair(capped(rows, merge)))
+    part.sides("15-64-{s}-mirror-glass-{word}", "MirrorGlass", "chrome", pair(cap(np.array([(md + .0575 * mw / .092, y, mh + (z - mh) * .9) for _, y, z in rows[-1]]), [1, 0, 0])))
+    foot = mx - mw * 1.4
+    part.sides("15-65-{s}-mirror-stalk-{word}", "MirrorArm", "trim", pair(tube([(md - .02, foot, lift(md - .02, foot) - .01), (md - .012, mx - mw * .75, mh - .035), (md, mx - mw * .3, mh - .020)], .011, 12)))
+    ws = g["windscreen"].p
+    on_glass = lambda d, x: ws[np.argmin((ws[:, 0] - d) ** 2 + (ws[:, 1] - abs(x)) ** 2)] * [1, math.copysign(1, x), 1] + [0, 0, .008]
+    for s, x0, x1 in o.get("wipers", (("L", -.02, -.56), ("R", .50, .04))):
+        arm = [on_glass(c.base + .03 + k * .07 + .20 * (abs(x) / .7) ** 2.2, x) for k, x in zip(np.linspace(0, 1, 7), np.linspace(x0, x1, 7))]
+        part.put(f"15-76-{s}-windscreen-wiper-{'left' if s == 'L' else 'right'}", f"Wiper{s}", "trim", tube(arm, .0055, 8))
+
+    extras(part, c, o, lift)
+    return c, part
+
+
+VIEWS = next((a[8:].split(",") for a in sys.argv if a.startswith("--views=")), None)
+body_surface.SHARED_FOLDS = True
+body_mesh.SIZE = (800, 450)
+for slug in [a for a in sys.argv[sys.argv.index("--") + 1:] if not a.startswith("--")]:
+    c, part = build(slug)
+    if "--render" in sys.argv:
+        rubber, rim = material("Tyre", (.012, .012, .012), 0, .8), material("Rim", (.30, .30, .29), .9, .35)
+        rig = []
+        for s in (-1, 1):
+            for cd, w in ((c.axF, c.front), (c.axR, c.rear)):
+                for radius, width, mat in ((w["r"], w["w"], rubber), (w["r"] - .095, w["w"] + .004, rim)):
+                    bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=radius, depth=width, location=(s * w["x"], c.nose - cd, w["h"]), rotation=(0, math.pi / 2, 0))
+                    bpy.context.active_object.data.materials.append(mat)
+                    rig.append(bpy.context.active_object)
+        folder = os.path.join(ROOT, "blender", "renders", "fleet", slug)
+        os.makedirs(folder, exist_ok=True)
+        keep = set(bpy.data.objects)
+        k = c.L / 4.4
+        bpy.context.scene.eevee.taa_render_samples = 24
+        review(folder, (("01_front_34", (-4.0 * k, 6.2 * k, 1.75), (0, .10, .48), 52), ("02_side", (9.5 * k, 0, .95), (0, .03, .52), 62), ("03_rear_34", (-3.9 * k, -5.9 * k, 1.75), (0, -.1, .52), 52)), VIEWS)
+        for obj in rig + [x for x in bpy.data.objects if x not in keep]:
+            bpy.data.objects.remove(obj)
+    publish_parts(os.path.join(ROOT, "blender", "exports", f"body-{slug}.raw.glb"), part.map)
+    print(f"[DONE] {slug}")

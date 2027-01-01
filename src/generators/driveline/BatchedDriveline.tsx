@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { useFrame, ThreeEvent } from '@react-three/fiber';
-import { useGLTF } from '@react-three/drei';
+import { useSystemGltf } from '../useSystemGltf';
 import { restorePartBases } from '../batchedPartBases';
 import { useVehicleStore } from '../../stores/vehicleStore';
 import { useSimulationStore } from '../../stores/simulationStore';
@@ -12,7 +12,7 @@ import { useGenerator } from '../GeneratorKit';
 import { useExplodeTween } from '../explodeTween';
 import { DISPLAY_TIME_SCALE, shaftRpm } from '../engineKinematics';
 import { anatomyUrl } from '../anatomyVersion';
-import { GT3_RS_FINAL_DRIVE, GT3_RS_GEAR_RATIOS } from './pdkRatios';
+import { GEARBOX_OUTPUT_Y, GEAR_TEETH, GT3_RS_FINAL_DRIVE, GT3_RS_GEAR_RATIOS, pairSplitY } from './pdkRatios';
 import {
   applyBatchedVisibilityAndStyle,
   buildDependencySet,
@@ -55,6 +55,7 @@ function makeBatch(root: THREE.Object3D, items: { id: string; mesh: THREE.Mesh }
     bm.setMatrixAt(iId, idMat);
     bm.setColorAt(iId, colorOf(m.id));
   }
+  // Clicks, colours and selection all use the real part name.
   return { batchedMesh: bm, idToBatchId: toBatch, batchIdToId: fromBatch, partMeshes: restorePartBases(bm, root, items, toBatch), colorOf };
 }
 
@@ -64,10 +65,61 @@ function splitMeshes(root: THREE.Object3D) {
   return out;
 }
 
+const GEAR_SET = /^30-3(\d)-C-gear-set-/;
+/** Suffix for the output-shaft wheel of a gear pair, which turns on its own axis. */
+const OUTPUT_WHEEL = '#output';
+const partIdOf = (id: string) => id.replace(OUTPUT_WHEEL, '');
+
+/** A gear pair is one part to the visitor but two wheels on two shafts: give each its own mesh and pivot. */
+function splitGearPair(item: { id: string; mesh: THREE.Mesh }): { id: string; mesh: THREE.Mesh }[] {
+  const pair = GEAR_SET.exec(item.id);
+  const index = item.mesh.geometry.index;
+  if (!pair || !index) return [item];
+  const splitY = pairSplitY(Number(pair[1]) - 1);
+  const pivotY = item.mesh.getWorldPosition(new THREE.Vector3()).y;
+  const pos = item.mesh.geometry.attributes.position;
+  // Whole wheels, not triangles: a tooth that reaches past the pitch line must stay with its own wheel.
+  const parent = Array.from({ length: pos.count }, (_, i) => i);
+  const find = (i: number) => { while (parent[i] !== i) { parent[i] = parent[parent[i]]; i = parent[i]; } return i; };
+  const seen = new Map<string, number>();
+  for (let i = 0; i < pos.count; i++) {
+    const key = `${pos.getX(i).toFixed(5)},${pos.getY(i).toFixed(5)},${pos.getZ(i).toFixed(5)}`;
+    const first = seen.get(key);
+    if (first === undefined) seen.set(key, i); else parent[find(i)] = find(first);
+  }
+  for (let i = 0; i < index.count; i += 3) {
+    parent[find(index.getX(i))] = find(index.getX(i + 1));
+    parent[find(index.getX(i + 1))] = find(index.getX(i + 2));
+  }
+  const range = new Map<number, [number, number]>();
+  for (let i = 0; i < pos.count; i++) {
+    const y = pos.getY(i) + pivotY;
+    const r = range.get(find(i));
+    if (!r) range.set(find(i), [y, y]); else { r[0] = Math.min(r[0], y); r[1] = Math.max(r[1], y); }
+  }
+  const sides: number[][] = [[], []];
+  for (let i = 0; i < index.count; i += 3) {
+    const [lo, hi] = range.get(find(index.getX(i)))!;
+    sides[(lo + hi) / 2 > splitY ? 0 : 1].push(index.getX(i), index.getX(i + 1), index.getX(i + 2));
+  }
+  return sides.map((tris, k) => {
+    // Move each wheel onto its own axis, then put the node where that axis is.
+    const geometry = item.mesh.geometry.clone();
+    geometry.setIndex(tris);
+    const dy = k === 0 ? 0 : pivotY - GEARBOX_OUTPUT_Y;
+    geometry.translate(0, dy, 0);
+    const mesh = new THREE.Mesh(geometry);
+    item.mesh.getWorldPosition(mesh.position);
+    mesh.position.y -= dy;
+    mesh.updateMatrixWorld(true);
+    return { id: k === 0 ? item.id : item.id + OUTPUT_WHEEL, mesh };
+  });
+}
+
 function applyExplode(grp: BatchGroup, indexData: Record<string, SystemIndexEntry> | null, explodeAmount: number, objectRefs: Map<string, THREE.Object3D>) {
   const mat = new THREE.Matrix4();
   for (const [id, bId] of Object.entries(grp.idToBatchId)) {
-    const [ox, oy, oz] = computeExplodeOffset(indexData?.[id], id, explodeAmount, true);
+    const [ox, oy, oz] = computeExplodeOffset(indexData?.[partIdOf(id)], id, explodeAmount, true);
     mat.makeTranslation(ox, oy, oz);
     grp.batchedMesh.setMatrixAt(bId, mat);
     const proxy = objectRefs.get(id);
@@ -94,13 +146,13 @@ export function BatchedDriveline() {
       .catch(() => {});
   }, []);
 
-  const gltf30 = useGLTF(anatomyUrl('/models/porsche-911-gt3-rs-992/systems/30.glb'), false, true);
-  const gltf35 = useGLTF(anatomyUrl('/models/porsche-911-gt3-rs-992/systems/35.glb'), false, true);
+  const gltf30 = useSystemGltf('30');
+  const gltf35 = useSystemGltf('35');
 
   // Differentiate cast aluminium PDK case vs steel gears/shafts, and brushed titanium exhaust vs dark heat shields.
   const batches30 = useMemo(() => {
-    const items = splitMeshes(gltf30.scene);
-    const isCase = (id: string) => /housing|casing|cover|pan|mount/.test(id);
+    const items = splitMeshes(gltf30.scene).flatMap(splitGearPair);
+    const isCase = (id: string) => /pdk-transmission|housing|casing|cover|pan|mount/.test(id);
     return [
       makeBatch(gltf30.scene, items.filter((m) => isCase(m.id)), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.48, metalness: 0.56, envMapIntensity: 0.85, side: THREE.DoubleSide }), () => CAST_ALU_30),
       makeBatch(gltf30.scene, items.filter((m) => !isCase(m.id)), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.28, metalness: 0.86, envMapIntensity: 1.0, side: THREE.DoubleSide }), () => GEAR_STEEL_30),
@@ -124,14 +176,25 @@ export function BatchedDriveline() {
     batches35.forEach((b) => disposeBatchedMesh(b.batchedMesh));
   }, [batches30, batches35]);
 
-  const allIds = useMemo(() => [...batches30, ...batches35].flatMap((b) => Object.keys(b.idToBatchId)), [batches30, batches35]);
-  const relatedSet = useMemo(() => buildDependencySet(selectedPartId, allIds, indexData), [selectedPartId, allIds, indexData]);
+  const gearSetIds = useMemo(() => batches30.flatMap((b) => Object.keys(b.idToBatchId)).filter((id) => GEAR_SET.test(id) && !id.endsWith(OUTPUT_WHEEL)), [batches30]);
+  const allIds = useMemo(() => [...batches30, ...batches35].flatMap((b) => Object.keys(b.idToBatchId)).filter((id) => !id.endsWith(OUTPUT_WHEEL)), [batches30, batches35]);
+  const relatedSet = useMemo(() => {
+    const set = buildDependencySet(selectedPartId, allIds, indexData);
+    set.forEach((id) => GEAR_SET.test(id) && set.add(id + OUTPUT_WHEEL));
+    return set;
+  }, [selectedPartId, allIds, indexData]);
 
   useEffect(() => {
     for (const b of [...batches30, ...batches35]) {
-      applyBatchedVisibilityAndStyle({ bm: b.batchedMesh, toBatch: b.idToBatchId, colorOf: b.colorOf, selectedPartId, hoveredPartId: g.hoveredPartId, isolatedPartId, hiddenPartIds, relatedSet, selectedColor: SELECTED_COLOR, hoverColor: HOVER_COLOR, wireframe: inspectionMode });
+      applyBatchedVisibilityAndStyle({ bm: b.batchedMesh, toBatch: b.idToBatchId, colorOf: b.colorOf, selectedPartId, hoveredPartId: g.hoveredPartId, isolatedPartId, hiddenPartIds, relatedSet, selectedColor: SELECTED_COLOR, hoverColor: HOVER_COLOR, wireframe: inspectionMode, matches: (id, target) => !!target && partIdOf(id) === target });
     }
-  }, [batches30, batches35, selectedPartId, g.hoveredPartId, isolatedPartId, hiddenPartIds, relatedSet, inspectionMode]);
+    // In Moving, the gearbox case turns to glass like the engine's, so the gears can be seen working.
+    const see = dissectionLevel === 4 && !selectedPartId && !isolatedPartId;
+    const caseMat = batches30[0].batchedMesh.material as THREE.MeshStandardMaterial;
+    if (see) Object.assign(caseMat, { transparent: true, opacity: 0.14, depthWrite: false, envMapIntensity: 0.18 });
+    else if (!selectedPartId) Object.assign(caseMat, { transparent: false, opacity: 1, depthWrite: true, envMapIntensity: 0.85 });
+    caseMat.needsUpdate = true;
+  }, [batches30, batches35, selectedPartId, g.hoveredPartId, isolatedPartId, hiddenPartIds, relatedSet, inspectionMode, dissectionLevel]);
 
   useEffect(() => {
     for (const b of [...batches30, ...batches35]) applyExplode(b, indexData, explodeAmount, objectRefs.current);
@@ -156,24 +219,26 @@ export function BatchedDriveline() {
       for (const b of batches30) {
         const bId = b.idToBatchId[id];
         if (bId === undefined) continue;
-        const [ox, oy, oz] = computeExplodeOffset(indexData?.[id], id, explodeAmount, true);
+        const [ox, oy, oz] = computeExplodeOffset(indexData?.[partIdOf(id)], id, explodeAmount, true);
         const m = axis === 'z' ? new THREE.Matrix4().makeRotationZ(angle) : new THREE.Matrix4().makeRotationX(angle);
         m.setPosition(ox, oy, oz);
         b.batchedMesh.setMatrixAt(bId, m);
       }
     };
-    setPart('30-15-C-dual-clutch-wet-pack', 'z', anglesRef.current.input);
-    setPart('30-20-C-inner-solid-input-shaft', 'z', anglesRef.current.input);
-    setPart('30-22-C-outer-hollow-input-shaft', 'z', anglesRef.current.input);
-    setPart('30-25-C-pinion-output-shaft', 'z', -anglesRef.current.out);
-    for (let gNum = 1; gNum <= 7; gNum++) {
-      setPart(`30-3${gNum}-C-gear-set-${gNum}${gNum === 1 ? 'st' : gNum === 2 ? 'nd' : gNum === 3 ? 'rd' : 'th'}`, 'z', gNum === gear ? anglesRef.current.input : -anglesRef.current.out);
+    // Input shafts turn with the crank. Every pair stays in mesh, so each output wheel turns at its own
+    // speed on the shaft; the selected one is locked to it and carries the drive.
+    const { input, out, wheel } = anglesRef.current;
+    for (const id of ['30-15-C-dual-clutch-wet-pack', '30-20-C-inner-solid-input-shaft', '30-22-C-outer-hollow-input-shaft']) setPart(id, 'z', -input);
+    setPart('30-25-C-pinion-output-shaft', 'z', out);
+    for (const id of gearSetIds) {
+      const [a, b] = GEAR_TEETH[Number(GEAR_SET.exec(id)![1]) - 1];
+      setPart(id, 'z', -input);
+      setPart(id + OUTPUT_WHEEL, 'z', (input * a) / b);
     }
-    setPart('30-38-C-gear-set-reverse', 'z', -anglesRef.current.out);
-    setPart('30-20-C-ptv-differential-lock', 'x', anglesRef.current.wheel);
-    setPart('30-52-C-final-drive-ring-gear', 'x', anglesRef.current.wheel);
+    setPart('30-20-C-ptv-differential-lock', 'x', -wheel);
+    setPart('30-52-C-final-drive-ring-gear', 'x', -wheel);
     for (const hId of ['30-54-L-halfshaft-high-strength', '30-54-R-halfshaft-high-strength', '30-56-L-inner-cv-joint', '30-56-R-inner-cv-joint', '30-58-L-outer-cv-joint', '30-58-R-outer-cv-joint']) {
-      setPart(hId, 'x', anglesRef.current.wheel);
+      setPart(hId, 'x', -wheel);
     }
     state.invalidate();
   });
@@ -181,12 +246,12 @@ export function BatchedDriveline() {
   const handleClick = (e: ThreeEvent<MouseEvent>, map: Record<number, string>) => {
     e.stopPropagation();
     const bid = (e as any).batchId;
-    if (bid !== undefined && map[bid]) selectPart(map[bid]);
+    if (bid !== undefined && map[bid]) selectPart(partIdOf(map[bid]));
   };
   const handleHover = (e: ThreeEvent<PointerEvent>, map: Record<number, string>) => {
     e.stopPropagation();
     const bid = (e as any).batchId;
-    if (bid !== undefined && map[bid]) g.hover(map[bid]);
+    if (bid !== undefined && map[bid]) g.hover(partIdOf(map[bid]));
   };
 
   const show30 = activeSystemFilters.length === 0 || activeSystemFilters.includes('30');
@@ -201,7 +266,7 @@ export function BatchedDriveline() {
         <primitive key={`b35-${i}`} object={b.batchedMesh} onClick={(e: ThreeEvent<MouseEvent>) => handleClick(e, b.batchIdToId)} onPointerOver={(e: ThreeEvent<PointerEvent>) => handleHover(e, b.batchIdToId)} onPointerOut={() => g.hover(null)} />
       ))}
       {[...batches30, ...batches35].flatMap((b) => b.partMeshes).map((m) => (
-        <mesh key={m.id} name={m.id} userData={{ partId: m.id }} geometry={m.mesh.geometry} visible={false} ref={(el) => { if (el) objectRefs.current.set(m.id, el); else objectRefs.current.delete(m.id); }} />
+        <mesh key={m.id} name={partIdOf(m.id)} userData={{ partId: partIdOf(m.id) }} geometry={m.mesh.geometry} visible={false} ref={(el) => { if (el) objectRefs.current.set(m.id, el); else objectRefs.current.delete(m.id); }} />
       ))}
     </group>
   );

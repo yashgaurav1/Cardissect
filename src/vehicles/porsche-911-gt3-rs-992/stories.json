@@ -250,7 +250,7 @@
         "url": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html"
       }
     },
-    "geometry": "stand-in",
+    "geometry": "illustration",
     "anchor": [-1.0, 0.62, -1.47],
     "level": 0
   },
@@ -261,7 +261,7 @@
     "what": "Carbon-silicon-carbide composite disc with directional internal cooling.",
     "why": "High thermal capacity prevents disc warping under heavy circuit braking.",
     "detail": null,
-    "geometry": "stand-in",
+    "geometry": "illustration",
     "anchor": [1.0, 0.62, -1.47],
     "level": 0
   },
@@ -281,7 +281,7 @@
         "url": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html"
       }
     },
-    "geometry": "stand-in",
+    "geometry": "illustration",
     "anchor": [-1.0, 0.62, 1.47],
     "level": 0
   },
@@ -301,7 +301,7 @@
         "url": "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html"
       }
     },
-    "geometry": "stand-in",
+    "geometry": "illustration",
     "anchor": [1.0, 0.62, 1.47],
     "level": 0
   },

@@ -138,12 +138,11 @@ export function StudioLighting({ showReflectiveFloor = false }: StudioLightingPr
   }, [cfg.exposure, gl, invalidate, studioBackdrop]);
 
   const dims = (vehicle as any)?.dimensions;
-  const isHeroStandIn = vehicle?.id === 'porsche-911-gt3-rs-992';
-  const length = isHeroStandIn ? 4.95 : readMM(dims?.lengthMM, 4.57);
-  const width = isHeroStandIn ? 2.22 : readMM(dims?.widthMM, 1.9);
-  const wb = isHeroStandIn ? 2.94 : readMM(dims?.wheelbaseMM, 2.46);
-  const tF = isHeroStandIn ? 2.05 : readMM(dims?.trackFrontMM, width * 0.82);
-  const tR = isHeroStandIn ? 2.07 : readMM(dims?.trackRearMM, width * 0.82);
+  const length = readMM(dims?.lengthMM, 4.57);
+  const width = readMM(dims?.widthMM, 1.9);
+  const wb = readMM(dims?.wheelbaseMM, 2.46);
+  const tF = readMM(dims?.trackFrontMM, width * 0.82);
+  const tR = readMM(dims?.trackRearMM, width * 0.82);
   const ringRadius = Math.max(2.95, length * 0.66);
 
   const shadowTex = useMemo(
@@ -162,7 +161,7 @@ export function StudioLighting({ showReflectiveFloor = false }: StudioLightingPr
       <ambientLight intensity={cfg.ambient} color="#faf4ea" />
       <directionalLight position={[6, 8, 5]} intensity={cfg.key} color={cfg.keyColor} />
       <directionalLight position={[-6, 4, 3]} intensity={cfg.fill} color={cfg.fillColor} />
-      <directionalLight position={[0, 3.4, -7.2]} intensity={cfg.rim} color={cfg.rimColor} />
+      <directionalLight position={[0, 3.4, -7.2]} intensity={cfg.rim * 0.3} color={cfg.rimColor} />
       <directionalLight position={[0, -2, 0]} intensity={cfg.bounce} color="#ffffff" />
 
       {/* Grounded Studio Floor Stage Glow (dark modes), Contact Shadow & Architectural Turntable Ring */}
@@ -209,7 +208,7 @@ export function StudioLighting({ showReflectiveFloor = false }: StudioLightingPr
         <Lightformer form="rect" intensity={0} color="#000000" position={[-6.2, 0.82, 0]} scale={[1.2, 14, 1]} rotation-y={Math.PI / 2} />
         <Lightformer form="rect" intensity={0} color="#000000" position={[6.2, 0.82, 0]} scale={[1.2, 14, 1]} rotation-y={-Math.PI / 2} />
         {/* Rear silhouette halo kicker */}
-        <Lightformer form="ring" intensity={cfg.rim * 0.88} color={cfg.rimColor} position={[0, 2.1, -7.5]} scale={[9.5, 3.6, 1]} target={[0, 0.5, 0]} />
+        <Lightformer form="ring" intensity={cfg.rim * 0.4} color={cfg.rimColor} position={[0, 2.1, -7.5]} scale={[9.5, 3.6, 1]} target={[0, 0.5, 0]} />
         {/* Low front specular fill for splitter, grille vanes & wheel rims */}
         <Lightformer form="rect" intensity={studioBackdrop === 'dramatic' ? 0.6 : 1.05} color="#ffffff" position={[0, 0.65, 6.4]} scale={[6.5, 1.4, 1]} target={[0, 0.5, 0]} />
       </Environment>

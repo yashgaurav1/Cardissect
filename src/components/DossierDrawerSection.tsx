@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, FileText } from 'lucide-react';
 import { useVehicleStore } from '../stores/vehicleStore';
+import { publicUrl } from '../utils/publicUrl';
 
 interface DossierGate {
   id: string;
@@ -38,7 +39,7 @@ export function DossierDrawerSection() {
     if (next && (!data || data.slug !== slug)) {
       setLoading(true);
       setErr(false);
-      fetch(`/dossiers/${slug}.json`)
+      fetch(publicUrl(`/dossiers/${slug}.json`))
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error('missing'))))
         .then((json: DossierPayload) => setData(json))
         .catch(() => setErr(true))

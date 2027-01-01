@@ -42,13 +42,13 @@ export default function AboutPage() {
           <h2 className="font-serif text-xl text-ivory">What you are looking at</h2>
           <div className="space-y-3 text-[15px] leading-relaxed text-ivory-muted">
             <p>
-              All sixty cars open in the 3D workbench. Fifty-nine are illustrative: drawn from each car&apos;s own length,
-              height, wheelbase, tyre sizes, engine type and layout. They are not models of the real cars, and their shapes between
-              those measurements are ours.
+              All sixty cars open in the 3D workbench. Each has a body modelled by us to that car&apos;s own length, width,
+              height, wheelbase and tyre sizes. The shapes between those measurements are drawn by eye, so they are close to the real
+              cars but not exact. Apart from the 911, the parts inside are illustrative: laid out from the engine type and drivetrain.
             </p>
             <p>
-              The Porsche 911 GT3 RS wears a stand-in body, CarConcept (© 2024 Darmstadt Graphics Group GmbH, CC BY 4.0), which is
-              not a Porsche. Its engine, gearbox, suspension and radiators are drawn from the 911&apos;s own dimensions.
+              The Porsche 911 GT3 RS has its own body and cabin, modelled by us to the car&apos;s published length, width and wheelbase.
+              The surfaces between those measurements are drawn by eye; it is not Porsche CAD. Its engine, gearbox, suspension and radiators are drawn from the 911&apos;s own dimensions.
             </p>
             <p>
               Paint follows the traditional racing colour of each marque&apos;s country, not a factory colour. Engine sound is
@@ -102,7 +102,7 @@ export default function AboutPage() {
             {[
               ...APPROVED_MODELS.map((m) => ({
                 key: m.slug,
-                label: m.standIn ? `${m.slug} (stand-in)` : m.slug,
+                label: m.standIn ? `${m.slug} (stand-in)` : m.illustrative ? `${m.slug} (our own model)` : m.slug,
                 ...m,
               })),
               ...LAB_MODELS.map((m) => ({

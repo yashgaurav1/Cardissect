@@ -91,7 +91,7 @@ export function MultiplayerEntryForms({
               </div>
             </div>
             <div className="border border-surface-border bg-background px-3 py-1.5 font-mono text-[11px] text-stone">
-              {selectedCfg.slug === 'porsche-911-gt3-rs-992' ? 'Stand-in GLB · Benchmarked' : 'Illustrative · Estimated handling'}
+              {selectedCfg.slug === 'porsche-911-gt3-rs-992' ? 'Detailed model · Benchmarked' : 'Own body · Estimated handling'}
             </div>
           </div>
         </div>

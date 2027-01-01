@@ -13,3 +13,12 @@ export function computeWheelSpeed(engineRPM: number, gear: number): { wheelRPM: 
   const crankRadPerSec = (engineRPM * 2 * Math.PI) / 60;
   return { wheelRPM, roadKMH, crankRadPerSec };
 }
+
+/** Teeth on the input and output wheel of each drawn pair (1..7, reverse), from blender/scripts/build_992_powertrain.py. Counts are illustrative; they follow the published ratios. */
+export const GEAR_TEETH = [[13, 49], [18, 43], [23, 40], [26, 35], [29, 32], [32, 31], [34, 29], [15, 45]] as const;
+/** Height midway between the gearbox's input shaft (y 0.45) and output shaft (y 0.345). Splits each pair into its two wheels. */
+export function pairSplitY(pair: number): number {
+  const [a, b] = GEAR_TEETH[pair];
+  return 0.45 - (0.105 * a) / (a + b);
+}
+export const GEARBOX_OUTPUT_Y = 0.345;

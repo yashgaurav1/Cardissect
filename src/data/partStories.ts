@@ -12,7 +12,7 @@ export type { Evidence, GeometryKind, PartStory };
 export const GEOMETRY_NOTE: Record<GeometryKind, string> = {
   'stand-in': 'Shape shown is stand-in geometry from CarConcept, not the Porsche part.',
   illustration: 'Illustrative geometry: shape shown is a procedural illustration laid out from the record, not a scan of the part.',
-  none: 'Not modelled: the stand-in body has no geometry for this part.',
+  none: 'Not modelled: the body model has no geometry for this part.',
 };
 
 /** The first component the exhibit points visitors to. */
@@ -32,7 +32,7 @@ const ILLUSTRATED = /^(10-|20-|25-|30-|35-|40-|45-|50-|55-|60-|70-|75-|80-|85-)/
 export function geometryKindFor(partId: string): GeometryKind {
   const story = storyFor(partId);
   if (story) return story.geometry;
-  if (GLB_PART_IDS.has(partId)) return 'stand-in';
+  if (GLB_PART_IDS.has(partId)) return 'illustration';
   if (ILLUSTRATED.test(partId)) return 'illustration';
   return 'none';
 }
@@ -42,6 +42,7 @@ export function levelFor(partId: string): 0 | 1 {
   if (partId.startsWith('15-') || partId.startsWith('55-') || partId.startsWith('00-')) {
     return 0;
   }
+  if (GLB_PART_IDS.has(partId)) return partId.startsWith('80-') || partId.startsWith('10-80-') ? 1 : 0;
   const kind = geometryKindFor(partId);
   if (kind === 'illustration') return 1;
   return 0;

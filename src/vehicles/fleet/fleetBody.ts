@@ -56,6 +56,9 @@ const smooth = (t: number) => {
   return u * u * (3 - 2 * u);
 };
 
+/** The body type and its outline with the car's own traits filled in. */
+export const bodyShape = (c: Parameters<typeof bodyTypeOf>[0]) => ({ type: bodyTypeOf(c), traits: { ...PROFILES[bodyTypeOf(c)], ...traitsOf(c.record) } });
+
 /** Body envelope stations and the key points that glass, doors and aero are placed from. */
 export function bodyProfile(c: FleetContext): { type: BodyType; stations: BodyStation[]; layout: BodyLayout } {
   const { W, H, gc, zF, zR, nose, tail, tF, tR, tyreF, tyreR } = c;
