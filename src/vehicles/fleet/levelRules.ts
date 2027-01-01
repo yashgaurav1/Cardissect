@@ -4,3 +4,5 @@ export const SETTLE: Record<string, number> = { '55': 0.24, '50': 0.27, '65': 0.
 export const RUNNING = new Set(['20', '25', '30']);
 export const AXLES = /axles|propeller/i;
 export const CASING = /crankcase|cylinder bank|cylinder head|cam cover|oil sump|timing cover|casing|plenum|ignition coil|exhaust manifold|battery pack|battery module|motor|inverter/i;
+/** On a car whose mechanics were modelled one by one, these cover the running parts too. */
+export const MODELLED_CASING = /cylinder liner|main bearing caps|throttle bodies|manual gearbox|charge pipe|oil tank|engine mount|starter motor|shift forks/i;

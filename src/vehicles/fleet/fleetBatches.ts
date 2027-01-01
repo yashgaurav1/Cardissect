@@ -24,7 +24,7 @@ export function normalizeGeometryForBatch(g: THREE.BufferGeometry): THREE.Buffer
 }
 
 /** Splits parts by how they are drawn: batched mechanical, carbon-trim aero, brushed metal, tyres, and separate body/glass meshes. */
-export function classifyParts(parts: FleetPart[], modelledBody = false) {
+export function classifyParts(parts: FleetPart[], modelledBody = false, modelled?: ReadonlySet<string>) {
   const aeroParts: PartRef[] = []; // only when the body was modelled in Blender; otherwise aero is batched
   const mechParts: PartRef[] = [];
   const carbonParts: PartRef[] = [];
@@ -37,6 +37,7 @@ export function classifyParts(parts: FleetPart[], modelledBody = false) {
   const partToMetalIndex: Record<string, number> = {};
   const partToTyreIndex: Record<string, number> = {};
   parts.forEach((part, originalIndex) => {
+    const own = !!modelled?.has(part.genericId ?? part.id); // carries its own materials, so it always goes in the main batch
     if (part.system === '15') {
       (part.shape.kind === 'grid' || part.assembly === 'Glazing' ? glassParts : bodyParts).push({ part, originalIndex });
     } else if (modelledBody && part.system === '65') {
@@ -44,10 +45,10 @@ export function classifyParts(parts: FleetPart[], modelledBody = false) {
     } else if (part.shape.kind === 'tyre') {
       partToTyreIndex[part.id] = tyreParts.length;
       tyreParts.push({ part, originalIndex });
-    } else if (part.finish === 'trim') {
+    } else if (!own && part.finish === 'trim') {
       partToCarbonIndex[part.id] = carbonParts.length;
       carbonParts.push({ part, originalIndex });
-    } else if (part.finish === 'metal') {
+    } else if (!own && part.finish === 'metal') {
       partToMetalIndex[part.id] = metalParts.length;
       metalParts.push({ part, originalIndex });
     } else {
@@ -58,7 +59,7 @@ export function classifyParts(parts: FleetPart[], modelledBody = false) {
   return { mechParts, carbonParts, metalParts, tyreParts, bodyParts, glassParts, aeroParts, partToMechIndex, partToCarbonIndex, partToMetalIndex, partToTyreIndex };
 }
 
-function batch(refs: PartRef[], geometries: THREE.BufferGeometry[], material: THREE.Material, tint: boolean): THREE.BatchedMesh {
+function batch(refs: PartRef[], geometries: THREE.BufferGeometry[], material: THREE.Material, tint: boolean, modelled?: ReadonlySet<string>): THREE.BatchedMesh {
   let verts = 0;
   let idx = 0;
   for (const { originalIndex } of refs) {
@@ -70,7 +71,7 @@ function batch(refs: PartRef[], geometries: THREE.BufferGeometry[], material: TH
   bm.frustumCulled = false;
   refs.forEach(({ part, originalIndex }, i) => {
     bm.addInstance(bm.addGeometry(geometries[originalIndex]));
-    if (tint) bm.setColorAt(i, new THREE.Color(partTone(part)));
+    if (tint) bm.setColorAt(i, new THREE.Color(modelled?.has(part.genericId ?? part.id) ? '#ffffff' : partTone(part)));
   });
   return bm;
 }
@@ -81,11 +82,12 @@ export function buildBatches(
   metal: PartRef[],
   tyres: PartRef[],
   geometries: THREE.BufferGeometry[],
-  m: FleetMaterials
+  m: FleetMaterials,
+  modelled?: ReadonlySet<string>
 ) {
   return {
-    solidBM: batch(mech, geometries, m.solid, true),
-    dimBM: batch(mech, geometries, m.dim, true),
+    solidBM: batch(mech, geometries, m.solid, true, modelled),
+    dimBM: batch(mech, geometries, m.dim, true, modelled),
     carbonBM: batch(carbon, geometries, m.trim, false),
     carbonDimBM: batch(carbon, geometries, m.dim, false),
     metalBM: batch(metal, geometries, m.metal, false),

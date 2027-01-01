@@ -4,6 +4,7 @@
  *   npm run blender:build                 every assembly
  *   npm run blender:build -- suspension   one assembly
  *   npm run blender:build -- fleet        every car except the 911 and the F40 (car:<slug> for one of them)
+ *   npm run blender:build -- f40-mechanics   the F40's engine, gearbox, suspension and the rest under its skin
  *   npm run blender:build -- --render     also write the benchmark renders
  *   npm run blender:build -- --publish-only   skip Blender, republish blender/exports/*.raw.glb
  *
@@ -20,6 +21,8 @@ import { NodeIO, type Document, type Primitive } from '@gltf-transform/core';
 import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions';
 import { cloneDocument, compactPrimitive, prune, quantize, reorder, simplifyPrimitive, weld } from '@gltf-transform/functions';
 import { pokingParts } from './cabin-fit';
+import { deriveContext } from '../src/vehicles/fleet/fleetContext';
+import { VALVE_LIFT } from '../src/vehicles/fleet/f40Mechanics';
 import { buildFleetModel } from '../src/vehicles/fleet/fleetModel';
 import type { BlenderBodyEntry } from '../src/vehicles/fleet/blenderBodies';
 import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
@@ -34,6 +37,9 @@ const FLEET_SCRIPT = 'build_fleet_body.py';
 const OWN_SCRIPT = ['porsche-911-gt3-rs-992', 'ferrari-f40'];
 /** Blender processes, and body compressors, that run side by side. */
 const LANES = 4;
+/** Assemblies that are the mechanical parts of one fleet car. */
+const MECHANICS: Record<string, string> = { 'f40-mechanics': 'ferrari-f40' };
+
 const ASSEMBLIES: Record<string, { script: string; systems: string[]; car?: string }> = {
   wheels: { script: 'build_992_wheels_brakes.py', systems: ['50', '55'] },
   suspension: { script: 'build_992_suspension.py', systems: ['40'] },
@@ -42,6 +48,7 @@ const ASSEMBLIES: Record<string, { script: string; systems: string[]; car?: stri
   body: { script: 'build_992_body.py', systems: [] },
   fleet: { script: FLEET_SCRIPT, systems: [] },
   f40: { script: 'build_f40_body.py', systems: [], car: 'ferrari-f40' },
+  'f40-mechanics': { script: 'build_f40_mechanics.py', systems: [] },
 };
 
 function runBlender(script: string, render: boolean, cars: string[] = []): Promise<void> {
@@ -77,6 +84,49 @@ function partBounds(doc: Document): Map<string, THREE.Box3> {
     out.set(node.getName(), box);
   }
   return out;
+}
+
+/** Tells the Blender script where the app puts each part, and the engine's own figures. */
+function writeMechanicsSpec(slug: string) {
+  const record = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/vehicles', `${slug}.json`), 'utf8'));
+  const { crankY, zE, engLen, deckD, bore, stroke, rodLen, pitch } = deriveContext(record);
+  const tidy = (_: string, v: unknown) => (typeof v === 'number' ? Math.round(v * 1e6) / 1e6 : v);
+  const parts = mechanicalParts(record).map((p) => ({ id: p.genericId, pos: p.pos, rot: p.rot, shape: p.shape, motion: p.motion }));
+  fs.writeFileSync(path.join(ROOT, 'blender/specs', `mechanics-${slug}.json`), `${JSON.stringify({ engine: { crankY, zE, engLen, deckD, bore, stroke, rodLen, pitch, valveLift: VALVE_LIFT }, gearRatios: record.transmission.gearRatios.map((g: { ratio: number }) => g.ratio), parts }, tidy, 1)}\n`);
+}
+
+const mechanicalParts = (record: Parameters<typeof buildFleetModel>[0]) => buildFleetModel(record, null).parts.filter((p) => !['15', '65'].includes(p.system));
+
+/** A fleet car's own mechanical parts, drawn in the car's frame and named after the app's part ids. */
+async function publishMechanics(slug: string): Promise<string> {
+  const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder });
+  const raw = fs.readFileSync(path.join(ROOT, 'blender/exports', `mechanics-${slug}.raw.glb`));
+  const known = new Set(mechanicalParts(JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/vehicles', `${slug}.json`), 'utf8'))).map((p) => p.genericId));
+  const sizes: string[] = [];
+  let count = 0;
+  for (const [file, slack] of [['mechanics.glb', 0.0004], ['mechanics.low.glb', 0.003]] as const) {
+    const doc = await io.readBinary(raw);
+    await doc.transform(prune({ keepAttributes: true }), weld());
+    const nodes = doc.getRoot().listScenes()[0].listChildren().map((n) => n.getName());
+    const unknown = nodes.filter((n) => !known.has(n));
+    if (unknown.length) throw new Error(`${slug}: these are not parts of this car in the app: ${unknown.join(', ')}`);
+    count = nodes.length;
+    let tris = 0;
+    for (const mesh of doc.getRoot().listMeshes()) {
+      for (const prim of mesh.listPrimitives()) {
+        const { min, max } = getBounds(prim);
+        simplifyShaded(prim, slack / Math.max(...max.map((v, i) => v - min[i])), slack < 0.001 ? 0.2 : 0.7);
+        tris += prim.getIndices()!.getCount() / 3;
+      }
+    }
+    await doc.transform(reorder({ encoder: MeshoptEncoder }), quantize({ quantizePosition: 14, quantizeNormal: 8 }));
+    doc.createExtension(EXTMeshoptCompression).setRequired(true);
+    const bytes = await io.writeBinary(doc);
+    fs.writeFileSync(path.join(ROOT, 'public/models', slug, file), Buffer.from(bytes));
+    sizes.push(`${Math.round(tris / 1000)}k triangles ${(bytes.byteLength / 1024).toFixed(0)} kB`);
+  }
+  console.log(`Mechanics ${slug}: ${count} parts, full ${sizes[0]}, light ${sizes[1]}`);
+  return createHash('sha1').update(raw).digest('hex').slice(0, 8);
 }
 
 async function publish(system: string, index: Record<string, any>) {
@@ -254,6 +304,8 @@ async function main() {
   const picked = names.map((n) => ASSEMBLIES[n]);
 
   const drawn = names.includes('fleet') ? fleet : one;
+  const mechanics = names.flatMap((n) => MECHANICS[n] ?? []);
+  mechanics.forEach(writeMechanicsSpec);
   if (!args.includes('--publish-only')) {
     await Promise.all(picked.filter((a) => a.script !== FLEET_SCRIPT).map((a) => runBlender(a.script, args.includes('--render'))));
     await Promise.all(lanes(drawn).map((lane) => runBlender(FLEET_SCRIPT, args.includes('--render'), lane)));
@@ -263,9 +315,17 @@ async function main() {
   for (const system of picked.flatMap((a) => a.systems)) await publish(system, index);
   fs.writeFileSync(INDEX_PATH, JSON.stringify(index, null, 2));
   if (picked.includes(ASSEMBLIES.body)) await publishBody();
+  for (const slug of mechanics) {
+    const registry = JSON.parse(fs.readFileSync(BODIES_PATH, 'utf8'));
+    registry[slug].mechanics = await publishMechanics(slug);
+    fs.writeFileSync(BODIES_PATH, `${JSON.stringify(registry, null, 1)}\n`);
+  }
   const cars = [...picked.flatMap((a) => (a.car ? [a.car] : [])), ...drawn];
   if (cars.length) {
-    const registry = { ...JSON.parse(fs.readFileSync(BODIES_PATH, 'utf8')), ...(await publishBodies(cars)) };
+    const before = JSON.parse(fs.readFileSync(BODIES_PATH, 'utf8')) as Record<string, BlenderBodyEntry>;
+    const fresh = await publishBodies(cars);
+    for (const [slug, entry] of Object.entries(fresh)) if (before[slug]?.mechanics) entry.mechanics = before[slug].mechanics;
+    const registry = { ...before, ...fresh };
     fs.writeFileSync(BODIES_PATH, `${JSON.stringify(Object.fromEntries(Object.entries(registry).sort(([a], [b]) => a.localeCompare(b))), null, 1)}\n`);
   }
   console.log('Before shipping, bump ANATOMY_VERSION (systems) or the version in manifest.json (body) so browsers fetch the new files.');

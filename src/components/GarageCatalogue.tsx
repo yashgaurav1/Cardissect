@@ -6,6 +6,7 @@ import { Search, ArrowRight, X } from 'lucide-react';
 import type { ReviewStatus } from '@/types/vehicle';
 import type { Silhouette } from '@/vehicles/fleet/silhouette';
 import { CarPhoto } from './CarPhoto';
+import { hasMechanics } from '../vehicles/fleet/blenderBodies';
 
 export interface GarageRowItem {
   id: string;
@@ -253,7 +254,7 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
                     <tr>
                       <td className="py-1.5 text-stone">Model basis</td>
                       <td className="py-1.5 text-right text-ivory">
-                        {c.id === DETAILED ? 'Detailed model' : 'Own body, illustrative inside'}
+                        {c.id === DETAILED ? 'Detailed model' : hasMechanics(c.id) ? 'Own body and mechanical parts' : 'Own body, illustrative inside'}
                       </td>
                     </tr>
                   </tbody>

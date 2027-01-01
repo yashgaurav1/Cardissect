@@ -23,7 +23,7 @@ import { getApprovedModel } from '../../../data/approvedModels';
 import { ArrowLeft } from 'lucide-react';
 import { AnatomyNode, getAnatomyPath, findAnatomyNode, flattenAnatomyTree } from '../../../types/anatomy';
 import { resolveSelectedPart } from '../../../utils/partResolver';
-import { hasBlenderBody } from '../../../vehicles/fleet/blenderBodies';
+import { hasBlenderBody, hasMechanics } from '../../../vehicles/fleet/blenderBodies';
 import { getFleetModel } from '../../../vehicles/fleet/fleetModel';
 import { hasDedicatedModule } from '../../../vehicles/dedicated';
 import { useEngineAudio } from '../../../audio/useEngineAudio';
@@ -285,7 +285,7 @@ export function WorkbenchView({ slug, vehicle }: { slug: string; vehicle: Vehicl
     <div className="h-screen w-screen flex flex-col pointer-events-none select-none overflow-hidden">
       <h1 className="sr-only">{`${vehicle.make} ${vehicle.model} workbench`}</h1>
       {/* 1. Top Bar, 56px */}
-      <SiteHeader make={vehicle.make} model={vehicle.model} standIn={getApprovedModel(slug)?.standIn ?? false} illustrative={!!fleet} parts={partNodes} />
+      <SiteHeader make={vehicle.make} model={vehicle.model} standIn={getApprovedModel(slug)?.standIn ?? false} illustrative={!!fleet && !hasMechanics(slug)} parts={partNodes} />
 
       {/* 2. Middle Workspace Area (Canvas is pushed via GlobalCanvas bounds) */}
       <div className="flex-1 w-full flex items-stretch overflow-hidden relative">
@@ -308,7 +308,7 @@ export function WorkbenchView({ slug, vehicle }: { slug: string; vehicle: Vehicl
             </div>
           )}
 
-          <ViewNotice brief={cameraPreset === 'driver'} slug={slug} carName={`${vehicle.make} ${vehicle.model}`} illustrative={fleet} ownBody={hasBlenderBody(slug)} hidden={dissectionLevel === 4 || !!guidedTourId || (windowWidth < 768 && (!!sheet || !!selectedPartId))} />
+          <ViewNotice brief={cameraPreset === 'driver'} slug={slug} carName={`${vehicle.make} ${vehicle.model}`} illustrative={fleet} ownBody={hasBlenderBody(slug)} ownMechanics={hasMechanics(slug)} hidden={dissectionLevel === 4 || !!guidedTourId || (windowWidth < 768 && (!!sheet || !!selectedPartId))} />
         </div>
 
         {/* Desktop Right Component Inspector (320px, appears only when part selected) */}

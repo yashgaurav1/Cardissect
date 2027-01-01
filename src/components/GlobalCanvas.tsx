@@ -8,6 +8,7 @@ import { ModelStatusOverlay } from './ModelStatusOverlay';
 import { STUDIO_BG_HEX, useUIStore } from '../stores/uiStore';
 import { hasWebGL } from '../utils/environment';
 import { useVehicleStore } from '../stores/vehicleStore';
+import { hasMechanics } from '../vehicles/fleet/blenderBodies';
 
 const StudioCanvas = dynamic(
   () => import('../scene/StudioCanvas').then((mod) => mod.StudioCanvas),
@@ -114,7 +115,7 @@ export function GlobalCanvas() {
       };
 
   const canvasAriaLabel = isInteractiveWorkbench
-    ? `Interactive 3D view${getApprovedModel(modelSlug)?.standIn ? ' (stand-in body, not the real car)' : getApprovedModel(modelSlug) ? ' (our own model from published dimensions, not manufacturer CAD)' : ' (our own body drawn by eye to its dimensions, with an illustrative layout inside)'}. Drag to orbit, scroll to zoom. Parts are also listed in the parts panel.`
+    ? `Interactive 3D view${getApprovedModel(modelSlug)?.standIn ? ' (stand-in body, not the real car)' : getApprovedModel(modelSlug) ? ' (our own model from published dimensions, not manufacturer CAD)' : hasMechanics(modelSlug) ? ' (our own body and mechanical parts, drawn by eye to the car\'s dimensions)' : ' (our own body drawn by eye to its dimensions, with an illustrative layout inside)'}. Drag to orbit, scroll to zoom. Parts are also listed in the parts panel.`
     : undefined;
 
   return (

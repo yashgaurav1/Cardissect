@@ -44,11 +44,11 @@ export default function AboutPage() {
             <p>
               All sixty cars open in the 3D workbench. Each has a body modelled by us to that car&apos;s own length, width,
               height, wheelbase and tyre sizes. The shapes between those measurements are drawn by eye, so they are close to the real
-              cars but not exact. Apart from the 911, the parts inside are illustrative: laid out from the engine type and drivetrain.
+              cars but not exact. Apart from the 911 and the Ferrari F40, the parts inside are illustrative: laid out from the engine type and drivetrain.
             </p>
             <p>
               The Porsche 911 GT3 RS has its own body and cabin, modelled by us to the car&apos;s published length, width and wheelbase.
-              The surfaces between those measurements are drawn by eye; it is not Porsche CAD. Its engine, gearbox, suspension and radiators are drawn from the 911&apos;s own dimensions.
+              The surfaces between those measurements are drawn by eye; it is not Porsche CAD. Its engine, gearbox, suspension and radiators are drawn from the 911&apos;s own dimensions. The F40&apos;s engine, turbos, gearbox, suspension, brakes, cooling and frame are also our own model, sized from its record and drawn by eye between those figures; it is not Ferrari CAD.
             </p>
             <p>
               Paint and wheel designs are picked by eye to suit each car. They are not factory colours or options. Engine sound is

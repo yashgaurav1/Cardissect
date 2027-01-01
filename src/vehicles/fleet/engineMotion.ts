@@ -1,4 +1,5 @@
 import type { Rec, Vec3 } from './fleetTypes';
+import { hasMechanics } from './blenderBodies';
 
 /**
  * Slider-crank maths in the engine's own plane. Angles run from +Y toward +X (the way bank angles do),
@@ -24,9 +25,25 @@ const THROWS: Record<number, number[]> = {
   8: [0, 90, 270, 180, 180, 270, 90, 0],
 };
 
+/** A V8 that fires left, right, left, right all the way round has a flat-plane crank; a cross-plane one fires twice running on a bank. */
+export function firesSideToSide(order: unknown): boolean {
+  const left = String(order ?? '').split('-').map((n) => Number(n) <= 4);
+  return left.length === 8 && left.every((l, i) => l !== left[(i + 1) % 8]);
+}
+
+/** Half the crank angle a valve stays open for. */
+const HALF_OPEN = (125 * Math.PI) / 180;
+
+/** How far a valve is open at a crank angle, as a share of its full lift. The cam lobes in Blender are cut to the same curve. */
+export function valveOpening(crank: number, peak: number): number {
+  const cycle = Math.PI * 4;
+  const off = ((((crank - peak + cycle / 2) % cycle) + cycle) % cycle) - cycle / 2;
+  return Math.abs(off) < HALF_OPEN ? Math.cos((off / HALF_OPEN) * (Math.PI / 2)) ** 2 : 0;
+}
+
 /** Crank pin angles along the shaft, one per cylinder in a bank. Opposite cylinders of a V share a pin. */
 export function crankThrows(perBank: number, record: Rec): number[] {
-  const flatPlane = perBank === 4 && /flat.?plane/i.test(JSON.stringify([record.engine, record.partsTree]));
+  const flatPlane = perBank === 4 && (/flat.?plane/i.test(JSON.stringify([record.engine, record.partsTree])) || (hasMechanics(record.id) && firesSideToSide(record.engine?.firingOrder)));
   const t = flatPlane ? [0, 180, 180, 0] : THROWS[perBank] ?? Array.from({ length: perBank }, (_, i) => (360 / perBank) * i);
   return t.map((d) => d * T);
 }

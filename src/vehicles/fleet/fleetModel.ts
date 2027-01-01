@@ -5,7 +5,8 @@ import { addPowertrain } from './fleetPowertrain';
 import { addChassis } from './fleetChassis';
 import { addAeroAndClosures } from './fleetAero';
 import { applyPeriod } from './fleetPeriod';
-import { blenderBodyOf, keepBlenderParts, type BlenderBodyEntry } from './blenderBodies';
+import { fitF40 } from './f40Mechanics';
+import { blenderBodyOf, hasMechanics, keepBlenderParts, type BlenderBodyEntry } from './blenderBodies';
 import { separateSystems } from './fleetSeparation';
 
 export * from './fleetTypes';
@@ -19,6 +20,7 @@ export function buildFleetModel(record: Rec, body: BlenderBodyEntry | null = ble
   addPowertrain(c);
   addAeroAndClosures(c, addChassis(c));
   applyPeriod(c.parts, record);
+  if (hasMechanics(record.id)) fitF40(c);
   keepBlenderParts(c.parts, body);
   separateSystems(c.parts, c);
   const { parts, electric, hybrid, defaults, ev, awd, arch, dispL, enginePos, L } = c;

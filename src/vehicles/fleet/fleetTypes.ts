@@ -61,7 +61,7 @@ export interface BodyStation {
   crest?: number;
 }
 
-export type MotionRole = 'crank' | 'piston' | 'rod' | 'cam' | 'wheel' | 'none';
+export type MotionRole = 'crank' | 'piston' | 'rod' | 'cam' | 'valve' | 'wheel' | 'none';
 
 export type FleetGeometryKind =
   | 'turbocharger'
@@ -124,8 +124,11 @@ export interface FleetPart {
   sys: Vec3;
   /** Extra offset at the Parts level (part leaves its assembly). */
   part: Vec3;
-  /** Slider-crank data: `phase` is crank pin angle minus bank angle; `yaw` turns the engine across the car. */
-  motion?: { role: MotionRole; dir?: Vec3; phase?: number; throw?: number; rodLen?: number; bank?: number; yaw?: number };
+  /**
+   * Slider-crank data: `phase` is crank pin angle minus bank angle; `yaw` turns the engine across the car.
+   * A valve moves up to `lift` along `dir`, most at crank angle `phase` of the two-turn cycle.
+   */
+  motion?: { role: MotionRole; dir?: Vec3; phase?: number; throw?: number; rodLen?: number; bank?: number; yaw?: number; lift?: number };
   /** The part's own name, kept when a record entry renames it. */
   baseName?: string;
   /** Set when this geometry stands for a part listed in the car's own record. */

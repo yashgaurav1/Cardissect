@@ -9,6 +9,8 @@ export interface BlenderBodyEntry {
   drop: string[];
   /** Generic cabin parts that would stick out through this body, so they are left out of the Outside view. */
   poke?: string[];
+  /** Version of the car's own mechanical parts, for cars that have them. */
+  mechanics?: string;
 }
 
 const BODIES = registry as Record<string, BlenderBodyEntry>;
@@ -16,6 +18,14 @@ export const BLENDER_BODY_SLUGS: readonly string[] = Object.keys(BODIES);
 
 export const blenderBodyOf = (slug: unknown): BlenderBodyEntry | null => BODIES[String(slug)] ?? null;
 export const hasBlenderBody = (slug: string | null | undefined): boolean => !!slug && slug in BODIES;
+
+/** Cars whose engine, gearbox, suspension, brakes and cooling were modelled one by one (see scripts/blender-build.ts). */
+export const MECHANICS_SLUGS: readonly string[] = ['ferrari-f40'];
+export const hasMechanics = (slug: unknown): boolean => MECHANICS_SLUGS.includes(String(slug));
+
+export function mechanicsUrl(slug: string, low: boolean): string {
+  return publicUrl(`/models/${slug}/mechanics${low ? '.low' : ''}.glb?v=${BODIES[slug].mechanics}`);
+}
 
 /** Bodywork and wings come from the Blender file; everything else is still the illustrative layout. */
 export const isBodywork = (p: FleetPart): boolean => p.system === '15' || p.system === '65';

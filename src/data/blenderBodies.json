@@ -474,7 +474,8 @@
   "poke": [
    "80-30-L-door-card-left",
    "80-30-R-door-card-right"
-  ]
+  ],
+  "mechanics": "c408231d"
  },
  "ferrari-f80": {
   "version": "8f830aa8",

@@ -10,33 +10,36 @@ import { buildShape } from './fleetGeometry';
 import { buildSeams } from './fleetSeams';
 import type { FleetPart } from './fleetTypes';
 import { buildBatches, classifyParts, normalizeGeometryForBatch } from './fleetBatches';
-import { displayCrankSpeed, rodAngle, smoothDamp, wristDistance } from './engineMotion';
+import { displayCrankSpeed, smoothDamp } from './engineMotion';
+import { turnWithEngine } from './partMotion';
+import { dressForMechanics, mechanicsInPartFrame, useBlenderMechanics, type BlenderMechanics } from './blenderMechanics';
 import { isLightStudio, useUIStore } from '../../stores/uiStore';
 import { createFresnelGhostMaterial, ghostColours } from '../../scene/ghostMaterial';
 import { createFleetMaterials, disposeFleetMaterials } from './fleetMaterials';
 import { fleetPaint } from './carStyle';
 import { inCabin } from './cabinSkin';
 import { useCabinSkin } from './useCabinSkin';
-import { AXLES, CASING, RUNNING, SETTLE } from './levelRules';
-import { blenderBodyOf, hasBlenderBody, isBodywork } from './blenderBodies';
+import { AXLES, CASING, MODELLED_CASING, RUNNING, SETTLE } from './levelRules';
+import { blenderBodyOf, hasBlenderBody, hasMechanics, isBodywork } from './blenderBodies';
 import { bodyMaterials, createClearGlass, inPartFrame, paintedShell, useBlenderBody, type BlenderBody } from './blenderBody';
 import { XrayShell } from './XrayShell';
 import { relatedParts } from './relatedParts';
-
-const UP = new THREE.Vector3(0, 1, 0);
-const RIGHT = new THREE.Vector3(1, 0, 0);
-const FORWARD = new THREE.Vector3(0, 0, 1);
 
 /** Every car but the 911: its own Blender body around an illustrative layout of the parts inside. */
 export function FleetVehicle({ displayOnly = false }: { displayOnly?: boolean } = {}) {
   const record = useVehicleStore((s) => s.vehicleData);
   if (!record) return null;
   const props = { model: getFleetModel(record), paint: fleetPaint(record.id), displayOnly };
+  if (hasMechanics(record.id)) return <FullyModelledAssembly key={record.id} {...props} />;
   return hasBlenderBody(record.id) ? <ModelledFleetAssembly key={record.id} {...props} /> : <FleetAssembly {...props} />;
 }
 
 function ModelledFleetAssembly(props: Omit<FleetAssemblyProps, 'body'>) {
   return <FleetAssembly {...props} body={useBlenderBody(props.model.slug)} />;
+}
+
+function FullyModelledAssembly(props: Omit<FleetAssemblyProps, 'body' | 'mechanics'>) {
+  return <FleetAssembly {...props} body={useBlenderBody(props.model.slug)} mechanics={useBlenderMechanics(props.model.slug)} />;
 }
 
 interface FleetAssemblyProps {
@@ -45,10 +48,12 @@ interface FleetAssemblyProps {
   displayOnly: boolean;
   /** Bodywork and wing modelled in Blender, in place of the generated ones. */
   body?: BlenderBody;
+  /** Mechanical parts modelled one by one, in place of the generic shapes. */
+  mechanics?: BlenderMechanics;
 }
 
 /** `displayOnly`: shown inside a car with its own module, so it takes no clicks and publishes no anatomy. */
-function FleetAssembly({ model, paint, displayOnly, body }: FleetAssemblyProps) {
+function FleetAssembly({ model, paint, displayOnly, body, mechanics }: FleetAssemblyProps) {
   const invalidate = useThree((s) => s.invalidate);
   const level = useVehicleStore((s) => s.dissectionLevel);
   const selectedPartId = useVehicleStore((s) => s.selectedPartId);
@@ -69,13 +74,18 @@ function FleetAssembly({ model, paint, displayOnly, body }: FleetAssemblyProps) 
   // Build indexed geometries with uniform [position, normal, uv] attributes
   const geometries = useMemo(() => model.parts.map((p) => {
     const made = isBodywork(p) ? body?.parts.get(p.genericId ?? p.id) : undefined;
-    return made ? inPartFrame(made.geometry, p) : normalizeGeometryForBatch(buildShape(p.shape));
-  }), [model, body]);
+    if (made) return inPartFrame(made.geometry, p);
+    return mechanics ? mechanicsInPartFrame(mechanics, p) : normalizeGeometryForBatch(buildShape(p.shape));
+  }), [model, body, mechanics]);
   useEffect(() => () => geometries.forEach((g) => g.dispose()), [geometries]);
 
   const seams = useMemo(() => (body ? null : buildSeams(model.parts)), [model, body]);
   useEffect(() => () => seams?.dispose(), [seams]);
-  const materials = useMemo(() => createFleetMaterials(paint, isWhite), [paint, isWhite]);
+  const materials = useMemo(() => {
+    const made = createFleetMaterials(paint, isWhite);
+    if (mechanics) dressForMechanics(made);
+    return made;
+  }, [paint, isWhite, mechanics]);
   const clearGlass = useMemo(createClearGlass, []);
   useEffect(() => () => clearGlass.dispose(), [clearGlass]);
   const finishOf = (p: FleetPart, plain: THREE.Material): THREE.Material | THREE.Material[] => {
@@ -85,10 +95,10 @@ function FleetAssembly({ model, paint, displayOnly, body }: FleetAssemblyProps) 
 
   useEffect(() => () => disposeFleetMaterials(materials), [materials]);
 
-  const { mechParts, carbonParts, metalParts, tyreParts, bodyParts, glassParts, aeroParts, partToMechIndex, partToCarbonIndex, partToMetalIndex, partToTyreIndex } = useMemo(() => classifyParts(model.parts, !!body), [model, body]);
+  const { mechParts, carbonParts, metalParts, tyreParts, bodyParts, glassParts, aeroParts, partToMechIndex, partToCarbonIndex, partToMetalIndex, partToTyreIndex } = useMemo(() => classifyParts(model.parts, !!body, mechanics?.ids), [model, body, mechanics]);
   const { solidBM, dimBM, carbonBM, carbonDimBM, metalBM, metalDimBM, tyreBM, tyreDimBM } = useMemo(
-    () => buildBatches(mechParts, carbonParts, metalParts, tyreParts, geometries, materials),
-    [mechParts, carbonParts, metalParts, tyreParts, geometries, materials]
+    () => buildBatches(mechParts, carbonParts, metalParts, tyreParts, geometries, materials, mechanics?.ids),
+    [mechParts, carbonParts, metalParts, tyreParts, geometries, materials, mechanics]
   );
 
   useEffect(() => () => {
@@ -155,11 +165,9 @@ function FleetAssembly({ model, paint, displayOnly, body }: FleetAssemblyProps) 
     }
 
     let moving = false;
-    const scratchMat = new THREE.Matrix4();
-    const scratchPos = new THREE.Vector3();
+    const [scratchMat, scratchPos] = [new THREE.Matrix4(), new THREE.Vector3()];
     const scratchRot = new THREE.Euler();
     const scratchQuat = new THREE.Quaternion();
-    const spin = new THREE.Quaternion();
     const scratchScale = new THREE.Vector3(1, 1, 1);
 
     model.parts.forEach((p, i) => {
@@ -169,24 +177,16 @@ function FleetAssembly({ model, paint, displayOnly, body }: FleetAssemblyProps) 
 
       scratchRot.set(p.rot?.[0] ?? 0, p.rot?.[1] ?? 0, p.rot?.[2] ?? 0);
       scratchQuat.setFromEuler(scratchRot);
+      scratchPos.set(tx, ty, tz);
       const m = p.motion;
       if (m && v.dissectionLevel === 4) {
-        const { dir, throw: r, rodLen: l, phase = 0, bank = 0, yaw = 0 } = m;
-        if (dir && r && l) {
-          const travel = wristDistance(crank.current + phase, r, l) - wristDistance(phase, r, l);
-          tx += dir[0] * travel;
-          ty += dir[1] * travel;
-          tz += dir[2] * travel;
-        }
-        if (m.role === 'rod' && r && l) scratchQuat.setFromAxisAngle(UP, yaw).multiply(spin.setFromAxisAngle(FORWARD, rodAngle(crank.current, phase, bank, r, l)));
-        else if (m.role === 'crank') scratchQuat.multiply(p.shape.kind === 'crank' ? spin.setFromAxisAngle(FORWARD, -crank.current) : spin.setFromAxisAngle(UP, -crank.current));
-        else if (m.role === 'cam') scratchQuat.multiply(spin.setFromAxisAngle(FORWARD, -crank.current / 2));
-        else if (m.role === 'wheel') scratchQuat.multiply(spin.setFromAxisAngle(RIGHT, wheel.current));
+        turnWithEngine(p, crank.current, wheel.current, scratchPos, scratchQuat);
+        ({ x: tx, y: ty, z: tz } = scratchPos);
       }
 
       const isQA = typeof window !== 'undefined' && ((window as any).__QA_MODE__ === true || (window as any).__cardissect_qa === true);
       const curr = currentPositions.current[i];
-      if (isQA || reducedMotion || (v.dissectionLevel === 4 && (m?.role === 'piston' || m?.role === 'rod'))) {
+      if (isQA || reducedMotion || (v.dissectionLevel === 4 && (m?.role === 'piston' || m?.role === 'rod' || m?.role === 'valve'))) {
         curr.set(tx, ty, tz);
       } else {
         const vel = velocities.current[i];
@@ -218,7 +218,7 @@ function FleetAssembly({ model, paint, displayOnly, body }: FleetAssemblyProps) 
       const isSelected = p.id === selectedPartId;
       const isRelated = relatedSet.has(p.id);
       // Moving: casings turn see-through; selecting a part keeps connected dependencies solid in 3D.
-      const isCasing = level === 4 && !isolatedPartId && CASING.test(p.baseName ?? p.name);
+      const isCasing = level === 4 && !isolatedPartId && (CASING.test(p.baseName ?? p.name) || (!!mechanics && MODELLED_CASING.test(p.name)));
       const isDimmed = (selectedPartId !== null && !isSelected && !isRelated && level >= 1) || isCasing;
 
       // Update proxy mesh for camera framing and QA bounding boxes

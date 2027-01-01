@@ -2,7 +2,7 @@ import React, { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { WorkbenchView } from './WorkbenchView';
 import { VEHICLE_REGISTRY } from '../../../data/vehicleRegistry';
-import { hasBlenderBody } from '../../../vehicles/fleet/blenderBodies';
+import { hasBlenderBody, hasMechanics } from '../../../vehicles/fleet/blenderBodies';
 import { getApprovedModel } from '../../../data/approvedModels';
 import type { Metadata } from 'next';
 
@@ -15,6 +15,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     ? model.standIn
       ? `Interactive 3D dissection of the ${name} using stand-in geometry (CarConcept, ${model.licence}); the body shown is not a ${name}. Specifications from the ${name} record.`
       : `Interactive 3D dissection of the ${name}, modelled by CarDissect to its published dimensions. Not manufacturer CAD.`
+    : hasMechanics(params.slug)
+    ? `3D dissection of the ${name}. Body, engine, gearbox, suspension and brakes are our own model, drawn by eye to the car's dimensions. Not manufacturer CAD.`
     : hasBlenderBody(params.slug)
     ? `3D dissection of the ${name}. The body is our own model, drawn by eye to the car's dimensions; the parts inside are an illustrative layout. Not manufacturer CAD.`
     : `Illustrative 3D dissection of the ${name}, laid out from its published dimensions, layout and engine type. Not a model of the real car.`;
