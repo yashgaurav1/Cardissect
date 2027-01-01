@@ -27,6 +27,12 @@ void main(){
   c = mix(c, cloud, cover * 0.86);
   c += glow * disc * 14.0 * smoothstep(0.99962, 0.99985, s) * (1.0 - cover);
   if (d.y < 0.0) c = mix(horizon, vec3(0.13, 0.125, 0.1) * (0.5 + horizon), smoothstep(0.0, -0.12, d.y));
+  if (disc < 0.5) { // what the paint mirrors also has wooded hills along the horizon and grey road below
+    c = mix(vec3(dot(c, vec3(0.3, 0.5, 0.2))), c, 0.5); // and its blue is spread thin, as light from a whole sky is
+    float way = atan(d.x, d.z);
+    float ridge = 0.05 + 0.07 * n2(vec2(way * 2.2 + 9.0, 1.0)) + 0.025 * n2(vec2(way * 19.0, 4.0));
+    c = mix(c, mix(vec3(0.05, 0.068, 0.034), horizon, 0.16), smoothstep(ridge + 0.012, ridge - 0.012, d.y) * smoothstep(-0.05, 0.0, d.y));
+  }
   gl_FragColor = vec4(c, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>

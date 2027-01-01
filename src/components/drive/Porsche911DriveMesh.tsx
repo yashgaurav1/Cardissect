@@ -44,7 +44,7 @@ export function Porsche911DriveMesh({
   const rootRef = useRef<THREE.Group>(null);
   const tiltRef = useRef<THREE.Group>(null);
 
-  const { car, corners, tail, head, owned, cockpitHide, steering } = useMemo(() => {
+  const { car, planted, corners, tail, head, owned, cockpitHide, steering } = useMemo(() => {
     const lib = MaterialLibrary.getInstance();
     const head = lib.createHeadlightEmissive(0xf2f6ff, 1.8);
     const tail = lib.createTaillightEmissive(2.4);
@@ -81,6 +81,7 @@ export function Porsche911DriveMesh({
     // Group each corner around its hub: everything steers, all but the caliper and pads spins.
     const hubs = manifest.hardpoints;
     const at = { FL: hubs.wheelFrontLeft, FR: hubs.wheelFrontRight, RL: hubs.wheelRearLeft, RR: hubs.wheelRearRight };
+    const planted = new THREE.Group();
     const corners: Corner[] = CORNERS.map((key) => {
       const hub = new THREE.Vector3(at[key][0], at[key][1], at[key][2]);
       const steer = new THREE.Group();
@@ -100,10 +101,10 @@ export function Porsche911DriveMesh({
           (/^50-2/.test(o.name) ? steer : spin).add(copy);
         });
       }
-      car.add(steer);
+      planted.add(steer);
       return { steer, spin, front: key[0] === 'F' };
     });
-    return { car, corners, tail, head, owned, cockpitHide, steering };
+    return { car, planted, corners, tail, head, owned, cockpitHide, steering };
   }, [body.scene, brakes.scene, wheels.scene]);
   useEffect(() => () => Object.values(owned).forEach((m) => m.dispose()), [owned]);
 
@@ -136,6 +137,8 @@ export function Porsche911DriveMesh({
         <planeGeometry args={[2.3, 4.9]} />
         <meshBasicMaterial map={shadow} transparent depthWrite={false} />
       </mesh>
+      {/* The body leans on its springs; the wheels keep to the road */}
+      <primitive object={planted} position={[0, RIDE_Y, 0]} />
       <group ref={tiltRef}>
         <primitive object={car} position={[0, RIDE_Y, 0]} />
         {cockpitActive && cfg && (

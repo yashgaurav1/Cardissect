@@ -172,7 +172,10 @@ def cut_panels():
     out["lid_grille"], out["engine_lid"] = split(lid, polygon(lid.d, lid.x, [(3.850, -0.9), (3.850, .395), (4.100, .385), (4.100, -0.9)], 0.03))
     take("roof", smooth_max(2.245 + 0.02 * (body.x / 0.6) ** 2 - body.d, body.d - 2.98 - 0.10 * (body.x / 0.5) ** 2, (9.22 - body.t) * 0.10))
     take("tail_outlet", smooth_max(ellipse(body.x, body.h, 0, .345, .142, .064, power=3.2), 4.40 - body.d), 0.0)
-    take("valance", smooth_max(4.15 - body.d, body.h - (0.395 + 0.05 * (body.x / 0.8) ** 2)))
+    # Number plate recess, and the upright slots at the corners that let air out from behind the rear wheels
+    take("tail_plate", smooth_max(polygon(body.x, body.h, [(-.9, .540), (.285, .540), (.300, .665), (-.9, .665)], 0.012), 4.35 - body.d), 0.0)
+    take("tail_slot", smooth_max(polygon(body.x, body.h, [(.690, .480), (.742, .480), (.790, .668), (.742, .668)], 0.008), 4.0 - body.d), 0.0)
+    take("valance", smooth_max(4.10 - body.d, body.h - (0.462 + 0.045 * (body.x / 0.8) ** 2)))
     take("rear_bumper", smooth_max(3.985 - 0.05 * (body.h - 0.5) - body.d, body.h - 0.742))
     take("front_bumper", smooth_max(body.d - (0.66 + 0.06 * (body.h - 0.5)), body.h - (0.640 + 0.10 * np.clip(body.d - 0.35, 0, 1))))
     # What is left: cant rails and pillars, sills, front wings and rear quarters
@@ -202,6 +205,7 @@ MAT.update({
     "cage": material("InteriorCage", (0.055, 0.054, 0.052), 0.2, 0.42),
     "alloy": material("BodyAlloy", (0.070, 0.069, 0.067), 0.85, 0.38),
     "titanium": material("BodyTitanium", (0.38, 0.36, 0.33), 0.95, 0.28),
+    "plate": material("BodyPlate", (0.60, 0.585, 0.54), 0.0, 0.45),
     "chrome": material("BodyReflector", (0.62, 0.63, 0.65), 0.95, 0.16),
 })
 
@@ -216,11 +220,11 @@ def build():
         seals.append(edge_only(c[key], paint))
         return solid(c[key], 0)
 
-    add("BodyHood", "paint", solid(c["bonnet"], paint))
+    add("BodyHood", "paint", solid(c["bonnet"], 0))
     add("BodyRoofPanel", "paint", shell("roof"))
     add("BodyFrontBumper", "paint", shell("front_bumper"))
     add("BodyRearPanelsColor1", "paint", shell("rear_bumper"))
-    add("BodyEngineLid", "paint", solid(c["engine_lid"], paint))
+    add("BodyEngineLid", "paint", solid(c["engine_lid"], 0))
     add("BodyPillars", "paint", shell("rails"))
     for tag, geo in zip("LR", halves(c["sill"], paint)):
         add(f"BodySill{tag}", "paint", geo)
@@ -247,8 +251,8 @@ def build():
         return merge(*[g for k in keys for g in (solid(inset(c[k], 0.017), 0), inside_out(solid(inset(c[k], 0.0175), 0)))])
 
     add("BodyLining", "dark", lining("roof", "front_bumper", "rear_bumper", "wing_front", "quarter", "rails", "sill"))
-    add("BodyHoodUnder", "dark", lining("bonnet"))
-    add("BodyEngineLidUnder", "dark", lining("engine_lid"))
+    add("BodyHoodUnder", "dark", merge(lining("bonnet"), edge_only(c["bonnet"], paint)))
+    add("BodyEngineLidUnder", "dark", merge(lining("engine_lid"), edge_only(c["engine_lid"], paint)))
     left, right = halves(inset(c["door"], 0.017), 0)
     p, n, t = solid(c["door"], paint, mirror=False)
     rim_r = (p, n, t[(t >= len(c["door"].p)).all(1)])
@@ -258,7 +262,7 @@ def build():
 
     # Openings
     add("BodyHoodTopgrill", "dark", recess(c["bonnet_vent"], 0.075))
-    add("BodyVents", "dark", merge(recess(c["wing_vent"], 0.06), recess(c["side_outlet"], 0.05), recess(c["side_intake"], 0.07), recess(c["tail_outlet"], 0.10)))
+    add("BodyVents", "dark", merge(recess(c["wing_vent"], 0.06), recess(c["side_outlet"], 0.05), recess(c["side_intake"], 0.07), recess(c["tail_outlet"], 0.10), recess(c["tail_plate"], 0.028), recess(c["tail_slot"], 0.06)))
     add("BodyGrilles", "dark", merge(recess(c["grille_centre"], 0.09), recess(c["grille_side"], 0.09)))
 
     def on_skin(patch, d, x, drop=0.0):
@@ -276,7 +280,7 @@ def build():
         o = .125 * i / 3
         slats.append(plate([on_skin(c["bonnet_vent"], d, .100, .004), on_skin(c["bonnet_vent"], d, .335 + o, .004),
                             on_skin(c["bonnet_vent"], d + .050, .345 + o, .034), on_skin(c["bonnet_vent"], d + .050, .100, .034)], 0.003))
-    add("BodyLouvres", "carbon", mirrored(merge(*slats)))
+    add("BodyLouvres", "trim", mirrored(merge(*slats)))
     lid = c["lid_grille"]
     add("BodyLidGrille", "dark", recess(lid, 0.05))
     fins = [plate([on_skin(lid, d, .01, .002), on_skin(lid, d, .375, .002), on_skin(lid, d + .020, .375, .016), on_skin(lid, d + .020, .01, .016)], 0.003)
@@ -312,6 +316,8 @@ def build():
         rings.append(tube([q + look * 0.011 + (u * math.cos(k * math.pi / 14) + v * math.sin(k * math.pi / 14)) * 0.019 for k in range(28)], 0.0028, 8, closed=True))
     add("BodyHeadlights", "lamp", mirrored(merge(*points)))
     add("BodyHeadlightRings", "chrome", mirrored(merge(*rings)))
+    back = float(c["tail_plate"].p[:, 0].max()) - .008
+    add("BodyNumberPlate", "plate", plate([(back, -.260, .548), (back, .260, .548), (back - .012, .260, .658), (back - .012, -.260, .658)], 0.003))
     add("BodyTaillights", "tail", solid(c["taillight"], 0.010))
 
     # Wheel housings

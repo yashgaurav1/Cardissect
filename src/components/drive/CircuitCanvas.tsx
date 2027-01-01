@@ -4,7 +4,7 @@ import React, { Suspense, useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment } from '@react-three/drei';
-import { Bloom, BrightnessContrast, EffectComposer, HueSaturation, ToneMapping, Vignette } from '@react-three/postprocessing';
+import { Bloom, BrightnessContrast, EffectComposer, HueSaturation, N8AO, ToneMapping, Vignette } from '@react-three/postprocessing';
 import { ToneMappingMode } from 'postprocessing';
 import { PROVING_CIRCUIT } from '../../driving/trackModel';
 import { buildTrack } from '../../driving/trackGeometry';
@@ -16,6 +16,8 @@ import { driverEye } from '../../vehicles/fleet/driverEye';
 import { DriveVehicleMesh } from './DriveVehicleMesh';
 import { CircuitScenery } from './CircuitScenery';
 import { DriveCamera } from './DriveCamera';
+import { Grass, Woods } from './Landscape';
+import { MotionBlur } from './MotionBlur';
 import { Sky } from './Sky';
 import { TyreEffects } from './TyreEffects';
 
@@ -142,6 +144,7 @@ function CircuitWorld(p: CircuitWorldProps) {
   useEffect(() => {
     gl.toneMappingExposure = profile.exposure;
     track.roadMat.roughness = profile.roughness;
+    track.wet.value = profile.wet;
   }, [profile, gl, track]);
 
   const eye = useMemo<[number, number, number]>(() => {
@@ -158,6 +161,7 @@ function CircuitWorld(p: CircuitWorldProps) {
       <fog key={profile.label} attach="fog" args={[haze, profile.fogFrom, profile.fogTo]} />
       <Sky profile={profile} />
       <Sun key={qualityTier} profile={profile} stateRef={playerStateRef} tier={qualityTier} />
+      <hemisphereLight args={['#c3d0dc', '#6b6650', profile.fill * 1.25]} />
       <Headlamps stateRef={playerStateRef} on={profile.lampsNeeded} />
       <Environment key={`env-${profile.label}`} resolution={256} frames={1} environmentIntensity={profile.fill * 1.5}>
         <Sky profile={profile} disc={false} />
@@ -165,6 +169,8 @@ function CircuitWorld(p: CircuitWorldProps) {
 
       {track.parts.map((part) => <mesh key={part.geo.uuid} geometry={part.geo} material={part.mat} receiveShadow castShadow={shadows && !!part.cast} />)}
       <CircuitScenery countdownActive={countdownActive} />
+      <Woods tier={qualityTier} />
+      <Grass tier={qualityTier} />
       <TyreEffects stateRef={playerStateRef} cfg={playerCfg} />
 
       <DriveVehicleMesh slug={playerSlug} cfg={playerCfg} record={playerRecord} stateRef={playerStateRef} cockpitActive={cameraMode === 'cockpit'} speedUnit={speedUnit} />
@@ -172,8 +178,10 @@ function CircuitWorld(p: CircuitWorldProps) {
       <DriveCamera mode={cameraMode} stateRef={playerStateRef} eye={eye} noseM={playerCfg.noseM} roofM={roofM} />
       {shadows && (
         <EffectComposer multisampling={qualityTier === 'high' ? 4 : 2}>
+          <N8AO halfRes aoRadius={1.6} distanceFalloff={0.6} intensity={2.4} quality={qualityTier === 'high' ? 'medium' : 'performance'} />
+          <MotionBlur cars={[playerStateRef, ...opponents.map((o) => o.stateRef)]} />
           <Bloom intensity={0.22} luminanceThreshold={1.25} luminanceSmoothing={0.3} mipmapBlur />
-          <Vignette offset={0.28} darkness={0.42} />
+          <Vignette offset={0.28} darkness={0.34} />
           <ToneMapping mode={ToneMappingMode.AGX} />
           <HueSaturation saturation={0.16} />
           <BrightnessContrast contrast={0.13} />

@@ -6,7 +6,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { PROVING_CIRCUIT } from '../../driving/trackModel';
 import { buildScenery } from '../../driving/trackScenery';
 import { seeded } from '../../driving/ground';
-import { leafTexture, signTexture } from '../../driving/trackTextures';
+import { signTexture } from '../../driving/trackTextures';
 
 function Many({ geometry, material, at, tint, cast }: { geometry: THREE.BufferGeometry; material: THREE.Material; at: THREE.Matrix4[]; tint?: THREE.Color[]; cast?: boolean }) {
   const ref = useRef<THREE.InstancedMesh>(null);
@@ -69,7 +69,6 @@ export function CircuitScenery({ countdownActive }: { countdownActive: boolean }
     fencePost: new THREE.BoxGeometry(0.07, 3.1, 0.07),
   }), []);
   const mat = useMemo(() => {
-    const leaves = leafTexture();
     const wire = document.createElement('canvas');
     wire.width = wire.height = 64;
     const c = wire.getContext('2d')!;
@@ -81,34 +80,26 @@ export function CircuitScenery({ countdownActive }: { countdownActive: boolean }
     net.repeat.set(26, 20);
     const std = (color: string, roughness: number, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
     return {
-      leaf: new THREE.MeshPhysicalMaterial({ specularIntensity: 0, map: leaves, alphaTest: 0.5, side: THREE.DoubleSide, vertexColors: true, roughness: 0.95 }),
-      bark: std('#3b3027', 0.95), steel: std('#77797b', 0.45, 0.7), tyre: std('#171615', 0.92), net: new THREE.MeshStandardMaterial({ map: net, transparent: true, side: THREE.DoubleSide, depthWrite: false, roughness: 0.6, metalness: 0.5 }),
+      steel: std('#77797b', 0.45, 0.7), tyre: std('#171615', 0.92), net: new THREE.MeshStandardMaterial({ map: net, transparent: true, side: THREE.DoubleSide, depthWrite: false, roughness: 0.6, metalness: 0.5 }),
       wall: std('#8a857b', 0.85), dark: std('#242220', 0.7, 0.2), glass: std('#1b2024', 0.08, 0.6), pale: std('#8d8a83', 0.9), coat: std('#ffffff', 0.9),
       lit: new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#ffe7c4', emissiveIntensity: 2.2 }),
       name: new THREE.MeshStandardMaterial({ map: signTexture('CarDissect Proving Circuit', '#171614', '#ece7db'), roughness: 0.6 }),
       go: new THREE.MeshStandardMaterial({ color: '#111', emissive: '#ffffff', emissiveIntensity: 1 }),
-      leaves, netMap: net,
+      netMap: net,
     };
   }, []);
   const signs = useMemo(() => Object.fromEntries(['150', '100', '50'].map((t) => [t, new THREE.MeshStandardMaterial({ map: signTexture(t, '#e6e0d2', '#171614', 128, 128, 84), roughness: 0.7 })])), []);
   useEffect(() => () => {
-    world.dispose();
     Object.values(geo).forEach((g) => g.dispose());
     [...Object.values(yard.pit), ...Object.values(yard.stand), yard.crowd.body].forEach((g) => g.dispose());
     [...Object.values(mat), ...Object.values(signs)].forEach((m) => { if ('map' in m) (m as THREE.MeshStandardMaterial).map?.dispose(); m.dispose(); });
-  }, [world, geo, yard, mat, signs]);
+  }, [geo, yard, mat, signs]);
   useEffect(() => { mat.go.emissive.set(countdownActive ? '#ff2a16' : '#f4ecd8'); mat.go.emissiveIntensity = countdownActive ? 5 : 1.4; }, [countdownActive, mat]);
 
   const start = PROVING_CIRCUIT.samples[0];
   const yaw = Math.atan2(start.tx, start.tz);
   return (
     <group>
-      {world.trees.map((t, i) => (
-        <React.Fragment key={i}>
-          <Many geometry={t.leaves} material={mat.leaf} at={t.at} tint={t.tint} cast />
-          <Many geometry={t.trunk} material={mat.bark} at={t.at} cast />
-        </React.Fragment>
-      ))}
       <Many geometry={geo.post} material={mat.steel} at={world.posts} />
       <Many geometry={geo.tyre} material={mat.tyre} at={world.tyres} cast />
       <Many geometry={geo.mesh} material={mat.net} at={world.fence} />

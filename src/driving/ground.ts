@@ -64,13 +64,22 @@ export function landHeight(track: TrackDefinition, x: number, z: number): number
   return sum / weight + ease * rolling + hills;
 }
 
+/** Heights at the corners of the land mesh, worked out once per track. */
+const corners: Record<string, Float32Array> = {};
+
 /** Height of the land as it is drawn, between the corners of its cells, so what stands on it touches it. */
 export function drawnHeight(track: TrackDefinition, x: number, z: number): number {
   const cell = LAND.size / LAND.cells;
   const [gx, gz] = [(x - LAND.x + LAND.size / 2) / cell, (z - LAND.z + LAND.size / 2) / cell];
   const [ix, iz] = [Math.floor(gx), Math.floor(gz)];
   const [fx, fz] = [gx - ix, gz - iz];
-  const at = (i: number, k: number) => landHeight(track, LAND.x - LAND.size / 2 + i * cell, LAND.z - LAND.size / 2 + k * cell);
+  const wide = LAND.cells + 1;
+  const known = (corners[track.id] ??= new Float32Array(wide * wide).fill(NaN));
+  const at = (i: number, k: number) => {
+    const j = Math.min(LAND.cells, Math.max(0, k)) * wide + Math.min(LAND.cells, Math.max(0, i));
+    if (Number.isNaN(known[j])) known[j] = landHeight(track, LAND.x - LAND.size / 2 + i * cell, LAND.z - LAND.size / 2 + k * cell);
+    return known[j];
+  };
   const [a, b, c, d] = [at(ix, iz), at(ix + 1, iz), at(ix, iz + 1), at(ix + 1, iz + 1)];
   return fx + fz < 1 ? a + (b - a) * fx + (c - a) * fz : d + (c - d) * (1 - fx) + (b - d) * (1 - fz);
 }

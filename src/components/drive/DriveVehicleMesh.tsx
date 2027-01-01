@@ -104,48 +104,52 @@ function FleetDriveMesh({ slug, cfg, record, stateRef, tintHex, cockpitActive = 
     });
   });
 
+  const draw = (wheels: boolean) => parts.map((item, idx) => {
+    const p = item.part;
+    if ((p.system === '55') !== wheels || (cockpitActive && !wheels)) return null;
+    const pid = p.id.toLowerCase();
+    const mat =
+      p.system === '55'
+        ? p.shape.kind === 'tyre'
+          ? materials.tyre
+          : materials.metal
+        : pid.includes('glass') || pid.includes('windshield') || pid.includes('window')
+        ? materials.glass
+        : pid.includes('tail') || pid.includes('rear-lamp') || pid.includes('rear-light') || pid.includes('brake-light')
+        ? materials.tail
+        : pid.includes('headlight') || pid.includes('lamp')
+        ? materials.lamp
+        : p.shape.kind === 'seat' || p.shape.kind === 'ring' || pid.includes('carbon') || pid.includes('splitter') || pid.includes('diffuser') || pid.includes('wing')
+        ? materials.trim
+        : materials.paint;
+    const isWheel = p.system === '55';
+    const isSteer = p.system === '80' && p.shape.kind === 'ring';
+    return (
+      <mesh
+        key={p.id}
+        geometry={item.geo}
+        material={item.look ?? mat}
+        castShadow={mat !== materials.glass}
+        position={p.pos}
+        rotation={p.rot ?? [0, 0, 0]}
+        ref={(el) => {
+          if (isWheel) wheelRefs.current[idx] = el;
+          if (isSteer) steerRefs.current[idx] = el;
+        }}
+      />
+    );
+  });
+
   return (
     <group ref={rootRef}>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.035, 0]}>
         <planeGeometry args={[2.45, 5.0]} />
         <meshBasicMaterial map={shadowTex} transparent depthWrite={false} />
       </mesh>
+      {/* The body leans on its springs; the wheels keep to the road */}
+      {draw(true)}
       <group ref={bodyTiltRef}>
-        {parts.map((item, idx) => {
-          const p = item.part;
-          if (cockpitActive && p.system !== '55') return null;
-          const pid = p.id.toLowerCase();
-          const mat =
-            p.system === '55'
-              ? p.shape.kind === 'tyre'
-                ? materials.tyre
-                : materials.metal
-              : pid.includes('glass') || pid.includes('windshield') || pid.includes('window')
-              ? materials.glass
-              : pid.includes('tail') || pid.includes('rear-lamp') || pid.includes('rear-light') || pid.includes('brake-light')
-              ? materials.tail
-              : pid.includes('headlight') || pid.includes('lamp')
-              ? materials.lamp
-              : p.shape.kind === 'seat' || p.shape.kind === 'ring' || pid.includes('carbon') || pid.includes('splitter') || pid.includes('diffuser') || pid.includes('wing')
-              ? materials.trim
-              : materials.paint;
-          const isWheel = p.system === '55';
-          const isSteer = p.system === '80' && p.shape.kind === 'ring';
-          return (
-            <mesh
-              key={p.id}
-              geometry={item.geo}
-              material={item.look ?? mat}
-              castShadow={mat !== materials.glass}
-              position={p.pos}
-              rotation={p.rot ?? [0, 0, 0]}
-              ref={(el) => {
-                if (isWheel) wheelRefs.current[idx] = el;
-                if (isSteer) steerRefs.current[idx] = el;
-              }}
-            />
-          );
-        })}
+        {draw(false)}
         {cockpitActive && cfg && <FleetCabin slug={slug} model={model} body={body} paint={materials.paint} cfg={cfg} stateRef={stateRef} unit={speedUnit} />}
       </group>
     </group>

@@ -43,7 +43,7 @@ export function asphaltTextures(): { map: THREE.CanvasTexture; normal: THREE.Can
   const at = (x: number, y: number) => height[((y + size) % size) * size + ((x + size) % size)];
   return {
     map: sheet(size, size, fill((i, x, y) => {
-      const v = 118 + height[i] * 58 + (corner(x, y) - 0.5) * 26;
+      const v = 138 + height[i] * 36 + (corner(x, y) - 0.5) * 22;
       return [v, v * 0.985, v * 0.96];
     })),
     normal: sheet(size, size, fill((_, x, y) => [128 + (at(x - 1, y) - at(x + 1, y)) * 110, 128 + (at(x, y - 1) - at(x, y + 1)) * 110, 235]), false),
@@ -98,26 +98,6 @@ export const startLineTexture = (): THREE.CanvasTexture =>
       }
     }
   });
-
-/** One clump of leaves on a clear card; each tree is a cloud of these. */
-export function leafTexture(): THREE.CanvasTexture {
-  const size = 256;
-  const t = sheet(size, size, (ctx) => {
-    const rand = seeded(31);
-    for (let i = 0; i < 620; i++) {
-      const a = rand() * Math.PI * 2;
-      const r = Math.sqrt(rand()) * size * 0.43 * (0.72 + 0.28 * Math.sin(a * 5 + 1));
-      const [x, y] = [size / 2 + Math.cos(a) * r, size / 2 + Math.sin(a) * r];
-      const v = 110 + 110 * (1 - y / size) + 35 * rand();
-      ctx.fillStyle = `rgb(${v * 0.96},${v},${v * 0.8})`;
-      ctx.beginPath();
-      ctx.ellipse(x, y, 4 + rand() * 7, 2 + rand() * 3.5, rand() * Math.PI, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  });
-  t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
-  return t;
-}
 
 /** Soft round smoke, and the dark pool under a car. */
 export function softDot(inner: string, outer: string): THREE.CanvasTexture {

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { LAND, landHeight, nearestSample, noise } from './ground';
 import type { TrackDefinition, TrackSample } from './trackModel';
+import { wearRoad } from './roadSurface';
 import { asphaltTextures, grassTexture, kerbTexture, startLineTexture } from './trackTextures';
 
 /** The tyres touch the road at the track's own height. */
@@ -103,20 +104,26 @@ function kerbs(track: TrackDefinition): THREE.BufferGeometry[] {
   );
 }
 
-const GRASS: RGB = [0.105, 0.165, 0.05];
-const DRY: RGB = [0.2, 0.205, 0.08];
+const GRASS: RGB = [0.095, 0.155, 0.046];
+const DRY: RGB = [0.19, 0.195, 0.082];
 const GRAVEL: RGB = [0.5, 0.455, 0.375];
+
+/** Share of gravel on one side of the road, 0..1: outside the quick corners, where cars run wide. */
+export function gravelAt(track: TrackDefinition, i: number, side: number): number {
+  const n = track.samples.length;
+  let trap = 0;
+  for (let k = -4; k <= 12; k++) {
+    const s = track.samples[(i - k + n) % n];
+    if (Math.sign(s.curvature) !== side) trap = Math.max(trap, ramp(0.008, 0.014, Math.abs(s.curvature)));
+  }
+  return trap;
+}
 
 /** Ground between road and barrier and a strip beyond it: grass, with gravel outside the quick corners. */
 function verges(track: TrackDefinition): THREE.BufferGeometry[] {
-  const n = track.samples.length;
   return [-1, 1].map((side) =>
     sweep(track, 5, (sp, i) => {
-      let trap = 0;
-      for (let k = -4; k <= 12; k++) {
-        const s = track.samples[(i - k + n) % n];
-        if (Math.sign(s.curvature) !== side) trap = Math.max(trap, ramp(0.008, 0.014, Math.abs(s.curvature)));
-      }
+      const trap = gravelAt(track, i, side);
       const e = track.roadHalfM;
       const room = sp.barrierHalf;
       const spots = [e - 0.2, e + 1.1, e + 1.8, (e + room) / 2, room - 0.6, room + 0.6, room + 7, room + 16].map((d, k) => {
@@ -164,7 +171,7 @@ export function buildTrack(track: TrackDefinition) {
   const asphalt = asphaltTextures();
   const [grass, kerb, start] = [grassTexture(), kerbTexture(), startLineTexture()];
   const mat = {
-    road: new THREE.MeshPhysicalMaterial({ specularIntensity: 0.55, map: asphalt.map, normalMap: asphalt.normal, normalScale: new THREE.Vector2(0.32, 0.32), vertexColors: true, roughness: 0.8 }),
+    road: new THREE.MeshPhysicalMaterial({ specularIntensity: 0.55, map: asphalt.map, normalMap: asphalt.normal, normalScale: new THREE.Vector2(0.2, 0.2), vertexColors: true, roughness: 0.8 }),
     line: new THREE.MeshStandardMaterial({ color: '#cfc9bb', roughness: 0.6 }),
     kerb: new THREE.MeshStandardMaterial({ map: kerb, roughness: 0.62 }),
     // Grass has no sheen: without this, a low sun turns it beige
@@ -173,6 +180,7 @@ export function buildTrack(track: TrackDefinition) {
     land: new THREE.MeshPhysicalMaterial({ specularIntensity: 0, map: grass, vertexColors: true, roughness: 1 }),
     start: new THREE.MeshStandardMaterial({ map: start, roughness: 0.65 }),
   };
+  const { wet } = wearRoad(mat.road);
   const s0 = track.samples[0];
   const startLine = new THREE.PlaneGeometry(track.roadHalfM * 2 - 0.7, 1.5);
   startLine.rotateX(-Math.PI / 2);
@@ -190,6 +198,7 @@ export function buildTrack(track: TrackDefinition) {
   return {
     parts,
     roadMat: mat.road,
+    wet,
     dispose: () => {
       parts.forEach((p) => p.geo.dispose());
       Object.values(mat).forEach((m) => m.dispose());

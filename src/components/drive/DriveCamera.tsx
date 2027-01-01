@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
+import { PROVING_CIRCUIT, projectOntoTrack } from '../../driving/trackModel';
 import type { VehicleDynamicState } from '../../driving/vehicleState';
 import type { DriveCameraMode } from './CircuitCanvas';
 
@@ -27,6 +28,9 @@ export function DriveCamera({ mode, stateRef, eye, noseM, roofM }: {
   const pull = useRef(0);
   const side = useRef(0);
   const jolt = useRef(0);
+  const inner = useRef(1);
+  const behind = useRef(0);
+  const orbit = useRef<number | null>(null);
   const height = useRef<number | null>(null);
   const look = useRef(new THREE.Vector3());
   const calm = useRef(typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -44,17 +48,27 @@ export function DriveCamera({ mode, stateRef, eye, noseM, roofM }: {
     let fov = 50;
 
     if (mode === 'cockpit' || mode === 'hood') {
-      const [x, y, z] = mode === 'cockpit' ? [eye[0] + side.current * 0.018, eye[1], eye[2] + pull.current * 0.025] : [0, 0.62, -noseM];
+      const [x, y, z] = mode === 'cockpit' ? [eye[0] + side.current * 0.018, eye[1], eye[2] + pull.current * 0.025] : [0, roofM * 0.84, -noseM + 1.55];
       const [f0, f1] = [Math.sin(s.yaw), Math.cos(s.yaw)];
       // Model frame to the world: its right is the road's right, its back is behind the car
       cam.position.set(s.x - f1 * x - f0 * z, s.y + y - z * Math.sin(s.slopeRad), s.z + f0 * x - f1 * z);
       const turn = s.yaw + (mode === 'cockpit' ? s.steerAngleRad * 0.3 : 0);
-      look.current.set(cam.position.x + Math.sin(turn) * 20, cam.position.y + Math.sin(s.slopeRad) * 20 - (mode === 'cockpit' ? 1.1 : 0.5), cam.position.z + Math.cos(turn) * 20);
+      look.current.set(cam.position.x + Math.sin(turn) * 20, cam.position.y + Math.sin(s.slopeRad) * 20 - (mode === 'cockpit' ? 1.1 : 1.5), cam.position.z + Math.cos(turn) * 20);
       cam.up.set(0, 1, 0);
       fov = (mode === 'cockpit' ? 60 : 62) + fast * 12;
     } else if (mode === 'cinematic') {
-      const a = t * 0.16 + 2.3;
-      cam.position.set(s.x + Math.sin(a) * 6.2, s.y + 1.05 + 0.35 * Math.sin(t * 0.11), s.z + Math.cos(a) * 6.2);
+      // Sways round the side of the car that faces the road, so the rail never comes between
+      const { sample: sp, lateral } = projectOntoTrack(PROVING_CIRCUIT, s.x, s.z);
+      if (Math.abs(lateral) > 2.5) inner.current = -Math.sign(lateral);
+      const a = Math.atan2(sp.nx * inner.current, sp.nz * inner.current) + Math.sin(t * 0.17) * 1.3;
+      orbit.current = orbit.current === null ? a : orbit.current + angle(a - orbit.current) * (1 - Math.exp(-(behind.current > 0.05 ? 4.5 : 1.4) * dt));
+      const cx = s.x + Math.sin(orbit.current) * 6.2;
+      const cz = s.z + Math.cos(orbit.current) * 6.2;
+      // While it is still coming round a car against the rail, it looks over the top
+      const at = projectOntoTrack(PROVING_CIRCUIT, cx, cz);
+      const past = THREE.MathUtils.clamp(Math.abs(at.lateral) - at.sample.barrierHalf + 0.8, 0, 1);
+      behind.current += (past - behind.current) * (1 - Math.exp(-7 * dt));
+      cam.position.set(cx, s.y + 1.05 + 0.35 * Math.sin(t * 0.11) + behind.current * 1.9, cz);
       look.current.set(s.x, s.y + 0.55, s.z);
       fov = 38;
     } else {
@@ -64,7 +78,9 @@ export function DriveCamera({ mode, stateRef, eye, noseM, roofM }: {
       if (swing.current === null || lastMode.current !== mode) swing.current = target;
       swing.current += angle(target - swing.current) * (1 - Math.exp(-(3.4 + fast * 3.2) * dt));
       const close = mode === 'close';
-      const back = (close ? 4.5 : 5.7) + fast * 0.35 + pull.current * (close ? 0.18 : 0.32);
+      // Long or tall cars are seen from further off, so they fit the same space on screen
+      const big = Math.max(0, noseM - 2.35) * 1.3 + Math.max(0, roofM - 1.3) * 2.2;
+      const back = (close ? 4.5 : 5.7) + fast * 0.35 + pull.current * (close ? 0.18 : 0.32) + big;
       const up = roofM + (close ? 0.36 : 0.66) - fast * 0.1;
       const [f0, f1] = [Math.sin(swing.current), Math.cos(swing.current)];
       const drift = side.current * 0.16;
