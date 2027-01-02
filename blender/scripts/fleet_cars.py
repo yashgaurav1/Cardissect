@@ -276,3 +276,62 @@ CARS |= {
         lamps=[("twin", [(.24, .62), (.42, .60), (.52, .84), (.34, .88)])], drl=False, grille=[box(-1, .44, .10, .44)], corner=[], intakes=[[(2.44, .36), (2.72, .34), (2.80, .54), (2.56, .56)]], tail_panel=[box(-1, .94, -.28, -.04)], lamp_red=[box(.72, .90, -.16, -.09)], pipes=[(.40, .24, .060)], slats=4, cover_width=(.20, .28), dark_lower=False, handles=False, flap=None,
         lip_spoiler=(.34, .34, .100, .94), diffuser=(.84, .24)),
 }
+
+
+# ── Fronts redrawn from the photo checklists of the mid-engined cars. These win over the entries above and over fleet_forms.py.
+def arch(foot, wide, top):
+    """A horseshoe, as half an outline: half width at the foot, at its widest, and the height of the crown."""
+    return [(-1, .05), (foot, .05), (foot + (wide - foot) * .7, .22), (wide, .42), (wide * .97, .58 * top + .06), (wide * .84, .76 * top + .05), (wide * .62, .90 * top + .03), (wide * .34, .97 * top + .01), (-1, top)]
+
+
+FRONTS = {
+    "aston-martin-valkyrie": dict(
+        broad=1.3, wing_up=.055,
+        lamps=[("oval", (.33, .80, .15, .105))], eyes=(3, .019), drl=False, grille=[], splitter=True, corner_mesh=False,
+        corner=[[(.13, .05), (.93, .08), (.93, .46), (.60, .56), (.17, .50)]], blades=[("corner0", .42, "trim", .010)],
+        bonnet_vents=[[(.86, -1), (.86, .24), (1.00, .28), (1.00, -1)]]),
+    "bugatti-chiron-super-sport": dict(
+        lean=.09, lamps=[("slit", [(.16, .42), (.24, .41), (.40, .78), (.46, .95), (.30, .95)])], eyes=(4, .021), drl_top=True, corner_mesh=True,
+        grille=[arch(.155, .215, .98)], grille_round=.006, grille_frame=.011, frame_metal="trim",
+        corner=[[(.27, .06), (.74, .08), (.75, .58), (.33, .54)], [(.80, .10), (.92, .14), (.93, .64), (.82, .58)]], blades=[("corner0", .5, "trim", .009)], spine=(.10, 1.16, .012, .10)),
+    "bugatti-tourbillon": dict(
+        lean=.11, lamps=[("slit", [(.15, .46), (.21, .45), (.36, .82), (.42, .95), (.27, .95)])], eyes=(4, .016), drl=True, corner_mesh=True, splitter=True,
+        grille=[arch(.215, .285, .88)], grille_round=.006, grille_frame=.010, frame_metal="trim",
+        corner=[[(.33, .05), (.93, .11), (.95, .78), (.43, .56)]], blades=[("corner0", .46, "paint", .015)], spine=(.10, 1.20, .015, .12)),
+    "bugatti-veyron-16-4": dict(
+        lamps=[("strip", [(.19, .58), (.34, .56), (.50, .84), (.47, .90), (.31, .89)])], eyes=(3, .036), drl=False, corner_mesh=True,
+        grille=[arch(.155, .215, .97)], grille_round=.006, grille_frame=.015,
+        corner=[[(.30, .08), (.86, .10), (.86, .46), (.31, .46)]], spine=(.10, 1.08, .008, .07)),
+    "ferrari-288-gto": dict(
+        popup_lid=True, corner=[], grille=[[(-1, .14), (.66, .14), (.66, .66), (-1, .66)]], grille_vanes=6, frame_metal="trim", grille_mesh=False,
+        grille_lamps=[(.37, .315, .050, .034), (.54, .315, .050, .034)], 
+        bonnet_vents=[[(.34, -1), (.34, .30), (.74, .34), (.74, -1)]], slats_in=[("vent0", 7, "paint")]),
+    "ferrari-296-gtb": dict(
+        lean=.07, bow=.52, lamps=[("strip", [(.25, .68), (.31, .64), (.50, .80), (.60, .92), (.42, .94)])], eyes=(2, .026), drl_top=True, corner_mesh=True,
+        grille=[[(-1, .04), (.58, .04), (.64, .30), (.54, .46), (-1, .46)]], blades=[("grille0", .34, "paint", .013)], corner=[[(.71, .06), (.91, .10), (.93, .54), (.73, .46)]]),
+    "ferrari-458-speciale": dict(
+        bow=.46, eyes=(2, .030), corner=[], grille=[[(.07, .05), (.60, .05), (.66, .28), (.58, .52), (.11, .46)]],
+        bonnet_vents=[[(.58, -1), (.58, .20), (.86, .30), (.90, -1)]]),
+    "ferrari-f80": dict(
+        bands=[[(.07, -1), (.07, .55), (.28, .55), (.28, -1)]], band_look="dark", lamps=[("slit", [(.08, .56), (.28, .56), (.37, .94), (.17, .95)])], eyes=(4, .015), drl=True, corner_mesh=True,
+        grille=[[(-1, .05), (.24, .05), (.20, .40), (-1, .40)]], corner=[[(.46, .05), (.95, .09), (.96, .74), (.56, .52)], [(.29, .07), (.39, .07), (.44, .46), (.33, .46)]],
+        bonnet_vents=[[(.44, -1), (.44, .30), (1.00, .46), (1.00, -1)]]),
+    "ferrari-sf90-stradale": dict(
+        lean=.08, lamps=[("slit", [(.15, .54), (.20, .53), (.32, .80), (.52, .94), (.30, .95)])], eyes=(3, .016), drl_top=True, corner_mesh=True,
+        grille=[[(.09, .04), (.58, .04), (.63, .34), (.18, .44)]], corner=[[(.68, .05), (.93, .10), (.95, .66), (.74, .46)]]),
+    "lamborghini-miura-p400sv": dict(
+        lean=.07, bow=.50, lamps=[("oval", (.55, .66, .20, .145))], eyes=(1, .072), grille_round=.040, grille_frame=.007, frame_metal="trim",
+        grille=[[(-1, .20), (.56, .20), (.66, .42), (.56, .66), (-1, .66)]], grille_lamps=[(.43, .275, .050, .020)],
+        bonnet_vents=[[(.66, .05), (1.02, .05), (1.02, .32), (.66, .32)]], slats_in=[("vent0", 6, "trim")]),
+    "mclaren-f1": dict(
+        bow=.40, eyes=(2, .050), grille=[[(.12, .07), (.64, .08), (.69, .36), (.60, .44), (.15, .42)]], markers=[[(.24, .318), (.56, .318), (.56, .342), (.24, .342)]],
+        bonnet_vents=[[(.64, -1), (.64, .17), (.80, .22), (.80, -1)]]),
+    "porsche-917k": dict(
+        broad=1, wing_up=.030,
+        eyes=(2, .052), grille=[[(-1, .12), (.33, .12), (.33, .46), (-1, .46)]], corner=[[(.45, .14), (.66, .16), (.66, .46), (.45, .46)]], corner_mesh=True,
+        blades=[], bonnet_vents=[[(.70, -1), (.70, .12), (.86, .14), (.86, -1)]]),
+    "rimac-nevera": dict(
+        lean=.08, lamps=[("strip", [(.24, .67), (.30, .63), (.46, .80), (.56, .94), (.36, .94)])], eyes=(2, .024), drl=True, corner_mesh=True,
+        grille=[[(-1, .05), (.34, .05), (.47, .40), (.42, .48), (-1, .50)]], corner=[[(.45, .05), (.93, .09), (.95, .74), (.60, .50)]], blades=[("corner0", .42, "trim", .010)],
+        bonnet_vents=[[(.44, -1), (.44, .28), (.94, .44), (.94, -1)]]),
+}

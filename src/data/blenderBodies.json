@@ -46,8 +46,9 @@
   ]
  },
  "aston-martin-valkyrie": {
-  "version": "b0fcfef6",
+  "version": "7847e022",
   "drop": [
+   "15-12-C-front-grille",
    "15-12-C-grille-louver-lower",
    "15-12-C-grille-louver-centre",
    "15-12-C-grille-louver-upper",
@@ -77,7 +78,6 @@
   "poke": [
    "80-10-L-front-seat-left",
    "80-10-R-front-seat-right",
-   "80-20-C-dashboard",
    "80-30-L-door-card-left",
    "80-30-R-door-card-right"
   ]
@@ -157,7 +157,7 @@
   ]
  },
  "bugatti-chiron-super-sport": {
-  "version": "cf6b5dc2",
+  "version": "114cc753",
   "drop": [
    "15-13-L-corner-intake-vane-left",
    "15-13-R-corner-intake-vane-right",
@@ -217,7 +217,7 @@
   ]
  },
  "bugatti-tourbillon": {
-  "version": "78681665",
+  "version": "1eb5db37",
   "drop": [
    "15-13-L-corner-intake-vane-left",
    "15-13-R-corner-intake-vane-right",
@@ -251,10 +251,12 @@
   ]
  },
  "bugatti-veyron-16-4": {
-  "version": "a0ef80ea",
+  "version": "7ee22683",
   "drop": [
    "15-13-L-corner-intake-vane-left",
    "15-13-R-corner-intake-vane-right",
+   "15-60-L-headlamp-drl-left",
+   "15-60-R-headlamp-drl-right",
    "15-15-L-valance-fin-1",
    "15-15-R-valance-fin-2",
    "15-64-C-rain-light-bezel",
@@ -347,7 +349,7 @@
   ]
  },
  "ferrari-288-gto": {
-  "version": "000e11fb",
+  "version": "57d0df4a",
   "drop": [
    "15-12-C-grille-louver-lower",
    "15-12-C-grille-louver-centre",
@@ -384,7 +386,7 @@
   ]
  },
  "ferrari-296-gtb": {
-  "version": "01d2bb1c",
+  "version": "c7d6fe33",
   "drop": [
    "15-12-C-grille-louver-lower",
    "15-12-C-grille-louver-centre",
@@ -427,7 +429,7 @@
   ]
  },
  "ferrari-458-speciale": {
-  "version": "6b9839d6",
+  "version": "4159f5ef",
   "drop": [
    "15-12-C-grille-louver-lower",
    "15-12-C-grille-louver-centre",
@@ -499,7 +501,7 @@
   "mechanics": "c408231d"
  },
  "ferrari-f80": {
-  "version": "cc55dc5e",
+  "version": "6848f340",
   "drop": [
    "15-12-C-grille-louver-lower",
    "15-12-C-grille-louver-upper",
@@ -616,7 +618,7 @@
   ]
  },
  "ferrari-sf90-stradale": {
-  "version": "dd5af0a8",
+  "version": "48eb5233",
   "drop": [
    "15-12-C-grille-louver-lower",
    "15-12-C-grille-louver-centre",
@@ -898,7 +900,7 @@
   ]
  },
  "lamborghini-miura-p400sv": {
-  "version": "09c2fcb8",
+  "version": "a0f68de1",
   "drop": [
    "15-12-C-grille-louver-lower",
    "15-12-C-grille-louver-centre",
@@ -1197,7 +1199,7 @@
   ]
  },
  "mclaren-f1": {
-  "version": "3169eca5",
+  "version": "3dfdca2a",
   "drop": [
    "15-12-C-grille-louver-lower",
    "15-12-C-grille-louver-upper",
@@ -1692,7 +1694,7 @@
   ]
  },
  "porsche-917k": {
-  "version": "300117a7",
+  "version": "560e179a",
   "drop": [
    "15-12-C-grille-louver-lower",
    "15-12-C-grille-louver-centre",
@@ -1862,7 +1864,7 @@
   ]
  },
  "rimac-nevera": {
-  "version": "0dd4d048",
+  "version": "b4780330",
   "drop": [
    "15-12-C-grille-louver-lower",
    "15-12-C-grille-louver-upper",

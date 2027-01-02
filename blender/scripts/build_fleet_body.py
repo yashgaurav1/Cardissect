@@ -24,9 +24,10 @@ from body_mesh import add, car_materials, drum, edge_only, halves, inside_out, m
 from body_surface import Patch, cap, capped, inset, solid, split  # noqa: E402
 from car_cuts import cut  # noqa: E402
 from car_shape import ROOT, Shape  # noqa: E402
-from fleet_cars import CARS  # noqa: E402
+from fleet_cars import CARS, FRONTS  # noqa: E402
 from fleet_extras import extras  # noqa: E402
 from fleet_forms import FORMS  # noqa: E402
+from fleet_noses import noses  # noqa: E402
 from fleet_livery import second_colour, tint  # noqa: E402
 
 FOLD = .016
@@ -124,6 +125,16 @@ def lamp_unit(part, c, patch, name, o):
             flutes.append(tube(run, .0009, 5))
         part.sides("15-60-{s}-headlamp-bezel-{word}", name + "Flutes", "chrome", pair(merge(*flutes)))
         return
+    if o.get("popup_lid"):  # a closed lid in the car's colour, with slots pressed into it
+        part.sides("15-60-{s}-headlamp-{word}", name + "Lid", "paint", halves(patch, .004))
+        part.sides("15-60-{s}-headlamp-bezel-{word}", name + "Gap", "dark", pair(edge_only(patch, .012)))
+        slots = []
+        for d in np.linspace(patch.d.min(), patch.d.max(), 7)[1:-1]:
+            q = patch.p[np.abs(patch.d - d) < .010]
+            a, b = q[np.argmin(q[:, 1])], q[np.argmax(q[:, 1])]
+            slots.append(tube([a + (b - a) * .12 + [0, 0, .002], a + (b - a) * .88 + [0, 0, .002]], .0045, 6))
+        part.sides("15-60-{s}-headlamp-projector-{word}", name + "Slots", "dark", pair(merge(*slots)))
+        return
     field = patch.h - np.interp(patch.x, [patch.x.min(), patch.x.max()], [patch.h[np.argmin(patch.x)], patch.h[np.argmax(patch.x)]])
     part.sides("15-60-{s}-headlamp-{word}", name + "Cover", "lens", halves(patch, .004))
     part.sides("15-60-{s}-headlamp-bezel-{word}", name + "Bowl", "dark", one_side(patch, .060))
@@ -132,7 +143,9 @@ def lamp_unit(part, c, patch, name, o):
     look /= np.linalg.norm(look)
     led = "15-60-L-headlamp-drl-left" in c.ids and o.get("drl", True)  # a recent car: a row of small lights, not round lenses
     n = 3 if led and o.get("projectors", 1) else o.get("projectors", 2 if max(size[1], size[0] * .6) > .16 else 1)
-    r = .015 if led else float(np.clip(min(size[1] / max(n, 1), size[0], .14) * .30, .014, .045))
+    if "eyes" in o:
+        n = o["eyes"][0]
+    r = o["eyes"][1] if "eyes" in o else .015 if led else float(np.clip(min(size[1] / max(n, 1), size[0], .14) * .30, .014, .045))
     drums, rings = [], []
     for k in range(n):
         f = (k + .5) / n
@@ -151,7 +164,7 @@ def lamp_unit(part, c, patch, name, o):
         for x in xs:
             near = np.nonzero(np.abs(patch.x - x) < size[1] * .05 + .003)[0]
             if len(near):
-                k = near[np.argmin(patch.h[near] + patch.d[near] * .2)]
+                k = near[np.argmax(patch.d[near])] if o.get("drl_top") else near[np.argmin(patch.h[near] + patch.d[near] * .2)]
                 line.append(patch.p[k] - patch.n[k] * .012 + [.010, 0, .006])
         if len(line) > 3:
             line = np.array(line)
@@ -180,11 +193,11 @@ def mesh_wires(patch, back, step=.034):
 def rim_of(patch):
     """The opening's outer edge from the centre line round and back to it, as points in order."""
     key = [tuple(k) for k in np.round(patch.p, 4)]
-    edges = {}
+    edges, seam = {}, patch.st[:, 0] < 1e-6  # the nose closes on a line halfway up, which is no edge
     for t in patch.tri:
         for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
             k = tuple(sorted((key[a], key[b])))
-            if k[0] != k[1]:
+            if k[0] != k[1] and not (seam[a] and seam[b]):
                 edges[k] = edges.get(k, 0) + 1
     links = {}
     for (a, b), n in edges.items():
@@ -194,7 +207,8 @@ def rim_of(patch):
     ends = [k for k, v in links.items() if len(v) == 1]
     run = [min(ends, key=lambda k: k[2]) if ends else min(links, key=lambda k: k[1])]
     seen = set(run)
-    while more := [k for k in links[run[-1]] if k not in seen]:
+    gap = lambda k: np.linalg.norm(np.subtract(k, run[-1]))
+    while more := [k for k in links[run[-1]] if k not in seen] or sorted((k for k in ends if k not in seen and gap(k) < .05), key=gap):
         run.append(more[0])
         seen.add(more[0])
     run = np.array(run)
@@ -203,7 +217,7 @@ def rim_of(patch):
 
 
 def build(slug):
-    o = {**CARS.get(slug, {}), **FORMS.get(slug, {})}
+    o = {**CARS.get(slug, {}), **FORMS.get(slug, {}), **FRONTS.get(slug, {})}
     c = Shape(slug, o)
     setup(c.nose)
     car_materials()
@@ -255,7 +269,7 @@ def build(slug):
     for k in (k for k in g if k.startswith("side_trim")):
         part.sides("15-80-{s}-side-curve-{word}", k, o.get("side_trim_look", "chrome"), halves(g[k], .004))
     for k in (k for k in g if k.startswith("band")):
-        part.put(BODY, k, "trim", solid(g[k], 0))
+        part.put(BODY, k, o.get("band_look", "trim"), solid(g[k], 0))
     if "flap_top" in g:
         left = halves(g["flap_top"], FOLD)[0]  # on the left of the bonnet, as on the car
         part.put("15-73-R-fuel-filler-flap", "Flap", "paint", left)
@@ -351,6 +365,8 @@ def build(slug):
         part.put("15-12-C-front-grille", "GrilleBars", "chrome", merge(*rods))
     for k in (k for k in g if k.startswith("corner")):
         part.sides("15-13-{s}-front-corner-intake-{word}", k, "dark", one_side(g[k], .065))
+        if o.get("corner_mesh") and (w := mesh_wires(g[k], .024)) is not None:
+            part.put(BODY, k + "Mesh", "trim", w)
     for k in (k for k in g if k.startswith("marker") and len(g[k].tri)):
         part.put(BODY, k + "Seat", "dark", recess(g[k], .016))
         part.put(BODY, k, "amber", solid(inset(g[k], .003), 0))
@@ -456,6 +472,7 @@ def build(slug):
                 slats.append(plate([(d - .009, a, over(d, a) + .001), (d - .009, b, over(d, b) + .001), (d + .010, b, over(d, b) - .010), (d + .010, a, over(d, a) - .010)], .0035))
         part.put("15-54-C-decklid", "Louvre", "trim", merge(*slats))
     extras(part, c, o, lift)
+    noses(part, c, o, g, lift, BODY)
     return c, part
 
 

@@ -7,6 +7,8 @@ Coordinates: d metres behind the nose, x half width, h height. Every curve is a 
 import json
 import os
 
+import math
+
 import numpy as np
 
 from body_surface import Patch, skin
@@ -78,6 +80,9 @@ class Shape:
         fall = o.get("fall", {"mid": .060, "rear": .035, "gt": .030}.get(self.type, .012))
         crest = [(0, C(0) - .008 - fall), (.12, C(.12) - .012 - fall), (.35, C(.35) - .002 + wF * .5 - fall * .55), (self.axF, max(C(self.axF) + wF * .8 + .022, 2 * f["front"]["r"] + .105)), (self.base, kb),
                  ((self.base + self.axR) / 2, min(door, kb)), (self.axR, kr), (self.deck, min(kr, C(self.deck) + wR * .4 - .004)), (L, C(L) - .012)]
+        if "wing_up" in o:  # wings that stand clear of a low nose, and run on beside the foot of the windscreen
+            r = f["front"]["r"]
+            crest[3:5] = [(self.axF, crest[3][1] + o["wing_up"]), (self.axF + .24, 2 * r + .085), (self.axF + .52, kb + .03)]
         self.K = curve(o.get("crest", crest))
         need = lambda w: min(1, (w["x"] + w["w"] / 2 + .012) / self.HW)
         nose_w = .62 + (t["plan"][0] - .4) * 1.2
@@ -120,12 +125,15 @@ class Shape:
         g = float(ramp(C - B, .03, .24))  # 0 on the bonnet and deck, 1 through the cabin
         R = C - .037 * min(1, max(C - B, 0) / .25)
         k = X / self.HW
-        flat = [(X * s, K + (C - K) * w) for s, w in ((.80, .20), (.63, .52), (.45, .80), (.22, .96))]
+        broad = self.o.get("broad", 0) * math.cos(min(1, abs(d - self.axF) / .62) * math.pi / 2) ** 2  # wings kept high right across the front tyres
+        flat = [(X * s, K + (C - K) * w * (1 - broad * b)) for s, w, b in ((.80, .20, 1), (.63, .52, .80), (.45, .80, .15), (.22, .96, 0))]
         flat[0] = (flat[0][0] + (xc - .035 - flat[0][0]) * self.crisp, flat[0][1] + (K + (C - K) * .03 - flat[0][1]) * self.crisp)
         low = self.sail * float(ramp(d, self.roof_end - .04, self.roof_end + .16) * (1 - ramp(d, self.deck - .45, self.deck)))
         C -= low
         cabin = [(self.belt * min(1, k * 1.03), B), (self.belt - (self.belt - self.rail) * .47, B + (R - B) * .63), (self.rail * (1 + .12 * (low > 0)), R), (self.rail * (.55 + .25 * min(1, low / .05)), C - .006)]
-        over = [(a * (1 - g) + c * g, b * (1 - g) + e * g) for (a, b), (c, e) in zip(flat, cabin)]
+        gs = [g * max(0, 1 - broad), g * max(0, 1 - broad * .7), g, g]
+        over = [(a * (1 - j) + c * j, b * (1 - j) + e * j) for (a, b), (c, e), j in zip(flat, cabin, gs)]
+        over[0] = (over[0][0] - .07 * X * broad, over[0][1])
         over[0] = (min(over[0][0], xc - .012), over[0][1])
         return [(0, lo), (.55 * X, lo), (X * .935, lo + .008), (X * .982 - tuck * .55, lo + (mid - lo) * .40), (X - tuck, mid), (X - .010 - tuck * .15, K - drop), (xc, K), *over, (0, C)]
 
