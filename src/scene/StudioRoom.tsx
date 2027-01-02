@@ -8,7 +8,7 @@ import type { StudioBackdrop } from '../stores/uiStore';
 const ROOMS: Record<StudioBackdrop, [string, string, string]> = {
   white: ['#E9E6DF', '#FBFAF8', '#F1EFEA'],
   neutral: ['#BFBCB4', '#DEDCD6', '#C6C3BB'],
-  dark: ['#12110F', '#35302A', '#0E0D0B'],
+  dark: ['#0E0D0B', '#191714', '#0B0A09'],
   dramatic: ['#0A0A0B', '#201E1C', '#070708'],
 };
 
@@ -19,7 +19,7 @@ export function StudioRoom({ backdrop, lifted = false }: { backdrop: StudioBackd
   const geometry = useMemo(() => {
     const g = new THREE.SphereGeometry(40, 48, 96);
     const pos = g.getAttribute('position');
-    const [floor, glow, ceiling] = ROOMS[backdrop].map((c) => new THREE.Color(c).multiplyScalar(lifted && (backdrop === 'dark' || backdrop === 'dramatic') ? 2.1 : 1));
+    const [floor, glow, ceiling] = ROOMS[backdrop].map((c) => new THREE.Color(c).multiplyScalar(lifted && (backdrop === 'dark' || backdrop === 'dramatic') ? 1.9 : 1));
     const colour = new Float32Array(pos.count * 3);
     const mix = new THREE.Color();
     for (let i = 0; i < pos.count; i++) {

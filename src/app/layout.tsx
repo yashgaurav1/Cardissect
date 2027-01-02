@@ -35,14 +35,14 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: 'Car Dissect',
   description:
-    'Explore beyond the surface. Interactive 3D automotive dissection and technical reference covering structural assemblies, mechanical cutaways, and published specifications.',
+    'Sixty cars you can take apart in 3D: lift off the body, pull out the engine, read where each figure comes from, then drive them round a circuit.',
   metadataBase: new URL('https://cardissect.vercel.app'),
   openGraph: {
     title: 'Car Dissect',
-    description: 'Interactive 3D dissection of performance cars. Models are drawn from published dimensions, not manufacturer CAD.',
-    images: [{ url: '/og/default.png', width: 1200, height: 630 }],
+    description: 'Sixty cars you can take apart in 3D, then drive. Our own models, not manufacturer CAD.',
+    images: [{ url: '/og/default.jpg', width: 1200, height: 630 }],
   },
-  twitter: { card: 'summary_large_image', images: ['/og/default.png'] },
+  twitter: { card: 'summary_large_image', images: ['/og/default.jpg'] },
 };
 
 export default function RootLayout({

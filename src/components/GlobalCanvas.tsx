@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
-import { APPROVED_MODELS, getApprovedModel } from '../data/approvedModels';
+import { getApprovedModel } from '../data/approvedModels';
 import { ModelStatusOverlay } from './ModelStatusOverlay';
 import { STUDIO_BG_HEX, useUIStore } from '../stores/uiStore';
 import { hasWebGL } from '../utils/environment';
@@ -61,13 +61,11 @@ export function GlobalCanvas() {
   const carSlug = carMatch ? carMatch[1] : null;
   const isApprovedCar = !!carSlug;
   const bottomDockPx = useUIStore((s) => s.bottomDockPx);
-  const isLanding = pathname === '/';
-  // The landing shows the first car with a model; a workbench shows its own car.
+  // The 3D view belongs to the cars' own pages; the homepage uses pictures of the same models.
   // /lab/model mounts its own canvas, so the global one stays off there.
-  const modelSlug = isApprovedCar ? carSlug : isLanding ? APPROVED_MODELS[0]?.slug ?? null : null;
-  const is3DActive = isLanding || isApprovedCar;
+  const modelSlug = isApprovedCar ? carSlug : null;
 
-  if (!is3DActive) {
+  if (!isApprovedCar) {
     return null;
   }
 
@@ -130,7 +128,6 @@ export function GlobalCanvas() {
       {webgl && (
         <StudioCanvas
           modelSlug={modelSlug}
-          framing={isLanding ? 'landing' : 'workbench'}
           ariaLabel={canvasAriaLabel}
         />
       )}

@@ -117,23 +117,22 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
     return (
       <li key={r.id} className="garage-card">
         <Link href={`/car/${r.id}`} className="group block">
-          <div className={`overflow-hidden bg-surface ${compared ? 'outline outline-1 outline-titanium' : ''}`}>
-            <CarPhoto slug={r.id} label={`${r.make} ${r.model}, our 3D model`} eager={r.id === DETAILED} className="car-photo" />
+          {/* Pointing at a car walks you round to its tail */}
+          <div className="relative -mx-3 overflow-hidden">
+            <CarPhoto slug={r.id} label={`${r.make} ${r.model}, our 3D model`} eager={r.id === DETAILED} className="transition-opacity duration-700 [@media(hover:hover)]:group-hover:opacity-0" />
+            <CarPhoto slug={r.id} view="rear" label="" className="absolute inset-0 hidden opacity-0 transition-opacity duration-700 group-hover:opacity-100 [@media(hover:hover)]:block" />
           </div>
-          <span className={`mt-4 block font-serif leading-tight text-ivory group-hover:underline decoration-1 underline-offset-4 ${lead ? 'text-[36px] lg:text-[52px]' : 'text-[25px]'}`}>
+          <span className={`block font-serif leading-[1.05] text-ivory decoration-1 underline-offset-4 group-hover:underline ${lead ? 'text-[36px] lg:text-[56px]' : 'text-[28px]'}`}>
             {r.make} <em className="italic">{r.model}</em>
           </span>
-          <span className="mt-1.5 block text-[14px] text-ivory-muted">
+          <span className="mt-2 block text-[14px] tabular-nums text-ivory-muted">
             {[r.year, r.powertrain, r.powerKW && `${r.powerKW} kW`, r.accel0to100 && `0–100 km/h in ${r.accel0to100} s`].filter(Boolean).join(', ')}
           </span>
         </Link>
-        <div className="mt-3 flex items-center gap-5 text-[14px] text-ivory-muted">
-          <Link href={`/drive/${r.id}`} className="inline-flex min-h-[40px] items-center border border-[rgba(241,239,232,0.28)] px-5 text-ivory transition-colors hover:border-ivory" aria-label={`Drive the ${r.make} ${r.model}`}>Drive</Link>
-          <Link href={`/car/${r.id}/specs`} className="inline-flex items-center min-h-[40px] hover:text-ivory transition-colors" aria-label={`Specifications of the ${r.make} ${r.model}`}>Specifications</Link>
-          <label className="ml-auto inline-flex items-center gap-2 min-h-[40px] cursor-pointer hover:text-ivory">
-            <input type="checkbox" checked={compared} onChange={() => toggleCompare(r.id)} className="accent-ivory cursor-pointer" aria-label={`Compare ${r.make} ${r.model}`} />
-            Compare
-          </label>
+        <div className="mt-1.5 flex items-center gap-6 text-[14px] text-ivory/80">
+          <Link href={`/drive/${r.id}`} className="inline-flex min-h-[40px] items-center transition-colors hover:text-ivory hover:underline underline-offset-4" aria-label={`Drive the ${r.make} ${r.model}`}>Drive</Link>
+          <Link href={`/car/${r.id}/specs`} className="inline-flex min-h-[40px] items-center transition-colors hover:text-ivory hover:underline underline-offset-4" aria-label={`Specifications of the ${r.make} ${r.model}`}>Specifications</Link>
+          <button type="button" onClick={() => toggleCompare(r.id)} aria-pressed={compared} aria-label={`Compare ${r.make} ${r.model}`} className={`min-h-[40px] transition-colors hover:text-ivory hover:underline underline-offset-4 ${compared ? 'text-ivory underline decoration-titanium' : ''}`}>{compared ? 'Comparing' : 'Compare'}</button>
         </div>
       </li>
     );
@@ -142,20 +141,20 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
   return (
     <div className="space-y-8">
       {browsing && (
-        <ul className="grid gap-x-5 gap-y-14 pb-10 lg:grid-cols-2">{FEATURED.map((id) => initialRows.find((r) => r.id === id)).map((r) => r && card(r, true))}</ul>
+        <ul className="grid gap-x-10 gap-y-16 pb-16 lg:grid-cols-2 lg:gap-y-24">{FEATURED.map((id) => initialRows.find((r) => r.id === id)).map((r) => r && card(r, true))}</ul>
       )}
       {/* Search, Filters & Sort Toolbar */}
       <div className="space-y-4">
-        <div className="flex flex-col md:flex-row gap-3">
-          <div className="relative flex-1">
-            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ivory-muted pointer-events-none" />
+        <div className="flex flex-col gap-x-8 border-b border-[rgba(242,237,228,0.28)] transition-colors focus-within:border-ivory sm:flex-row sm:flex-wrap">
+          <div className="relative min-w-[260px] flex-1">
+            <Search size={15} className="absolute left-0 top-1/2 -translate-y-1/2 text-ivory-muted pointer-events-none" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by make, model, engine or year"
               aria-label="Search vehicles"
-              className="w-full bg-surface border border-surface-border pl-10 pr-4 min-h-[46px] font-sans text-base sm:text-[15px] text-ivory placeholder:text-ivory-muted outline-none focus:border-ivory transition-colors"
+              className="min-h-[48px] w-full bg-transparent pl-7 pr-4 font-sans text-base text-ivory outline-none placeholder:text-ivory-muted sm:text-[15px]"
             />
           </div>
 
@@ -163,9 +162,9 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
             value={makeFilter}
             onChange={(e) => setMakeFilter(e.target.value)}
             aria-label="Filter by manufacturer"
-            className="bg-surface border border-surface-border px-3 min-h-[46px] font-sans text-[14px] text-ivory outline-none focus:border-ivory cursor-pointer"
+            className="garage-select min-h-[48px] cursor-pointer bg-transparent pr-6 font-sans text-[15px] text-ivory outline-none"
           >
-            <option value="all">All marques</option>
+            <option value="all">Any make</option>
             {makes.map((m) => (
               <option key={m} value={m}>{m}</option>
             ))}
@@ -175,47 +174,47 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
             value={eraFilter}
             onChange={(e) => setEraFilter(e.target.value)}
             aria-label="Filter by era"
-            className="bg-surface border border-surface-border px-3 min-h-[46px] font-sans text-[14px] text-ivory outline-none focus:border-ivory cursor-pointer"
+            className="garage-select min-h-[48px] cursor-pointer bg-transparent pr-6 font-sans text-[15px] text-ivory outline-none"
           >
-            <option value="all">All eras</option>
-            <option value="modern">Modern (2010–present)</option>
-            <option value="analog">Analog (1990–2009)</option>
-            <option value="classic">Classic (Pre-1990)</option>
+            <option value="all">Any year</option>
+            <option value="modern">2010 to today</option>
+            <option value="analog">1990 to 2009</option>
+            <option value="classic">Before 1990</option>
           </select>
 
           <select
             value={layoutFilter}
             onChange={(e) => setLayoutFilter(e.target.value)}
             aria-label="Filter by layout"
-            className="bg-surface border border-surface-border px-3 min-h-[46px] font-sans text-[14px] text-ivory outline-none focus:border-ivory cursor-pointer"
+            className="garage-select min-h-[48px] cursor-pointer bg-transparent pr-6 font-sans text-[15px] text-ivory outline-none"
           >
-            <option value="all">All layouts</option>
-            <option value="rear">Rear-engine (RR)</option>
-            <option value="mid">Mid-engine (MR / M4)</option>
-            <option value="front">Front-engine (FR / F4)</option>
-            <option value="ev">Electric (EV)</option>
+            <option value="all">Any layout</option>
+            <option value="rear">Rear engine</option>
+            <option value="mid">Mid engine</option>
+            <option value="front">Front engine</option>
+            <option value="ev">Electric</option>
           </select>
 
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortKey)}
             aria-label="Sort vehicles"
-            className="bg-surface border border-surface-border px-3 min-h-[46px] font-sans text-[14px] text-ivory outline-none focus:border-ivory cursor-pointer"
+            className="garage-select min-h-[48px] cursor-pointer bg-transparent pr-6 font-sans text-[15px] text-ivory outline-none"
           >
-            <option value="name">Sort: A–Z</option>
-            <option value="power">Sort: Highest power</option>
-            <option value="accel">Sort: Fastest 0–100</option>
-            <option value="newest">Sort: Newest</option>
-            <option value="oldest">Sort: Oldest</option>
-            <option value="length">Sort: Longest</option>
-            <option value="published">Sort: Most published figures</option>
+            <option value="name">A to Z</option>
+            <option value="power">Most powerful</option>
+            <option value="accel">Quickest to 100 km/h</option>
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="length">Longest</option>
+            <option value="published">Best sourced</option>
           </select>
         </div>
 
         <div className="flex flex-wrap justify-between items-center gap-3 text-[14px] text-ivory-muted">
           <div className="flex flex-wrap items-center gap-4">
             <span>
-              Showing <strong className="font-mono text-ivory">{filteredRows.length}</strong> of {initialRows.length} cars
+              Showing <span className="tabular-nums text-ivory">{filteredRows.length}</span> of {initialRows.length} cars
             </span>
           </div>
           <div className="flex items-center gap-4">
@@ -233,7 +232,7 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
                 Reset
               </button>
             )}
-            <span>Tick two cars to compare them</span>
+            <span>Pick two cars to compare them</span>
           </div>
         </div>
       </div>
@@ -283,7 +282,7 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
           {groups.map(({ title, note, rows }) => (
             <section key={title || 'all'}>
               {title && <h2 className="mb-7 flex flex-wrap items-baseline gap-x-5 border-t border-surface-border pt-6 font-serif text-[40px] leading-none text-ivory lg:text-[64px]">{title}<span className="font-sans text-[14px] text-ivory-muted">{note}</span></h2>}
-              <ul className="grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{rows.map((r) => card(r))}</ul>
+              <ul className="grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-20">{rows.map((r) => card(r))}</ul>
             </section>
           ))}
         </div>

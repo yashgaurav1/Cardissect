@@ -30,12 +30,11 @@ interface StudioCanvasProps {
   /** Slug of the car whose model to show; null shows an empty stage. */
   modelSlug?: string | null;
   /** Landing frames the car to the right of the hero copy on wide screens. */
-  framing?: 'landing' | 'workbench';
   /** Accessible label describing the 3D canvas element itself */
   ariaLabel?: string;
 }
 
-export function StudioCanvas({ children, modelSlug = null, framing = 'workbench', ariaLabel }: StudioCanvasProps) {
+export function StudioCanvas({ children, modelSlug = null, ariaLabel }: StudioCanvasProps) {
   const orthographic = useUIStore((s) => s.orthographic);
   const studioBackdrop = useUIStore((s) => s.studioBackdrop);
   const activeOverlays = useUIStore((s) => s.activeOverlays);
@@ -89,15 +88,13 @@ export function StudioCanvas({ children, modelSlug = null, framing = 'workbench'
       >
         <Suspense fallback={null}>
           <QualityProvider>
-            {framing === 'workbench' && <InsideView controlsRef={controlsRef} slug={modelSlug} />}
-            <CameraRig controlsRef={controlsRef} framing={framing} modelSlug={modelSlug} />
+            <InsideView controlsRef={controlsRef} slug={modelSlug} />
+            <CameraRig controlsRef={controlsRef} modelSlug={modelSlug} />
             <SectionController />
             <SectionCutPlaneVisualizer />
-            <StudioLighting showRoom={framing === 'workbench'} />
+            <StudioLighting />
             {/* Match WebGL clear background explicitly so switching environments updates immediately */}
-            {framing === 'workbench' && (
-              <color attach="background" args={[STUDIO_BG_HEX[studioBackdrop]]} />
-            )}
+            <color attach="background" args={[STUDIO_BG_HEX[studioBackdrop]]} />
 
             {/* Atelier Ground Grid */}
             {activeOverlays.groundGrid && (
@@ -130,9 +127,9 @@ export function StudioCanvas({ children, modelSlug = null, framing = 'workbench'
 
               {/* Dimensional Callouts, Hotspots, and Schematic Flow Paths */}
               <MeasurementOverlay />
-              {framing === 'workbench' && modelSlug && <Hotspots />}
-              {framing === 'workbench' && modelSlug && <EngineeringFlows />}
-              {framing === 'workbench' && modelSlug && <InspectionOverlay />}
+              {modelSlug && <Hotspots />}
+              {modelSlug && <EngineeringFlows />}
+              {modelSlug && <InspectionOverlay />}
             </group>
 
             {/* Kinetic Camera Controls */}

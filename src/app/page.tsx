@@ -2,9 +2,9 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { SiteHeader } from '../components/SiteHeader';
-import { DissectionStory, type Chapter } from '../components/landing/DissectionStory';
+import { Film, type Scene } from '../components/landing/Film';
 import { PartsBench } from '../components/landing/PartsBench';
-import { CarIndex, type IndexCar } from '../components/landing/CarIndex';
+import { FleetLine, type LineCar } from '../components/landing/FleetLine';
 import { VEHICLE_REGISTRY } from '../data/vehicleRegistry';
 import benchParts from '../data/benchParts.json';
 import { countEvidence } from '../utils/evidence';
@@ -18,18 +18,16 @@ const total = records.length;
 const WORDS: Record<number, string> = { 60: 'Sixty' };
 const onBench = benchParts.wide.length;
 
-const CHAPTERS: Chapter[] = [
-  { level: 1, view: 'three_quarter', mark: 'Body off', title: 'Lift the body away', copy: 'The shell fades and the structure shows: cabin, roll hoops, suspension and engine, each where it sits in the car.' },
-  { level: 2, view: 'three_quarter', mark: 'Systems', title: 'Pull the systems apart', copy: 'Engine, gearbox, brakes, cooling and fuel move clear of each other, so you can see what belongs to what.' },
-  { level: 3, view: 'rear_three_quarter', mark: 'Parts', title: 'Down to single parts', copy: 'Pistons, valves, gear sets, springs. Pick any one to see its name, what it does and what it connects to.' },
-  { level: 4, view: 'rear_three_quarter', mark: 'Running', title: 'Then watch it run', copy: 'Crankshaft, rods, pistons and valves turn together, in firing order, at the speed you set.' },
+const SCENES: Scene[] = [
+  { from: 0.09, to: 0.37, title: 'The body lifts away', copy: 'Panels, glass and lamps leave in the order you would unbolt them.' },
+  { from: 0.37, to: 0.7, title: 'The running gear follows', copy: 'Wheels, brakes, springs and tanks move out to the sides they belong to.' },
+  { from: 0.7, to: 1.01, title: 'And then the engine', copy: 'Cam covers, valves, pistons and crankshaft, each one a part you can pick up.' },
 ];
 
 const litres = (v: any) => (v.engine?.displacementCC?.value ? `${(v.engine.displacementCC.value / 1000).toFixed(1)} L ` : '');
-const cars: IndexCar[] = Object.entries(registry)
-  .map(([id, v]) => ({ id, make: v.make, model: v.model, year: v.productionStart, line: [v.productionStart, `${litres(v)}${v.engine?.architecture ?? 'Electric'}`].filter(Boolean).join(', ') }))
+const cars: LineCar[] = Object.entries(registry)
+  .map(([id, v]) => ({ id, make: v.make, model: v.model, year: v.productionStart, engine: `${litres(v)}${v.engine?.architecture ?? 'Electric'}`, length: v.dimensions.lengthMM.value / 1000 }))
   .sort((a, b) => a.year - b.year || a.make.localeCompare(b.make));
-const decades = Array.from(new Set(cars.map((c) => Math.floor(c.year / 10) * 10))).map((d) => ({ name: `${d}s`, cars: cars.filter((c) => Math.floor(c.year / 10) * 10 === d) }));
 
 const ENGINES = [
   { id: 'mclaren-f1', kind: 'V12', copy: 'Twelve separate throttles under one airbox, with gold foil shields to hold off the heat.' },
@@ -69,37 +67,28 @@ export default function HomePage() {
     <div className="min-h-screen flex flex-col pointer-events-auto text-ivory">
       <SiteHeader />
 
-      <main className="flex-1">
-        <PartsBench count={onBench}>
-          <div className="px-5 pt-8 sm:px-8 lg:px-12 lg:pt-[min(3.2vw,5svh)]">
-            <h1 className="font-serif text-[min(19vw,10.5svh)] leading-[0.84] tracking-[-0.025em] landscape:text-[min(8.6vw,15svh)]">
-              {WORDS[total] ?? total} cars, <em className="block italic">taken apart</em>
+      <main className="-mt-14 flex-1">
+        <Film scenes={SCENES} alt="Our model of the Ferrari F40 in a dark studio">
+          <div className="flex flex-col items-center px-5 text-center">
+            <h1 className="font-serif text-[clamp(56px,16.5vw,92px)] leading-[0.86] tracking-[-0.025em] landscape:text-[min(8.4vw,17svh)]">
+              {WORDS[total] ?? total} cars, <em className="italic max-sm:block">taken apart</em>
             </h1>
-            <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2 lg:mt-7">
-              <Link href={WORKBENCH} className={primary}>Take apart the 911 <ArrowRight size={16} aria-hidden /></Link>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-7 gap-y-1 lg:mt-7">
+              <Link href="/car/ferrari-f40" className={primary}>Take apart the F40 <ArrowRight size={16} aria-hidden /></Link>
               <Link href="/garage" className={textLink}>See all {total} cars</Link>
             </div>
           </div>
-        </PartsBench>
+        </Film>
 
-        <div className={wrap}>
-          <DissectionStory chapters={CHAPTERS}>
-            <section className="flex h-full flex-col justify-end pb-24 lg:justify-start lg:pt-14">
-              <h2 className={h2}>Scroll, and the 911 <em className="block italic">comes to pieces</em></h2>
-            </section>
-          </DissectionStory>
-        </div>
-
-        {/* Everything below covers the 3D view */}
         <div className="relative bg-background">
-          <section className="pt-24 lg:pt-40">
-            <div className={`${wrap} mb-12 grid items-end gap-x-16 gap-y-6 lg:mb-16 lg:grid-cols-[1.5fr_1fr]`}>
+          <section className="pt-16 lg:pt-24">
+            <div className={`${wrap} reveal mb-12 grid items-end gap-x-16 gap-y-6 lg:mb-16 lg:grid-cols-[1.5fr_1fr]`}>
               <h2 className={h2}>Three engines, drawn <em className="italic">to the last valve</em></h2>
               <p className="max-w-md text-[16px] leading-[1.65] text-ivory/80 lg:text-[17px]">
                 These are our own models, opened outwards the way they come apart in the app. Turn them over, pull a piston, or run them and follow the firing order.
               </p>
             </div>
-            <ul className="grid gap-px bg-surface-border md:grid-cols-3">
+            <ul className="grid md:grid-cols-3">
               {ENGINES.map((e) => (
                 <li key={e.id} className="bg-background">
                   <Link href={`/car/${e.id}?level=3`} className="group block">
@@ -108,7 +97,7 @@ export default function HomePage() {
                       <img
                         src={publicUrl(`/plates/engine-${e.id}-700.webp`)} srcSet={`${publicUrl(`/plates/engine-${e.id}-700.webp`)} 700w, ${publicUrl(`/plates/engine-${e.id}-1100.webp`)} 1100w`}
                         sizes="(min-width: 768px) 34vw, 100vw" width={1100} height={1320} loading="lazy" decoding="async"
-                        alt={`The ${e.make} ${e.model}'s ${e.kind} engine opened outwards, our model`} className="car-photo block w-full"
+                        alt={`The ${e.make} ${e.model}'s ${e.kind} engine opened outwards, our model`} className="sink block w-full"
                       />
                     </div>
                     <div className="px-5 pb-10 pt-6 sm:px-8 lg:px-12">
@@ -123,22 +112,30 @@ export default function HomePage() {
             </ul>
           </section>
 
-          <section className={`${wrap} pb-24 pt-24 lg:pb-40 lg:pt-40`}>
-            <div className="mb-12 flex flex-wrap items-end justify-between gap-x-10 gap-y-4 lg:mb-20">
-              <h2 className={`${h2} max-w-4xl`}>Seventy years, <em className="italic">one garage</em></h2>
-              <Link href="/garage" className={textLink}>Browse with pictures <ArrowRight size={15} aria-hidden /></Link>
+          <PartsBench count={onBench}>
+            <div className="px-5 pt-14 sm:px-8 lg:px-12 lg:pt-[7svh]">
+              <h2 className={h2}>The whole F40, <em className="block italic">laid flat</em></h2>
             </div>
-            <CarIndex decades={decades} first={cars.find((c) => c.id === 'lamborghini-miura-p400sv')!} />
+          </PartsBench>
+
+          <section className="pb-28 pt-24 lg:pb-44 lg:pt-40">
+            <div className={`${wrap} reveal mb-10 grid items-end gap-x-16 gap-y-6 lg:mb-14 lg:grid-cols-[1.5fr_1fr]`}>
+              <h2 className={h2}>Seventy years <em className="block italic">at one scale</em></h2>
+              <p className="max-w-md text-[16px] leading-[1.65] text-ivory/80 lg:text-[17px]">
+                All {total} cars stand on the same line, oldest first, at their true length. Choose one to open it, or <Link href="/garage" className="underline decoration-ivory-dim underline-offset-4 hover:decoration-ivory">browse the garage</Link>.
+              </p>
+            </div>
+            <FleetLine cars={cars} />
           </section>
 
           <section className="relative overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={publicUrl('/photos/drive.webp')} alt="The 911 on the circuit, seen from behind" width={1600} height={900} loading="lazy" decoding="async" className="block h-[92svh] min-h-[520px] w-full object-cover object-[72%_center] lg:object-center" />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-[rgba(14,13,11,0.3)] to-transparent" />
+            <div className="absolute inset-0 bg-[linear-gradient(to_top,#0E0D0B,rgba(14,13,11,0.35)_45%,transparent_75%),linear-gradient(to_right,rgba(14,13,11,0.7),transparent_52%)]" />
             <div className="absolute inset-x-0 bottom-0">
-              <div className={`${wrap} grid items-end gap-x-16 gap-y-7 pb-14 lg:grid-cols-[1.5fr_1fr] lg:pb-20`}>
+              <div className={`${wrap} pb-14 lg:pb-20`}>
                 <h2 className={h2}>Put it back together <em className="block italic">and drive it</em></h2>
-                <div>
+                <div className="mt-7">
                   <p className="max-w-md text-[16px] leading-[1.6] text-ivory/90 lg:text-[17px]">
                     Three kilometres of circuit, for every car here. Each reaches 100 km/h in its recorded time. Set a lap, or race three rivals of the same pace.
                   </p>
@@ -152,8 +149,8 @@ export default function HomePage() {
           </section>
 
           <section className={`${wrap} py-24 lg:py-40`}>
-            <div className="grid items-end gap-x-16 gap-y-6 lg:grid-cols-[1.5fr_1fr]">
-              <h2 className={h2}>Every figure says <em className="italic">how sure it is</em></h2>
+            <div className="reveal grid items-end gap-x-16 gap-y-6 lg:grid-cols-[1.5fr_1fr]">
+              <h2 className={h2}>Every figure says <em className="block italic">how sure it is</em></h2>
               <div>
                 <p className="max-w-md text-[16px] leading-[1.65] text-ivory/80 lg:text-[17px]">
                   The records hold {figures.toLocaleString('en-GB')} figures, and each one is labelled. Where we have nothing, you see a dash. About a third still need a better source than a maker&apos;s front page, so those are marked as estimates.

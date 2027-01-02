@@ -3,16 +3,9 @@
 import React from 'react';
 import Link from 'next/link';
 import type { VehicleRecord } from '../types/vehicle';
+import { layoutWords } from '../utils/layoutWords';
 import { useUIStore } from '../stores/uiStore';
 import { useVehicleStore } from '../stores/vehicleStore';
-
-/** "Mid-RWD" in words. */
-function layoutWords(layout: unknown, engine: boolean): string | null {
-  if (typeof layout !== 'string') return null;
-  const where = /^Mid/.test(layout) ? 'Mid-engined' : /^Rear/.test(layout) ? 'Rear-engined' : 'Front-engined';
-  const driven = /AWD$/.test(layout) ? 'four-wheel drive' : 'rear-wheel drive';
-  return engine ? `${where}, ${driven}` : driven[0].toUpperCase() + driven.slice(1);
-}
 
 /** The car's name over its 3D view, with the facts its record holds and the way to the track. Steps back once the car opens. */
 export function CarTitle({ slug, vehicle, hidden }: { slug: string; vehicle: VehicleRecord; hidden: boolean }) {

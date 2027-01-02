@@ -38,7 +38,7 @@ export function SiteHeader({ make, model, standIn = false, illustrative = false,
 
   return (
     <>
-    <header className="h-14 border-b border-surface-border bg-surface px-4 sm:px-6 flex items-center justify-between pointer-events-auto shrink-0 z-50 relative select-none">
+    <header className={`sticky top-0 z-50 flex h-14 shrink-0 select-none items-center justify-between border-b border-surface-border bg-[rgba(14,13,11,0.82)] px-5 backdrop-blur-md pointer-events-auto ${onCar ? 'sm:px-7' : 'sm:px-8 lg:px-12'}`}>
       {/* Left: Wordmark */}
       <div className="flex items-center gap-3 shrink-0">
         <Link href="/" aria-label="Car Dissect home" className="rounded-xs">
@@ -75,7 +75,7 @@ export function SiteHeader({ make, model, standIn = false, illustrative = false,
 
       {/* Right: Route Links & Command Palette Trigger */}
       <div className="flex items-center gap-2 shrink-0">
-        <nav aria-label="Main" className="hidden md:flex items-center gap-1 lg:gap-2.5 font-sans text-[12px] lg:text-[13px] shrink-0">
+        <nav aria-label="Main" className="hidden md:flex items-center gap-2 lg:gap-5 font-sans text-[14px] shrink-0">
           {links.map((link) => {
             const isActive =
               link.href === '/'
@@ -87,7 +87,7 @@ export function SiteHeader({ make, model, standIn = false, illustrative = false,
                 href={link.href}
                 className={`px-1.5 lg:px-2 py-1 whitespace-nowrap transition-colors ${
                   isActive
-                    ? 'text-ivory border-b border-ivory font-medium'
+                    ? 'text-ivory underline decoration-1 underline-offset-[7px]'
                     : 'text-ivory-muted hover:text-ivory'
                 }`}
               >
@@ -99,7 +99,7 @@ export function SiteHeader({ make, model, standIn = false, illustrative = false,
 
         <button
           onClick={toggleCommandPalette}
-          className="flex items-center gap-2 border border-surface-border px-3 py-1.5 font-sans text-[14px] text-ivory-muted transition-colors hover:border-ivory-muted hover:text-ivory md:ml-2"
+          className="flex min-h-[40px] items-center gap-2 px-2 font-sans text-[14px] text-ivory-muted transition-colors hover:text-ivory md:ml-3"
           title="Search (Ctrl or Cmd + K)"
           aria-label="Search cars and parts"
         >
@@ -111,7 +111,7 @@ export function SiteHeader({ make, model, standIn = false, illustrative = false,
         <div className="md:hidden flex items-center">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="px-2.5 py-1 border border-surface-border bg-surface-elevated rounded-sm text-ivory text-sm font-sans flex items-center gap-1.5"
+            className="flex min-h-[40px] items-center gap-2 pl-2 font-sans text-[14px] text-ivory"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -123,7 +123,7 @@ export function SiteHeader({ make, model, standIn = false, illustrative = false,
 
       {/* Mobile Dropdown Panel */}
       {mobileMenuOpen && (
-        <div className="md:hidden animate-fade absolute top-14 left-0 right-0 border-b border-surface-border bg-surface p-3 flex flex-col gap-1 z-50 font-sans text-sm">
+        <div className="md:hidden animate-fade absolute top-14 left-0 right-0 border-b border-surface-border bg-background p-4 flex flex-col gap-1 z-50 font-sans text-[17px]">
           {vehicleTitle && (
             <div className="px-3 py-2 border-b border-surface-border mb-1 text-center font-serif text-sm text-ivory">
               {make} <em className="italic">{model}</em>

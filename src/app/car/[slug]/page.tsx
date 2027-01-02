@@ -20,7 +20,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     : hasBlenderBody(params.slug)
     ? `3D dissection of the ${name}. The body is our own model, drawn by eye to the car's dimensions; the parts inside are an illustrative layout. Not manufacturer CAD.`
     : `Illustrative 3D dissection of the ${name}, laid out from its published dimensions, layout and engine type. Not a model of the real car.`;
-  const image = model ? `/og/${params.slug}.png` : '/og/default.png';
+  const image = `/og/${params.slug}.jpg`;
   return {
     title: `${name} · Car Dissect`,
     description,

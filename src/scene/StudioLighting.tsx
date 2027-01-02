@@ -3,6 +3,8 @@
 import React, { useEffect, useMemo } from 'react';
 import { useThree } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';
+import { MirrorFloor } from './MirrorFloor';
+import { useCurrentTier } from './QualityProvider';
 import * as THREE from 'three';
 import { StudioRoom } from './StudioRoom';
 import { isLightStudio, useUIStore, type StudioBackdrop } from '../stores/uiStore';
@@ -104,7 +106,6 @@ function buildContactShadowTexture(length: number, width: number, wb: number, tF
 interface StudioLightingProps {
   showReflectiveFloor?: boolean;
   /** The room around the car; the homepage has its own backdrop. */
-  showRoom?: boolean;
 }
 
 /** Subtle dark-stage floor glow disc so tyres & carbon sills separate cleanly from Atelier/Rim backdrops. */
@@ -115,9 +116,9 @@ function buildDarkStageTexture(): THREE.CanvasTexture {
   c.height = s;
   const ctx = c.getContext('2d')!;
   const g = ctx.createRadialGradient(s / 2, s / 2, 16, s / 2, s / 2, s / 2);
-  g.addColorStop(0, 'rgba(98,90,79,0.62)');
-  g.addColorStop(0.35, 'rgba(66,60,52,0.44)');
-  g.addColorStop(0.7, 'rgba(38,35,30,0.2)');
+  g.addColorStop(0, 'rgba(74,70,64,0.5)');
+  g.addColorStop(0.35, 'rgba(48,45,41,0.36)');
+  g.addColorStop(0.7, 'rgba(28,26,23,0.16)');
   g.addColorStop(1, 'rgba(14,13,11,0)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, s, s);
@@ -126,13 +127,14 @@ function buildDarkStageTexture(): THREE.CanvasTexture {
   return t;
 }
 
-export function StudioLighting({ showReflectiveFloor = false, showRoom = true }: StudioLightingProps) {
+export function StudioLighting({ showReflectiveFloor = false }: StudioLightingProps) {
   const studioBackdrop = useUIStore((s) => s.studioBackdrop);
   const level = useVehicleStore((s) => s.dissectionLevel);
   const vehicle = useVehicleStore((s) => s.vehicleData);
   const isLight = isLightStudio(studioBackdrop);
   const cfg = ENV_CONFIG[studioBackdrop];
   const { invalidate, gl } = useThree();
+  const tier = useCurrentTier();
 
   useEffect(() => {
     gl.toneMappingExposure = cfg.exposure;
@@ -160,7 +162,7 @@ export function StudioLighting({ showReflectiveFloor = false, showRoom = true }:
 
   return (
     <>
-      {showRoom && <StudioRoom backdrop={studioBackdrop} lifted={level >= 2} />}
+      <StudioRoom backdrop={studioBackdrop} lifted={level >= 2} />
       <ambientLight intensity={cfg.ambient} color="#faf4ea" />
       <directionalLight position={[6, 8, 5]} intensity={cfg.key} color={cfg.keyColor} />
       {/* Soft fill from the sky: a lamp here would mirror in the bonnet as a white patch */}
@@ -181,6 +183,7 @@ export function StudioLighting({ showReflectiveFloor = false, showRoom = true }:
           <meshBasicMaterial map={shadowTex} transparent depthWrite={false} toneMapped={false} />
         </mesh>
       )}
+      {!isLight && level === 0 && !tier.lowPolyModel && <MirrorFloor radius={ringRadius * 1.9} />}
       {showReflectiveFloor && level < 2 && (
         <mesh position={[0, -0.004, 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={-4} raycast={() => null}>
           <circleGeometry args={[ringRadius * 1.45, 72]} />
@@ -196,19 +199,19 @@ export function StudioLighting({ showReflectiveFloor = false, showRoom = true }:
 
       {/* Procedural automotive softbox rig + negative-fill horizon blades — zero remote HDR downloads */}
       <Environment key={studioBackdrop} resolution={512} frames={1}>
-        {/* Twin longitudinal overhead studio blade softboxes (car-configurator signature highlight) */}
-        <Lightformer form="rect" intensity={cfg.topStrip} color="#ffffff" position={[-1.4, 5.8, 0]} scale={[1.2, 14, 1]} target={[0, 0.3, 0]} />
-        <Lightformer form="rect" intensity={cfg.topStrip * 0.92} color="#fffaf4" position={[1.4, 5.8, 0]} scale={[1.2, 14, 1]} target={[0, 0.3, 0]} />
-        {/* Crisp upper flank light strips */}
-        <Lightformer form="rect" intensity={cfg.sideStrip} color="#fff6ed" position={[-6.2, 2.35, 0.8]} scale={[1.6, 13, 1]} rotation-y={Math.PI / 2} />
-        <Lightformer form="rect" intensity={cfg.sideStrip * 0.82} color="#eaf2ff" position={[6.2, 2.35, -0.8]} scale={[1.6, 13, 1]} rotation-y={-Math.PI / 2} />
-        {/* Negative-fill dark horizon strips: create razor-sharp liquid reflection bands across fenders & doors */}
-        <Lightformer form="rect" intensity={0} color="#000000" position={[-6.2, 0.82, 0]} scale={[1.2, 14, 1]} rotation-y={Math.PI / 2} />
-        <Lightformer form="rect" intensity={0} color="#000000" position={[6.2, 0.82, 0]} scale={[1.2, 14, 1]} rotation-y={-Math.PI / 2} />
-        {/* Rear silhouette halo kicker */}
-        <Lightformer form="ring" intensity={cfg.rim * 0.26} color={cfg.rimColor} position={[0, 2.1, -7.5]} scale={[9.5, 3.6, 1]} target={[0, 0.5, 0]} />
-        {/* Low front specular fill for splitter, grille vanes & wheel rims */}
-        <Lightformer form="rect" intensity={studioBackdrop === 'dramatic' ? 0.6 : 1.05} color="#ffffff" position={[0, 0.65, 6.4]} scale={[6.5, 1.4, 1]} target={[0, 0.5, 0]} />
+        {/* One long window over the car: a single clean line along roof, bonnet and shoulders */}
+        <Lightformer form="rect" intensity={cfg.topStrip * 2.3} color="#fffaf2" position={[0, 5.2, 0]} scale={[1.5, 13, 1]} target={[0, 0, 0]} />
+        {/* Flanks fade from light at the shoulder to dark at the sill: a tall dim card behind a bright thin one */}
+        {[-1, 1].map((side) => (
+          <React.Fragment key={side}>
+            <Lightformer form="rect" intensity={cfg.sideStrip * 1.5} color={side < 0 ? '#fff6ea' : '#eaf2ff'} position={[side * 6.4, 3.3, 0]} scale={[0.9, 13, 1]} target={[0, 0.5, 0]} />
+            <Lightformer form="rect" intensity={cfg.sideStrip * 0.34} color="#fff8ef" position={[side * 6.8, 2.1, 0]} scale={[1.6, 15, 1]} target={[0, 0.5, 0]} />
+            <Lightformer form="rect" intensity={cfg.sideStrip * 0.1} color="#fff8ef" position={[side * 7.1, 0.9, 0]} scale={[1.6, 15, 1]} target={[0, 0.5, 0]} />
+          </React.Fragment>
+        ))}
+        {/* High card ahead for the windscreen, and a rim behind the tail */}
+        <Lightformer form="rect" intensity={0.5} color="#f2f5fb" position={[0, 6.4, -9]} scale={[14, 3.4, 1]} target={[0, 0.8, 0]} />
+        <Lightformer form="rect" intensity={cfg.rim * 0.5} color={cfg.rimColor} position={[0, 3.2, 8]} scale={[8, 0.7, 1]} target={[0, 0.5, 0]} />
       </Environment>
     </>
   );

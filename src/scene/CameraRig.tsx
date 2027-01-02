@@ -15,7 +15,6 @@ import { anatomyUrl } from '../generators/anatomyVersion';
 
 interface CameraRigProps {
   controlsRef: React.RefObject<CameraControlsImpl>;
-  framing: 'landing' | 'workbench';
   modelSlug?: string | null;
 }
 
@@ -41,7 +40,7 @@ export function TurntableHandler({
  * Fits visible content to 60-80% of viewport, accounts for open drawer/inspector panel margins,
  * and enforces a 2-second grace period after manual orbit or during explode slider drags.
  */
-export function CameraRig({ controlsRef, framing, modelSlug }: CameraRigProps) {
+export function CameraRig({ controlsRef, modelSlug }: CameraRigProps) {
   const cameraPreset = useUIStore((s) => s.cameraPreset);
   const leftDockOpen = useUIStore((s) => s.leftDockOpen);
   const isolatedPartId = useVehicleStore((s) => s.isolatedPartId);
@@ -50,9 +49,9 @@ export function CameraRig({ controlsRef, framing, modelSlug }: CameraRigProps) {
   const explodeAmount = useVehicleStore((s) => s.explodeAmount);
   const vehicle = useVehicleStore((s) => s.vehicleData);
 
-  const picked = isolatedPartId ?? (framing === 'workbench' ? selectedPartId : null);
+  const picked = isolatedPartId ?? selectedPartId;
   // From the driver's seat a cabin part is looked at where it is
-  const inSeat = cameraPreset === 'driver' && framing === 'workbench' && !!vehicle && !!modelSlug && !hasDedicatedModule(modelSlug) && heldInSeat(getFleetModel(vehicle).parts, picked);
+  const inSeat = cameraPreset === 'driver' && !!vehicle && !!modelSlug && !hasDedicatedModule(modelSlug) && heldInSeat(getFleetModel(vehicle).parts, picked);
   const focusId = inSeat ? null : picked;
 
   const { size, invalidate, scene } = useThree();
@@ -145,7 +144,7 @@ export function CameraRig({ controlsRef, framing, modelSlug }: CameraRigProps) {
       tryFramePart(focusId, settledExplode, scene, controlsRef.current, animate, invalidate, vehicle);
     }, 340);
     return () => clearTimeout(t);
-  }, [size.width, focusId, framing, settledExplode, scene, controlsRef, animate, invalidate, vehicle]);
+  }, [size.width, focusId, settledExplode, scene, controlsRef, animate, invalidate, vehicle]);
 
   useEffect(() => {
     const controls = controlsRef.current;
@@ -158,19 +157,11 @@ export function CameraRig({ controlsRef, framing, modelSlug }: CameraRigProps) {
     if (!isNew && Date.now() - lastUserOrbitTime.current < 2000) return;
 
     const aspect = size.width / Math.max(size.height, 1);
-    const portraitPad = aspect < 0.75 ? (dissectionLevel === 0 && framing === 'workbench' ? 0.97 : 1.1) : aspect < 1 ? 1.08 : 1;
+    const portraitPad = aspect < 0.75 ? (dissectionLevel === 0 ? 0.97 : 1.1) : aspect < 1 ? 1.08 : 1;
     const narrowPullback = aspect < 1.45 ? Math.min(4.2, (1.45 / aspect) * portraitPad) : 1.0;
-    const landingWide = framing === 'landing' && size.width >= 1024;
-    const landingNarrow = framing === 'landing' && size.width < 1024;
     const cam = controls.camera as THREE.PerspectiveCamera;
 
-    if (landingWide) {
-      cam.setViewOffset(size.width, size.height, 0, -size.height * 0.1, size.width, size.height);
-    } else if (landingNarrow) {
-      cam.setViewOffset(size.width, size.height, 0, size.height * 0.20, size.width, size.height);
-    } else {
-      cam.clearViewOffset();
-    }
+    cam.clearViewOffset();
 
     if (focusId) {
       const src = tryFramePart(focusId, settledExplode, scene, controls, animate, invalidate, vehicle);
@@ -179,7 +170,7 @@ export function CameraRig({ controlsRef, framing, modelSlug }: CameraRigProps) {
       if (src) return;
     }
 
-    if (cameraPreset === 'driver' && framing === 'workbench') return; // InsideView has the camera
+    if (cameraPreset === 'driver') return; // InsideView has the camera
 
     // Smart system-aware focus presets (Engine / Flat-6 subsystems, Battery bay, Front-right wheel & brake assembly)
     const isSmartPreset =
@@ -248,8 +239,7 @@ export function CameraRig({ controlsRef, framing, modelSlug }: CameraRigProps) {
       : (1 + 0.92 * Math.min(1, settledExplode / 0.45) + 0.15 * Math.max(0, (settledExplode - 0.45) / 0.55));
     // On a tablet the label columns need room beside the exploded car.
     const labelRoom = isExploded && size.width >= 640 && size.width < 1024 ? 1.2 : 1;
-    // The landing car sits below the headline, as large as the window allows.
-    const k = narrowPullback * lengthScale * explodePullback * (landingWide ? 1.3 : landingNarrow ? 0.76 : labelRoom);
+    const k = narrowPullback * lengthScale * explodePullback * labelRoom;
 
     controls.setLookAt(
       targetPos[0] * k,
@@ -272,7 +262,6 @@ export function CameraRig({ controlsRef, framing, modelSlug }: CameraRigProps) {
     size.width,
     size.height,
     controlsRef,
-    framing,
     invalidate,
     animate,
     scene,
