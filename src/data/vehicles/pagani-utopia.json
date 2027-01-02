@@ -125,11 +125,12 @@
     "dryWeightKG": {
       "value": 1280,
       "unit": "kg",
-      "source": "https://www.pagani.com/utopia/",
+      "source": "https://www.evo.co.uk/pagani/utopia/207610/pagani-utopia-2025-review-ps22m-huayra-successor-nails-the-hypercar-formula",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo: 1280kg (dry).",
+      "figureFound": true
     },
     "weightDistributionFront": {
       "value": 43,
@@ -201,11 +202,12 @@
     "displacementCC": {
       "value": 5980,
       "unit": "cc",
-      "source": "https://www.pagani.com/utopia/",
+      "source": "https://www.evo.co.uk/pagani/utopia/207610/pagani-utopia-2025-review-ps22m-huayra-successor-nails-the-hypercar-formula",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo: 5980cc.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 82.6,
@@ -256,13 +258,14 @@
       "figureFound": "unchecked"
     },
     "peakPowerHP": {
-      "value": 864,
+      "value": 852,
       "unit": "hp",
-      "source": "https://www.pagani.com/utopia/",
+      "source": "https://www.evo.co.uk/pagani/utopia/207610/pagani-utopia-2025-review-ps22m-huayra-successor-nails-the-hypercar-formula",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo: 852bhp @ 6000rpm.",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 6000,
@@ -417,11 +420,12 @@
     "acceleration0to100KMH": {
       "value": 3.1,
       "unit": "s",
-      "source": "https://www.pagani.com/utopia/",
-      "confidence": "estimated",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/pagani/utopia/207610/pagani-utopia-2025-review-ps22m-huayra-successor-nails-the-hypercar-formula",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo: 0-62mph 3.1sec.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
       "value": 8.5,

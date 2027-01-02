@@ -26,18 +26,20 @@
       "unit": "mm",
       "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari: Length 4571 mm.",
+      "figureFound": true
     },
     "widthMM": {
       "value": 1951,
       "unit": "mm",
       "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari: Width 1951 mm.",
+      "figureFound": true
     },
     "widthWithMirrorsMM": {
       "value": 2045,
@@ -53,18 +55,20 @@
       "unit": "mm",
       "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari: Height 1203 mm.",
+      "figureFound": true
     },
     "wheelbaseMM": {
       "value": 2650,
       "unit": "mm",
       "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari: Wheelbase 2650 mm.",
+      "figureFound": true
     },
     "trackFrontMM": {
       "value": 1679,
@@ -118,18 +122,20 @@
       "unit": "kg",
       "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari: Kerb weight* 1395 kg.",
+      "figureFound": true
     },
     "dryWeightKG": {
       "value": 1290,
       "unit": "kg",
       "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari: Dry weight* 1290 kg.",
+      "figureFound": true
     },
     "weightDistributionFront": {
       "value": 42,
@@ -205,9 +211,10 @@
       "unit": "cc",
       "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari: Overall displacement 4497 cc.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 94,
@@ -244,28 +251,29 @@
       "unit": "rpm",
       "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari: Maximum revs (limiter) 9000 rpm.",
+      "figureFound": true
     },
     "peakPowerHP": {
-      "value": 605,
+      "value": 597,
       "unit": "hp",
       "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
-      "confidence": "published",
-      "notes": "135 PS/L specific output (world record for road-legal naturally aspirated V8)",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "confidence": "derived",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "445 kW in mechanical horsepower. Ferrari quotes 605 cv, which is metric horsepower."
     },
     "peakPowerKW": {
       "value": 445,
       "unit": "kW",
       "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari: 445 kW (605 cv) at 9000 rpm.",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 9000,
@@ -281,9 +289,10 @@
       "unit": "Nm",
       "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari: Maximum torque 540 Nm at 6000 rpm.",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 6000,
@@ -422,27 +431,30 @@
       "unit": "km/h",
       "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari: Maximum speed >325 km/h.",
+      "figureFound": true
     },
     "acceleration0to100KMH": {
-      "value": 3,
+      "value": 3.0,
       "unit": "s",
       "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari: 0-100 km/h 3.0 sec.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
       "value": 9.1,
       "unit": "s",
       "source": "https://www.ferrari.com/en-EN/auto/458-speciale",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari: 0-200 km/h 9.1 sec.",
+      "figureFound": true
     },
     "braking100to0M": {
       "value": 31,

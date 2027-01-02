@@ -50,11 +50,14 @@ export function carAnswers(v: VehicleRecord): Answer[] {
     [proven(p?.acceleration0to100KMH), (x) => `takes ${x} seconds from 0 to 100 km/h`],
     [proven(p?.acceleration0to200KMH), (x) => `${proven(p?.acceleration0to100KMH) ? '' : 'takes '}${x} seconds from 0 to 200 km/h`],
   ]);
-  const hp = proven(e?.peakPowerHP);
-  const from = e && ev ? `Without its electric motors, the ${name} makes` : `The ${name} makes`;
+  // A hybrid has two outputs: the whole car's, and the engine's alone. They are never run together.
+  const whole = e && ev ? proven(ev.combinedOutputPowerKW) : null;
+  const hp = whole && proven(e?.peakPowerKW) ? null : proven(e?.peakPowerHP);
+  const from = e && ev && !whole ? `Without its electric motors, the ${name} makes` : `The ${name} makes`;
   add(`How much power does the ${name} have?`, from, [
-    [hp ?? proven(e?.peakPowerKW), (x) => `${n(x)} ${hp ? 'hp' : 'kW'}`],
-    [proven(e?.peakTorqueNM), (x) => `${n(x)} Nm of torque`],
+    [whole, (x) => `${n(x)} kW with its electric motors`],
+    [hp ?? proven(e?.peakPowerKW), (x) => `${n(x)} ${hp ? 'hp' : 'kW'}${whole ? ' from the engine alone' : ''}`],
+    [whole ? null : proven(e?.peakTorqueNM), (x) => `${n(x)} Nm of torque`],
     [e ? null : proven(ev?.combinedOutputPowerKW), (x) => `${n(x)} kW`],
   ]);
   const cc = proven(e?.displacementCC);
@@ -79,7 +82,7 @@ export function headlineFigures(v: VehicleRecord): string[] {
   const { performance: p, engine: e, electricDrive: ev, mass } = v;
   const say = (f: SourcedNumber | null | undefined, unit: string, before = '') => { const ok = proven(f); return ok ? `${before}${n(ok.value as number)} ${unit}` : null; };
   return [
-    say(e?.peakPowerHP, 'hp') ?? say(e ? e.peakPowerKW : ev?.combinedOutputPowerKW, 'kW'),
+    ev ? say(ev.combinedOutputPowerKW, 'kW') : say(e?.peakPowerHP, 'hp') ?? say(e?.peakPowerKW, 'kW'),
     say(p?.topSpeedKMH, 'km/h'), say(p?.acceleration0to100KMH, 's', '0 to 100 km/h in '), say(mass?.curbWeightDIN_KG, 'kg') ?? say(mass?.dryWeightKG, 'kg dry'),
   ].filter((x): x is string => !!x);
 }

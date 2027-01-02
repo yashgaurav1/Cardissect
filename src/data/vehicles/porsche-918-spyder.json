@@ -24,11 +24,12 @@
     "lengthMM": {
       "value": 4643,
       "unit": "mm",
-      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "source": "https://www.carsales.com.au/editorial/details/porsche-confirms-918-specs-36655/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Carsales: Length: 4643mm.",
+      "figureFound": true
     },
     "widthMM": {
       "value": 1940,
@@ -60,11 +61,12 @@
     "wheelbaseMM": {
       "value": 2730,
       "unit": "mm",
-      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "source": "https://www.carsales.com.au/editorial/details/porsche-confirms-918-specs-36655/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Carsales: Wheelbase: 2730mm.",
+      "figureFound": true
     },
     "trackFrontMM": {
       "value": 1664,
@@ -243,20 +245,22 @@
     "redlineRPM": {
       "value": 9150,
       "unit": "rpm",
-      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "source": "https://www.carsales.com.au/editorial/details/porsche-confirms-918-specs-36655/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Carsales: 9150rpm.",
+      "figureFound": true
     },
     "peakPowerKW": {
       "value": 447,
       "unit": "kW",
-      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "source": "https://www.carsales.com.au/editorial/details/porsche-confirms-918-specs-36655/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Carsales: 447kW at 8600 rpm.",
+      "figureFound": true
     },
     "peakPowerHP": {
       "value": 608,
@@ -310,11 +314,12 @@
     "batteryGrossKWH": {
       "value": 6.8,
       "unit": "kWh",
-      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "source": "https://www.carsales.com.au/editorial/details/porsche-confirms-918-specs-36655/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Carsales: 6.8kWh.",
+      "figureFound": true
     },
     "batteryNetKWH": {
       "value": 6.1,
@@ -328,11 +333,12 @@
     "combinedOutputPowerKW": {
       "value": 652,
       "unit": "kW",
-      "source": "https://press.porsche.com/prod/presse_pag/PressResources.nsf/Content?ReadForm&languageversionid=576269",
+      "source": "https://newsroom.porsche.com/en/products/918-spyder-10713.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Porsche: 652 kW (887 hp.",
+      "figureFound": true
     },
     "combinedOutputTorqueNM": {
       "value": 1280,

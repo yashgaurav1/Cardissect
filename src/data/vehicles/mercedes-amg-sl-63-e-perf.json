@@ -24,20 +24,22 @@
     "lengthMM": {
       "value": 4705,
       "unit": "mm",
-      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sl-klasse/232/331066/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "ADAC: 4705 mm.",
+      "figureFound": true
     },
     "widthMM": {
       "value": 1915,
       "unit": "mm",
-      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sl-klasse/232/331066/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "ADAC: 1915 mm.",
+      "figureFound": true
     },
     "widthWithMirrorsMM": {
       "value": 2100,
@@ -60,11 +62,12 @@
     "wheelbaseMM": {
       "value": 2700,
       "unit": "mm",
-      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sl-klasse/232/331066/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "ADAC: 2700 mm.",
+      "figureFound": true
     },
     "trackFrontMM": {
       "value": 1665,
@@ -116,12 +119,12 @@
     "curbWeightDIN_KG": {
       "value": 2195,
       "unit": "kg",
-      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sl-klasse/232/331066/",
       "confidence": "published",
-      "notes": "P3 hybrid drivetrain with rear electric drive unit and high-power directly cooled 6.1 kWh 400V battery",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "ADAC: 2195 kg.",
+      "figureFound": true
     },
     "dryWeightKG": {
       "value": 2110,
@@ -204,11 +207,12 @@
     "displacementCC": {
       "value": 3982,
       "unit": "cc",
-      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sl-klasse/232/331066/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "ADAC: 3982 ccm.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 83,
@@ -252,11 +256,12 @@
     "peakPowerKW": {
       "value": 450,
       "unit": "kW",
-      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sl-klasse/232/331066/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "ADAC: 450 kW (612 PS).",
+      "figureFound": true
     },
     "peakPowerHP": {
       "value": 612,
@@ -279,11 +284,12 @@
     "peakTorqueNM": {
       "value": 850,
       "unit": "Nm",
-      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sl-klasse/232/331066/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "ADAC: 850 Nm.",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 2500,
@@ -310,11 +316,12 @@
     "batteryGrossKWH": {
       "value": 6.1,
       "unit": "kWh",
-      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sl-klasse/232/331066/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "ADAC: (Brutto) in kWh 6,1.",
+      "figureFound": true
     },
     "batteryNetKWH": {
       "value": 4.8,
@@ -328,11 +335,12 @@
     "combinedOutputPowerKW": {
       "value": 600,
       "unit": "kW",
-      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sl-klasse/232/331066/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "ADAC: 600 kW (816 PS).",
+      "figureFound": true
     },
     "combinedOutputTorqueNM": {
       "value": 1420,
@@ -477,11 +485,12 @@
     "acceleration0to100KMH": {
       "value": 2.9,
       "unit": "s",
-      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sl-klasse/232/331066/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "ADAC: 2,9 s.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
       "value": 9.8,
@@ -495,11 +504,12 @@
     "topSpeedKMH": {
       "value": 317,
       "unit": "km/h",
-      "source": "https://media.mercedes-benz.com/article/amg-sl-63-s-e-performance",
+      "source": "https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/mercedes-benz/sl-klasse/232/331066/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "ADAC: 317 km/h.",
+      "figureFound": true
     },
     "braking100to0M": {
       "value": 31.8,

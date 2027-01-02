@@ -125,12 +125,12 @@
     "dryWeightKG": {
       "value": 1230,
       "unit": "kg",
-      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "source": "https://www.automotiveworld.com/?p=230646",
       "confidence": "published",
-      "notes": "100 kg lighter than standard 650S",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Automotive World: 1,230kg.",
+      "figureFound": true
     },
     "weightDistributionFront": {
       "value": 42,
@@ -204,11 +204,12 @@
     "displacementCC": {
       "value": 3799,
       "unit": "cc",
-      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "source": "https://carmagazine.co.uk/car-news/first-official-pictures/mclaren/mclaren-675-lt-full-spec-and-details-of-new-longtail",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "CAR magazine: 3799cc.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 93,
@@ -250,13 +251,14 @@
       "figureFound": "unchecked"
     },
     "peakPowerHP": {
-      "value": 675,
+      "value": 666,
       "unit": "hp",
-      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "source": "https://www.automotiveworld.com/?p=230646",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Automotive World: 675PS (666 bhp).",
+      "figureFound": true
     },
     "peakPowerKW": {
       "value": 496,
@@ -279,11 +281,12 @@
     "peakTorqueNM": {
       "value": 700,
       "unit": "Nm",
-      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "source": "https://www.automotiveworld.com/?p=230646",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Automotive World: 700Nm (516 lb ft).",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 5500,
@@ -420,29 +423,32 @@
     "topSpeedKMH": {
       "value": 330,
       "unit": "km/h",
-      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "source": "https://www.automotiveworld.com/?p=230646",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Automotive World: 330 km/h (205 mph).",
+      "figureFound": true
     },
     "acceleration0to100KMH": {
       "value": 2.9,
       "unit": "s",
-      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "source": "https://www.automotiveworld.com/?p=230646",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Automotive World: 0-100 km/h in 2.9 seconds.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
       "value": 7.9,
       "unit": "s",
-      "source": "https://cars.mclaren.com/en/legacy/675lt",
+      "source": "https://www.automotiveworld.com/?p=230646",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Automotive World: 0-200 km/h in 7.9 seconds.",
+      "figureFound": true
     },
     "braking100to0M": {
       "value": 30.2,

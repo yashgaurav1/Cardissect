@@ -116,11 +116,12 @@
     "curbWeightDIN_KG": {
       "value": 2560,
       "unit": "kg",
-      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/phantom.html",
+      "source": "https://www.pistonheads.com/news/ph-buying-guides/rolls-royce-phantom-viii-ph-used-buying-guide/50221",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-20",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "PistonHeads: 2,560kg.",
+      "figureFound": true
     },
     "dryWeightKG": {
       "value": 2480,

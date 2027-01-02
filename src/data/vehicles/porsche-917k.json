@@ -25,24 +25,22 @@
     "lengthMM": {
       "value": 4120,
       "unit": "mm",
-      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "source": "https://www.ultimatecarpage.com/spec/418/Porsche-917-K.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
-      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 4,120 mm.",
+      "figureFound": true
     },
     "widthMM": {
       "value": 1980,
       "unit": "mm",
-      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "source": "https://www.ultimatecarpage.com/spec/418/Porsche-917-K.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
-      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 1,980 mm.",
+      "figureFound": true
     },
     "widthWithMirrorsMM": {
       "value": 2040,
@@ -58,24 +56,22 @@
     "heightMM": {
       "value": 940,
       "unit": "mm",
-      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "source": "https://www.ultimatecarpage.com/spec/418/Porsche-917-K.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
-      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 940 mm.",
+      "figureFound": true
     },
     "wheelbaseMM": {
       "value": 2300,
       "unit": "mm",
-      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "source": "https://www.ultimatecarpage.com/spec/418/Porsche-917-K.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
-      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 2,300 mm.",
+      "figureFound": true
     },
     "trackFrontMM": {
       "value": 1564,
@@ -137,13 +133,12 @@
     "curbWeightDIN_KG": {
       "value": 800,
       "unit": "kg",
-      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "source": "https://www.ultimatecarpage.com/spec/418/Porsche-917-K.html",
       "confidence": "published",
-      "notes": "Exact homologation weight achieved via titanium suspension components, magnesium wheel hubs and balsa wood gear lever knob | Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page).",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 800 kilo.",
+      "figureFound": true
     },
     "dryWeightKG": {
       "value": 760,
@@ -235,13 +230,12 @@
     "displacementCC": {
       "value": 4907,
       "unit": "cc",
-      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "source": "https://www.ultimatecarpage.com/spec/418/Porsche-917-K.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
-      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 4,907 cc.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 86,
@@ -304,13 +298,12 @@
     "peakPowerHP": {
       "value": 600,
       "unit": "hp",
-      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "source": "https://www.ultimatecarpage.com/spec/418/Porsche-917-K.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
-      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 600 bhp / 448 kW.",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 8400,
@@ -324,15 +317,14 @@
       "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
     },
     "peakTorqueNM": {
-      "value": 549,
+      "value": 563,
       "unit": "Nm",
-      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "source": "https://www.ultimatecarpage.com/spec/418/Porsche-917-K.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917",
-      "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 563 Nm.",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 6400,
@@ -497,15 +489,14 @@
       "notes": "Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page)."
     },
     "topSpeedKMH": {
-      "value": 362,
+      "value": 354,
       "unit": "km/h",
-      "source": "https://newsroom.porsche.com/en/2019/history/porsche-museum-special-exhibition-50-years-917-colours-of-speed-17586.html",
+      "source": "https://www.ultimatecarpage.com/spec/418/Porsche-917-K.html",
       "confidence": "published",
-      "notes": "Verified speed clocked on Circuit de la Sarthe Mulsanne Straight | Official Porsche Museum 50th anniversary exhibition release (individual specs unchecked on this page).",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "previousSource": "https://presskit.porsche.de/museum/en/2019/50-years-of-the-porsche-917"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 354 km/h (220 mph).",
+      "figureFound": true
     },
     "braking100to0M": {
       "value": 34,

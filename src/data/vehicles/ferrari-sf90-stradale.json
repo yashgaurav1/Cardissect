@@ -24,20 +24,22 @@
     "lengthMM": {
       "value": 4710,
       "unit": "mm",
-      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "source": "https://www.auto-motor-und-sport.de/fahrbericht/ferrari-sf90-stradale-video-plug-in-hybrid-1000-ps-sportwagen-rennstrecke-fiorano/technische-daten/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "auto motor und sport: 4710 x 1972 x 1186 mm.",
+      "figureFound": true
     },
     "widthMM": {
       "value": 1972,
       "unit": "mm",
-      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "source": "https://www.auto-motor-und-sport.de/fahrbericht/ferrari-sf90-stradale-video-plug-in-hybrid-1000-ps-sportwagen-rennstrecke-fiorano/technische-daten/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "auto motor und sport: 4710 x 1972 x 1186 mm.",
+      "figureFound": true
     },
     "widthWithMirrorsMM": {
       "value": 2130,
@@ -51,20 +53,22 @@
     "heightMM": {
       "value": 1186,
       "unit": "mm",
-      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "source": "https://www.auto-motor-und-sport.de/fahrbericht/ferrari-sf90-stradale-video-plug-in-hybrid-1000-ps-sportwagen-rennstrecke-fiorano/technische-daten/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "auto motor und sport: 4710 x 1972 x 1186 mm.",
+      "figureFound": true
     },
     "wheelbaseMM": {
       "value": 2650,
       "unit": "mm",
-      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "source": "https://www.auto-motor-und-sport.de/fahrbericht/ferrari-sf90-stradale-video-plug-in-hybrid-1000-ps-sportwagen-rennstrecke-fiorano/technische-daten/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "auto motor und sport: 2650 mm.",
+      "figureFound": true
     },
     "trackFrontMM": {
       "value": 1679,
@@ -114,23 +118,23 @@
   },
   "mass": {
     "curbWeightDIN_KG": {
-      "value": 1570,
+      "value": null,
       "unit": "kg",
       "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
-      "confidence": "published",
-      "notes": "With lightweight Assetto Fiorano option",
+      "confidence": "estimated",
+      "notes": "No source found. The weight given by the maker is the dry weight.",
       "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "checkedAt": "2027-01-02"
     },
     "dryWeightKG": {
       "value": 1570,
       "unit": "kg",
-      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "source": "https://insideevs.com/news/352375/sf90-stradale-first-ferrari-plugin-hybrid/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "InsideEVs, Ferrari release: Dry weight 1570 kg.",
+      "figureFound": true
     },
     "weightDistributionFront": {
       "value": 45,
@@ -202,11 +206,12 @@
     "displacementCC": {
       "value": 3990,
       "unit": "cc",
-      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "source": "https://insideevs.com/news/352375/sf90-stradale-first-ferrari-plugin-hybrid/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "InsideEVs, Ferrari release: Total displacement 3990 cc.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 88,
@@ -241,21 +246,22 @@
     "redlineRPM": {
       "value": 8000,
       "unit": "rpm",
-      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "source": "https://insideevs.com/news/352375/sf90-stradale-first-ferrari-plugin-hybrid/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "InsideEVs, Ferrari release: Max. engine speed 8000 rpm.",
+      "figureFound": true
     },
     "peakPowerKW": {
       "value": 574,
       "unit": "kW",
-      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "source": "https://insideevs.com/news/352375/sf90-stradale-first-ferrari-plugin-hybrid/",
       "confidence": "published",
-      "notes": "780 cv ICE output alone",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "InsideEVs, Ferrari release: Maximum power output* 574 kW (780 cv).",
+      "figureFound": true
     },
     "peakPowerHP": {
       "value": 769,
@@ -278,11 +284,12 @@
     "peakTorqueNM": {
       "value": 800,
       "unit": "Nm",
-      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "source": "https://insideevs.com/news/352375/sf90-stradale-first-ferrari-plugin-hybrid/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "InsideEVs, Ferrari release: Max torque 800 Nm.",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 6000,
@@ -309,11 +316,12 @@
     "batteryGrossKWH": {
       "value": 7.9,
       "unit": "kWh",
-      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "source": "https://insideevs.com/news/352375/sf90-stradale-first-ferrari-plugin-hybrid/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "InsideEVs, Ferrari release: 7.9 kWh.",
+      "figureFound": true
     },
     "batteryNetKWH": {
       "value": 7.2,
@@ -327,12 +335,12 @@
     "combinedOutputPowerKW": {
       "value": 735,
       "unit": "kW",
-      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "source": "https://insideevs.com/news/352375/sf90-stradale-first-ferrari-plugin-hybrid/",
       "confidence": "published",
-      "notes": "1000 cv / 986 hp total combined hybrid output",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "InsideEVs, Ferrari release: 735 kW (1000 cv).",
+      "figureFound": true
     },
     "combinedOutputTorqueNM": {
       "value": 900,
@@ -473,29 +481,32 @@
     "acceleration0to100KMH": {
       "value": 2.5,
       "unit": "s",
-      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "source": "https://insideevs.com/news/352375/sf90-stradale-first-ferrari-plugin-hybrid/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "InsideEVs, Ferrari release: 0-100km/h in 2.5 sec.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
       "value": 6.7,
       "unit": "s",
-      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "source": "https://insideevs.com/news/352375/sf90-stradale-first-ferrari-plugin-hybrid/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "InsideEVs, Ferrari release: 0-200km/h in just 6.7 se.",
+      "figureFound": true
     },
     "topSpeedKMH": {
       "value": 340,
       "unit": "km/h",
-      "source": "https://www.ferrari.com/en-EN/auto/sf90-stradale",
+      "source": "https://insideevs.com/news/352375/sf90-stradale-first-ferrari-plugin-hybrid/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "InsideEVs, Ferrari release: 340 km/h (211 mph).",
+      "figureFound": true
     },
     "braking100to0M": {
       "value": 29.5,

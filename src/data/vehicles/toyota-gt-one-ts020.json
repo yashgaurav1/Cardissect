@@ -25,24 +25,22 @@
     "lengthMM": {
       "value": 4840,
       "unit": "mm",
-      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "source": "https://www.ultimatecarpage.com/spec/5919/Toyota-GT-One-Road-Car.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
-      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 4,840 mm.",
+      "figureFound": true
     },
     "widthMM": {
       "value": 2000,
       "unit": "mm",
-      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "source": "https://www.ultimatecarpage.com/spec/5919/Toyota-GT-One-Road-Car.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
-      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 2,000 mm.",
+      "figureFound": true
     },
     "widthWithMirrorsMM": {
       "value": 2060,
@@ -69,13 +67,12 @@
     "wheelbaseMM": {
       "value": 2800,
       "unit": "mm",
-      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "source": "https://www.ultimatecarpage.com/spec/5919/Toyota-GT-One-Road-Car.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
-      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 2,800 mm.",
+      "figureFound": true
     },
     "trackFrontMM": {
       "value": 1660,
@@ -233,15 +230,14 @@
     "bankAngleDeg": 90,
     "aspiration": "Twin-Turbo",
     "displacementCC": {
-      "value": 3576,
+      "value": 3579,
       "unit": "cc",
-      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "source": "https://www.ultimatecarpage.com/spec/5919/Toyota-GT-One-Road-Car.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
-      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 3,579 cc.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 86,
@@ -304,13 +300,12 @@
     "peakPowerHP": {
       "value": 600,
       "unit": "hp",
-      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "source": "https://www.ultimatecarpage.com/spec/5919/Toyota-GT-One-Road-Car.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
-      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 600 bhp / 448 kW.",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 6000,
@@ -324,15 +319,14 @@
       "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
     },
     "peakTorqueNM": {
-      "value": 649,
+      "value": 650,
       "unit": "Nm",
-      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "source": "https://www.ultimatecarpage.com/spec/5919/Toyota-GT-One-Road-Car.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/",
-      "notes": "Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page)."
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 650 Nm.",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 4800,
@@ -503,13 +497,12 @@
     "topSpeedKMH": {
       "value": 380,
       "unit": "km/h",
-      "source": "https://toyotagazooracing.com/wec/special/2019-2020/lemans-challenging-history-04/",
+      "source": "https://www.ultimatecarpage.com/spec/5919/Toyota-GT-One-Road-Car.html",
       "confidence": "published",
-      "notes": "Clocked at 380 km/h (236 mph) down the Mulsanne Straight at Le Mans | Official Toyota Gazoo Racing Le Mans heritage article (narrative; individual specs unchecked on this page).",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "previousSource": "https://toyotagazooracing.com/heritage/gt-one/"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 380 km/h (236 mph).",
+      "figureFound": true
     },
     "braking100to0M": {
       "value": 29.5,

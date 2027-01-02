@@ -26,18 +26,20 @@
       "unit": "mm",
       "source": "https://www.ferrari.com/en-EN/auto/laferrari",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari: Length 4702 mm.",
+      "figureFound": true
     },
     "widthMM": {
       "value": 1992,
       "unit": "mm",
       "source": "https://www.ferrari.com/en-EN/auto/laferrari",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari: Width 1992 mm.",
+      "figureFound": true
     },
     "widthWithMirrorsMM": {
       "value": 2110,
@@ -53,18 +55,20 @@
       "unit": "mm",
       "source": "https://www.ferrari.com/en-EN/auto/laferrari",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari: Height 1116 mm.",
+      "figureFound": true
     },
     "wheelbaseMM": {
       "value": 2650,
       "unit": "mm",
       "source": "https://www.ferrari.com/en-EN/auto/laferrari",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari: Wheelbase 2650 mm.",
+      "figureFound": true
     },
     "trackFrontMM": {
       "value": 1672,
@@ -204,9 +208,10 @@
       "unit": "cc",
       "source": "https://www.ferrari.com/en-EN/auto/laferrari",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari: Total displacement 6262 cc.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 94,
@@ -243,9 +248,10 @@
       "unit": "rpm",
       "source": "https://www.ferrari.com/en-EN/auto/laferrari",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari: Maximum revs 9250 rpm.",
+      "figureFound": true
     },
     "peakPowerKW": {
       "value": 588,
@@ -279,9 +285,10 @@
       "unit": "Nm",
       "source": "https://www.ferrari.com/en-EN/auto/laferrari",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari: V12 maximum torque 700Nm.",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 6750,
@@ -465,13 +472,14 @@
   },
   "performance": {
     "acceleration0to100KMH": {
-      "value": 2.6,
+      "value": 2.9,
       "unit": "s",
       "source": "https://www.ferrari.com/en-EN/auto/laferrari",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari: 2.9 sec 0-100 KM/H.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
       "value": 6.9,
@@ -487,9 +495,10 @@
       "unit": "km/h",
       "source": "https://www.ferrari.com/en-EN/auto/laferrari",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari: Maximum speed > 350 km/h.",
+      "figureFound": true
     },
     "braking100to0M": {
       "value": 30.5,

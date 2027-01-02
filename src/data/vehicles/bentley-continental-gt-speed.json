@@ -276,11 +276,12 @@
     "peakTorqueNM": {
       "value": 800,
       "unit": "Nm",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
+      "source": "https://www.audi.com/en/press-releases/the-new-continental-gt-speed-redefining-the-definitive-grand-tourer-16067",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Bentley release, on audi.com: 600 PS, 800 Nm.",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 2000,
@@ -307,11 +308,12 @@
     "batteryGrossKWH": {
       "value": 25.9,
       "unit": "kWh",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
+      "source": "https://www.audi.com/en/press-releases/the-new-continental-gt-speed-redefining-the-definitive-grand-tourer-16067",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Bentley release, on audi.com: 25.9 kWh.",
+      "figureFound": true
     },
     "batteryNetKWH": {
       "value": 21.8,
@@ -470,11 +472,12 @@
     "acceleration0to100KMH": {
       "value": 3.2,
       "unit": "s",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
+      "source": "https://www.bentleymedia.com/en/newsitem/1610",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Bentley: 0-100 km/h in 3.2 seconds.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
       "value": 10.4,
@@ -488,11 +491,12 @@
     "topSpeedKMH": {
       "value": 335,
       "unit": "km/h",
-      "source": "https://www.bentleymotors.com/en/models/continental-gt/continental-gt-speed.html",
+      "source": "https://www.bentleymedia.com/en/newsitem/1610",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Bentley: 335 km/h.",
+      "figureFound": true
     },
     "braking100to0M": {
       "value": 32.5,

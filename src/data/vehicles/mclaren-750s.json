@@ -24,20 +24,22 @@
     "lengthMM": {
       "value": 4569,
       "unit": "mm",
-      "source": "https://cars.mclaren.com/en/750s",
+      "source": "https://www.zawya.com/en/press-release/companies-news/the-new-mclaren-750s-peak-supercar-performance-pure-exhilaration-fui1us3j",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-20",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Zawya: 4,569 (180).",
+      "figureFound": true
     },
     "widthMM": {
       "value": 1930,
       "unit": "mm",
-      "source": "https://cars.mclaren.com/en/750s",
+      "source": "https://www.zawya.com/en/press-release/companies-news/the-new-mclaren-750s-peak-supercar-performance-pure-exhilaration-fui1us3j",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-20",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Zawya: Width, without mirrors, mm (inches) 1,930 (76).",
+      "figureFound": true
     },
     "widthWithMirrorsMM": {
       "value": 2161,
@@ -51,20 +53,22 @@
     "heightMM": {
       "value": 1196,
       "unit": "mm",
-      "source": "https://cars.mclaren.com/en/750s",
+      "source": "https://www.zawya.com/en/press-release/companies-news/the-new-mclaren-750s-peak-supercar-performance-pure-exhilaration-fui1us3j",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-20",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Zawya: 1,196 (47).",
+      "figureFound": true
     },
     "wheelbaseMM": {
       "value": 2670,
       "unit": "mm",
-      "source": "https://cars.mclaren.com/en/750s",
+      "source": "https://www.zawya.com/en/press-release/companies-news/the-new-mclaren-750s-peak-supercar-performance-pure-exhilaration-fui1us3j",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-20",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Zawya: 2,670 (105).",
+      "figureFound": true
     },
     "trackFrontMM": {
       "value": 1674,
@@ -116,20 +120,22 @@
     "curbWeightDIN_KG": {
       "value": 1389,
       "unit": "kg",
-      "source": "https://cars.mclaren.com/en/750s",
+      "source": "https://www.zawya.com/en/press-release/companies-news/the-new-mclaren-750s-peak-supercar-performance-pure-exhilaration-fui1us3j",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-20",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Zawya: coupe 1,389 (3,062).",
+      "figureFound": true
     },
     "dryWeightKG": {
       "value": 1277,
       "unit": "kg",
-      "source": "https://cars.mclaren.com/en/750s",
+      "source": "https://www.zawya.com/en/press-release/companies-news/the-new-mclaren-750s-peak-supercar-performance-pure-exhilaration-fui1us3j",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-20",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Zawya: coupe 1,277 (2,815).",
+      "figureFound": true
     },
     "weightDistributionFront": {
       "value": 42,
@@ -201,11 +207,12 @@
     "displacementCC": {
       "value": 3994,
       "unit": "cc",
-      "source": "https://cars.mclaren.com/en/750s",
+      "source": "https://www.zawya.com/en/press-release/companies-news/the-new-mclaren-750s-peak-supercar-performance-pure-exhilaration-fui1us3j",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-20",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Zawya: 3,994cc.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 93,
@@ -249,20 +256,22 @@
     "peakPowerKW": {
       "value": 552,
       "unit": "kW",
-      "source": "https://cars.mclaren.com/en/750s",
+      "source": "https://www.zawya.com/en/press-release/companies-news/the-new-mclaren-750s-peak-supercar-performance-pure-exhilaration-fui1us3j",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-20",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Zawya: 750 (740/552) @ 7,500rpm.",
+      "figureFound": true
     },
     "peakPowerHP": {
       "value": 740,
       "unit": "hp",
-      "source": "https://cars.mclaren.com/en/750s",
+      "source": "https://www.zawya.com/en/press-release/companies-news/the-new-mclaren-750s-peak-supercar-performance-pure-exhilaration-fui1us3j",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-20",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Zawya: 750 (740/552) @ 7,500rpm.",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 7500,
@@ -276,11 +285,12 @@
     "peakTorqueNM": {
       "value": 800,
       "unit": "Nm",
-      "source": "https://cars.mclaren.com/en/750s",
+      "source": "https://www.zawya.com/en/press-release/companies-news/the-new-mclaren-750s-peak-supercar-performance-pure-exhilaration-fui1us3j",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-20",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Zawya: 800 (590) @ 5,500rpm.",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 5500,
@@ -417,29 +427,32 @@
     "acceleration0to100KMH": {
       "value": 2.8,
       "unit": "s",
-      "source": "https://cars.mclaren.com/en/750s",
+      "source": "https://www.zawya.com/en/press-release/companies-news/the-new-mclaren-750s-peak-supercar-performance-pure-exhilaration-fui1us3j",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-20",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Zawya: 0-100km/h (0-62mph) – coupe and Spider 2.8 seconds.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
       "value": 7.2,
       "unit": "s",
-      "source": "https://cars.mclaren.com/en/750s",
+      "source": "https://www.zawya.com/en/press-release/companies-news/the-new-mclaren-750s-peak-supercar-performance-pure-exhilaration-fui1us3j",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-20",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Zawya: 0-200km/h (0-124mph) - coupe 7.2 seconds.",
+      "figureFound": true
     },
     "topSpeedKMH": {
       "value": 332,
       "unit": "km/h",
-      "source": "https://cars.mclaren.com/en/750s",
+      "source": "https://www.zawya.com/en/press-release/companies-news/the-new-mclaren-750s-peak-supercar-performance-pure-exhilaration-fui1us3j",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-20",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Zawya: 332 km/h (206 mph).",
+      "figureFound": true
     },
     "braking100to0M": {
       "value": 30,

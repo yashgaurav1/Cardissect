@@ -335,14 +335,14 @@
       "figureFound": "unchecked"
     },
     "batteryGrossKWH": {
-      "value": 24.8,
+      "value": 25,
       "unit": "kWh",
-      "source": "https://tourbillon.bugatti.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://newsroom.bugatti.com/press-releases/a-spark-of-genius",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Bugatti: 25kWh.",
+      "figureFound": true
     },
     "batteryNetKWH": {
       "value": 21,

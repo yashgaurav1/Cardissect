@@ -24,20 +24,22 @@
     "lengthMM": {
       "value": 4588,
       "unit": "mm",
-      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "source": "https://www.ultimatecarpage.com/spec/5457/McLaren-P1.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 4,588 mm.",
+      "figureFound": true
     },
     "widthMM": {
       "value": 1946,
       "unit": "mm",
-      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "source": "https://www.ultimatecarpage.com/spec/5457/McLaren-P1.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 1,946 mm.",
+      "figureFound": true
     },
     "widthWithMirrorsMM": {
       "value": 2144,
@@ -60,11 +62,12 @@
     "wheelbaseMM": {
       "value": 2670,
       "unit": "mm",
-      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "source": "https://www.ultimatecarpage.com/spec/5457/McLaren-P1.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 2,670 mm.",
+      "figureFound": true
     },
     "trackFrontMM": {
       "value": 1658,
@@ -125,11 +128,12 @@
     "dryWeightKG": {
       "value": 1395,
       "unit": "kg",
-      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "source": "https://www.ultimatecarpage.com/spec/5457/McLaren-P1.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 1,395 kilo.",
+      "figureFound": true
     },
     "weightDistributionFront": {
       "value": 43,
@@ -202,11 +206,12 @@
     "displacementCC": {
       "value": 3799,
       "unit": "cc",
-      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "source": "https://www.ultimatecarpage.com/spec/5457/McLaren-P1.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 3,799 cc.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 93,
@@ -250,20 +255,22 @@
     "peakPowerKW": {
       "value": 542,
       "unit": "kW",
-      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "source": "https://www.ultimatecarpage.com/spec/5457/McLaren-P1.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 727 bhp / 542 kW.",
+      "figureFound": true
     },
     "peakPowerHP": {
       "value": 727,
       "unit": "hp",
-      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "source": "https://www.ultimatecarpage.com/spec/5457/McLaren-P1.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 727 bhp / 542 kW.",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 7500,
@@ -277,11 +284,12 @@
     "peakTorqueNM": {
       "value": 720,
       "unit": "Nm",
-      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "source": "https://www.ultimatecarpage.com/spec/5457/McLaren-P1.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 720 Nm / 531 ft lbs.",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 4000,
@@ -326,11 +334,12 @@
     "combinedOutputPowerKW": {
       "value": 674,
       "unit": "kW",
-      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "source": "https://www.ultimatecarpage.com/spec/5457/McLaren-P1.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 903 bhp / 674 kW.",
+      "figureFound": true
     },
     "combinedOutputTorqueNM": {
       "value": 900,
@@ -467,29 +476,32 @@
     "acceleration0to100KMH": {
       "value": 2.8,
       "unit": "s",
-      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "source": "https://www.autocarindia.com/car-news/mclaren-p1-tech-specs-revealed-361464",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Autocar India: 0-100kph in just 2.8.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
       "value": 6.8,
       "unit": "s",
-      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "source": "https://www.autocarindia.com/car-news/mclaren-p1-tech-specs-revealed-361464",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Autocar India: 0-200kph in 6.8 seconds.",
+      "figureFound": true
     },
     "topSpeedKMH": {
       "value": 350,
       "unit": "km/h",
-      "source": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "source": "https://www.ultimatecarpage.com/spec/5457/McLaren-P1.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 350 km/h (217 mph).",
+      "figureFound": true
     },
     "braking100to0M": {
       "value": 30.2,

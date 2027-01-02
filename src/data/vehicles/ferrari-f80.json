@@ -24,11 +24,12 @@
     "lengthMM": {
       "value": 4840,
       "unit": "mm",
-      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "source": "https://www.carexpert.com.au/car-news/ferrari-f80-1200hp-v6-hybrid-technical-details-explained",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "CarExpert: 4840 mm.",
+      "figureFound": true
     },
     "widthMM": {
       "value": 2060,
@@ -51,20 +52,22 @@
     "heightMM": {
       "value": 1138,
       "unit": "mm",
-      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "source": "https://www.carexpert.com.au/car-news/ferrari-f80-1200hp-v6-hybrid-technical-details-explained",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "CarExpert: 1138mm.",
+      "figureFound": true
     },
     "wheelbaseMM": {
       "value": 2665,
       "unit": "mm",
-      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "source": "https://www.carexpert.com.au/car-news/ferrari-f80-1200hp-v6-hybrid-technical-details-explained",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "CarExpert: Wheelbase 2665mm.",
+      "figureFound": true
     },
     "trackFrontMM": {
       "value": 1701,
@@ -114,22 +117,23 @@
   },
   "mass": {
     "curbWeightDIN_KG": {
-      "value": 1525,
+      "value": null,
       "unit": "kg",
       "source": "https://www.ferrari.com/en-EN/auto/f80",
-      "confidence": "published",
+      "confidence": "estimated",
       "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "checkedAt": "2027-01-02",
+      "notes": "No source found. The weight given by the maker is the dry weight."
     },
     "dryWeightKG": {
-      "value": 1420,
+      "value": 1525,
       "unit": "kg",
-      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "source": "https://www.carexpert.com.au/car-news/ferrari-f80-1200hp-v6-hybrid-technical-details-explained",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "CarExpert: 1525kg dry weight.",
+      "figureFound": true
     },
     "weightDistributionFront": {
       "value": 42.2,
@@ -203,11 +207,12 @@
     "displacementCC": {
       "value": 2992,
       "unit": "cc",
-      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "source": "https://www.motor1.com/news/737736/ferrari-f80-hypercar-debut-information-engine-price/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Motor1: 2,992 cm3.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 88,
@@ -278,11 +283,12 @@
     "peakTorqueNM": {
       "value": 850,
       "unit": "Nm",
-      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "source": "https://www.motor1.com/news/737736/ferrari-f80-hypercar-debut-information-engine-price/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Motor1: 850 Nm at 5,5.",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 5550,
@@ -307,13 +313,14 @@
       "figureFound": "unchecked"
     },
     "batteryGrossKWH": {
-      "value": 2.3,
+      "value": 2.28,
       "unit": "kWh",
-      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "source": "https://www.carexpert.com.au/car-news/ferrari-f80-1200hp-v6-hybrid-technical-details-explained",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "CarExpert: 2.28kWh.",
+      "figureFound": true
     },
     "batteryNetKWH": {
       "value": 2.1,
@@ -472,20 +479,22 @@
     "topSpeedKMH": {
       "value": 350,
       "unit": "km/h",
-      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "source": "https://www.carexpert.com.au/car-news/ferrari-f80-1200hp-v6-hybrid-technical-details-explained",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "CarExpert: 350km/h.",
+      "figureFound": true
     },
     "acceleration0to100KMH": {
       "value": 2.15,
       "unit": "s",
-      "source": "https://www.ferrari.com/en-EN/auto/f80",
+      "source": "https://www.carexpert.com.au/car-news/ferrari-f80-1200hp-v6-hybrid-technical-details-explained",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "CarExpert: 0-100km/h acceleration time of just 2.15 seconds.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
       "value": 5.75,

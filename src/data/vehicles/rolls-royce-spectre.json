@@ -22,22 +22,24 @@
   },
   "dimensions": {
     "lengthMM": {
-      "value": 5475,
+      "value": 5453,
       "unit": "mm",
-      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "source": "https://www.press.rolls-roycemotorcars.com/rolls-royce-motor-cars-pressclub/article/detail/T0404820EN",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Rolls-Royce: Vehicle length 5453 mm.",
+      "figureFound": true
     },
     "widthMM": {
       "value": 2080,
       "unit": "mm",
-      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "source": "https://www.press.rolls-roycemotorcars.com/rolls-royce-motor-cars-pressclub/article/detail/T0404820EN",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Rolls-Royce: Vehicle width 2080 mm.",
+      "figureFound": true
     },
     "widthWithMirrorsMM": {
       "value": 2144,
@@ -49,22 +51,24 @@
       "figureFound": "unchecked"
     },
     "heightMM": {
-      "value": 1573,
+      "value": 1559,
       "unit": "mm",
-      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "source": "https://www.press.rolls-roycemotorcars.com/rolls-royce-motor-cars-pressclub/article/detail/T0404820EN",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Rolls-Royce: Vehicle height (unladen) 1559 mm.",
+      "figureFound": true
     },
     "wheelbaseMM": {
       "value": 3210,
       "unit": "mm",
-      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "source": "https://www.press.rolls-roycemotorcars.com/rolls-royce-motor-cars-pressclub/article/detail/T0404820EN",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Rolls-Royce: Wheelbase 3210 mm.",
+      "figureFound": true
     },
     "trackFrontMM": {
       "value": 1704,
@@ -94,7 +98,7 @@
       "figureFound": "unchecked"
     },
     "overhangFrontMM": {
-      "value": 1085,
+      "value": 1074,
       "unit": "mm",
       "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
       "confidence": "derived",
@@ -103,7 +107,7 @@
       "figureFound": "unchecked"
     },
     "overhangRearMM": {
-      "value": 1180,
+      "value": 1169,
       "unit": "mm",
       "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
       "confidence": "derived",
@@ -114,13 +118,14 @@
   },
   "mass": {
     "curbWeightDIN_KG": {
-      "value": 2890,
+      "value": 2975,
       "unit": "kg",
-      "source": "https://www.rolls-roycemotorcars.com/en_GB/showroom/spectre.html",
+      "source": "https://www.press.rolls-roycemotorcars.com/rolls-royce-motor-cars-pressclub/article/detail/T0404820EN",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Rolls-Royce: Kerb weight 2975 kg.",
+      "figureFound": true
     },
     "dryWeightKG": {
       "value": 2815,

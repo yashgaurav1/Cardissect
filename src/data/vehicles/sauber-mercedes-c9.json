@@ -24,20 +24,22 @@
     "lengthMM": {
       "value": 4800,
       "unit": "mm",
-      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "source": "https://www.ultimatecarpage.com/spec/766/Sauber-Mercedes-C9.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 4,800 mm.",
+      "figureFound": true
     },
     "widthMM": {
       "value": 1980,
       "unit": "mm",
-      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "source": "https://www.ultimatecarpage.com/spec/766/Sauber-Mercedes-C9.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 1,980 mm.",
+      "figureFound": true
     },
     "widthWithMirrorsMM": {
       "value": 2040,
@@ -51,20 +53,22 @@
     "heightMM": {
       "value": 1070,
       "unit": "mm",
-      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "source": "https://www.ultimatecarpage.com/spec/766/Sauber-Mercedes-C9.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 1,070 mm.",
+      "figureFound": true
     },
     "wheelbaseMM": {
       "value": 2700,
       "unit": "mm",
-      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "source": "https://www.ultimatecarpage.com/spec/766/Sauber-Mercedes-C9.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 2,700 mm.",
+      "figureFound": true
     },
     "trackFrontMM": {
       "value": 1600,
@@ -116,12 +120,12 @@
     "curbWeightDIN_KG": {
       "value": 905,
       "unit": "kg",
-      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "source": "https://www.ultimatecarpage.com/spec/766/Sauber-Mercedes-C9.html",
       "confidence": "published",
-      "notes": "Built exactly to the FIA Group C minimum homologation mass limit of 900 kg (905 kg with fluids)",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 905 kilo.",
+      "figureFound": true
     },
     "dryWeightKG": {
       "value": 870,
@@ -201,11 +205,12 @@
     "displacementCC": {
       "value": 4973,
       "unit": "cc",
-      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "source": "https://www.ultimatecarpage.com/spec/766/Sauber-Mercedes-C9.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 4,973 cc.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 96.5,
@@ -249,21 +254,22 @@
     "peakPowerKW": {
       "value": 537,
       "unit": "kW",
-      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "source": "https://www.ultimatecarpage.com/spec/766/Sauber-Mercedes-C9.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 720 bhp / 537 kW.",
+      "figureFound": true
     },
     "peakPowerHP": {
       "value": 720,
       "unit": "hp",
-      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "source": "https://www.ultimatecarpage.com/spec/766/Sauber-Mercedes-C9.html",
       "confidence": "published",
-      "notes": "Race trim output at 1.2 bar boost (up to 800 hp in 1.6 bar qualifying trim)",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 720 bhp / 537 kW.",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 7000,
@@ -277,11 +283,12 @@
     "peakTorqueNM": {
       "value": 810,
       "unit": "Nm",
-      "source": "https://media.mercedes-benz.com/article/mercedes-benz-c9-group-c",
+      "source": "https://www.ultimatecarpage.com/spec/766/Sauber-Mercedes-C9.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 810 Nm.",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 3500,

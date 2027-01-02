@@ -24,20 +24,22 @@
     "lengthMM": {
       "value": 4505,
       "unit": "mm",
-      "source": "https://global.toyota/en/newsroom/lexus/",
+      "source": "https://global.toyota/en/detail/308263",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Toyota: 4,505/1,895/1,220 mm.",
+      "figureFound": true
     },
     "widthMM": {
       "value": 1895,
       "unit": "mm",
-      "source": "https://global.toyota/en/newsroom/lexus/",
+      "source": "https://global.toyota/en/detail/308263",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Toyota: 4,505/1,895/1,220 mm.",
+      "figureFound": true
     },
     "widthWithMirrorsMM": {
       "value": 2015,
@@ -51,20 +53,22 @@
     "heightMM": {
       "value": 1220,
       "unit": "mm",
-      "source": "https://global.toyota/en/newsroom/lexus/",
+      "source": "https://global.toyota/en/detail/308263",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Toyota: 4,505/1,895/1,220 mm.",
+      "figureFound": true
     },
     "wheelbaseMM": {
       "value": 2605,
       "unit": "mm",
-      "source": "https://global.toyota/en/newsroom/lexus/",
+      "source": "https://global.toyota/en/detail/308263",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Toyota: 2,605 mm.",
+      "figureFound": true
     },
     "trackFrontMM": {
       "value": 1580,
@@ -116,11 +120,12 @@
     "curbWeightDIN_KG": {
       "value": 1480,
       "unit": "kg",
-      "source": "https://global.toyota/en/newsroom/lexus/",
+      "source": "https://global.toyota/en/detail/308263",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Toyota: Vehicle weight 1,480 kg.",
+      "figureFound": true
     },
     "dryWeightKG": {
       "value": 1380,
@@ -202,11 +207,12 @@
     "displacementCC": {
       "value": 4805,
       "unit": "cc",
-      "source": "https://global.toyota/en/newsroom/lexus/",
+      "source": "https://global.toyota/en/detail/308263",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Toyota: 4,805 cc.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 88,
@@ -241,29 +247,32 @@
     "redlineRPM": {
       "value": 9000,
       "unit": "rpm",
-      "source": "https://global.toyota/en/newsroom/lexus/",
+      "source": "https://media.lexus.co.uk/gazoo-racing-lexus-lfa/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Lexus: 9,000rpm red line.",
+      "figureFound": true
     },
     "peakPowerKW": {
       "value": 412,
       "unit": "kW",
-      "source": "https://global.toyota/en/newsroom/lexus/",
+      "source": "https://global.toyota/en/detail/308263",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Toyota: 412kW (560PS).",
+      "figureFound": true
     },
     "peakPowerHP": {
       "value": 552,
       "unit": "hp",
-      "source": "https://global.toyota/en/newsroom/lexus/",
+      "source": "https://media.lexus.co.uk/gazoo-racing-lexus-lfa/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Lexus: 552bhp.",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 8700,
@@ -277,11 +286,12 @@
     "peakTorqueNM": {
       "value": 480,
       "unit": "Nm",
-      "source": "https://global.toyota/en/newsroom/lexus/",
+      "source": "https://global.toyota/en/detail/308263",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Toyota: 480N-m.",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 6800,
@@ -414,11 +424,12 @@
     "acceleration0to100KMH": {
       "value": 3.7,
       "unit": "s",
-      "source": "https://global.toyota/en/newsroom/lexus/",
+      "source": "https://global.toyota/en/detail/308263",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Toyota: Acceleration 0-100km/h 3.7 sec.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
       "value": 11.4,
@@ -432,11 +443,12 @@
     "topSpeedKMH": {
       "value": 325,
       "unit": "km/h",
-      "source": "https://global.toyota/en/newsroom/lexus/",
+      "source": "https://global.toyota/en/detail/308263",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Toyota: Maximum speed 325km/h.",
+      "figureFound": true
     },
     "braking100to0M": {
       "value": 31.5,

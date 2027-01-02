@@ -24,11 +24,12 @@
     "lengthMM": {
       "value": 4635,
       "unit": "mm",
-      "source": "https://cars.mclaren.com/en/w1",
+      "source": "https://www.automotiveworld.com/news-releases/new-mclaren-w1-the-real-supercar/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Automotive World: 4635 (182).",
+      "figureFound": true
     },
     "widthMM": {
       "value": 2074,
@@ -51,20 +52,22 @@
     "heightMM": {
       "value": 1182,
       "unit": "mm",
-      "source": "https://cars.mclaren.com/en/w1",
+      "source": "https://www.automotiveworld.com/news-releases/new-mclaren-w1-the-real-supercar/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Automotive World: 1182 (47).",
+      "figureFound": true
     },
     "wheelbaseMM": {
       "value": 2680,
       "unit": "mm",
-      "source": "https://cars.mclaren.com/en/w1",
+      "source": "https://www.automotiveworld.com/news-releases/new-mclaren-w1-the-real-supercar/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Automotive World: 2680 (106).",
+      "figureFound": true
     },
     "trackFrontMM": {
       "value": 1720,
@@ -125,11 +128,12 @@
     "dryWeightKG": {
       "value": 1399,
       "unit": "kg",
-      "source": "https://cars.mclaren.com/en/w1",
+      "source": "https://www.automotiveworld.com/news-releases/new-mclaren-w1-the-real-supercar/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Automotive World: 1399 (3084).",
+      "figureFound": true
     },
     "weightDistributionFront": {
       "value": 43,
@@ -203,11 +207,12 @@
     "displacementCC": {
       "value": 3988,
       "unit": "cc",
-      "source": "https://cars.mclaren.com/en/w1",
+      "source": "https://www.automotiveworld.com/news-releases/new-mclaren-w1-the-real-supercar/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Automotive World: 3988cc.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 83,
@@ -242,29 +247,32 @@
     "redlineRPM": {
       "value": 9200,
       "unit": "rpm",
-      "source": "https://cars.mclaren.com/en/w1",
+      "source": "https://www.automotiveworld.com/news-releases/new-mclaren-w1-the-real-supercar/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Automotive World: revving to 9,200 RPM.",
+      "figureFound": true
     },
     "peakPowerKW": {
-      "value": 682,
+      "value": 683,
       "unit": "kW",
-      "source": "https://cars.mclaren.com/en/w1",
+      "source": "https://www.automotiveworld.com/news-releases/new-mclaren-w1-the-real-supercar/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Automotive World: 928 (916/683) from petrol engine.",
+      "figureFound": true
     },
     "peakPowerHP": {
-      "value": 928,
+      "value": 916,
       "unit": "hp",
-      "source": "https://cars.mclaren.com/en/w1",
+      "source": "https://www.automotiveworld.com/news-releases/new-mclaren-w1-the-real-supercar/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Automotive World: 928 (916/683) from petrol engine.",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 9200,
@@ -278,11 +286,12 @@
     "peakTorqueNM": {
       "value": 900,
       "unit": "Nm",
-      "source": "https://cars.mclaren.com/en/w1",
+      "source": "https://www.automotiveworld.com/news-releases/new-mclaren-w1-the-real-supercar/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Automotive World: 900 (664) from petrol engine.",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 6000,
@@ -309,11 +318,12 @@
     "batteryGrossKWH": {
       "value": 1.384,
       "unit": "kWh",
-      "source": "https://cars.mclaren.com/en/w1",
+      "source": "https://www.automotiveworld.com/news-releases/new-mclaren-w1-the-real-supercar/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Automotive World: Battery capacity (KWh) 1.384.",
+      "figureFound": true
     },
     "batteryNetKWH": {
       "value": 1.25,
@@ -327,11 +337,12 @@
     "combinedOutputPowerKW": {
       "value": 938,
       "unit": "kW",
-      "source": "https://cars.mclaren.com/en/w1",
+      "source": "https://www.automotiveworld.com/news-releases/new-mclaren-w1-the-real-supercar/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Automotive World: 1275 (1258/938).",
+      "figureFound": true
     },
     "combinedOutputTorqueNM": {
       "value": 1340,
@@ -472,29 +483,32 @@
     "topSpeedKMH": {
       "value": 350,
       "unit": "km/h",
-      "source": "https://cars.mclaren.com/en/w1",
+      "source": "https://www.automotiveworld.com/news-releases/new-mclaren-w1-the-real-supercar/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Automotive World: 350 (217) (electronically limited).",
+      "figureFound": true
     },
     "acceleration0to100KMH": {
       "value": 2.7,
       "unit": "s",
-      "source": "https://cars.mclaren.com/en/w1",
+      "source": "https://www.automotiveworld.com/news-releases/new-mclaren-w1-the-real-supercar/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Automotive World: 0-100km/h (0-62mph) 2.7 seconds.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
       "value": 5.8,
       "unit": "s",
-      "source": "https://cars.mclaren.com/en/w1",
+      "source": "https://www.automotiveworld.com/news-releases/new-mclaren-w1-the-real-supercar/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren release, on Automotive World: 0-200km/h (0-124mph) 5.8 seconds.",
+      "figureFound": true
     },
     "braking100to0M": {
       "value": 29,

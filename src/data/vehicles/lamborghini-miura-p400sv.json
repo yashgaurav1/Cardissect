@@ -24,22 +24,22 @@
     "lengthMM": {
       "value": 4390,
       "unit": "mm",
-      "source": "https://media.lamborghini.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ultimatecarpage.com/spec/2314/Lamborghini-Miura-P400-SV.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 4,390 mm.",
+      "figureFound": true
     },
     "widthMM": {
       "value": 1780,
       "unit": "mm",
-      "source": "https://media.lamborghini.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ultimatecarpage.com/spec/2314/Lamborghini-Miura-P400-SV.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 1,780 mm.",
+      "figureFound": true
     },
     "widthWithMirrorsMM": {
       "value": 1860,
@@ -64,12 +64,12 @@
     "wheelbaseMM": {
       "value": 2504,
       "unit": "mm",
-      "source": "https://media.lamborghini.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ultimatecarpage.com/spec/2314/Lamborghini-Miura-P400-SV.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 2,504 mm.",
+      "figureFound": true
     },
     "trackFrontMM": {
       "value": 1412,
@@ -126,12 +126,12 @@
     "curbWeightDIN_KG": {
       "value": 1245,
       "unit": "kg",
-      "source": "https://media.lamborghini.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ultimatecarpage.com/spec/2314/Lamborghini-Miura-P400-SV.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 1,245 kilo.",
+      "figureFound": true
     },
     "dryWeightKG": {
       "value": 1160,
@@ -219,12 +219,12 @@
     "displacementCC": {
       "value": 3929,
       "unit": "cc",
-      "source": "https://cars.bonhams.com/auction/25101/lot/66/1971-lamborghini-miura-sv-chassis-no-4976-engine-no-30692-see-text/",
+      "source": "https://www.ultimatecarpage.com/spec/2314/Lamborghini-Miura-P400-SV.html",
       "confidence": "published",
       "sourceStatus": "live",
       "checkedAt": "2027-01-02",
-      "notes": "Bonhams Cars: 3,929cc DOHC Split-Sump V12 Engine.",
-      "figureFound": "unchecked"
+      "notes": "Ultimatecarpage: 3,929 cc.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 82,
@@ -270,24 +270,24 @@
       "figureFound": "unchecked"
     },
     "peakPowerKW": {
-      "value": 283,
+      "value": 287,
       "unit": "kW",
-      "source": "https://www.lamborghini.com/en-en/history/miura",
+      "source": "https://www.ultimatecarpage.com/spec/2314/Lamborghini-Miura-P400-SV.html",
       "confidence": "published",
       "sourceStatus": "live",
       "checkedAt": "2027-01-02",
-      "notes": "Automobili Lamborghini S.p.A.: SV saw power increase again, to 385 CV at 7,850rpm.",
-      "figureFound": "unchecked"
+      "notes": "Ultimatecarpage: 385 bhp / 287 kW.",
+      "figureFound": true
     },
     "peakPowerHP": {
-      "value": 380,
+      "value": 385,
       "unit": "hp",
-      "source": "https://media.lamborghini.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ultimatecarpage.com/spec/2314/Lamborghini-Miura-P400-SV.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 385 bhp / 287 kW.",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 7850,
@@ -300,14 +300,14 @@
       "figureFound": "unchecked"
     },
     "peakTorqueNM": {
-      "value": 400,
+      "value": 399,
       "unit": "Nm",
-      "source": "https://media.lamborghini.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ultimatecarpage.com/spec/2314/Lamborghini-Miura-P400-SV.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 399 Nm.",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 5750,
@@ -464,12 +464,12 @@
     "topSpeedKMH": {
       "value": 290,
       "unit": "km/h",
-      "source": "https://media.lamborghini.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ultimatecarpage.com/spec/2314/Lamborghini-Miura-P400-SV.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 290 km/h (180 mph).",
+      "figureFound": true
     },
     "braking100to0M": {
       "value": 39.5,

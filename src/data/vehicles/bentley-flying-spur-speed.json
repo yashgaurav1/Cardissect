@@ -311,11 +311,12 @@
     "batteryGrossKWH": {
       "value": 25.9,
       "unit": "kWh",
-      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "source": "https://www.motoringresearch.com/car-news/new-2024-bentley-flying-spur-speed/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Motoring Research: 25.9kWh.",
+      "figureFound": true
     },
     "batteryNetKWH": {
       "value": 21.8,
@@ -475,11 +476,12 @@
     "acceleration0to100KMH": {
       "value": 3.5,
       "unit": "s",
-      "source": "https://www.bentleymedia.com/en/models/flying-spur",
+      "source": "https://www.motoringresearch.com/car-news/new-2024-bentley-flying-spur-speed/",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Motoring Research: 0-62mph in just 3.5 seconds.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
       "value": 11,

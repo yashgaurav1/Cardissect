@@ -60,11 +60,12 @@
     "wheelbaseMM": {
       "value": 2718,
       "unit": "mm",
-      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "source": "https://www.ultimatecarpage.com/spec/352/McLaren-F1-GTR.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 2,718 mm.",
+      "figureFound": true
     },
     "trackFrontMM": {
       "value": 1568,
@@ -114,14 +115,14 @@
   },
   "mass": {
     "curbWeightDIN_KG": {
-      "value": 1050,
+      "value": 1012,
       "unit": "kg",
-      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "source": "https://www.ultimatecarpage.com/spec/352/McLaren-F1-GTR.html",
       "confidence": "published",
-      "notes": "Exact Le Mans scrutineering weight achieved by stripping all sound insulation, passenger seats and convenience systems",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 1,012 kilo.",
+      "figureFound": true
     },
     "dryWeightKG": {
       "value": 940,
@@ -200,11 +201,12 @@
     "displacementCC": {
       "value": 6064,
       "unit": "cc",
-      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "source": "https://www.ultimatecarpage.com/spec/352/McLaren-F1-GTR.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 6,064 cc.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 86,
@@ -247,22 +249,24 @@
       "figureFound": "unchecked"
     },
     "peakPowerKW": {
-      "value": 447,
+      "value": 448,
       "unit": "kW",
-      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "source": "https://www.ultimatecarpage.com/spec/352/McLaren-F1-GTR.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 600 bhp / 448 kW.",
+      "figureFound": true
     },
     "peakPowerHP": {
       "value": 600,
       "unit": "hp",
-      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "source": "https://www.ultimatecarpage.com/spec/352/McLaren-F1-GTR.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 600 bhp / 448 kW.",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 7500,
@@ -276,11 +280,12 @@
     "peakTorqueNM": {
       "value": 651,
       "unit": "Nm",
-      "source": "https://cars.mclaren.com/en/legacy/mclaren-f1-gtr",
+      "source": "https://www.ultimatecarpage.com/spec/352/McLaren-F1-GTR.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 651 Nm.",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 5600,

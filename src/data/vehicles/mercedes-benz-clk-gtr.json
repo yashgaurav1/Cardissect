@@ -60,11 +60,12 @@
     "wheelbaseMM": {
       "value": 2670,
       "unit": "mm",
-      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "source": "https://www.ultimatecarpage.com/spec/365/Mercedes-Benz-CLK-GTR-Coupe.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 2,670 mm.",
+      "figureFound": true
     },
     "trackFrontMM": {
       "value": 1580,
@@ -200,11 +201,12 @@
     "displacementCC": {
       "value": 6898,
       "unit": "cc",
-      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "source": "https://www.ultimatecarpage.com/spec/365/Mercedes-Benz-CLK-GTR-Coupe.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 6,898 cc.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 89,
@@ -257,11 +259,12 @@
     "peakPowerHP": {
       "value": 612,
       "unit": "hp",
-      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "source": "https://www.ultimatecarpage.com/spec/365/Mercedes-Benz-CLK-GTR-Coupe.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 612 bhp / 457 kW.",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 6800,
@@ -275,11 +278,12 @@
     "peakTorqueNM": {
       "value": 770,
       "unit": "Nm",
-      "source": "https://media.mercedes-benz.com/article/mercedes-benz-clk-gtr-w297",
+      "source": "https://www.ultimatecarpage.com/spec/365/Mercedes-Benz-CLK-GTR-Coupe.html",
       "confidence": "published",
-      "sourceStatus": "reachable",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ultimatecarpage: 770 Nm.",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 5250,
