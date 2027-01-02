@@ -16,10 +16,13 @@ function tyrePull(slip: number, peak: number): number {
   return Math.sin(CURVE * Math.atan((Math.tan(Math.PI / 2 / CURVE) * slip) / peak));
 }
 
+/** Sideways grip over the real tyre's: it comes in with speed, so the car stays calm at walking pace and turns hard where corners need it. */
+export const extraGrip = (cfg: DrivingVehicleConfig, speedMS: number) => 1 + (cfg.cornerGrip - 1) * clamp((speedMS - 7) / 13, 0.15, 1);
+
 /** The most the front wheels can usefully turn at a speed: the corner the tyres can hold, plus their best slip angle. */
 export function steerLimit(cfg: DrivingVehicleConfig, speedMS: number): number {
   const v2 = Math.max(1, speedMS * speedMS);
-  return Math.min((cfg.maxSteerDeg * Math.PI) / 180, (cfg.wheelbaseM * cfg.tyreMu * G) / v2 + PEAK.front * 1.05);
+  return Math.min((cfg.maxSteerDeg * Math.PI) / 180, (cfg.wheelbaseM * cfg.tyreMu * extraGrip(cfg, speedMS) * G) / v2 + PEAK.front * 1.05);
 }
 
 /** Changes gear, or keeps a change going. Returns the share of drive that gets through. */
@@ -62,12 +65,16 @@ function slice(s: VehicleDynamicState, input: VehicleControlInput, cfg: DrivingV
   const loadR = Math.max(cfg.massKG * G * 0.12, cfg.massKG * G * (1 - front) + wings * 0.58 + moved);
   const grip = cfg.tyreMu * (s.surface === 'grass' ? 0.5 : s.surface === 'kerb' ? 0.95 : 1) * (1 - s.damage.suspension * 0.12);
   const [holdF, holdR] = [grip * loadF, grip * 1.1 * loadR];
+  const extra = extraGrip(cfg, speed); // over the real tyre, sideways and under braking only
+  const sport = cfg.cornerGrip > 1;
 
   // Steering. When the tail steps out the wheel eases towards the slide, as a driver's hands would
   const drift = speed > 4 && u > 0 ? Math.atan2(v, u) : 0;
   const catching = Math.sign(drift) * Math.max(0, Math.abs(drift) - 0.07) * (handbrake ? 0.2 : 0.75);
   const most = (cfg.maxSteerDeg * Math.PI) / 180;
-  const wanted = clamp(clamp(input.steer, -1, 1) * steerLimit(cfg, speed) + catching + s.damage.alignmentPullRad, -most, most);
+  let wanted = clamp(clamp(input.steer, -1, 1) * steerLimit(cfg, speed) + catching + s.damage.alignmentPullRad, -most, most);
+  // Against a rail the wheel cannot turn any further into it
+  if (off > road.sample.barrierHalf - SIDE_M - 0.05 && wanted * road.lateral < 0) wanted *= 0.15;
   s.steerAngleRad += (wanted - s.steerAngleRad) * Math.min(1, h * 16);
 
   const roll = Math.max(3, Math.abs(u));
@@ -88,6 +95,8 @@ function slice(s: VehicleDynamicState, input: VehicleControlInput, cfg: DrivingV
     const through = gearbox(s, cfg, u, throttle, h);
     const nearTop = clamp((cfg.topSpeedKMH / 3.6 - u) / 1.2, 0, 1);
     push = wheelForce(cfg, s.gear, u, throttle) * launchShare(cfg.launchScale, u) * through * nearTop * (1 - Math.min(0.28, s.damage.front * 0.16 + s.damage.suspension * 0.14));
+    // In sport the engine eases while the front tyres are at their limit, so a held throttle does not carry the car wide
+    if (sport && !handbrake && u > 12) push *= 1 - 0.8 * Math.min(1, (u - 12) / 8) * clamp((Math.abs(slipF) / PEAK.front - 0.7) / 0.5, 0, 1);
     if (throttle < 0.04 && u > 2) push = -cfg.massKG * (cfg.powertrain === 'EV' ? 1.1 : 0.35 + (0.5 * s.rpm) / cfg.redlineRPM);
   }
   const toFront = cfg.drivetrain === 'FWD' ? 1 : cfg.drivetrain === 'AWD' ? 0.4 : 0;
@@ -104,16 +113,18 @@ function slice(s: VehicleDynamicState, input: VehicleControlInput, cfg: DrivingV
 
   if (!backing && brake > 0 && Math.abs(u) > 0.05) {
     const ask = brake * 1.08 * Math.sign(u);
+    const bite = 1 + (extra - 1) * 0.45;
     if (brake > 0.92 && speed > 8) s.absActive = true;
-    alongF -= Math.min(Math.abs(ask), 0.96) * Math.sign(u) * holdF * Math.max(0.55, spare(pullF));
-    alongR -= Math.min(Math.abs(ask), 0.62) * Math.sign(u) * holdR * Math.max(0.2, spare(pullR));
+    alongF -= Math.min(Math.abs(ask), 0.96) * Math.sign(u) * holdF * bite * Math.max(0.55, spare(pullF));
+    alongR -= Math.min(Math.abs(ask), 0.62) * Math.sign(u) * holdR * bite * Math.max(0.2, spare(pullR));
   }
   if (handbrake && speed > 0.3) alongR = -Math.sign(u) * holdR * 0.7;
 
-  // Each tyre shares its grip between the two directions
-  const left = (along: number, hold: number) => Math.sqrt(Math.max(0.1, 1 - Math.min(1, Math.abs(along) / Math.max(1, hold * Math.max(1, launch))) ** 2));
-  const sideF = -pullF * holdF * left(alongF, holdF);
-  const sideR = -pullR * holdR * left(alongR, holdR) * (handbrake ? 0.45 : 1);
+  // Each tyre shares its grip between the two directions. In sport the wheel still answers while the driver brakes
+  const least = sport ? 0.62 : 0.1;
+  const left = (along: number, hold: number) => Math.sqrt(Math.max(least, 1 - Math.min(1, Math.abs(along) / Math.max(1, hold * Math.max(1, launch))) ** 2));
+  const sideF = -pullF * holdF * extra * left(alongF, holdF);
+  const sideR = -pullR * holdR * extra * left(alongR, holdR) * (handbrake ? 0.45 : 1);
 
   const scrub = s.surface === 'grass' ? cfg.massKG * 1.5 * Math.min(1, speed / 5) * Math.sign(u) : 0;
   const along = alongF * Math.cos(s.steerAngleRad) + alongR - sideF * Math.sin(s.steerAngleRad) - dragForce(cfg, u) - rollingForce(cfg) * Math.tanh(u * 2) - scrub - cfg.massKG * G * road.sample.slope * (fx * road.sample.tx + fz * road.sample.tz);
@@ -122,14 +133,16 @@ function slice(s: VehicleDynamicState, input: VehicleControlInput, cfg: DrivingV
 
   s.vx += (ax * fx + ay * lx) * h;
   s.vz += (ax * fz + ay * lz) * h;
-  s.yawRate += ((a * sideF * Math.cos(s.steerAngleRad) - b * sideR) / (cfg.massKG * a * b * 1.08)) * h;
+  s.yawRate += ((a * sideF * Math.cos(s.steerAngleRad) - b * sideR) / (cfg.massKG * a * b * (sport ? 0.9 : 1.08))) * h;
 
   // Stability control: lets the car slide a little, then gathers it up. The handbrake switches it off
   if (!handbrake && speed > 6) {
-    const limit = (1.12 * grip * (G + wings / cfg.massKG)) / speed;
+    const limit = (1.12 * grip * extra * (G + wings / cfg.massKG)) / speed;
     if (Math.abs(s.yawRate) > limit) s.yawRate += (Math.sign(s.yawRate) * limit - s.yawRate) * Math.min(1, h * 7);
     if (Math.abs(drift) > 0.14) s.yawRate += (drift - Math.sign(drift) * 0.14) * 11 * h;
   }
+  // A handbrake slide in sport swings out to an angle the driver can hold, never right round
+  if (handbrake && sport && Math.abs(drift) > 0.5) s.yawRate += ((drift - Math.sign(drift) * 0.5) * 26 - s.yawRate * 3) * h;
   // Walking pace: wheels simply roll where they point
   const slow = 1 - clamp((Math.abs(u) - 2) / 3.5, 0, 1);
   if (slow > 0) {
@@ -157,7 +170,7 @@ function slice(s: VehicleDynamicState, input: VehicleControlInput, cfg: DrivingV
   // The body leans and dives on its springs
   const ease = Math.min(1, h * 12);
   s.longG += (ax / G - s.longG) * ease;
-  s.latG += (ay / G - s.latG) * ease;
+  s.latG += (ay / G / extra - s.latG) * ease; // the body leans as the real car would
   const stiff = cfg.suspStiffness > 100000 ? 1.5 : 2.3;
   s.pitchRate += ((-s.longG * stiff - s.pitchDeg) * 130 - s.pitchRate * 13) * h;
   s.rollRate += ((s.latG * stiff - s.rollDeg) * 130 - s.rollRate * 13) * h;
@@ -188,8 +201,12 @@ function meetBarrier(s: VehicleDynamicState, track: TrackDefinition, h: number):
   s.z = sp.z + sp.nz * side * wall;
   const into = (s.vx * sp.nx + s.vz * sp.nz) * side;
   const rub = s.vx * sp.tx + s.vz * sp.tz;
+  // The rail holds the flank, not the nose: a car pressed against it lies along it and slides
+  const aim = Math.atan2(sp.tx * Math.sign(facing || 1), sp.tz * Math.sign(facing || 1)) - s.yaw;
+  const askew = Math.atan2(Math.sin(aim), Math.cos(aim));
+  if (Math.abs(askew) > 0.1) s.yaw += (askew - Math.sign(askew) * 0.1) * Math.min(1, h * 7) * Math.min(1, Math.abs(rub) / 5);
   if (into > 0) {
-    const drag = Math.min(Math.abs(rub), RAIL_DRAG * h) * Math.sign(rub);
+    const drag = Math.min(Math.abs(rub), RAIL_DRAG * Math.min(1, Math.abs(rub) / 9) * h) * Math.sign(rub); // at a crawl the car can always get free
     s.vx -= drag * sp.tx;
     s.vz -= drag * sp.tz;
     s.scrapeMS = Math.abs(rub);

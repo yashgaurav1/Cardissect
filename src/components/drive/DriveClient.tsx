@@ -6,13 +6,15 @@ import { ArrowLeft, Camera, Pause, Volume2, VolumeX } from 'lucide-react';
 import type { DrivingVehicleConfig } from '../../driving/vehicleConfig';
 import { gridSpawnPose, PROVING_CIRCUIT } from '../../driving/trackModel';
 import { createInitialVehicleState, putOnTrack, type VehicleDynamicState } from '../../driving/vehicleDynamics';
+import { withHandling } from '../../driving/handling';
 import { LapTimer } from '../../driving/lapTimer';
 import type { VehicleAudioConfig } from '../../audio/EngineAudio';
 import { CircuitCanvas, type DriveCameraMode, type OpponentRuntime } from './CircuitCanvas';
 import { DrivingHud } from './DrivingHud';
 import { CAMERA_NAMES, FinishPanel, PausePanel, StartPanel, type DriveSettings } from './DrivePanels';
 import { TouchControls } from './TouchControls';
-import { useDriveInput } from './useDriveInput';
+import { askForTilt, useDriveInput } from './useDriveInput';
+import { keepChoices, savedChoices, useControls } from './useControls';
 import { useDriveSound } from './useDriveSound';
 
 const CAMERAS: DriveCameraMode[] = ['chase', 'close', 'hood', 'cockpit', 'cinematic'];
@@ -30,7 +32,7 @@ const onGrid = (cfg: DrivingVehicleConfig, slot: number): VehicleDynamicState =>
   return { ...createInitialVehicleState(g.x, g.z, g.yaw, cfg), y: g.y };
 };
 
-export function DriveClient({ slug, playerCfg, playerRecord, audioCfg, rivals }: DriveClientProps) {
+export function DriveClient({ slug, playerCfg: record, playerRecord, audioCfg, rivals }: DriveClientProps) {
   const [stage, setStage] = useState<'ready' | 'count' | 'drive'>('ready');
   const [race, setRace] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -38,24 +40,39 @@ export function DriveClient({ slug, playerCfg, playerRecord, audioCfg, rivals }:
   const [count, setCount] = useState(3);
   const [fps, setFps] = useState<number | null>(null);
   const [timer, setTimer] = useState<LapTimer | null>(null);
-  const [settings, setSettings] = useState<DriveSettings>({ sound: true, light: 'afternoon', camera: 'chase', quality: 'high', unit: 'kmh', level: 'intermediate', laps: 2 });
-  const change = useCallback((patch: Partial<DriveSettings>) => setSettings((s) => ({ ...s, ...patch })), []);
+  const [settings, setSettings] = useState<DriveSettings>({ sound: true, light: 'afternoon', camera: 'chase', quality: 'high', unit: 'kmh', level: 'intermediate', laps: 2, handling: 'sport', steerWith: 'keys', guide: true });
+  const change = useCallback((patch: Partial<DriveSettings>) => { keepChoices(patch); setSettings((s) => ({ ...s, ...patch })); }, []);
+  const { touch, pad } = useControls();
+  const playerCfg = useMemo(() => withHandling(record, settings.handling), [record, settings.handling]);
 
   const playerRef = useRef<VehicleDynamicState>(onGrid(playerCfg, 0));
   const timeRef = useRef(0);
   const field = useMemo<OpponentRuntime[]>(
-    () => rivals.map((r, i) => ({ id: r.cfg.slug, slug: r.cfg.slug, label: `${r.cfg.make} ${r.cfg.model}`, cfg: r.cfg, record: r.record, stateRef: { current: onGrid(r.cfg, i) }, laneOffsetM: i % 2 ? 2.2 : -2.2 })),
-    [rivals]
+    () => rivals.map((r, i) => ({ id: r.cfg.slug, slug: r.cfg.slug, label: `${r.cfg.make} ${r.cfg.model}`, cfg: withHandling(r.cfg, settings.handling), record: r.record, stateRef: { current: onGrid(r.cfg, i) }, laneOffsetM: i % 2 ? 2.2 : -2.2 })),
+    [rivals, settings.handling]
   );
   const opponents = useMemo(() => (race ? field : []), [race, field]);
 
   useEffect(() => {
-    setTimer(new LapTimer(`cardissect.best.${slug}`));
+    // A lap on real tyres and one with help are different feats, so each keeps its own best
+    setTimer(new LapTimer(`cardissect.best.${slug}${settings.handling === 'real' ? '' : `.${settings.handling}`}`));
+  }, [slug, settings.handling]);
+  // Handling changed on the move: the lap under way no longer compares
+  const handling = useRef(settings.handling);
+  useEffect(() => {
+    if (handling.current === settings.handling) return;
+    handling.current = settings.handling;
+    playerRef.current = { ...playerRef.current, lapStarted: false, nextCheckpoint: 0, lapCounts: true };
+  }, [settings.handling]);
+
+  useEffect(() => {
     const q = new URLSearchParams(window.location.search);
+    const coarse = window.matchMedia('(pointer: coarse)').matches;
+    setSettings((s) => ({ ...s, ...(coarse ? { steerWith: 'wheel', handling: 'assisted' } : {}), ...savedChoices(coarse) }));
     if (q.get('cockpit') === '1') change({ camera: 'cockpit' });
     const tier = q.get('tier');
-    if (tier === 'low' || (!tier && window.matchMedia('(pointer: coarse)').matches)) change({ quality: tier === 'low' ? 'performance' : 'balanced' });
-  }, [slug, change]);
+    if (tier === 'low' || (!tier && coarse)) change({ quality: tier === 'low' ? 'performance' : 'balanced' });
+  }, [change]);
 
   const sound = useDriveSound(audioCfg, settings.sound);
   const reset = useCallback((racing: boolean) => {
@@ -70,11 +87,13 @@ export function DriveClient({ slug, playerCfg, playerRecord, audioCfg, rivals }:
   const start = useCallback((racing: boolean) => {
     reset(racing);
     sound.begin();
+    // An iPhone forgets its tilt permission between visits and only asks inside a tap
+    if (settings.steerWith === 'tilt') void askForTilt().then((ok) => { if (!ok) setSettings((s) => ({ ...s, steerWith: 'wheel' })); });
     setRace(racing);
     setCount(3);
     setStage(racing ? 'count' : 'drive');
     (document.activeElement as HTMLElement | null)?.blur();
-  }, [reset, sound]);
+  }, [reset, sound, settings.steerWith]);
 
   useEffect(() => {
     if (stage !== 'count' || paused) return;
@@ -91,16 +110,16 @@ export function DriveClient({ slug, playerCfg, playerRecord, audioCfg, rivals }:
   const nextCamera = useCallback(() => setSettings((s) => ({ ...s, camera: CAMERAS[(CAMERAS.indexOf(s.camera) + 1) % CAMERAS.length] })), []);
   const controls = useDriveInput((k) => {
     if (stage === 'ready') {
-      if (k === 'enter' && fps !== null && !(document.activeElement instanceof HTMLButtonElement)) start(false);
+      if ((k === 'menu' || (k === 'enter' && !(document.activeElement instanceof HTMLButtonElement))) && fps !== null) start(false);
       return;
     }
-    if (k === 'escape' || k === 'p') setPaused((p) => !p);
+    if (k === 'escape' || k === 'p' || k === 'menu') setPaused((p) => !p);
     else if (paused || finished) return;
     else if (k === 'c') nextCamera();
     else if (k === 'r') backOnTrack();
     else if (k === 'm') change({ sound: !settings.sound });
     else if (k === 'u') change({ unit: settings.unit === 'kmh' ? 'mph' : 'kmh' });
-  });
+  }, settings.steerWith);
   useEffect(() => {
     const hide = () => { if (document.hidden && stage === 'drive') setPaused(true); };
     document.addEventListener('visibilitychange', hide);
@@ -108,12 +127,13 @@ export function DriveClient({ slug, playerCfg, playerRecord, audioCfg, rivals }:
   }, [stage]);
 
   const camera = stage === 'ready' ? 'cinematic' : settings.camera;
-  const { input, read, onTouch } = controls;
+  const { input, read, onTouch, feel } = controls;
   const onFrame = useCallback((dt: number) => {
     read(dt);
     sound.update(playerRef.current, camera === 'cockpit', stage === 'ready' || paused);
+    if (stage === 'drive' && !paused) feel(playerRef.current);
     if (playerRef.current.finished && race) setFinished(true);
-  }, [read, sound, camera, stage, paused, race]);
+  }, [read, feel, sound, camera, stage, paused, race]);
 
   const standings = finished
     ? [{ label: `${playerCfg.make} ${playerCfg.model}`, time: playerRef.current.finishTimeSec, score: playerRef.current.progressScore, me: true },
@@ -128,7 +148,7 @@ export function DriveClient({ slug, playerCfg, playerRecord, audioCfg, rivals }:
         playerSlug={slug} playerCfg={playerCfg} playerRecord={playerRecord} playerStateRef={playerRef} inputRef={input}
         opponents={opponents} cameraMode={camera} qualityTier={settings.quality} envProfile={settings.light} speedUnit={settings.unit}
         paused={paused || stage === 'ready'} countdownActive={stage === 'count'} totalLaps={race ? settings.laps : 999} difficulty={settings.level}
-        raceTimeRef={timeRef} isMultiplayer={false} onFrame={onFrame} onFpsSample={setFps}
+        raceTimeRef={timeRef} isMultiplayer={false} assisted={settings.handling === 'assisted'} guide={settings.guide && stage !== 'ready'} onFrame={onFrame} onFpsSample={setFps}
       />
 
       <div className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-start justify-between p-4 sm:p-5">
@@ -145,11 +165,11 @@ export function DriveClient({ slug, playerCfg, playerRecord, audioCfg, rivals }:
       </div>
 
       {stage === 'ready'
-        ? <StartPanel make={playerCfg.make} model={playerCfg.model} ready={fps !== null} best={timer?.best?.time ?? null} rivals={field.map((o) => o.label)} settings={settings} onChange={change} onStart={start} />
+        ? <StartPanel make={playerCfg.make} model={playerCfg.model} ready={fps !== null} best={timer?.best?.time ?? null} rivals={field.map((o) => o.label)} settings={settings} touch={touch} pad={pad} onChange={change} onStart={start} />
         : <DrivingHud cfg={playerCfg} stateRef={playerRef} timeRef={timeRef} rivals={opponents} race={race} totalLaps={settings.laps} unit={settings.unit} timer={race ? null : timer} ownDials={camera === 'cockpit'} />}
-      {stage !== 'ready' && !paused && !finished && <TouchControls onTouch={onTouch} />}
+      {stage !== 'ready' && !paused && !finished && <TouchControls onTouch={onTouch} tilt={settings.steerWith === 'tilt'} />}
       {stage === 'count' && !paused && <p key={count} role="status" className="animate-fade pointer-events-none fixed inset-x-0 top-[30%] z-30 text-center font-serif text-[120px] leading-none text-ivory">{count}</p>}
-      {paused && stage !== 'ready' && <PausePanel slug={slug} race={race} fps={fps} settings={settings} onChange={change} onResume={() => setPaused(false)} onTrack={backOnTrack} onRestart={() => start(race)} />}
+      {paused && stage !== 'ready' && <PausePanel slug={slug} race={race} fps={fps} settings={settings} touch={touch} pad={pad} onChange={change} onResume={() => setPaused(false)} onTrack={backOnTrack} onRestart={() => start(race)} />}
       {finished && !paused && <FinishPanel slug={slug} place={standings.findIndex((r) => r.me) + 1} total={playerRef.current.finishTimeSec} best={playerRef.current.bestLapSec} rows={standings} onAgain={() => start(true)} onFree={() => start(false)} />}
     </div>
   );

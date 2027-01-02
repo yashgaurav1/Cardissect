@@ -11,11 +11,13 @@ import { buildTrack } from '../../driving/trackGeometry';
 import { ENVIRONMENT_PROFILES, type EnvironmentProfile, type EnvironmentProfileId } from '../../driving/environmentProfiles';
 import { resolveCarCollision, stepVehicleDynamics, type VehicleControlInput, type VehicleDynamicState } from '../../driving/vehicleDynamics';
 import { computeAIControl, type AIDifficulty } from '../../driving/aiDriver';
+import { assist } from '../../driving/handling';
 import type { DrivingVehicleConfig } from '../../driving/vehicleConfig';
 import { driverEye } from '../../vehicles/fleet/driverEye';
 import { DriveVehicleMesh } from './DriveVehicleMesh';
 import { CircuitScenery } from './CircuitScenery';
 import { DriveCamera } from './DriveCamera';
+import { GuideLine } from './GuideLine';
 import { Grass, Woods } from './Landscape';
 import { MotionBlur } from './MotionBlur';
 import { Sky } from './Sky';
@@ -52,6 +54,10 @@ interface CircuitWorldProps {
   difficulty: AIDifficulty;
   raceTimeRef: React.MutableRefObject<number>;
   isMultiplayer: boolean;
+  /** Brakes for corners and leans the wheel towards the road. */
+  assisted?: boolean;
+  /** Arrows on the road ahead that turn to bars where the car should brake. */
+  guide?: boolean;
   /** Runs at the start of each frame, before the cars move: read the controls here. */
   onFrame?: (dt: number) => void;
   onFpsSample?: (fps: number) => void;
@@ -125,7 +131,7 @@ function CircuitWorld(p: CircuitWorldProps) {
     const everyone = [now.playerStateRef, ...now.opponents.map((o) => o.stateRef)];
     // Once over the line for the last time, the car drives itself home
     const me = now.playerStateRef.current;
-    const controls = me.finished ? computeAIControl(me, now.playerCfg, PROVING_CIRCUIT, 'beginner', []) : now.inputRef.current;
+    const controls = me.finished ? computeAIControl(me, now.playerCfg, PROVING_CIRCUIT, 'beginner', []) : now.assisted ? assist(me, now.inputRef.current, now.playerCfg, PROVING_CIRCUIT) : now.inputRef.current;
     now.playerStateRef.current = stepVehicleDynamics(me, controls, now.playerCfg, PROVING_CIRCUIT, dt, time, now.totalLaps);
     const lengthM = PROVING_CIRCUIT.lengthM;
     for (const o of now.opponents) {
@@ -171,6 +177,7 @@ function CircuitWorld(p: CircuitWorldProps) {
       <CircuitScenery countdownActive={countdownActive} tier={qualityTier} stateRef={playerStateRef} />
       <Woods tier={qualityTier} />
       <Grass tier={qualityTier} />
+      {p.guide && cameraMode !== 'cinematic' && <GuideLine cfg={playerCfg} stateRef={playerStateRef} />}
       <TyreEffects stateRef={playerStateRef} cfg={playerCfg} />
 
       <DriveVehicleMesh slug={playerSlug} cfg={playerCfg} record={playerRecord} stateRef={playerStateRef} cockpitActive={cameraMode === 'cockpit'} speedUnit={speedUnit} />

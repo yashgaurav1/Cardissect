@@ -24,7 +24,7 @@ export const ENVIRONMENT_ORDER: EnvironmentProfileId[] = ['afternoon', 'dusk', '
 
 export const ENVIRONMENT_PROFILES: Record<EnvironmentProfileId, EnvironmentProfile> = {
   afternoon: {
-    label: 'Late afternoon', sun: [-0.62, 0.42, 0.66], sunColour: '#ffdfb4', sunPower: 5.6,
+    label: 'Afternoon', sun: [-0.62, 0.42, 0.66], sunColour: '#ffdfb4', sunPower: 5.6,
     zenith: [0.075, 0.2, 0.47], horizon: [0.6, 0.7, 0.78], glow: [1.3, 0.85, 0.45], clouds: 0.55,
     fogFrom: 260, fogTo: 2700, fill: 0.84, exposure: 1.12, roughness: 0.8, wet: 0, lampsNeeded: false,
   },

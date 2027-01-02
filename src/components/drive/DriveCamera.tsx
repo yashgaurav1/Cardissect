@@ -83,7 +83,9 @@ export function DriveCamera({ mode, stateRef, eye, noseM, roofM }: {
       fov = 38;
     } else {
       // Look where the car travels as much as where it points
-      const travel = s.speedMS > 5 && u > 0 ? angle(Math.atan2(s.vx, s.vz) - s.yaw) * 0.45 : 0;
+      // and a little into the corner, as a driver's eyes do
+      const into = THREE.MathUtils.clamp(s.yawRate * 0.16, -0.16, 0.16) * Math.min(1, s.speedMS / 15);
+      const travel = s.speedMS > 5 && u > 0 ? angle(Math.atan2(s.vx, s.vz) - s.yaw) * 0.45 + into : 0;
       const target = s.yaw + travel;
       if (swing.current === null || lastMode.current !== mode) swing.current = target;
       swing.current += angle(target - swing.current) * (1 - Math.exp(-(3.4 + fast * 3.2) * dt));

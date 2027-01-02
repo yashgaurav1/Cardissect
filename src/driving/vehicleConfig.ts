@@ -1,3 +1,4 @@
+import { SPORT_GRIP } from './handling';
 import { fitLaunch, type PullFigures } from './powertrain';
 
 export type DrivetrainKind = 'RWD' | 'AWD' | 'FWD';
@@ -31,6 +32,8 @@ export interface DrivingVehicleConfig {
   brakeForceN: number;
   maxSteerDeg: number;
   tyreMu: number;
+  /** Sideways grip over the real tyre's: 1 is the car as recorded. Never touches acceleration. */
+  cornerGrip: number;
   suspStiffness: number;
   suspDamping: number;
   suspTravelM: number;
@@ -158,6 +161,7 @@ export function buildDrivingConfig(vehicle: any): DrivingVehicleConfig {
     brakeForceN,
     maxSteerDeg: 28,
     tyreMu,
+    cornerGrip: SPORT_GRIP,
     suspStiffness: isTrack ? 115000 : 82000,
     suspDamping: isTrack ? 9200 : 7200,
     suspTravelM: 0.075,

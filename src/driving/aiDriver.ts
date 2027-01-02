@@ -11,7 +11,7 @@ const NERVE: Record<AIDifficulty, number> = { beginner: 0.55, intermediate: 0.74
 export function safeSpeed(cfg: DrivingVehicleConfig, track: TrackDefinition, index: number, speedMS: number, nerve: number): number {
   const list = track.samples;
   const step = track.lengthM / list.length;
-  const grip = cfg.tyreMu * 9.81 * nerve;
+  const grip = cfg.tyreMu * cfg.cornerGrip * 9.81 * nerve;
   const reach = Math.min(list.length / 2, Math.ceil((40 + (speedMS * speedMS) / (2 * grip * 0.68)) / step) + 4);
   let most = cfg.topSpeedKMH / 3.6;
   for (let i = 0; i < reach; i++) {

@@ -5,12 +5,12 @@ import Link from 'next/link';
 import { ArrowLeft, ShieldAlert, Trophy, Wifi, WifiOff } from 'lucide-react';
 import type { DrivingVehicleConfig } from '../../driving/vehicleConfig';
 import { PROVING_CIRCUIT, gridSpawnPose } from '../../driving/trackModel';
-import { createInitialVehicleState, type VehicleControlInput, type VehicleDynamicState } from '../../driving/vehicleDynamics';
+import { createInitialVehicleState, type VehicleDynamicState } from '../../driving/vehicleDynamics';
 import type { Silhouette } from '../../vehicles/fleet/silhouette';
 import { CircuitCanvas, type DriveCameraMode, type OpponentRuntime } from './CircuitCanvas';
 import { DrivingHud } from './DrivingHud';
 import { TouchControls } from './TouchControls';
-import type { TouchPatch } from './useDriveInput';
+import { useDriveInput } from './useDriveInput';
 import { MultiplayerEntryForms, MultiplayerRoomLobby, type RoomStateDTO } from './MultiplayerLobby';
 
 const CAM_ORDER: DriveCameraMode[] = ['chase', 'cockpit', 'close', 'hood', 'cinematic'];
@@ -54,9 +54,6 @@ export function MultiplayerClient({ vehicleConfigs, silhouettesBySlug, fleetSumm
   const [cameraMode, setCameraMode] = useState<DriveCameraMode>('chase');
   const [paused, setPaused] = useState(false);
 
-  const inputRef = useRef<VehicleControlInput>({ throttle: 0, brake: 0, steer: 0, handbrake: false });
-  const keysRef = useRef<Set<string>>(new Set());
-  const touchRef = useRef<TouchPatch>({});
   const raceTimeRef = useRef(0);
 
   const defaultCfg = cfgMap.get(selectedSlug) ?? vehicleConfigs[0];
@@ -122,36 +119,21 @@ export function MultiplayerClient({ vehicleConfigs, silhouettesBySlug, fleetSumm
   }, [room, clientId]);
 
   const isActiveRace = room?.phase === 'countdown' || room?.phase === 'racing' || room?.phase === 'finished';
+  const { input: inputRef, read, onTouch } = useDriveInput((k) => {
+    if (!isActiveRace) return;
+    if (k === 'c') setCameraMode((prev) => CAM_ORDER[(CAM_ORDER.indexOf(prev) + 1) % CAM_ORDER.length]);
+    if (k === 'escape' || k === 'menu') setPaused((p) => !p);
+  });
 
   useEffect(() => {
     if (!isActiveRace) return;
-    const onDown = (e: KeyboardEvent) => {
-      const k = e.key.toLowerCase();
-      keysRef.current.add(k);
-      if (k === 'c') setCameraMode((prev) => CAM_ORDER[(CAM_ORDER.indexOf(prev) + 1) % CAM_ORDER.length]);
-      if (k === 'escape') setPaused((p) => !p);
-    };
-    const onUp = (e: KeyboardEvent) => keysRef.current.delete(e.key.toLowerCase());
-    window.addEventListener('keydown', onDown);
-    window.addEventListener('keyup', onUp);
-
     const timer = window.setInterval(() => {
-      const keys = keysRef.current;
-      const touch = touchRef.current;
-      const throttle = Math.max(touch.throttle ?? 0, keys.has('w') || keys.has('arrowup') ? 1 : 0);
-      const brake = Math.max(touch.brake ?? 0, keys.has('s') || keys.has('arrowdown') ? 1 : 0);
-      const steer = touch.steer || (keys.has('a') || keys.has('arrowleft') ? 1 : 0) - (keys.has('d') || keys.has('arrowright') ? 1 : 0);
-      const handbrake = keys.has(' ');
-      inputRef.current = { throttle, brake, steer, handbrake };
+      read(0.05);
+      const { throttle, brake, steer, handbrake } = inputRef.current;
       sendMsg({ type: 'input', throttle, brake, steer, handbrake });
     }, 50);
-
-    return () => {
-      window.removeEventListener('keydown', onDown);
-      window.removeEventListener('keyup', onUp);
-      window.clearInterval(timer);
-    };
-  }, [isActiveRace, sendMsg]);
+    return () => window.clearInterval(timer);
+  }, [isActiveRace, sendMsg, read, inputRef]);
 
   const opponents = useMemo<OpponentRuntime[]>(() => {
     if (!room || !clientId) return [];
@@ -222,7 +204,7 @@ export function MultiplayerClient({ vehicleConfigs, silhouettesBySlug, fleetSumm
         </div>
 
         <DrivingHud cfg={myCfg} stateRef={playerStateRef} timeRef={raceTimeRef} rivals={opponents} race totalLaps={room.laps} unit="kmh" />
-        <TouchControls onTouch={(patch) => { touchRef.current = { ...touchRef.current, ...patch }; }} />
+        <TouchControls onTouch={onTouch} />
 
         {room.phase === 'finished' && (
           <div className="absolute inset-0 z-30 flex items-center justify-center bg-neutral-950/85 p-4">
