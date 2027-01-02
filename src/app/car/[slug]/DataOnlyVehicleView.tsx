@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { SiteHeader } from '../../../components/SiteHeader';
 import { DimensionalDrawing } from '../../../components/DimensionalDrawing';
 import { VehicleRecord, SourcedNumber } from '../../../types/vehicle';
-import { layoutWords } from '../../../utils/layoutWords';
+import { carSummary } from '../../../utils/carFacts';
 import { safeHostname, isValidUrl } from '../../../utils/url';
 
 interface Note { id: number; label: string; value: string; figure: SourcedNumber }
@@ -16,7 +16,7 @@ const tidy = (t: string) => t.replace(/\s*\((?:prior|previous)[^)]*\)/gi, '').re
 const h2 = 'font-serif text-[40px] leading-none lg:text-[72px]';
 
 /** The record of one car: its side view with measurements, every figure we hold, and where each came from. */
-export function DataOnlyVehicleView({ vehicle }: { vehicle: VehicleRecord }) {
+export function DataOnlyVehicleView({ vehicle, answers, children }: { vehicle: VehicleRecord; answers?: React.ReactNode; children?: React.ReactNode }) {
   const notes: Note[] = [];
   /** One figure as a row, with a numbered note that says where it is from. A missing figure is a dash. */
   const figure = (label: string, item: SourcedNumber | null | undefined, unit = ''): Row => {
@@ -64,7 +64,6 @@ export function DataOnlyVehicleView({ vehicle }: { vehicle: VehicleRecord }) {
     estimated === notes.length ? 'All of these figures are estimates.' : estimated > 0 && `${estimated} ${estimated === 1 ? 'is an estimate' : 'are estimates'}, and marked.`,
     !quoted && !estimated && `All ${notes.length} figures name a source.`,
   ].filter(Boolean).join(' ');
-  const years = `${vehicle.productionStart}${vehicle.productionEnd ? ` to ${vehicle.productionEnd}` : ''}`;
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-ivory pointer-events-auto">
@@ -78,7 +77,7 @@ export function DataOnlyVehicleView({ vehicle }: { vehicle: VehicleRecord }) {
           </h1>
           <div className="lg:pb-3">
             <p className="max-w-md text-[16px] leading-[1.65] text-ivory/80 lg:text-[17px]">
-              {layoutWords(vehicle.layout, !!engine) ?? sentence(vehicle.category)}. {vehicle.assemblyLocation ? `Built in ${vehicle.assemblyLocation}, ${years}.` : `Built ${years}.`}
+              {carSummary(vehicle)}{vehicle.assemblyLocation ? ` Made in ${vehicle.assemblyLocation}.` : ''}
             </p>
             <Link href={`/car/${vehicle.id}`} className="mt-6 inline-flex min-h-[52px] items-center gap-3 bg-ivory px-7 text-[15px] font-medium text-background transition-opacity hover:opacity-90">Open in 3D <ArrowRight size={16} aria-hidden /></Link>
           </div>
@@ -87,6 +86,8 @@ export function DataOnlyVehicleView({ vehicle }: { vehicle: VehicleRecord }) {
         <div className="mt-10 lg:mt-14">
           <DimensionalDrawing vehicle={vehicle} footnotes={Object.fromEntries(Object.entries(size).map(([key, r]) => [key, r.note]))} />
         </div>
+
+        {answers}
 
         <section className="mt-24 lg:mt-36">
           <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-[1.5fr_1fr]">
@@ -131,6 +132,7 @@ export function DataOnlyVehicleView({ vehicle }: { vehicle: VehicleRecord }) {
             </ol>
           </section>
         )}
+        {children}
       </main>
     </div>
   );

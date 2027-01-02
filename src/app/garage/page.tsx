@@ -7,10 +7,14 @@ import { getApprovedModel } from '../../data/approvedModels';
 import { getVehicleReadiness } from '../../driving/readinessRegistry';
 import { getVehicleAssetManifest } from '../../data/vehicleAssetManifest';
 import { countEvidence } from '../../utils/evidence';
+import { JsonLd } from '../../components/JsonLd';
+import { garageSchema } from '../../seo/schema';
+import type { VehicleRecord } from '../../types/vehicle';
 
 export const metadata: Metadata = {
-  title: 'Garage · Car Dissect',
-  description: 'All sixty cars, from 1954 to today, with their 3D models and the source of every figure.',
+  title: 'Garage: 60 cars from 1954 to 2026 in 3D · Car Dissect',
+  description: 'All sixty cars, from the 300 SL to the Tourbillon. Open any of them in 3D, read its specifications and see where each figure comes from.',
+  alternates: { canonical: '/garage' },
 };
 
 const rows: GarageRowItem[] = Object.entries(VEHICLE_REGISTRY)
@@ -49,6 +53,7 @@ const rows: GarageRowItem[] = Object.entries(VEHICLE_REGISTRY)
 export default function GaragePage() {
   return (
     <div className="min-h-screen flex flex-col bg-background text-ivory pointer-events-auto">
+      <JsonLd data={garageSchema(Object.values(VEHICLE_REGISTRY) as unknown as VehicleRecord[])} />
       <SiteHeader />
       <main className="flex-1 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-14 lg:py-24 space-y-12 lg:space-y-16">
         <header className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-[1.5fr_1fr]">

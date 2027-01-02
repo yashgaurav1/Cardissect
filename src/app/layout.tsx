@@ -5,6 +5,7 @@ import { NuqsAdapter } from 'nuqs/adapters/next/app';
 import { GlobalCanvas } from '../components/GlobalCanvas';
 import { RunTicker } from '../components/RunTicker';
 import { WebVitals } from '../components/WebVitals';
+import { SITE } from '../seo/site';
 
 const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
@@ -33,11 +34,15 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Car Dissect',
+  title: 'Car Dissect · 60 cars in 3D, part by part',
+  applicationName: 'Car Dissect',
   description:
     'Sixty cars in 3D, from the bodywork to the valves. Study the parts, see where each figure comes from, and drive any of them on a three kilometre circuit.',
-  metadataBase: new URL('https://cardissect.vercel.app'),
+  metadataBase: new URL(SITE),
   openGraph: {
+    type: 'website',
+    siteName: 'Car Dissect',
+    locale: 'en_GB',
     title: 'Car Dissect',
     description: 'Sixty cars in 3D, from the bodywork to the valves. Our own models, each one yours to drive.',
     images: [{ url: '/og/default.jpg', width: 1200, height: 630 }],

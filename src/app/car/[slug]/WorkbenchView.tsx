@@ -292,7 +292,6 @@ export function WorkbenchView({ slug, vehicle }: { slug: string; vehicle: Vehicl
 
   return (
     <div className="h-screen w-screen flex flex-col pointer-events-none select-none overflow-hidden">
-      <h1 className="sr-only">{`${vehicle.make} ${vehicle.model} workbench`}</h1>
       {/* 1. Top Bar, 56px */}
       <SiteHeader standIn={getApprovedModel(slug)?.standIn ?? false} illustrative={!!fleet && !hasMechanics(slug)} parts={partNodes} />
 

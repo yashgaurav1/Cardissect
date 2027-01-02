@@ -13,7 +13,10 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const v = REGISTRY[params.slug];
-  return v ? { title: `Drive the ${v.make} ${v.model} · Car Dissect` } : {};
+  if (!v) return {};
+  const title = `Drive the ${v.make} ${v.model} in your browser · Car Dissect`;
+  const description = `Drive the ${v.make} ${v.model} on a three kilometre circuit, alone or against three cars of similar pace. Its weight, power and gearing come from its record.`;
+  return { title, description, alternates: { canonical: `/drive/${params.slug}` }, openGraph: { title, description, images: [{ url: `/og/${params.slug}.jpg`, width: 1200, height: 630 }] } };
 }
 
 /** The three cars closest in pace: similar launch and similar power for their weight, from other makers where possible. */

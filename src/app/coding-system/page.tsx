@@ -6,8 +6,9 @@ import { VEHICLE_REGISTRY } from '../../data/vehicleRegistry';
 import { systemLocator } from '../../vehicles/fleet/systemLocator';
 
 export const metadata: Metadata = {
-  title: 'Part Codes · Car Dissect',
+  title: 'Part codes: how a car is divided into systems · Car Dissect',
   description: 'The two-digit codes that group every part in Car Dissect, with where each system sits in a car.',
+  alternates: { canonical: '/coding-system' },
 };
 
 // The codes the 3D workbench and parts list use. Drawings show the LaFerrari layout, which has all of them.

@@ -7,8 +7,9 @@ import { layoutWords } from '../../utils/layoutWords';
 import { VEHICLE_REGISTRY } from '../../data/vehicleRegistry';
 
 export const metadata: Metadata = {
-  title: 'Side by side · Car Dissect',
+  title: 'Side by side: engines, layouts and gearboxes compared · Car Dissect',
   description: 'Five engineering choices compared, from cylinder layout to gearbox, each shown with the cars that made them.',
+  alternates: { canonical: '/compare' },
 };
 
 type SpecVal = { value?: number | null; unit?: string; confidence?: string } | null | undefined;

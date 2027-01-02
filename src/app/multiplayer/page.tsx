@@ -1,9 +1,13 @@
+import type { Metadata } from 'next';
 import { SiteHeader } from '../../components/SiteHeader';
 import { VEHICLE_REGISTRY } from '../../data/vehicleRegistry';
 import { buildDrivingConfig } from '../../driving/vehicleConfig';
 import { getFleetReadinessSummary } from '../../driving/readinessRegistry';
 import { silhouetteOf, type Silhouette } from '../../vehicles/fleet/silhouette';
 import { MultiplayerClient } from '../../components/drive/MultiplayerClient';
+
+/** Needs a local server, so it is kept out of search results. */
+export const metadata: Metadata = { title: 'Drive together · Car Dissect', robots: { index: false } };
 
 export default function MultiplayerPage() {
   const entries = Object.entries(VEHICLE_REGISTRY);

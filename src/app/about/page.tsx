@@ -7,8 +7,9 @@ import carConceptManifest from '../../../public/models/car-concept/manifest.json
 import { ExternalLink } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'About · Car Dissect',
+  title: 'How the cars are made and sourced · Car Dissect',
   description: 'How the models are made, where the figures come from, and whose work the site uses.',
+  alternates: { canonical: '/about' },
 };
 
 const LAB_MODELS = [

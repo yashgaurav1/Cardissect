@@ -9,6 +9,11 @@ import { VEHICLE_REGISTRY } from '../data/vehicleRegistry';
 import benchParts from '../data/benchParts.json';
 import { countEvidence } from '../utils/evidence';
 import { publicUrl } from '../utils/publicUrl';
+import type { Metadata } from 'next';
+import { JsonLd } from '../components/JsonLd';
+import { siteSchema } from '../seo/schema';
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 const HERO = 'porsche-911-gt3-rs-992';
 const WORKBENCH = `/car/${HERO}`;
@@ -64,6 +69,7 @@ const textLink = 'pointer-events-auto inline-flex items-center gap-2 min-h-[44px
 export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col pointer-events-auto text-ivory">
+      <JsonLd data={siteSchema('Sixty cars in 3D, from the bodywork to the valves, with the source of each figure.')} />
       <SiteHeader />
 
       <main className="-mt-14 flex-1">
