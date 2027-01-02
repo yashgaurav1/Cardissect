@@ -116,6 +116,9 @@ def cut(c):
         elif kind == "round-face":
             for j, (x, h, r) in enumerate(pts or [(.80, c.C(0) - .03, .095), (.60, c.C(0) - .045, .068)]):
                 take(f"{name}_{j}", lambda q: most(ellipse(q.x, q.h, x * HW, h, r, r), ahead(q)))
+        elif kind == "oval-face":  # one wide lamp beside the grille: centre, half width, half height
+            x, hh, rx, ry = pts
+            take(name, lambda q: most(ellipse(q.x, q.h, x * HW, hh, rx, ry), ahead(q)))
         elif kind == "bar-face":
             x0, x1, h0, h1 = pts or (.62, .93, c.C(0) - .10, c.C(0) - .02)
             take(name, lambda q: most(polygon(q.x, q.h, [(x0 * HW, h0), (x1 * HW, h0), (x1 * HW, h1), (x0 * HW, h1)], .012), ahead(q)))

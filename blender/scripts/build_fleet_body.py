@@ -177,6 +177,31 @@ def mesh_wires(patch, back, step=.034):
     return merge(*wires) if wires else None
 
 
+def rim_of(patch):
+    """The opening's outer edge from the centre line round and back to it, as points in order."""
+    key = [tuple(k) for k in np.round(patch.p, 4)]
+    edges = {}
+    for t in patch.tri:
+        for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
+            k = tuple(sorted((key[a], key[b])))
+            if k[0] != k[1]:
+                edges[k] = edges.get(k, 0) + 1
+    links = {}
+    for (a, b), n in edges.items():
+        if n == 1 and max(a[1], b[1]) > .004:
+            links.setdefault(a, []).append(b)
+            links.setdefault(b, []).append(a)
+    ends = [k for k, v in links.items() if len(v) == 1]
+    run = [min(ends, key=lambda k: k[2]) if ends else min(links, key=lambda k: k[1])]
+    seen = set(run)
+    while more := [k for k in links[run[-1]] if k not in seen]:
+        run.append(more[0])
+        seen.add(more[0])
+    run = np.array(run)
+    way = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(run, axis=0), axis=1))])
+    return np.stack([np.interp(np.linspace(0, way[-1], 90), way, run[:, i]) for i in range(3)], 1)
+
+
 def build(slug):
     o = {**CARS.get(slug, {}), **FORMS.get(slug, {})}
     c = Shape(slug, o)
@@ -302,7 +327,18 @@ def build(slug):
         if o.get("grille_mesh", True):
             w = mesh_wires(g[k], .022)
             if w is not None:
-                part.put("15-12-C-front-grille", k + "Mesh", "trim", w)
+                part.put("15-12-C-front-grille", k + "Mesh", o.get("mesh_look", "trim") if k == "grille0" else "trim", w)
+    if "grille0" in g and o.get("grille_frame"):  # a polished surround, standing a little proud
+        edge = rim_of(g["grille0"])
+        edge[1:-1] = (edge[:-2] + edge[1:-1] * 2 + edge[2:]) / 4
+        part.put("15-12-C-front-grille", "GrilleFrame", o.get("frame_metal", "chrome"), mirrored(tube(edge, o["grille_frame"], 10)))
+    if "grille0" in g and o.get("grille_vanes"):  # level bars right across
+        q, vanes = g["grille0"], []
+        for y in np.linspace(q.h.min(), q.h.max(), o["grille_vanes"] + 2)[1:-1]:
+            level = q.p[np.abs(q.h - y) < .012]
+            wide = level[:, 1].max() - .004
+            vanes.append(tube([(level[np.argmin(np.abs(level[:, 1] - abs(x))), 0] + .008, x, y) for x in np.linspace(-wide, wide, 25)], .0065, 8))
+        part.put("15-12-C-front-grille", "GrilleVanes", o.get("frame_metal", "chrome"), merge(*vanes))
     bars = o.get("grille_bars")
     if bars and "grille0" in g:  # upright polished bars, as on the big saloons
         gp, rods = g["grille0"], []

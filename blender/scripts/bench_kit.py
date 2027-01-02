@@ -71,6 +71,7 @@ def shoot(path, size, samples):
         d.use = d.type == "METAL"
     scene.render.engine, scene.cycles.device = "CYCLES", "GPU"
     scene.cycles.samples, scene.cycles.use_denoising, scene.cycles.max_bounces = samples, True, 6
+    scene.cycles.denoising_use_gpu, scene.cycles.use_adaptive_sampling, scene.cycles.adaptive_threshold = True, True, .04
     scene.view_settings.view_transform, scene.view_settings.look = "AgX", "AgX - Medium High Contrast"
     scene.render.resolution_x, scene.render.resolution_y = size
     scene.render.filepath = path

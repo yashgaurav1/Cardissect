@@ -103,6 +103,12 @@ class Shape:
         k = np.abs(x) / (self.HW * .965)
         return self.bowF * k ** 3 * np.maximum(0, 1 - d / 1.0) ** 1.5 - self.bowR * k ** 2.6 * np.maximum(0, 1 - (self.L - d) / .5) ** 1.5
 
+    def lean(self, d, h):
+        """How far the upper half of the nose lies back behind the bumper."""
+        foot, top = self.gc + .38 * (float(self.C(0)) - self.gc), float(self.C(0))
+        k = np.clip((np.asarray(h, float) - foot) / (top - foot), 0, 1.15)
+        return self.o.get("lean", 0) * k ** 1.7 * np.maximum(0, 1 - d / .85) ** 1.4
+
     def rows(self, d, shrink=0.0):
         X, C, K, lo = (float(f(d)) for f in (self.X, self.C, self.K, self.lo))
         C, X, K = C - shrink, X - shrink * .8, K - shrink
@@ -173,7 +179,7 @@ class Shape:
         first, last = self.rows(0), self.rows(L, .024)
         net = [(0, toward(first, 1)), (0, toward(first, .5))] + [(d, self.rows(d)) for d in ds]
         net += [(L - .013, self.rows(L - .013, .009)), (L, last), (L, toward(last, .5)), (L, toward(last, 1))]
-        body = skin([[(d + self.bow(d, x), x, h) for x, h in rows] for d, rows in net], ns, nt)
+        body = skin([[(d + self.bow(d, x) + self.lean(d, h), x, h) for x, h in rows] for d, rows in net], ns, nt)
         lo, hi = body.p[:, 0].min(), body.p[:, 0].max()
         body.p[:, 0] = (body.p[:, 0] - lo) * L / (hi - lo)
         body.p[:, 1] *= self.HW / body.p[:, 1].max()
@@ -186,7 +192,9 @@ class Shape:
         at, x = body.st[:, 0], body.p[:, 1]
         for d, sign, k in ((0, -1, 1 - ramp(at, 1.0, 1.9)), (L, 1, ramp(at, len(net) - 2.9, len(net) - 2.0))):
             slope = (self.bow(d, x + .002) - self.bow(d, np.maximum(x - .002, 0))) / .004 * -sign
-            end = np.stack([np.full_like(x, sign), slope * sign, np.zeros_like(x)], 1)
+            z = body.p[:, 2]
+            rise = (self.lean(d, z + .002) - self.lean(d, z - .002)) / .004 if sign < 0 else np.zeros_like(x)
+            end = np.stack([np.full_like(x, sign), slope * sign, rise], 1)
             end /= np.linalg.norm(end, axis=1, keepdims=True)
             n = n * (1 - k[:, None]) + end * k[:, None]
         n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
