@@ -129,8 +129,8 @@ export function DrivingHud({ cfg, stateRef, timeRef, rivals, race, totalLaps, un
   const shade = { textShadow: '0 1px 14px rgba(14,13,11,0.75), 0 0 2px rgba(14,13,11,0.6)' };
   return (
     <div ref={root} className="pointer-events-none fixed inset-0 z-20 select-none text-ivory" style={shade}>
-      {/* Lap times */}
-      <div className="absolute left-1/2 top-4 -translate-x-1/2 rounded-[22px] bg-[rgba(14,13,11,0.5)] px-5 pb-1.5 pt-1 text-center sm:top-5 [@media(pointer:coarse)_and_(orientation:portrait)]:top-[72px]">
+      {/* Lap times, under the buttons: the name on the start gantry passes through the middle of the view */}
+      <div className="absolute right-4 top-[72px] rounded-[22px] bg-[rgba(14,13,11,0.5)] px-5 pb-1.5 pt-1 text-right sm:right-5 sm:top-20">
         <p data-hud="plain" className={`hidden whitespace-nowrap pt-1 font-sans text-[20px] tabular-nums ${ownDials ? '[@media(pointer:coarse)]:block' : '[@media(pointer:coarse)_and_(orientation:portrait)]:block'}`}>0 km/h, gear N</p>
         {race && <p className="font-sans text-[13px]"><span data-hud="count">Lap 1</span></p>}
         <p className="font-mono text-[26px] leading-tight tabular-nums sm:text-[32px]" data-hud="lap">0:00.00</p>
