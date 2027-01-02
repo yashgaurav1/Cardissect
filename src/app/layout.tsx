@@ -39,6 +39,8 @@ export const metadata: Metadata = {
   description:
     'Sixty cars in 3D, from the bodywork to the valves. Study the parts, see where each figure comes from, and drive any of them on a three kilometre circuit.',
   metadataBase: new URL(SITE),
+  // Proves ownership to Google Search Console. Removing it ends the site's verification.
+  verification: { google: 'yHps69YAJ-GlpHL85psaAVBeLFo_EnOIBrRR44-XSKI' },
   openGraph: {
     type: 'website',
     siteName: 'Car Dissect',
