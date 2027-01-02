@@ -12,7 +12,7 @@ export function CarPhoto({ slug, label, eager = false, view = 'front', className
       height={788}
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
-      className={`block w-full aspect-video object-cover ${className}`}
+      className={`block w-full aspect-video object-cover mix-blend-lighten ${className}`}
     />
   );
 }

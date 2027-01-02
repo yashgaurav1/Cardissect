@@ -15,13 +15,12 @@ const WORKBENCH = `/car/${HERO}`;
 const registry = VEHICLE_REGISTRY as Record<string, any>;
 const records = Object.values(registry);
 const total = records.length;
-const WORDS: Record<number, string> = { 60: 'Sixty' };
 const onBench = benchParts.wide.length;
 
 const SCENES: Scene[] = [
-  { from: 0.09, to: 0.37, title: 'The body lifts away', copy: 'Panels, glass and lamps leave in the order you would unbolt them.' },
-  { from: 0.37, to: 0.7, title: 'The running gear follows', copy: 'Wheels, brakes, springs and tanks move out to the sides they belong to.' },
-  { from: 0.7, to: 1.01, title: 'And then the engine', copy: 'Cam covers, valves, pistons and crankshaft, each one a part you can pick up.' },
+  { from: 0.09, to: 0.37, title: 'Bodywork', copy: 'Nose, doors, tail and glass, lifted clear of the frame.' },
+  { from: 0.37, to: 0.7, title: 'Running gear', copy: 'Wheels, brakes, springs and tanks, each beside the corner it serves.' },
+  { from: 0.7, to: 1.01, title: 'The V8', copy: 'Cam covers, valves, pistons and crankshaft, every one a separate part.' },
 ];
 
 const litres = (v: any) => (v.engine?.displacementCC?.value ? `${(v.engine.displacementCC.value / 1000).toFixed(1)} L ` : '');
@@ -30,9 +29,9 @@ const cars: LineCar[] = Object.entries(registry)
   .sort((a, b) => a.year - b.year || a.make.localeCompare(b.make));
 
 const ENGINES = [
-  { id: 'mclaren-f1', kind: 'V12', copy: 'Twelve separate throttles under one airbox, with gold foil shields to hold off the heat.' },
-  { id: 'ferrari-f40', kind: 'V8', copy: 'Two turbochargers hang beside the block. Each bank keeps its own belt and its own pipes.' },
-  { id: 'porsche-959', kind: 'Flat six', copy: 'Cylinders cooled by a fan, heads cooled by water, and one turbocharger that wakes before the other.' },
+  { id: 'mclaren-f1', kind: 'V12', copy: 'One throttle for each cylinder, a single airbox above them, and gold foil where the heat collects.' },
+  { id: 'ferrari-f40', kind: 'V8', copy: 'One turbocharger for each bank of four, each with its own belt and its own pipework.' },
+  { id: 'porsche-959', kind: 'Flat six', copy: 'Air cools the cylinders and water cools the heads. The second turbocharger joins as the revs rise.' },
 ].map((e) => {
   const v = registry[e.id];
   const mm = (k: string) => v.engine?.[k]?.value ?? '—';
@@ -71,11 +70,11 @@ export default function HomePage() {
         <Film scenes={SCENES} alt="Our model of the Ferrari F40 in a dark studio">
           <div className="flex flex-col items-center px-5 text-center">
             <h1 className="font-serif text-[clamp(56px,16.5vw,92px)] leading-[0.86] tracking-[-0.025em] landscape:text-[min(8.4vw,17svh)]">
-              {WORDS[total] ?? total} cars, <em className="italic max-sm:block">taken apart</em>
+              Beneath <em className="italic max-sm:block">the paint</em>
             </h1>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-7 gap-y-1 lg:mt-7">
-              <Link href="/car/ferrari-f40" className={primary}>Take apart the F40 <ArrowRight size={16} aria-hidden /></Link>
-              <Link href="/garage" className={textLink}>See all {total} cars</Link>
+              <Link href="/car/ferrari-f40" className={primary}>Open the F40 <ArrowRight size={16} aria-hidden /></Link>
+              <Link href="/garage" className={textLink}>Browse all {total} cars</Link>
             </div>
           </div>
         </Film>
@@ -83,9 +82,9 @@ export default function HomePage() {
         <div className="relative bg-background">
           <section className="pt-16 lg:pt-24">
             <div className={`${wrap} reveal mb-12 grid items-end gap-x-16 gap-y-6 lg:mb-16 lg:grid-cols-[1.5fr_1fr]`}>
-              <h2 className={h2}>Three engines, drawn <em className="italic">to the last valve</em></h2>
+              <h2 className={h2}>V12, V8 <em className="block italic">and flat six</em></h2>
               <p className="max-w-md text-[16px] leading-[1.65] text-ivory/80 lg:text-[17px]">
-                These are our own models, opened outwards the way they come apart in the app. Turn them over, pull a piston, or run them and follow the firing order.
+                Modelled down to the valves. Lift out a piston and look at it from every side, or set the engine running and watch the cylinders fire in order.
               </p>
             </div>
             <ul className="grid md:grid-cols-3">
@@ -114,15 +113,15 @@ export default function HomePage() {
 
           <PartsBench count={onBench}>
             <div className="px-5 pt-14 sm:px-8 lg:px-12 lg:pt-[7svh]">
-              <h2 className={h2}>The whole F40, <em className="block italic">laid flat</em></h2>
+              <h2 className={h2}>The F40 <em className="block italic">in {onBench} parts</em></h2>
             </div>
           </PartsBench>
 
           <section className="pb-28 pt-24 lg:pb-44 lg:pt-40">
             <div className={`${wrap} reveal mb-10 grid items-end gap-x-16 gap-y-6 lg:mb-14 lg:grid-cols-[1.5fr_1fr]`}>
-              <h2 className={h2}>Seventy years <em className="block italic">at one scale</em></h2>
+              <h2 className={h2}>{cars[0].year} to {cars[cars.length - 1].year}, <em className="block italic">at one scale</em></h2>
               <p className="max-w-md text-[16px] leading-[1.65] text-ivory/80 lg:text-[17px]">
-                All {total} cars stand on the same line, oldest first, at their true length. Choose one to open it, or <Link href="/garage" className="underline decoration-ivory-dim underline-offset-4 hover:decoration-ivory">browse the garage</Link>.
+                All {total} cars at their true length, oldest first. Select one to open it, or <Link href="/garage" className="underline decoration-ivory-dim underline-offset-4 hover:decoration-ivory">browse the garage</Link>.
               </p>
             </div>
             <FleetLine cars={cars} />
@@ -134,10 +133,10 @@ export default function HomePage() {
             <div className="absolute inset-0 bg-[linear-gradient(to_top,#0E0D0B,rgba(14,13,11,0.35)_45%,transparent_75%),linear-gradient(to_right,rgba(14,13,11,0.7),transparent_52%)]" />
             <div className="absolute inset-x-0 bottom-0">
               <div className={`${wrap} pb-14 lg:pb-20`}>
-                <h2 className={h2}>Put it back together <em className="block italic">and drive it</em></h2>
+                <h2 className={h2}>Three kilometres <em className="block italic">of open circuit</em></h2>
                 <div className="mt-7">
                   <p className="max-w-md text-[16px] leading-[1.6] text-ivory/90 lg:text-[17px]">
-                    Three kilometres of circuit, for every car here. Each reaches 100 km/h in its recorded time. Set a lap, or race three rivals of the same pace.
+                    Every car here can be driven, with its own weight, power and gearing. Each reaches 100 km/h in its recorded time. Take the track alone, or with three rivals of the same pace.
                   </p>
                   <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2">
                     <Link href={`/drive/${HERO}`} className={primary}>Drive the 911 <ArrowRight size={16} aria-hidden /></Link>
@@ -150,10 +149,10 @@ export default function HomePage() {
 
           <section className={`${wrap} py-24 lg:py-40`}>
             <div className="reveal grid items-end gap-x-16 gap-y-6 lg:grid-cols-[1.5fr_1fr]">
-              <h2 className={h2}>Every figure says <em className="block italic">how sure it is</em></h2>
+              <h2 className={h2}>Published, derived <em className="block italic">or estimated</em></h2>
               <div>
                 <p className="max-w-md text-[16px] leading-[1.65] text-ivory/80 lg:text-[17px]">
-                  The records hold {figures.toLocaleString('en-GB')} figures, and each one is labelled. Where we have nothing, you see a dash. About a third still need a better source than a maker&apos;s front page, so those are marked as estimates.
+                  Each of our {figures.toLocaleString('en-GB')} figures carries one of these labels. Where no figure is known, the record shows a dash. {evidence.estimated.toLocaleString('en-GB')} are still estimates, and we replace them as better documents turn up.
                 </p>
                 <Link href="/about" className={`${textLink} mt-3`}>How the records are made</Link>
               </div>
@@ -185,7 +184,7 @@ export default function HomePage() {
 
           <section className="border-t border-surface-border">
             <div className={`${wrap} flex flex-wrap items-end justify-between gap-8 py-20 lg:py-28`}>
-              <p className="max-w-3xl font-serif text-[34px] leading-[1.08] lg:text-[56px]">Start with the 911. It is the most detailed model here, with 334 mechanical components inside.</p>
+              <p className="max-w-3xl font-serif text-[34px] leading-[1.08] lg:text-[56px]">The 911 GT3 RS is our most complete model, with 334 mechanical components.</p>
               <Link href={WORKBENCH} className={primary}>Open the 911 <ArrowRight size={16} aria-hidden /></Link>
             </div>
           </section>

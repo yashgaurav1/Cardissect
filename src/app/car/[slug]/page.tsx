@@ -13,13 +13,13 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const model = getApprovedModel(params.slug);
   const description = model
     ? model.standIn
-      ? `Interactive 3D dissection of the ${name} using stand-in geometry (CarConcept, ${model.licence}); the body shown is not a ${name}. Specifications from the ${name} record.`
-      : `Interactive 3D dissection of the ${name}, modelled by CarDissect to its published dimensions. Not manufacturer CAD.`
+      ? `The ${name} in 3D, using stand-in geometry (CarConcept, ${model.licence}); the body shown is not a ${name}. Specifications from the ${name} record.`
+      : `The ${name} in 3D, our own model built to its published dimensions. Not manufacturer CAD.`
     : hasMechanics(params.slug)
-    ? `3D dissection of the ${name}. Body, engine, gearbox, suspension and brakes are our own model, drawn by eye to the car's dimensions. Not manufacturer CAD.`
+    ? `The ${name} in 3D. Body, engine, gearbox, suspension and brakes are our own model, drawn by eye to the car's dimensions. Not manufacturer CAD.`
     : hasBlenderBody(params.slug)
-    ? `3D dissection of the ${name}. The body is our own model, drawn by eye to the car's dimensions; the parts inside are an illustrative layout. Not manufacturer CAD.`
-    : `Illustrative 3D dissection of the ${name}, laid out from its published dimensions, layout and engine type. Not a model of the real car.`;
+    ? `The ${name} in 3D. The body is our own model, drawn by eye to the car's dimensions; the parts inside are an illustrative layout. Not manufacturer CAD.`
+    : `An illustration of the ${name} in 3D, laid out from its published dimensions, layout and engine type. Not a model of the real car.`;
   const image = `/og/${params.slug}.jpg`;
   return {
     title: `${name} · Car Dissect`,

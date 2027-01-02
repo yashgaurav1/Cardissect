@@ -13,7 +13,7 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const v = REGISTRY[params.slug];
-  return v ? { title: `Drive the ${v.make} ${v.model} | CarDissect` } : {};
+  return v ? { title: `Drive the ${v.make} ${v.model} · Car Dissect` } : {};
 }
 
 /** The three cars closest in pace: similar launch and similar power for their weight, from other makers where possible. */

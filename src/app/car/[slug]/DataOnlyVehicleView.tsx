@@ -1,378 +1,135 @@
 import React from 'react';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { SiteHeader } from '../../../components/SiteHeader';
 import { DimensionalDrawing } from '../../../components/DimensionalDrawing';
 import { VehicleRecord, SourcedNumber } from '../../../types/vehicle';
-import { silhouetteOf } from '../../../vehicles/fleet/silhouette';
+import { layoutWords } from '../../../utils/layoutWords';
 import { safeHostname, isValidUrl } from '../../../utils/url';
-import { ArrowLeft, ExternalLink } from 'lucide-react';
 
+interface Note { id: number; label: string; value: string; figure: SourcedNumber }
+interface Row { label: string; value: string; note?: number }
+
+const sentence = (t: string) => t.charAt(0).toUpperCase() + t.slice(1).replace(/_/g, ' ');
+/** Our notes without the remarks about what the record said before. */
+const tidy = (t: string) => t.replace(/\s*\((?:prior|previous)[^)]*\)/gi, '').replace(/^Reconciled from/, 'From').replace(/([^.])$/, '$1.');
+const h2 = 'font-serif text-[40px] leading-none lg:text-[72px]';
+
+/** The record of one car: its side view with measurements, every figure we hold, and where each came from. */
 export function DataOnlyVehicleView({ vehicle }: { vehicle: VehicleRecord }) {
-  // Build indexed footnotes dynamically from all sourced parameters
-  const footnotes: { id: number; label: string; value: string; source: string | null; confidence: string; notes?: string; verified?: boolean }[] = [];
-
-  function registerFootnote(
-    label: string,
-    item: SourcedNumber | null | undefined,
-    formatVal?: (v: number) => string
-  ): { valueStr: string; footnoteId: number | null } {
-    if (!item || item.value == null) return { valueStr: '—', footnoteId: null };
-    const valStr = formatVal ? formatVal(item.value) : `${item.value} ${item.unit}`.trim();
-    const existing = footnotes.find((f) => f.label === label && f.source === item.source && f.confidence === item.confidence);
-    if (existing) return { valueStr: valStr, footnoteId: existing.id };
-    const id = footnotes.length + 1;
-    footnotes.push({ id, label, value: valStr, source: item.source, confidence: item.confidence, notes: item.notes, verified: item.figureFound === true });
-    return { valueStr: valStr, footnoteId: id };
-  }
-
-  // Sourced dimensional fields
-  const lenFn = registerFootnote('Overall length', vehicle.dimensions?.lengthMM, (v) => `${v.toLocaleString('en-US').replace(/,/g, ' ')} mm`);
-  const widthFn = registerFootnote('Overall width', vehicle.dimensions?.widthMM, (v) => `${v.toLocaleString('en-US').replace(/,/g, ' ')} mm`);
-  const heightFn = registerFootnote('Overall height', vehicle.dimensions?.heightMM, (v) => `${v.toLocaleString('en-US').replace(/,/g, ' ')} mm`);
-  const wbFn = registerFootnote('Wheelbase', vehicle.dimensions?.wheelbaseMM, (v) => `${v.toLocaleString('en-US').replace(/,/g, ' ')} mm`);
-  const ohfFn = registerFootnote('Front overhang', vehicle.dimensions?.overhangFrontMM, (v) => `${v.toLocaleString('en-US').replace(/,/g, ' ')} mm`);
-  const ohrFn = registerFootnote('Rear overhang', vehicle.dimensions?.overhangRearMM, (v) => `${v.toLocaleString('en-US').replace(/,/g, ' ')} mm`);
-
-  // Powertrain & Output (ICE + Electric / Hybrid)
-  const ev = vehicle.electricDrive;
-  const dispFn = registerFootnote('Displacement', vehicle.engine?.displacementCC, (v) => `${v.toLocaleString('en-US').replace(/,/g, ' ')} cc`);
-  const powerFn = vehicle.engine
-    ? registerFootnote('Peak power (hp)', vehicle.engine.peakPowerHP, (v) => `${v} hp`)
-    : registerFootnote('Combined electric power', ev?.combinedOutputPowerKW, (v) => `${v.toLocaleString('en-US').replace(/,/g, ' ')} kW`);
-  const powerKwFn = vehicle.engine ? registerFootnote('Peak power (kW)', vehicle.engine.peakPowerKW, (v) => `${v.toLocaleString('en-US').replace(/,/g, ' ')} kW`) : null;
-  const torqueFn = vehicle.engine
-    ? registerFootnote('Peak torque', vehicle.engine.peakTorqueNM, (v) => `${v} Nm`)
-    : registerFootnote('Combined electric torque', ev?.combinedOutputTorqueNM, (v) => `${v.toLocaleString('en-US').replace(/,/g, ' ')} Nm`);
-  const redlineFn = registerFootnote('Redline', vehicle.engine?.redlineRPM, (v) => `${v.toLocaleString('en-US').replace(/,/g, ' ')} rpm`);
-  const compFn = registerFootnote('Compression ratio', vehicle.engine?.compressionRatio, (v) => `${v}:1`);
-  const voltFn = registerFootnote('System voltage', ev?.systemVoltageV, (v) => `${v} V`);
-  const battFn = registerFootnote('Battery capacity (gross)', ev?.batteryGrossKWH, (v) => `${v} kWh`);
-  const evPowerFn = vehicle.engine && ev ? registerFootnote('Combined system power', ev.combinedOutputPowerKW, (v) => `${v} kW`) : null;
-
-  // Mass & Performance
-  const weightFn = registerFootnote('Curb weight (DIN)', vehicle.mass?.curbWeightDIN_KG, (v) => `${v.toLocaleString('en-US').replace(/,/g, ' ')} kg`);
-  const topSpeedFn = registerFootnote('Top speed', vehicle.performance?.topSpeedKMH, (v) => `${v} km/h`);
-  const accelFn = registerFootnote('0–100 km/h acceleration', vehicle.performance?.acceleration0to100KMH, (v) => `${v} s`);
-  const accel200Fn = registerFootnote('0–200 km/h acceleration', vehicle.performance?.acceleration0to200KMH, (v) => `${v} s`);
-  const cdFn = registerFootnote('Drag coefficient', vehicle.aerodynamics?.dragCoefficientCd, (v) => `${v}`);
-
-  // Structure
-  const rigidityFn = registerFootnote('Torsional rigidity', vehicle.torsionalRigidityNMPerDeg, (v) => `${v.toLocaleString('en-US').replace(/,/g, ' ')} Nm/deg`);
-
-  const unsourced = footnotes.filter((f) => f.confidence === 'estimated').length;
-  const quoted = footnotes.filter((f) => f.verified).length;
-
-  const drawingFootnotes = {
-    length: lenFn.footnoteId ?? undefined,
-    height: heightFn.footnoteId ?? undefined,
-    wheelbase: wbFn.footnoteId ?? undefined,
-    overhangFront: ohfFn.footnoteId ?? undefined,
-    overhangRear: ohrFn.footnoteId ?? undefined,
+  const notes: Note[] = [];
+  /** One figure as a row, with a numbered note that says where it is from. A missing figure is a dash. */
+  const figure = (label: string, item: SourcedNumber | null | undefined, unit = ''): Row => {
+    if (item?.value == null) return { label, value: '—' };
+    const value = `${item.value.toLocaleString('en-GB')}${unit}`;
+    notes.push({ id: notes.length + 1, label, value, figure: item });
+    return { label, value, note: notes.length };
   };
+  const text = (label: string, value: string | null | undefined): Row => ({ label, value: value ? sentence(value) : '—' });
+
+  const { engine, electricDrive: ev, dimensions: d, performance: p, mass, transmission } = vehicle;
+  const size = {
+    length: figure('Length', d?.lengthMM, ' mm'), width: figure('Width', d?.widthMM, ' mm'), height: figure('Height', d?.heightMM, ' mm'),
+    wheelbase: figure('Wheelbase', d?.wheelbaseMM, ' mm'), overhangFront: figure('Front overhang', d?.overhangFrontMM, ' mm'), overhangRear: figure('Rear overhang', d?.overhangRearMM, ' mm'),
+  };
+  const groups: { title: string; rows: Row[] }[] = [
+    { title: 'Performance', rows: [
+      figure('0 to 100 km/h', p?.acceleration0to100KMH, ' s'), figure('0 to 200 km/h', p?.acceleration0to200KMH, ' s'), figure('Top speed', p?.topSpeedKMH, ' km/h'),
+      figure('Weight, ready to drive', mass?.curbWeightDIN_KG, ' kg'), figure('Weight, dry', mass?.dryWeightKG, ' kg'), figure('Drag coefficient', vehicle.aerodynamics?.dragCoefficientCd),
+    ] },
+    { title: engine ? 'Engine' : 'Motors', rows: [
+      ...(engine ? [
+        text('Layout', engine.architecture), text('Breathing', engine.aspiration.replace(/_/g, ' ').toLowerCase()), figure('Displacement', engine.displacementCC, ' cc'),
+        figure('Peak power', engine.peakPowerKW, ' kW'), figure('Peak power, in horsepower', engine.peakPowerHP, ' hp'), figure('Peak torque', engine.peakTorqueNM, ' Nm'),
+        figure('Redline', engine.redlineRPM, ' rpm'), figure('Compression ratio', engine.compressionRatio, ':1'),
+      ] : []),
+      ...(ev ? [
+        text('Electric motors', String(ev.motorCount)), figure(engine ? 'Power with the motors' : 'Peak power', ev.combinedOutputPowerKW, ' kW'),
+        ...(engine ? [] : [figure('Peak torque', ev.combinedOutputTorqueNM, ' Nm')]),
+        figure('Battery', ev.batteryGrossKWH, ' kWh'), figure('System voltage', ev.systemVoltageV, ' V'),
+      ] : []),
+    ] },
+    { title: 'Chassis', rows: [
+      text('Structure', vehicle.structureType.toLowerCase().replace('aluminum', 'aluminium')), figure('Torsional rigidity', vehicle.torsionalRigidityNMPerDeg, ' Nm per degree'),
+      text('Front suspension', vehicle.chassis?.frontSuspension), text('Rear suspension', vehicle.chassis?.rearSuspension),
+      { label: 'Gearbox', value: `${transmission.speeds ? `${transmission.speeds}-speed ` : ''}${transmission.type}` },
+    ] },
+    { title: 'Size', rows: Object.values(size) },
+  ];
+
+  const estimated = notes.filter((n) => n.figure.confidence === 'estimated').length;
+  const quoted = notes.filter((n) => n.figure.figureFound === true).length;
+  const standing = [
+    quoted > 0 && `${quoted} of these ${notes.length} figures were found on the page they cite.`,
+    estimated === notes.length ? 'All of these figures are estimates.' : estimated > 0 && `${estimated} ${estimated === 1 ? 'is an estimate' : 'are estimates'}, and marked.`,
+    !quoted && !estimated && `All ${notes.length} figures name a source.`,
+  ].filter(Boolean).join(' ');
+  const years = `${vehicle.productionStart}${vehicle.productionEnd ? ` to ${vehicle.productionEnd}` : ''}`;
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-ivory pointer-events-auto">
       <SiteHeader make={vehicle.make} model={vehicle.model} />
 
-      <main className="flex-1 max-w-5xl mx-auto px-6 py-12 w-full space-y-12">
-        {/* Navigation Breadcrumb */}
-        <div>
-          <Link
-            href="/garage"
-            className="inline-flex items-center gap-2 font-sans text-xs text-ivory-muted hover:text-ivory transition-colors mb-6"
-          >
-            <ArrowLeft size={14} />
-            <span>Garage</span>
-          </Link>
-
-          {/* Museum Object Title Block */}
-          <div className="space-y-2">
-            <p className="font-mono text-xs text-ivory-muted">
-              {vehicle.assemblyLocation ? `${vehicle.assemblyLocation.toUpperCase()} · ` : ''}
-              {vehicle.productionStart}
-              {vehicle.productionEnd ? `–${vehicle.productionEnd}` : ''}
+      <main className="mx-auto w-full max-w-[1440px] flex-1 px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+        <header className="grid items-end gap-x-16 gap-y-7 lg:grid-cols-[1.5fr_1fr]">
+          <h1 className="font-serif leading-[0.9] tracking-[-0.02em]">
+            <span className="block text-[32px] text-ivory/80 lg:text-[48px]">{vehicle.make}</span>
+            <em className="block text-[56px] italic lg:text-[120px]">{vehicle.model}</em>
+          </h1>
+          <div className="lg:pb-3">
+            <p className="max-w-md text-[16px] leading-[1.65] text-ivory/80 lg:text-[17px]">
+              {layoutWords(vehicle.layout, !!engine) ?? sentence(vehicle.category)}. {vehicle.assemblyLocation ? `Built in ${vehicle.assemblyLocation}, ${years}.` : `Built ${years}.`}
             </p>
-            <h1 className="font-serif text-4xl sm:text-5xl text-ivory tracking-tight">
-              {vehicle.make} <span className="italic">{vehicle.model}</span>
-            </h1>
-            <p className="font-sans text-base text-ivory-muted pt-1">
-              {vehicle.layout} · {vehicle.structureType.replace(/_/g, ' ')} ·{' '}
-              {vehicle.engine
-                ? `${vehicle.engine.architecture} (${vehicle.engine.aspiration})`
-                : vehicle.electricDrive
-                ? `${vehicle.electricDrive.motorCount}-motor electric`
-                : vehicle.category}
-            </p>
+            <Link href={`/car/${vehicle.id}`} className="mt-6 inline-flex min-h-[52px] items-center gap-3 bg-ivory px-7 text-[15px] font-medium text-background transition-opacity hover:opacity-90">Open in 3D <ArrowRight size={16} aria-hidden /></Link>
           </div>
+        </header>
+
+        <div className="mt-10 lg:mt-14">
+          <DimensionalDrawing vehicle={vehicle} footnotes={Object.fromEntries(Object.entries(size).map(([key, r]) => [key, r.note]))} />
         </div>
 
-        {/* What this page is, and the way into the 3D view */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-2xl font-sans text-sm leading-relaxed text-ivory-muted">
-            {vehicle.review?.status === 'script-verified'
-              ? 'An automated check has found every quoted figure in its source.'
-              : unsourced === footnotes.length
-                ? 'These figures are estimates. None is tied to a specific document yet, so treat them as provisional.'
-                : unsourced === 0
-                  ? `All ${footnotes.length} figures below come with a source.`
-                  : `${quoted > 0 ? `${quoted} of ${footnotes.length} figures quoted directly from a live primary source. ` : ''}${unsourced} ${quoted > 0 ? 'are' : `of the ${footnotes.length} figures below are`} estimates without a specific document behind them.`}
-          </p>
-          <Link href={`/car/${vehicle.id}`} className="inline-flex shrink-0 items-center justify-center bg-ivory px-5 py-3 font-sans text-[15px] font-medium text-background transition-opacity hover:opacity-90">
-            Take it apart in 3D
-          </Link>
-        </div>
-
-        {/* Side drawing with dimensions */}
-        <DimensionalDrawing vehicle={vehicle} silhouette={silhouetteOf(vehicle as never)} footnotes={drawingFootnotes} />
-
-        {/* Two-Column Footnoted Specifications */}
-        <div className="space-y-6">
-          <h2 className="font-serif text-2xl text-ivory border-b border-surface-border pb-3">
-            Technical specifications
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 font-sans text-sm">
-            {/* Column 1: Powertrain & Transmission */}
-            <div className="space-y-6">
-              <div>
-                <h3 className="font-serif text-lg text-ivory mb-3">Powertrain & Output</h3>
-                <dl className="divide-y divide-surface-border border-t border-b border-surface-border">
-                  <div className="py-2.5 flex justify-between items-baseline gap-4">
-                    <dt className="text-ivory-muted text-xs">Architecture</dt>
-                    <dd className="font-mono text-xs text-ivory text-right">
-                      {vehicle.engine ? `${vehicle.engine.architecture} · ${vehicle.engine.aspiration}` : 'Electric drive'}
-                    </dd>
-                  </div>
-                  <div className="py-2.5 flex justify-between items-baseline gap-4">
-                    <dt className="text-ivory-muted text-xs">Displacement</dt>
-                    <dd className="font-mono text-xs text-ivory text-right">
-                      {dispFn.valueStr}
-                      {dispFn.footnoteId && <sup className="text-ivory-muted ml-0.5">[{dispFn.footnoteId}]</sup>}
-                    </dd>
-                  </div>
-                  <div className="py-2.5 flex justify-between items-baseline gap-4">
-                    <dt className="text-ivory-muted text-xs">{vehicle.engine ? 'Peak power (hp)' : 'Peak power (kW)'}</dt>
-                    <dd className="font-mono text-xs text-ivory text-right">
-                      {powerFn.valueStr}
-                      {powerFn.footnoteId && <sup className="text-ivory-muted ml-0.5">[{powerFn.footnoteId}]</sup>}
-                    </dd>
-                  </div>
-                  {powerKwFn && (
-                    <div className="py-2.5 flex justify-between items-baseline gap-4">
-                      <dt className="text-ivory-muted text-xs">Peak power (kW)</dt>
-                      <dd className="font-mono text-xs text-ivory text-right">
-                        {powerKwFn.valueStr}
-                        {powerKwFn.footnoteId && <sup className="text-ivory-muted ml-0.5">[{powerKwFn.footnoteId}]</sup>}
+        <section className="mt-24 lg:mt-36">
+          <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-[1.5fr_1fr]">
+            <h2 className={h2}>Specifications</h2>
+            <p className="max-w-md text-[16px] leading-[1.65] text-ivory/80">{standing} The small numbers lead to the sources below.</p>
+          </div>
+          <div className="mt-12 grid gap-x-16 gap-y-14 md:grid-cols-2 lg:mt-16">
+            {groups.map((g) => (
+              <div key={g.title}>
+                <h3 className="font-serif text-[28px] leading-none">{g.title}</h3>
+                <dl className="mt-5 border-b border-surface-border">
+                  {g.rows.map((r) => (
+                    <div key={r.label} className="grid grid-cols-[1fr_1.25fr] items-baseline gap-5 border-t border-surface-border py-3">
+                      <dt className="text-[14px] text-ivory-muted">{r.label}</dt>
+                      <dd className="text-[16px] tabular-nums">
+                        {r.value}
+                        {r.note && <a href={`#source-${r.note}`} aria-label={`Source ${r.note}`} className="ml-1 inline-block px-1 align-super text-[11px] leading-none text-ivory-muted hover:text-ivory">{r.note}</a>}
+                        {r.note && notes[r.note - 1].figure.confidence === 'estimated' && <span className="ml-1 text-[13px] text-ivory-muted">est.</span>}
                       </dd>
                     </div>
-                  )}
-                  <div className="py-2.5 flex justify-between items-baseline gap-4">
-                    <dt className="text-ivory-muted text-xs">Peak torque</dt>
-                    <dd className="font-mono text-xs text-ivory text-right">
-                      {torqueFn.valueStr}
-                      {torqueFn.footnoteId && <sup className="text-ivory-muted ml-0.5">[{torqueFn.footnoteId}]</sup>}
-                    </dd>
-                  </div>
-                  <div className="py-2.5 flex justify-between items-baseline gap-4">
-                    <dt className="text-ivory-muted text-xs">Engine redline</dt>
-                    <dd className="font-mono text-xs text-ivory text-right">
-                      {redlineFn.valueStr}
-                      {redlineFn.footnoteId && <sup className="text-ivory-muted ml-0.5">[{redlineFn.footnoteId}]</sup>}
-                    </dd>
-                  </div>
-                  <div className="py-2.5 flex justify-between items-baseline gap-4">
-                    <dt className="text-ivory-muted text-xs">Compression ratio</dt>
-                    <dd className="font-mono text-xs text-ivory text-right">
-                      {compFn.valueStr}
-                      {compFn.footnoteId && <sup className="text-ivory-muted ml-0.5">[{compFn.footnoteId}]</sup>}
-                    </dd>
-                  </div>
-                  {ev && (
-                    <>
-                      <div className="py-2.5 flex justify-between items-baseline gap-4">
-                        <dt className="text-ivory-muted text-xs">Battery / voltage</dt>
-                        <dd className="font-mono text-xs text-ivory text-right">
-                          {battFn.valueStr}{battFn.footnoteId && <sup className="text-ivory-muted ml-0.5">[{battFn.footnoteId}]</sup>} · {voltFn.valueStr}{voltFn.footnoteId && <sup className="text-ivory-muted ml-0.5">[{voltFn.footnoteId}]</sup>}
-                        </dd>
-                      </div>
-                      {evPowerFn && (
-                        <div className="py-2.5 flex justify-between items-baseline gap-4">
-                          <dt className="text-ivory-muted text-xs">Combined system power</dt>
-                          <dd className="font-mono text-xs text-ivory text-right">
-                            {evPowerFn.valueStr}{evPowerFn.footnoteId && <sup className="text-ivory-muted ml-0.5">[{evPowerFn.footnoteId}]</sup>}
-                          </dd>
-                        </div>
-                      )}
-                    </>
-                  )}
-                  <div className="py-2.5 flex justify-between items-baseline gap-4">
-                    <dt className="text-ivory-muted text-xs">Transmission</dt>
-                    <dd className="font-mono text-xs text-ivory text-right">
-                      {vehicle.transmission.speeds}-speed {vehicle.transmission.type}
-                    </dd>
-                  </div>
+                  ))}
                 </dl>
               </div>
-
-              {/* Chassis & Suspension */}
-              <div>
-                <h3 className="font-serif text-lg text-ivory mb-3">Chassis & Structure</h3>
-                <dl className="divide-y divide-surface-border border-t border-b border-surface-border">
-                  <div className="py-2.5 flex justify-between items-baseline gap-4">
-                    <dt className="text-ivory-muted text-xs">Chassis structure</dt>
-                    <dd className="font-mono text-xs text-ivory text-right">
-                      {vehicle.structureType.replace(/_/g, ' ')}
-                    </dd>
-                  </div>
-                  <div className="py-2.5 flex justify-between items-baseline gap-4">
-                    <dt className="text-ivory-muted text-xs">Torsional rigidity</dt>
-                    <dd className="font-mono text-xs text-ivory text-right">
-                      {rigidityFn.valueStr}
-                      {rigidityFn.footnoteId && <sup className="text-ivory-muted ml-0.5">[{rigidityFn.footnoteId}]</sup>}
-                    </dd>
-                  </div>
-                  <div className="py-2.5 flex justify-between items-baseline gap-4">
-                    <dt className="text-ivory-muted text-xs">Front suspension</dt>
-                    <dd className="font-sans text-xs text-ivory text-right">
-                      {vehicle.chassis?.frontSuspension || '—'}
-                    </dd>
-                  </div>
-                  <div className="py-2.5 flex justify-between items-baseline gap-4">
-                    <dt className="text-ivory-muted text-xs">Rear suspension</dt>
-                    <dd className="font-sans text-xs text-ivory text-right">
-                      {vehicle.chassis?.rearSuspension || '—'}
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-            </div>
-
-            {/* Column 2: Dimensions & Performance */}
-            <div className="space-y-6">
-              <div>
-                <h3 className="font-serif text-lg text-ivory mb-3">Dimensions & Geometry</h3>
-                <dl className="divide-y divide-surface-border border-t border-b border-surface-border">
-                  <div className="py-2.5 flex justify-between items-baseline gap-4">
-                    <dt className="text-ivory-muted text-xs">Length</dt>
-                    <dd className="font-mono text-xs text-ivory text-right">
-                      {lenFn.valueStr}
-                      {lenFn.footnoteId && <sup className="text-ivory-muted ml-0.5">[{lenFn.footnoteId}]</sup>}
-                    </dd>
-                  </div>
-                  <div className="py-2.5 flex justify-between items-baseline gap-4">
-                    <dt className="text-ivory-muted text-xs">Width</dt>
-                    <dd className="font-mono text-xs text-ivory text-right">
-                      {widthFn.valueStr}
-                      {widthFn.footnoteId && <sup className="text-ivory-muted ml-0.5">[{widthFn.footnoteId}]</sup>}
-                    </dd>
-                  </div>
-                  <div className="py-2.5 flex justify-between items-baseline gap-4">
-                    <dt className="text-ivory-muted text-xs">Height</dt>
-                    <dd className="font-mono text-xs text-ivory text-right">
-                      {heightFn.valueStr}
-                      {heightFn.footnoteId && <sup className="text-ivory-muted ml-0.5">[{heightFn.footnoteId}]</sup>}
-                    </dd>
-                  </div>
-                  <div className="py-2.5 flex justify-between items-baseline gap-4">
-                    <dt className="text-ivory-muted text-xs">Wheelbase</dt>
-                    <dd className="font-mono text-xs text-ivory text-right">
-                      {wbFn.valueStr}
-                      {wbFn.footnoteId && <sup className="text-ivory-muted ml-0.5">[{wbFn.footnoteId}]</sup>}
-                    </dd>
-                  </div>
-                  <div className="py-2.5 flex justify-between items-baseline gap-4">
-                    <dt className="text-ivory-muted text-xs">Front overhang</dt>
-                    <dd className="font-mono text-xs text-ivory text-right">
-                      {ohfFn.valueStr}
-                      {ohfFn.footnoteId && <sup className="text-ivory-muted ml-0.5">[{ohfFn.footnoteId}]</sup>}
-                    </dd>
-                  </div>
-                  <div className="py-2.5 flex justify-between items-baseline gap-4">
-                    <dt className="text-ivory-muted text-xs">Rear overhang</dt>
-                    <dd className="font-mono text-xs text-ivory text-right">
-                      {ohrFn.valueStr}
-                      {ohrFn.footnoteId && <sup className="text-ivory-muted ml-0.5">[{ohrFn.footnoteId}]</sup>}
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-
-              <div>
-                <h3 className="font-serif text-lg text-ivory mb-3">Mass & Performance</h3>
-                <dl className="divide-y divide-surface-border border-t border-b border-surface-border">
-                  <div className="py-2.5 flex justify-between items-baseline gap-4">
-                    <dt className="text-ivory-muted text-xs">Curb weight (DIN)</dt>
-                    <dd className="font-mono text-xs text-ivory text-right">
-                      {weightFn.valueStr}
-                      {weightFn.footnoteId && <sup className="text-ivory-muted ml-0.5">[{weightFn.footnoteId}]</sup>}
-                    </dd>
-                  </div>
-                  <div className="py-2.5 flex justify-between items-baseline gap-4">
-                    <dt className="text-ivory-muted text-xs">Drag coefficient</dt>
-                    <dd className="font-mono text-xs text-ivory text-right">
-                      {cdFn.valueStr}
-                      {cdFn.footnoteId && <sup className="text-ivory-muted ml-0.5">[{cdFn.footnoteId}]</sup>}
-                    </dd>
-                  </div>
-                  <div className="py-2.5 flex justify-between items-baseline gap-4">
-                    <dt className="text-ivory-muted text-xs">Top speed</dt>
-                    <dd className="font-mono text-xs text-ivory text-right">
-                      {topSpeedFn.valueStr}
-                      {topSpeedFn.footnoteId && <sup className="text-ivory-muted ml-0.5">[{topSpeedFn.footnoteId}]</sup>}
-                    </dd>
-                  </div>
-                  <div className="py-2.5 flex justify-between items-baseline gap-4">
-                    <dt className="text-ivory-muted text-xs">0–100 km/h</dt>
-                    <dd className="font-mono text-xs text-ivory text-right">
-                      {accelFn.valueStr}
-                      {accelFn.footnoteId && <sup className="text-ivory-muted ml-0.5">[{accelFn.footnoteId}]</sup>}
-                    </dd>
-                  </div>
-                  <div className="py-2.5 flex justify-between items-baseline gap-4">
-                    <dt className="text-ivory-muted text-xs">0–200 km/h</dt>
-                    <dd className="font-mono text-xs text-ivory text-right">
-                      {accel200Fn.valueStr}
-                      {accel200Fn.footnoteId && <sup className="text-ivory-muted ml-0.5">[{accel200Fn.footnoteId}]</sup>}
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-            </div>
+            ))}
           </div>
-        </div>
+        </section>
 
-        {/* Footnotes & Evidentiary Citations */}
-        {footnotes.length > 0 && (
-          <div className="border-t border-surface-border pt-8 space-y-4">
-            <h3 className="font-serif text-xl text-ivory">Footnotes & primary citations</h3>
-            <ol className="space-y-2.5 font-sans text-xs text-ivory-muted">
-              {footnotes.map((fn) => (
-                <li key={fn.id} className="flex items-start gap-2">
-                  <span className="font-mono text-ivory font-medium min-w-[24px]">[{fn.id}]</span>
-                  <div>
-                    <span className="text-ivory">{fn.label}</span>: {fn.value} (
-                    <span className="capitalize">{fn.confidence}</span>
-                    {fn.verified ? ' · Quote checked' : ''}
-                    {fn.notes ? ` · ${fn.notes}` : ''})
-                    {fn.source && isValidUrl(fn.source) ? (
-                      <>
-                        {' — '}
-                        <a
-                          href={fn.source}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-ivory hover:underline"
-                        >
-                          <span>{safeHostname(fn.source)}</span>
-                          <ExternalLink size={10} />
-                        </a>
-                      </>
-                    ) : null}
-                  </div>
+        {notes.length > 0 && (
+          <section className="mt-24 lg:mt-36">
+            <h2 className={h2}>Sources</h2>
+            <ol className="mt-10 border-b border-surface-border lg:mt-14">
+              {notes.map(({ id, label, value, figure: f }) => (
+                <li key={id} id={`source-${id}`} className="grid scroll-mt-20 grid-cols-[28px_1fr] gap-x-3 gap-y-1 border-t border-surface-border py-4 text-[14px] leading-[1.6] target:bg-surface md:grid-cols-[28px_1fr_1.6fr_180px] md:gap-x-6">
+                  <span className="tabular-nums text-ivory-muted">{id}</span>
+                  <span className="text-ivory">{label}, {value}</span>
+                  <span className="break-words text-ivory-muted max-md:col-start-2">{sentence(f.confidence)}{f.figureFound === true ? ', found on the page' : ''}.{f.notes ? ` ${tidy(f.notes)}` : ''}</span>
+                  {f.source && isValidUrl(f.source)
+                    ? <a href={f.source} target="_blank" rel="noopener noreferrer" className="break-words text-ivory underline decoration-ivory-dim underline-offset-4 hover:decoration-ivory max-md:col-start-2">{safeHostname(f.source)}</a>
+                    : <span className="text-ivory-muted max-md:col-start-2">No document</span>}
                 </li>
               ))}
             </ol>
-          </div>
+          </section>
         )}
       </main>
     </div>

@@ -57,7 +57,7 @@ export function StartPanel({ make, model, ready, best, rivals, settings, onChang
         <div>
           <h1 className="font-serif text-5xl leading-[0.95] text-ivory [@media(min-height:520px)]:sm:text-7xl">{make} <em className="italic">{model}</em></h1>
           <p className="mt-3 max-w-md font-sans text-[15px] leading-relaxed text-ivory-muted">
-            {best ? <>Your best lap is <span className="font-mono text-ivory">{formatLap(best)}</span>.</> : 'Three kilometres, twelve corners. Set a lap, then beat it.'}
+            {best ? <>Your best lap is <span className="font-mono text-ivory">{formatLap(best)}</span>.</> : 'Three kilometres, twelve corners.'}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <button type="button" className={`${main} disabled:opacity-60`} disabled={!ready} onClick={() => onStart(false)} data-start>{ready ? 'Start the engine' : 'Preparing the track'}</button>
@@ -109,7 +109,7 @@ export function PausePanel({ slug, race, fps, settings, onChange, onResume, onTr
       </div>
       <div className="mt-5"><Controls /></div>
       <p className="mt-6 flex justify-between font-sans text-[14px] text-ivory-muted">
-        <Link href={`/car/${slug}`} className="underline underline-offset-4 hover:text-ivory">Leave and take this car apart</Link>
+        <Link href={`/car/${slug}`} className="underline underline-offset-4 hover:text-ivory">Leave the track and open this car</Link>
         {fps !== null && <span className="font-mono text-[12px]">{fps} frames a second</span>}
       </p>
     </Sheet>
@@ -136,7 +136,7 @@ export function FinishPanel({ slug, place, total, best, rows, onAgain, onFree }:
       <div className="mt-6 flex flex-wrap gap-3">
         <button type="button" className={main} onClick={onAgain}>Race again</button>
         <button type="button" className={plain} onClick={onFree}>Drive alone</button>
-        <Link href={`/car/${slug}`} className={plain}>Take it apart</Link>
+        <Link href={`/car/${slug}`} className={plain}>Open the car</Link>
       </div>
     </Sheet>
   );

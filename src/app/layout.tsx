@@ -35,11 +35,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: 'Car Dissect',
   description:
-    'Sixty cars you can take apart in 3D: lift off the body, pull out the engine, read where each figure comes from, then drive them round a circuit.',
+    'Sixty cars in 3D, from the bodywork to the valves. Study the parts, see where each figure comes from, and drive any of them on a three kilometre circuit.',
   metadataBase: new URL('https://cardissect.vercel.app'),
   openGraph: {
     title: 'Car Dissect',
-    description: 'Sixty cars you can take apart in 3D, then drive. Our own models, not manufacturer CAD.',
+    description: 'Sixty cars in 3D, from the bodywork to the valves. Our own models, each one yours to drive.',
     images: [{ url: '/og/default.jpg', width: 1200, height: 630 }],
   },
   twitter: { card: 'summary_large_image', images: ['/og/default.jpg'] },

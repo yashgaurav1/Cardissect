@@ -10,7 +10,7 @@ import { countEvidence } from '../../utils/evidence';
 
 export const metadata: Metadata = {
   title: 'Garage · Car Dissect',
-  description: 'Every vehicle in the collection: interactive 3D workbenches and cited mechanical specifications.',
+  description: 'All sixty cars, from 1954 to today, with their 3D models and the source of every figure.',
 };
 
 const rows: GarageRowItem[] = Object.entries(VEHICLE_REGISTRY)
@@ -56,7 +56,7 @@ export default function GaragePage() {
             The <span className="italic">Garage</span>
           </h1>
           <p className="max-w-md text-[16px] leading-[1.65] text-ivory/80 lg:pb-3 lg:text-[17px]">
-            {rows.length} cars you can take apart. The pictures show our own 3D models, in colours picked to suit each car, not factory colours.
+            {rows.length} cars, each one our own 3D model. The colours are ours too, chosen to suit the shape rather than copied from a paint chart.
           </p>
         </header>
 

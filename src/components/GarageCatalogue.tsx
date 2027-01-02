@@ -7,6 +7,7 @@ import type { ReviewStatus } from '@/types/vehicle';
 import type { Silhouette } from '@/vehicles/fleet/silhouette';
 import { CarPhoto } from './CarPhoto';
 import { SpecTable } from './SpecTable';
+import { layoutWords } from '../utils/layoutWords';
 import { hasMechanics } from '../vehicles/fleet/blenderBodies';
 
 export interface GarageRowItem {
@@ -50,7 +51,6 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
   const [comparedIds, setComparedIds] = useState<string[]>([]);
 
   const makes = useMemo(() => Array.from(new Set(initialRows.map((r) => r.make))).sort(), [initialRows]);
-
 
   const toggleCompare = (id: string) => {
     setComparedIds((prev) => {
@@ -239,28 +239,28 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
 
       {/* Side-by-side comparison drawer (up to 2 selected cars) */}
       {comparedCars.length === 2 && (
-        <div className="border border-titanium bg-surface p-6 mb-8 space-y-4">
-          <div className="flex items-center justify-between border-b border-surface-border pb-3">
+        <div className="mb-8 space-y-6 border-y border-surface-border py-8">
+          <div className="flex items-start justify-between">
             <div>
-              <h3 className="font-serif text-2xl text-ivory font-normal">
-                Side-by-side specification
+              <h3 className="font-serif text-[40px] leading-none text-ivory lg:text-[56px]">
+                Side by side
               </h3>
-              <p className="font-sans text-xs text-stone">
-                Catalogued figures only — dashes mark unrecorded entries
+              <p className="mt-3 text-[14px] text-ivory-muted">
+                A dash means the record has no figure.
               </p>
             </div>
             <button
               onClick={() => setComparedIds([])}
-              className="text-stone hover:text-ivory p-1.5 transition-colors"
+              className="flex h-11 w-11 items-center justify-center text-ivory-muted transition-colors hover:text-ivory"
               aria-label="Close comparison"
             >
-              <X size={16} />
+              <X size={20} />
             </button>
           </div>
           <SpecTable
             cars={comparedCars}
             rows={([
-              ['Year', (c) => c.year ?? '—'], ['Engine', (c) => c.powertrain], ['Layout', (c) => c.layout],
+              ['Year', (c) => c.year ?? '—'], ['Engine', (c) => c.powertrain], ['Layout', (c) => layoutWords(c.layout, c.powertrain !== 'Electric') ?? '—'],
               ['Peak power', (c) => (c.powerKW ? `${c.powerKW} kW` : '—')], ['0–100 km/h', (c) => (c.accel0to100 ? `${c.accel0to100} s` : '—')],
               ['Length', (c) => (c.lengthMM ? `${c.lengthMM.toLocaleString('en-GB')} mm` : '—')], ['Wheelbase', (c) => (c.wheelbaseMM ? `${c.wheelbaseMM.toLocaleString('en-GB')} mm` : '—')],
               ['Our model', (c) => (c.id === DETAILED ? 'Detailed' : hasMechanics(c.id) ? 'Own body and mechanical parts' : 'Own body, illustrative inside')],
@@ -271,10 +271,10 @@ export function GarageCatalogue({ initialRows }: GarageCatalogueProps) {
 
       {/* Catalogue Grid */}
       {filteredRows.length === 0 ? (
-        <div className="border border-surface-border bg-surface p-12 text-center space-y-2">
-          <p className="font-serif text-2xl text-ivory">No vehicles matched</p>
+        <div className="space-y-3 border-t border-surface-border py-16">
+          <p className="font-serif text-[40px] leading-none text-ivory">No car matches</p>
           <p className="font-sans text-sm text-ivory-muted">
-            Try adjusting your search query or reset the era and layout filters.
+            Try a shorter search, or reset the filters.
           </p>
         </div>
       ) : (

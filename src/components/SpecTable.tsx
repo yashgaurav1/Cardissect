@@ -20,7 +20,7 @@ export function SpecTable({ cars, rows }: { cars: SpecColumn[]; rows: SpecRow[] 
             {cars.map((c) => (
               <th key={c.id} scope="col" className="pb-5 font-normal sm:pl-4">
                 <Link href={`/car/${c.id}`} className="group block">
-                  <span className="block overflow-hidden bg-surface"><CarPhoto slug={c.id} label={`${c.make} ${c.model}, our 3D model`} className="car-photo" /></span>
+                  <span className="block overflow-hidden"><CarPhoto slug={c.id} label={`${c.make} ${c.model}, our 3D model`} className="car-photo" /></span>
                   {c.tag && <span className="mt-3 block text-[13px] text-ivory-muted">{c.tag}</span>}
                   <span className="mt-1 block font-serif text-[20px] leading-tight text-ivory decoration-1 underline-offset-4 group-hover:underline sm:text-[28px]">{c.make} <em className="italic">{c.model}</em></span>
                 </Link>

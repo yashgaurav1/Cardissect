@@ -8,7 +8,7 @@ import { ExternalLink } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'About · Car Dissect',
-  description: 'Methodology, data sourcing standards, and 3D asset attribution across the Cardissect archive.',
+  description: 'How the models are made, where the figures come from, and whose work the site uses.',
 };
 
 const LAB_MODELS = [
@@ -23,8 +23,8 @@ const LAB_MODELS = [
 
 const STEPS = [
   { file: 'ferrari-f40', title: 'Measured', alt: 'The Ferrari F40, closed, our 3D model', copy: 'Length, width, height, wheelbase and tyre sizes come from the car\u2019s record. The body is built to them. The shapes in between are drawn by eye, so they are close to the real car but not exact.' },
-  { file: 'about-body-off', title: 'Filled in', alt: 'The F40 with its body faded, showing the frame and engine', copy: 'The 911 GT3 RS, F40, McLaren F1 and Porsche 959 have their own engines, gearboxes, suspension and frames, sized from their records. The other cars carry a layout made from their engine type and drivetrain.' },
-  { file: 'about-parts', title: 'Taken apart', alt: 'The F40 separated into single parts', copy: 'Each part has a name, a code and a place. Parts that nobody has drawn yet are listed and marked, not hidden.' },
+  { file: 'about-body-off', title: 'Furnished', alt: 'The F40 with its body faded, showing the frame and engine', copy: 'The 911 GT3 RS, F40, McLaren F1 and Porsche 959 have their own engines, gearboxes, suspension and frames, sized from their records. The other cars carry a layout made from their engine type and drivetrain.' },
+  { file: 'about-parts', title: 'Separated', alt: 'The F40 separated into single parts', copy: 'Each part has a name, a code and a place. Parts we have not drawn yet are listed and marked.' },
 ];
 
 const GUESSED = [
@@ -47,9 +47,9 @@ export default function AboutPage() {
 
       <main className="mx-auto w-full max-w-[1440px] flex-1 space-y-24 px-5 py-14 sm:px-8 lg:px-12 lg:space-y-40 lg:py-24">
         <section>
-          <h1 className="font-serif text-[56px] leading-[0.88] tracking-[-0.02em] lg:text-[132px]">How a car <em className="italic">gets here</em></h1>
+          <h1 className="font-serif text-[56px] leading-[0.88] tracking-[-0.02em] lg:text-[132px]">How the cars <em className="italic">are made</em></h1>
           <p className="mt-5 max-w-2xl text-[16px] leading-[1.65] text-ivory-muted lg:text-[17px]">
-            Every car starts as a list of measurements and ends as something you can open. This page says which parts of that are real, which are drawn by eye, and whose work it uses.
+            Each model begins with the real car&apos;s measurements. This page explains what is measured, what is drawn by eye, and whose work we have used.
           </p>
           <ol className="mt-12 grid gap-x-5 gap-y-12 lg:grid-cols-3">
             {STEPS.map((s) => (
@@ -64,7 +64,7 @@ export default function AboutPage() {
         </section>
 
         <section className="grid gap-x-20 gap-y-8 border-t border-surface-border pt-12 lg:grid-cols-[1fr_1.4fr]">
-          <h2 className="font-serif text-[40px] leading-none lg:text-[80px]">What is <em className="italic">ours to guess</em></h2>
+          <h2 className="font-serif text-[40px] leading-none lg:text-[80px]">Judged <em className="italic">by eye</em></h2>
           <dl className="divide-y divide-surface-border">
             {GUESSED.map(([what, how]) => (
               <div key={what} className="grid gap-x-8 gap-y-1 py-5 first:pt-0 sm:grid-cols-[150px_1fr]">
@@ -77,7 +77,7 @@ export default function AboutPage() {
 
         <section className="grid gap-x-20 gap-y-8 border-t border-surface-border pt-12 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <h2 className="font-serif text-[40px] leading-none lg:text-[80px]">How sure <em className="italic">each figure is</em></h2>
+            <h2 className="font-serif text-[40px] leading-none lg:text-[80px]">Three kinds <em className="italic">of figure</em></h2>
             <p className="mt-5 max-w-md text-[15px] leading-[1.65] text-ivory-muted">
               Every figure carries one of three labels. Most have not been checked against their source yet, and each car&apos;s specification page says so. Where we have nothing, you see a dash.
             </p>

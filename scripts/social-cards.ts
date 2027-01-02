@@ -35,7 +35,7 @@ async function main() {
   const cards: Card[] = Object.entries(VEHICLE_REGISTRY as Record<string, { make: string; model: string }>)
     .filter(([slug]) => !wanted.length || wanted.includes(slug))
     .map(([slug, v]) => ({ file: `${slug}.jpg`, roman: v.make, italic: v.model, picture: `/photos/${slug}.webp` }));
-  if (!wanted.length) cards.push({ file: 'default.jpg', roman: 'Sixty cars,', italic: 'taken apart', picture: '/film/l/050.webp', wide: 860 });
+  if (!wanted.length) cards.push({ file: 'default.jpg', roman: 'Beneath', italic: 'the paint', picture: '/film/l/050.webp', wide: 860 });
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
   await Promise.all(Array.from({ length: 4 }, async () => {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });

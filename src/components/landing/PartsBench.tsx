@@ -9,7 +9,7 @@ type Mark = [string, string, number, number, number, number];
 const CAR = 'ferrari-f40';
 
 /**
- * The opening picture: every part of our F40 laid out on a bench. Pointing at a part lights it and names it; choosing it
+ * Every part of our F40 laid out on a bench. Pointing at a part lights it and names it; choosing it
  * opens it in the car. The positions are a separate file, fetched once the page is quiet.
  */
 export function PartsBench({ count, children }: { count: number; children: React.ReactNode }) {
@@ -67,7 +67,7 @@ export function PartsBench({ count, children }: { count: number; children: React
           />
         </picture>
         <p className={`pointer-events-none absolute left-[75%] top-[66%] hidden w-[17%] text-[14px] leading-[1.55] text-[#c9c3b7] transition-opacity duration-500 lg:landscape:block ${lit ? 'opacity-0' : ''}`}>
-          The Ferrari F40 in {count} parts, all drawn by us. Point at one to learn its name.
+          Point at any part to read its name. Select it to see it in the car.
         </p>
         {hit && (
           <div aria-hidden className={`bench-light absolute ${lit ? 'opacity-100' : 'opacity-0'}`} style={{ left: `${hit[2] * 100}%`, top: `${hit[3] * 100}%`, width: `${hit[4] * 100}%`, height: `${hit[5] * 100}%` }}>
