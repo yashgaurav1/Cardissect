@@ -25,22 +25,22 @@
     "lengthMM": {
       "value": 4973,
       "unit": "mm",
-      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-purosangue",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Ferrari S.p.A.: Length: 4973 mm."
     },
     "widthMM": {
       "value": 2028,
       "unit": "mm",
-      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-purosangue",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Ferrari S.p.A.: Width: 2028 mm."
     },
     "widthWithMirrorsMM": {
       "value": 2135,
@@ -55,42 +55,42 @@
     "heightMM": {
       "value": 1589,
       "unit": "mm",
-      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-purosangue",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Ferrari S.p.A.: Height: 1589 mm."
     },
     "wheelbaseMM": {
       "value": 3018,
       "unit": "mm",
-      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-purosangue",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Ferrari S.p.A.: Wheelbase: 3018 mm."
     },
     "trackFrontMM": {
       "value": 1737,
       "unit": "mm",
-      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-purosangue",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Ferrari S.p.A.: Front track: 1737 mm."
     },
     "trackRearMM": {
       "value": 1720,
       "unit": "mm",
-      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-purosangue",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Ferrari S.p.A.: Rear track: 1720 mm."
     },
     "groundClearanceMM": {
       "value": 185,
@@ -137,33 +137,32 @@
     "dryWeightKG": {
       "value": 2033,
       "unit": "kg",
-      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-purosangue",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Ferrari S.p.A.: Dry weight**: 2033 kg."
     },
     "weightDistributionFront": {
       "value": 49,
       "unit": "%",
-      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-purosangue",
       "confidence": "published",
-      "notes": "Optimal 49:51 front:rear transaxle weight balance",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "notes": "Ferrari S.p.A.: Weight distribution: 49% front / 51% rear.",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true
     },
     "weightDistributionRear": {
       "value": 51,
       "unit": "%",
-      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-purosangue",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Ferrari S.p.A.: Weight distribution: 49% front / 51% rear."
     }
   },
   "aerodynamics": {
@@ -224,12 +223,12 @@
     "displacementCC": {
       "value": 6496,
       "unit": "cc",
-      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-purosangue",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Ferrari S.p.A.: Overall displacement: 6496 cc."
     },
     "boreMM": {
       "value": 94,
@@ -254,12 +253,12 @@
     "compressionRatio": {
       "value": 13.6,
       "unit": ":1",
-      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-purosangue",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Ferrari S.p.A.: Compression ratio: 13.6:1."
     },
     "valvetrain": "DOHC per bank, 4 valves per cylinder with variable valve timing and DLC coated finger followers",
     "firingOrder": "1-12-5-8-3-10-6-7-2-11-4-9",
@@ -267,32 +266,32 @@
     "redlineRPM": {
       "value": 8250,
       "unit": "rpm",
-      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-purosangue",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Ferrari S.p.A.: Max. revs: 8250 rpm."
     },
     "peakPowerHP": {
       "value": 725,
       "unit": "hp",
-      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-purosangue",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Ferrari S.p.A.: Max. power output*: 725 cv."
     },
     "peakPowerKW": {
       "value": 533,
       "unit": "kW",
-      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-purosangue",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-11-19",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
       "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "notes": "Ferrari S.p.A.: Max. power output*: 725 cv."
     },
     "peakPowerRPM": {
       "value": 7750,
@@ -307,23 +306,22 @@
     "peakTorqueNM": {
       "value": 716,
       "unit": "Nm",
-      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-purosangue",
       "confidence": "published",
-      "notes": "80 percent of maximum torque available from 2,100 rpm",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "notes": "Ferrari S.p.A.: Max. torque: 716 Nm at 6250 rpm.",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 6250,
       "unit": "rpm",
-      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-purosangue",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Ferrari S.p.A.: Max. torque: 716 Nm at 6250 rpm."
     }
   },
   "electricDrive": null,
@@ -410,22 +408,22 @@
       "discDiameterMM": {
         "value": 398,
         "unit": "mm",
-        "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+        "source": "https://www.ferrari.com/en-EN/auto/ferrari-purosangue",
         "confidence": "published",
-        "sourceStatus": "dead",
-        "checkedAt": "2026-11-19",
-        "figureFound": "unchecked",
-        "auditStatus": "retired_unresolved"
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "figureFound": true,
+        "notes": "Ferrari S.p.A.: Front: 398 x 38 mm."
       },
       "discThicknessMM": {
         "value": 38,
         "unit": "mm",
-        "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+        "source": "https://www.ferrari.com/en-EN/auto/ferrari-purosangue",
         "confidence": "published",
-        "sourceStatus": "dead",
-        "checkedAt": "2026-11-19",
-        "figureFound": "unchecked",
-        "auditStatus": "retired_unresolved"
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "figureFound": true,
+        "notes": "Ferrari S.p.A.: Front: 398 x 38 mm."
       },
       "caliperPistons": 6
     },
@@ -434,22 +432,22 @@
       "discDiameterMM": {
         "value": 380,
         "unit": "mm",
-        "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+        "source": "https://www.ferrari.com/en-EN/auto/ferrari-purosangue",
         "confidence": "published",
-        "sourceStatus": "dead",
-        "checkedAt": "2026-11-19",
-        "figureFound": "unchecked",
-        "auditStatus": "retired_unresolved"
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "figureFound": true,
+        "notes": "Ferrari S.p.A.: Rear: 380 x 34 mm."
       },
       "discThicknessMM": {
         "value": 34,
         "unit": "mm",
-        "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+        "source": "https://www.ferrari.com/en-EN/auto/ferrari-purosangue",
         "confidence": "published",
-        "sourceStatus": "dead",
-        "checkedAt": "2026-11-19",
-        "figureFound": "unchecked",
-        "auditStatus": "retired_unresolved"
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "figureFound": true,
+        "notes": "Ferrari S.p.A.: Rear: 380 x 34 mm."
       },
       "caliperPistons": 4
     },
@@ -462,22 +460,22 @@
     "acceleration0to100KMH": {
       "value": 3.3,
       "unit": "s",
-      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-purosangue",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Ferrari S.p.A.: 0-100 KM/H: 3.3 sec."
     },
     "acceleration0to200KMH": {
       "value": 10.6,
       "unit": "s",
-      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-purosangue",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Ferrari S.p.A.: 0-200 KM/H: 10.6 sec."
     },
     "topSpeedKMH": {
       "value": 312,
@@ -492,12 +490,12 @@
     "braking100to0M": {
       "value": 32.8,
       "unit": "m",
-      "source": "https://www.ferrari.com/en-EN/auto/purosangue",
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-purosangue",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Ferrari S.p.A.: 100-0 km/h: 32.8 m."
     },
     "nurburgringLapTimeSec": {
       "value": null,

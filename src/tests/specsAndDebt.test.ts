@@ -30,7 +30,7 @@ describe('Technical debt elimination: specs, source audit statuses & audio mappi
     assert.strictEqual(hybridCount, 15);
   });
 
-  it('classifies all 262 remaining dead refs (13 unique URLs) with honest auditStatus values', () => {
+  it('classifies all 205 remaining dead refs (12 unique URLs) with honest auditStatus values', () => {
     const cars = Object.values(VEHICLE_REGISTRY) as any[];
     const counts = { temporarily_unavailable: 0, retired_unresolved: 0 };
     const urls = new Set<string>();
@@ -49,10 +49,10 @@ describe('Technical debt elimination: specs, source audit statuses & audio mappi
       }
     };
     cars.forEach(walk);
-    assert.strictEqual(urls.size, 13);
-    assert.strictEqual(counts.temporarily_unavailable, 98);
-    assert.strictEqual(counts.retired_unresolved, 164);
-    assert.strictEqual(counts.temporarily_unavailable + counts.retired_unresolved, 262);
+    assert.strictEqual(urls.size, 12);
+    assert.strictEqual(counts.temporarily_unavailable, 70);
+    assert.strictEqual(counts.retired_unresolved, 135);
+    assert.strictEqual(counts.temporarily_unavailable + counts.retired_unresolved, 205);
   });
 
   it('keeps live Chiron Super Sport fields free of stale Wayback notes', () => {

@@ -124,24 +124,24 @@
   },
   "mass": {
     "curbWeightDIN_KG": {
-      "value": 1475,
+      "value": null,
       "unit": "kg",
-      "source": "https://www.maserati.com/",
-      "confidence": "estimated",
-      "notes": "1,475 kg DIN curb weight; 1,500 kg EU wet weight.; Source is a bare domain or homepage, not specific document evidence",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
+      "source": "https://www.evo.co.uk/maserati/mc20",
+      "confidence": "published",
+      "notes": "The maker gives this weight as dry only; no kerb weight found.",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
       "figureFound": "unchecked"
     },
     "dryWeightKG": {
-      "value": 1400,
+      "value": 1475,
       "unit": "kg",
-      "source": "https://www.maserati.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/maserati/mc20",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo: Weight 1475kg (dry).",
+      "figureFound": true
     },
     "weightDistributionFront": {
       "value": 41,
@@ -220,12 +220,12 @@
     "displacementCC": {
       "value": 2992,
       "unit": "cc",
-      "source": "https://www.maserati.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/maserati/mc20",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo: Engine V6, 2992cc, twin-turbo.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 88,
@@ -263,62 +263,62 @@
     "redlineRPM": {
       "value": 8000,
       "unit": "rpm",
-      "source": "https://www.maserati.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.autocar.co.uk/car-review/maserati/mc20",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Autocar: out towards its peak of 8000rpm.",
+      "figureFound": true
     },
     "peakPowerKW": {
       "value": 463,
       "unit": "kW",
-      "source": "https://www.maserati.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.evo.co.uk/maserati/mc20",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo: Power 621bhp @ 7500rpm.",
       "figureFound": "unchecked"
     },
     "peakPowerHP": {
       "value": 621,
       "unit": "hp",
-      "source": "https://www.maserati.com/",
-      "confidence": "estimated",
-      "notes": "Produces 630 CV (621 hp / 463 kW) with a specific output of 210 CV/litre.; Source is a bare domain or homepage, not specific document evidence",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/maserati/mc20",
+      "confidence": "published",
+      "notes": "evo: Power 621bhp @ 7500rpm.",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 7500,
       "unit": "rpm",
-      "source": "https://www.maserati.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/maserati/mc20",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo: Power 621bhp @ 7500rpm.",
+      "figureFound": true
     },
     "peakTorqueNM": {
       "value": 730,
       "unit": "Nm",
-      "source": "https://www.maserati.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.evo.co.uk/maserati/mc20",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo: Torque 538lb ft @ 3000-5500rpm.",
       "figureFound": "unchecked"
     },
     "peakTorqueRPM": {
       "value": 3000,
       "unit": "rpm",
-      "source": "https://www.maserati.com/",
-      "confidence": "estimated",
-      "notes": "Full 730 Nm plateau across 3,000 to 5,500 rpm.; Source is a bare domain or homepage, not specific document evidence",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/maserati/mc20",
+      "confidence": "published",
+      "notes": "evo: Torque 538lb ft @ 3000-5500rpm.",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true
     }
   },
   "electricDrive": null,
@@ -457,12 +457,12 @@
     "acceleration0to100KMH": {
       "value": 2.9,
       "unit": "s",
-      "source": "https://www.maserati.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/maserati/mc20",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo: 0-62mph 2.9sec.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
       "value": 8.8,

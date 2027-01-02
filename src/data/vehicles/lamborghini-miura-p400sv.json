@@ -219,11 +219,11 @@
     "displacementCC": {
       "value": 3929,
       "unit": "cc",
-      "source": "https://media.lamborghini.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://cars.bonhams.com/auction/25101/lot/66/1971-lamborghini-miura-sv-chassis-no-4976-engine-no-30692-see-text/",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Bonhams Cars: 3,929cc DOHC Split-Sump V12 Engine.",
       "figureFound": "unchecked"
     },
     "boreMM": {
@@ -272,11 +272,11 @@
     "peakPowerKW": {
       "value": 283,
       "unit": "kW",
-      "source": "https://media.lamborghini.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.lamborghini.com/en-en/history/miura",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Automobili Lamborghini S.p.A.: SV saw power increase again, to 385 CV at 7,850rpm.",
       "figureFound": "unchecked"
     },
     "peakPowerHP": {
@@ -292,11 +292,11 @@
     "peakPowerRPM": {
       "value": 7850,
       "unit": "rpm",
-      "source": "https://media.lamborghini.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.lamborghini.com/en-en/history/miura",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Automobili Lamborghini S.p.A.: to 385 CV at 7,850rpm.",
       "figureFound": "unchecked"
     },
     "peakTorqueNM": {

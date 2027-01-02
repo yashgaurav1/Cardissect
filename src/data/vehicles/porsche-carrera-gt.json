@@ -24,22 +24,22 @@
     "lengthMM": {
       "value": 4613,
       "unit": "mm",
-      "source": "https://press.porsche.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://newsroom.porsche.com/en/2025/history/porsche-25-years-world-premiere-carrera-gt-40609.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Porsche Newsroom: Length/width/height/wheelbase 4,613/1,921/1,166/2,730 mm.",
+      "figureFound": true
     },
     "widthMM": {
       "value": 1921,
       "unit": "mm",
-      "source": "https://press.porsche.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://newsroom.porsche.com/en/2025/history/porsche-25-years-world-premiere-carrera-gt-40609.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Porsche Newsroom: Length/width/height/wheelbase 4,613/1,921/1,166/2,730 mm.",
+      "figureFound": true
     },
     "widthWithMirrorsMM": {
       "value": 2012,
@@ -54,22 +54,22 @@
     "heightMM": {
       "value": 1166,
       "unit": "mm",
-      "source": "https://press.porsche.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://newsroom.porsche.com/en/2025/history/porsche-25-years-world-premiere-carrera-gt-40609.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Porsche Newsroom: Length/width/height/wheelbase 4,613/1,921/1,166/2,730 mm.",
+      "figureFound": true
     },
     "wheelbaseMM": {
-      "value": 2729,
+      "value": 2730,
       "unit": "mm",
-      "source": "https://press.porsche.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://newsroom.porsche.com/en/2025/history/porsche-25-years-world-premiere-carrera-gt-40609.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Porsche Newsroom: Length/width/height/wheelbase 4,613/1,921/1,166/2,730 mm.",
+      "figureFound": true
     },
     "trackFrontMM": {
       "value": 1612,
@@ -126,12 +126,12 @@
     "curbWeightDIN_KG": {
       "value": 1380,
       "unit": "kg",
-      "source": "https://press.porsche.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://newsroom.porsche.com/en/2025/history/porsche-25-years-world-premiere-carrera-gt-40609.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Porsche Newsroom: Kerb weight 1,380 kg.",
+      "figureFound": true
     },
     "dryWeightKG": {
       "value": 1250,
@@ -220,12 +220,12 @@
     "displacementCC": {
       "value": 5733,
       "unit": "cc",
-      "source": "https://press.porsche.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://newsroom.porsche.com/en/2025/history/porsche-25-years-world-premiere-carrera-gt-40609.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Porsche Newsroom: Displacement/compression 5,733 cc/12,0:1.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 98,
@@ -250,12 +250,12 @@
     "compressionRatio": {
       "value": 12,
       "unit": ":1",
-      "source": "https://press.porsche.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://newsroom.porsche.com/en/2025/history/porsche-25-years-world-premiere-carrera-gt-40609.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Porsche Newsroom: Displacement/compression 5,733 cc/12,0:1.",
+      "figureFound": true
     },
     "valvetrain": "DOHC 4 valves per cylinder (40 valves total) with VarioCam continuous intake timing",
     "firingOrder": "1-6-5-10-2-7-3-8-4-9",
@@ -263,22 +263,22 @@
     "redlineRPM": {
       "value": 8400,
       "unit": "rpm",
-      "source": "https://press.porsche.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.topgear.com/car-news/classified-week-porsche-carrera-gt",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Top Gear: and revved to 8,400rpm.",
       "figureFound": "unchecked"
     },
     "peakPowerKW": {
       "value": 450,
       "unit": "kW",
-      "source": "https://press.porsche.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://newsroom.porsche.com/en/2025/history/porsche-25-years-world-premiere-carrera-gt-40609.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Porsche Newsroom: Power output 450 kW/612 PS at 8,000 rpm.",
+      "figureFound": true
     },
     "peakPowerHP": {
       "value": 603,
@@ -293,32 +293,32 @@
     "peakPowerRPM": {
       "value": 8000,
       "unit": "rpm",
-      "source": "https://press.porsche.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://newsroom.porsche.com/en/2025/history/porsche-25-years-world-premiere-carrera-gt-40609.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Porsche Newsroom: Power output 450 kW/612 PS at 8,000 rpm.",
+      "figureFound": true
     },
     "peakTorqueNM": {
       "value": 590,
       "unit": "Nm",
-      "source": "https://press.porsche.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://newsroom.porsche.com/en/2025/history/porsche-25-years-world-premiere-carrera-gt-40609.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Porsche Newsroom: Max. torque 590 Nm at 5,750 rpm.",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 5750,
       "unit": "rpm",
-      "source": "https://press.porsche.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://newsroom.porsche.com/en/2025/history/porsche-25-years-world-premiere-carrera-gt-40609.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Porsche Newsroom: Max. torque 590 Nm at 5,750 rpm.",
+      "figureFound": true
     }
   },
   "electricDrive": null,
@@ -449,32 +449,32 @@
     "acceleration0to100KMH": {
       "value": 3.9,
       "unit": "s",
-      "source": "https://press.porsche.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://newsroom.porsche.com/en/2025/history/porsche-25-years-world-premiere-carrera-gt-40609.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Porsche Newsroom: Acceleration 3,9 s to 100 km/h, 9,9 s to 200 km/h.",
       "figureFound": "unchecked"
     },
     "acceleration0to200KMH": {
       "value": 9.9,
       "unit": "s",
-      "source": "https://press.porsche.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://newsroom.porsche.com/en/2025/history/porsche-25-years-world-premiere-carrera-gt-40609.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Porsche Newsroom: Acceleration 3,9 s to 100 km/h, 9,9 s to 200 km/h.",
       "figureFound": "unchecked"
     },
     "topSpeedKMH": {
       "value": 330,
       "unit": "km/h",
-      "source": "https://press.porsche.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://newsroom.porsche.com/en/2025/history/porsche-25-years-world-premiere-carrera-gt-40609.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Porsche Newsroom: Top speed 330 km/h.",
+      "figureFound": true
     },
     "braking100to0M": {
       "value": 33.5,

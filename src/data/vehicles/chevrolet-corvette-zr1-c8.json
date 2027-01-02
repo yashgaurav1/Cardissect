@@ -24,22 +24,22 @@
     "lengthMM": {
       "value": 4722,
       "unit": "mm",
-      "source": "https://media.chevrolet.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://news.chevroleteurope.com/en/chevrolet/newsroom.detail.html/Pages/news/eur/en/chevrolet/2024/0725-zr1.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Chevrolet Europe / GM: Overall Length (in. / mm): 185.9 / 4722.",
+      "figureFound": true
     },
     "widthMM": {
       "value": 2025,
       "unit": "mm",
-      "source": "https://media.chevrolet.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://news.chevroleteurope.com/en/chevrolet/newsroom.detail.html/Pages/news/eur/en/chevrolet/2024/0725-zr1.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Chevrolet Europe / GM: Overall Width without mirrors (in. / mm): 79.7 / 2025.",
+      "figureFound": true
     },
     "widthWithMirrorsMM": {
       "value": 2135,
@@ -54,42 +54,42 @@
     "heightMM": {
       "value": 1234,
       "unit": "mm",
-      "source": "https://media.chevrolet.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://news.chevroleteurope.com/en/chevrolet/newsroom.detail.html/Pages/news/eur/en/chevrolet/2024/0725-zr1.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Chevrolet Europe / GM: Overall Height (in. / mm): 48.6 / 1234.",
+      "figureFound": true
     },
     "wheelbaseMM": {
-      "value": 2722,
+      "value": 2723,
       "unit": "mm",
-      "source": "https://media.chevrolet.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://news.chevroleteurope.com/en/chevrolet/newsroom.detail.html/Pages/news/eur/en/chevrolet/2024/0725-zr1.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Chevrolet Europe / GM: Wheelbase (in. / mm): 107 / 2723.",
+      "figureFound": true
     },
     "trackFrontMM": {
       "value": 1685,
       "unit": "mm",
-      "source": "https://media.chevrolet.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://news.chevroleteurope.com/en/chevrolet/newsroom.detail.html/Pages/news/eur/en/chevrolet/2024/0725-zr1.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Chevrolet Europe / GM: Front: 66.3 / 1685 Rear: 66.1 / 1678.",
+      "figureFound": true
     },
     "trackRearMM": {
       "value": 1678,
       "unit": "mm",
-      "source": "https://media.chevrolet.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://news.chevroleteurope.com/en/chevrolet/newsroom.detail.html/Pages/news/eur/en/chevrolet/2024/0725-zr1.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Chevrolet Europe / GM: Front: 66.3 / 1685 Rear: 66.1 / 1678.",
+      "figureFound": true
     },
     "groundClearanceMM": {
       "value": 110,
@@ -124,24 +124,24 @@
   },
   "mass": {
     "curbWeightDIN_KG": {
-      "value": 1665,
+      "value": null,
       "unit": "kg",
-      "source": "https://media.chevrolet.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://news.chevroleteurope.com/en/chevrolet/newsroom.detail.html/Pages/news/eur/en/chevrolet/2024/0725-zr1.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "The maker gives this weight as dry only; no kerb weight found.",
       "figureFound": "unchecked"
     },
     "dryWeightKG": {
-      "value": 1570,
+      "value": 1665,
       "unit": "kg",
-      "source": "https://media.chevrolet.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://news.chevroleteurope.com/en/chevrolet/newsroom.detail.html/Pages/news/eur/en/chevrolet/2024/0725-zr1.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Chevrolet Europe / GM: Dry Weight (lb. / kg): 3670 / 1665 (coupe).",
+      "figureFound": true
     },
     "weightDistributionFront": {
       "value": 40,
@@ -188,11 +188,11 @@
     "downforceMaxKG": {
       "value": 544,
       "unit": "kg",
-      "source": "https://media.chevrolet.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://news.chevroleteurope.com/en/chevrolet/newsroom.detail.html/Pages/news/eur/en/chevrolet/2024/0725-zr1.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Chevrolet Europe / GM: over 1,200 pounds of downforce at top speed.",
       "figureFound": "unchecked"
     },
     "downforceSpeedKMH": {
@@ -230,32 +230,32 @@
     "boreMM": {
       "value": 104.25,
       "unit": "mm",
-      "source": "https://media.chevrolet.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://news.chevroleteurope.com/en/chevrolet/newsroom.detail.html/Pages/news/eur/en/chevrolet/2024/0725-zr1.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Chevrolet Europe / GM: Bore & stroke: 4.104 x 3.150 / 104.25 x 80.",
+      "figureFound": true
     },
     "strokeMM": {
       "value": 80,
       "unit": "mm",
-      "source": "https://media.chevrolet.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://news.chevroleteurope.com/en/chevrolet/newsroom.detail.html/Pages/news/eur/en/chevrolet/2024/0725-zr1.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Chevrolet Europe / GM: Bore & stroke: 4.104 x 3.150 / 104.25 x 80.",
+      "figureFound": true
     },
     "compressionRatio": {
       "value": 9.8,
       "unit": ":1",
-      "source": "https://media.chevrolet.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://news.chevroleteurope.com/en/chevrolet/newsroom.detail.html/Pages/news/eur/en/chevrolet/2024/0725-zr1.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Chevrolet Europe / GM: Compression Ratio: 9.8:1.",
+      "figureFound": true
     },
     "valvetrain": "DOHC 32-valve flat-plane crankshaft with mechanical finger followers and dual port/direct fuel injection",
     "firingOrder": "1-4-3-7-8-6-5-2",
@@ -283,42 +283,42 @@
     "peakPowerHP": {
       "value": 1064,
       "unit": "hp",
-      "source": "https://media.chevrolet.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://news.chevroleteurope.com/en/chevrolet/newsroom.detail.html/Pages/news/eur/en/chevrolet/2024/0725-zr1.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Chevrolet Europe / GM: 1,064 horsepower at 7,000 rpm.",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 7000,
       "unit": "rpm",
-      "source": "https://media.chevrolet.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://news.chevroleteurope.com/en/chevrolet/newsroom.detail.html/Pages/news/eur/en/chevrolet/2024/0725-zr1.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Chevrolet Europe / GM: 1,064 horsepower at 7,000 rpm.",
+      "figureFound": true
     },
     "peakTorqueNM": {
       "value": 1123,
       "unit": "Nm",
-      "source": "https://media.chevrolet.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://news.chevroleteurope.com/en/chevrolet/newsroom.detail.html/Pages/news/eur/en/chevrolet/2024/0725-zr1.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Chevrolet Europe / GM: Torque (lb.-ft. / Nm): 828 / 1123 @ 6,000 rpm.",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 6000,
       "unit": "rpm",
-      "source": "https://media.chevrolet.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://news.chevroleteurope.com/en/chevrolet/newsroom.detail.html/Pages/news/eur/en/chevrolet/2024/0725-zr1.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Chevrolet Europe / GM: Torque (lb.-ft. / Nm): 828 / 1123 @ 6,000 rpm.",
+      "figureFound": true
     }
   },
   "electricDrive": null,
@@ -392,34 +392,34 @@
     "steeringRatio": {
       "value": 15.7,
       "unit": ":1",
-      "source": "https://media.chevrolet.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://news.chevroleteurope.com/en/chevrolet/newsroom.detail.html/Pages/news/eur/en/chevrolet/2024/0725-zr1.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Chevrolet Europe / GM: Steering ratio: 15.7:1.",
+      "figureFound": true
     },
     "rearAxleSteering": false,
     "brakesFront": {
       "discDiameterMM": {
         "value": 400,
         "unit": "mm",
-        "source": "https://media.chevrolet.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://news.chevroleteurope.com/en/chevrolet/newsroom.detail.html/Pages/news/eur/en/chevrolet/2024/0725-zr1.html",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "Chevrolet Europe / GM: Front: 15.7 x 1.5 / 400 x 38.",
+        "figureFound": true
       },
       "discThicknessMM": {
         "value": 38,
         "unit": "mm",
-        "source": "https://media.chevrolet.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://news.chevroleteurope.com/en/chevrolet/newsroom.detail.html/Pages/news/eur/en/chevrolet/2024/0725-zr1.html",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "Chevrolet Europe / GM: Front: 15.7 x 1.5 / 400 x 38.",
+        "figureFound": true
       },
       "caliperPistons": 6,
       "material": "Carbon Ceramic Material (CCM) with 6-piston monobloc calipers"
@@ -428,22 +428,22 @@
       "discDiameterMM": {
         "value": 390,
         "unit": "mm",
-        "source": "https://media.chevrolet.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://news.chevroleteurope.com/en/chevrolet/newsroom.detail.html/Pages/news/eur/en/chevrolet/2024/0725-zr1.html",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "Chevrolet Europe / GM: Rear: 15.4 x 1.3 / 390 x 34.",
+        "figureFound": true
       },
       "discThicknessMM": {
         "value": 34,
         "unit": "mm",
-        "source": "https://media.chevrolet.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://news.chevroleteurope.com/en/chevrolet/newsroom.detail.html/Pages/news/eur/en/chevrolet/2024/0725-zr1.html",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "Chevrolet Europe / GM: Rear: 15.4 x 1.3 / 390 x 34.",
+        "figureFound": true
       },
       "caliperPistons": 4,
       "material": "Carbon Ceramic Material (CCM) with 4-piston monobloc calipers"
@@ -477,11 +477,11 @@
     "topSpeedKMH": {
       "value": 375,
       "unit": "km/h",
-      "source": "https://media.chevrolet.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://news.gm.com/home.detail.html/Pages/topic/us/en/2025/may/0530-2025-Corvette-ZR1changed-understanding-speed.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "General Motors / Chevrolet: track-verified top speed of 233 mph.",
       "figureFound": "unchecked"
     },
     "braking100to0M": {

@@ -25,72 +25,72 @@
     "lengthMM": {
       "value": 4968,
       "unit": "mm",
-      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "source": "https://newsroom.porsche.com/dam/jcr:c96cbebc-3745-4700-b385-981a9c4fe91d/pag-taycan-turbo-gt-weissachpaket-td-en.pdf",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "auditStatus": "temporarily_unavailable"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Porsche Newsroom: Length 4,968 mm."
     },
     "widthMM": {
-      "value": 1966,
+      "value": 1998,
       "unit": "mm",
-      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "source": "https://newsroom.porsche.com/dam/jcr:c96cbebc-3745-4700-b385-981a9c4fe91d/pag-taycan-turbo-gt-weissachpaket-td-en.pdf",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "auditStatus": "temporarily_unavailable"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Porsche Newsroom: Width (including exterior mirrors) 1,998 mm (2,144 mm)."
     },
     "widthWithMirrorsMM": {
       "value": 2144,
       "unit": "mm",
-      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "source": "https://newsroom.porsche.com/dam/jcr:c96cbebc-3745-4700-b385-981a9c4fe91d/pag-taycan-turbo-gt-weissachpaket-td-en.pdf",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "auditStatus": "temporarily_unavailable"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Porsche Newsroom: Width (including exterior mirrors) 1,998 mm (2,144 mm)."
     },
     "heightMM": {
       "value": 1378,
       "unit": "mm",
-      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "source": "https://newsroom.porsche.com/dam/jcr:c96cbebc-3745-4700-b385-981a9c4fe91d/pag-taycan-turbo-gt-weissachpaket-td-en.pdf",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "auditStatus": "temporarily_unavailable"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Porsche Newsroom: Height 1,378 mm."
     },
     "wheelbaseMM": {
       "value": 2900,
       "unit": "mm",
-      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "source": "https://newsroom.porsche.com/dam/jcr:c96cbebc-3745-4700-b385-981a9c4fe91d/pag-taycan-turbo-gt-weissachpaket-td-en.pdf",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "auditStatus": "temporarily_unavailable"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Porsche Newsroom: Wheelbase 2,900 mm."
     },
     "trackFrontMM": {
-      "value": 1702,
+      "value": 1690,
       "unit": "mm",
-      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "source": "https://newsroom.porsche.com/dam/jcr:c96cbebc-3745-4700-b385-981a9c4fe91d/pag-taycan-turbo-gt-weissachpaket-td-en.pdf",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "auditStatus": "temporarily_unavailable"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Porsche Newsroom: Front track width 1,690 mm."
     },
     "trackRearMM": {
-      "value": 1667,
+      "value": 1655,
       "unit": "mm",
-      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "source": "https://newsroom.porsche.com/dam/jcr:c96cbebc-3745-4700-b385-981a9c4fe91d/pag-taycan-turbo-gt-weissachpaket-td-en.pdf",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "auditStatus": "temporarily_unavailable"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Porsche Newsroom: Rear track width 1,655 mm."
     },
     "groundClearanceMM": {
       "value": 126,
@@ -127,13 +127,12 @@
     "curbWeightDIN_KG": {
       "value": 2220,
       "unit": "kg",
-      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "source": "https://newsroom.porsche.com/dam/jcr:c96cbebc-3745-4700-b385-981a9c4fe91d/pag-taycan-turbo-gt-weissachpaket-td-en.pdf",
       "confidence": "published",
-      "notes": "With Weissach package rear-seat delete and lightweight carbon bucket seats",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "auditStatus": "temporarily_unavailable"
+      "notes": "Porsche Newsroom: Unladen weight (DIN) 2,220 kg.",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true
     },
     "dryWeightKG": {
       "value": 2170,
@@ -168,24 +167,24 @@
   },
   "aerodynamics": {
     "dragCoefficientCd": {
-      "value": 0.28,
+      "value": 0.31,
       "unit": "Cd",
-      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "source": "https://newsroom.porsche.com/dam/jcr:c96cbebc-3745-4700-b385-981a9c4fe91d/pag-taycan-turbo-gt-weissachpaket-td-en.pdf",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "auditStatus": "temporarily_unavailable"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Porsche Newsroom: Drag coefficient (cd) 0.31."
     },
     "frontalAreaM2": {
-      "value": 2.33,
+      "value": 2.35,
       "unit": "m²",
-      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
-      "confidence": "estimated",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "auditStatus": "temporarily_unavailable"
+      "source": "https://newsroom.porsche.com/dam/jcr:c96cbebc-3745-4700-b385-981a9c4fe91d/pag-taycan-turbo-gt-weissachpaket-td-en.pdf",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Porsche Newsroom: Frontal area A 2.35 m²."
     },
     "downforceMaxKG": {
       "value": 220,
@@ -222,53 +221,52 @@
     "systemVoltageV": {
       "value": 800,
       "unit": "V",
-      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "source": "https://newsroom.porsche.com/dam/jcr:c96cbebc-3745-4700-b385-981a9c4fe91d/pag-taycan-turbo-gt-weissachpaket-td-en.pdf",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "auditStatus": "temporarily_unavailable"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Porsche Newsroom: High-voltage battery with 800-V rated voltage."
     },
     "batteryGrossKWH": {
       "value": 105,
       "unit": "kWh",
-      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "source": "https://newsroom.porsche.com/dam/jcr:c96cbebc-3745-4700-b385-981a9c4fe91d/pag-taycan-turbo-gt-weissachpaket-td-en.pdf",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "auditStatus": "temporarily_unavailable"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Porsche Newsroom: energy content (gross): 105 kWh; energy content (net): 97 kWh."
     },
     "batteryNetKWH": {
       "value": 97,
       "unit": "kWh",
-      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "source": "https://newsroom.porsche.com/dam/jcr:c96cbebc-3745-4700-b385-981a9c4fe91d/pag-taycan-turbo-gt-weissachpaket-td-en.pdf",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "auditStatus": "temporarily_unavailable"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Porsche Newsroom: energy content (gross): 105 kWh; energy content (net): 97 kWh."
     },
     "combinedOutputPowerKW": {
       "value": 815,
       "unit": "kW",
-      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "source": "https://newsroom.porsche.com/en/2025/products/porsche-taycan-turbo-gt-most-powerful-poduction-porsche-38431.html",
       "confidence": "published",
-      "notes": "1,108 PS (1,092 hp) in 2-second Attack Mode Launch Control overboost",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "auditStatus": "temporarily_unavailable"
+      "notes": "Porsche Newsroom: power output of 815 kW (1,108 PS) for a maximum.",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true
     },
     "combinedOutputTorqueNM": {
-      "value": 1340,
+      "value": 1240,
       "unit": "Nm",
-      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "source": "https://newsroom.porsche.com/dam/jcr:c96cbebc-3745-4700-b385-981a9c4fe91d/pag-taycan-turbo-gt-weissachpaket-td-en.pdf",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "auditStatus": "temporarily_unavailable"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Porsche Newsroom: Maximum torque with Launch Control 1,240 Nm."
     },
     "thermalManagement": "800V high-voltage cooling loop with intelligent thermal pre-conditioning and cabin heat pump"
   },
@@ -316,14 +314,14 @@
     "antiRollBarRear": "Decoupled virtual anti-roll system with active wheel load distribution",
     "steeringType": "Electromechanical speed-sensitive power steering with rear-axle steering",
     "steeringRatio": {
-      "value": 14.2,
+      "value": 13.9,
       "unit": ":1",
-      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "source": "https://newsroom.porsche.com/dam/jcr:c96cbebc-3745-4700-b385-981a9c4fe91d/pag-taycan-turbo-gt-weissachpaket-td-en.pdf",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "auditStatus": "temporarily_unavailable"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Porsche Newsroom: Steering ratio 13.9:1 (on-centre)."
     },
     "rearAxleSteering": true,
     "brakesFront": {
@@ -331,22 +329,22 @@
       "discDiameterMM": {
         "value": 420,
         "unit": "mm",
-        "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+        "source": "https://newsroom.porsche.com/dam/jcr:c96cbebc-3745-4700-b385-981a9c4fe91d/pag-taycan-turbo-gt-weissachpaket-td-en.pdf",
         "confidence": "published",
-        "sourceStatus": "dead",
-        "checkedAt": "2026-12-26",
-        "figureFound": "unchecked",
-        "auditStatus": "temporarily_unavailable"
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "figureFound": true,
+        "notes": "Porsche Newsroom: Diameter 420 mm Thickness 40 mm."
       },
       "discThicknessMM": {
         "value": 40,
         "unit": "mm",
-        "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+        "source": "https://newsroom.porsche.com/dam/jcr:c96cbebc-3745-4700-b385-981a9c4fe91d/pag-taycan-turbo-gt-weissachpaket-td-en.pdf",
         "confidence": "published",
-        "sourceStatus": "dead",
-        "checkedAt": "2026-12-26",
-        "figureFound": "unchecked",
-        "auditStatus": "temporarily_unavailable"
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "figureFound": true,
+        "notes": "Porsche Newsroom: Diameter 420 mm Thickness 40 mm."
       },
       "caliperPistons": 10
     },
@@ -355,22 +353,22 @@
       "discDiameterMM": {
         "value": 410,
         "unit": "mm",
-        "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+        "source": "https://newsroom.porsche.com/dam/jcr:c96cbebc-3745-4700-b385-981a9c4fe91d/pag-taycan-turbo-gt-weissachpaket-td-en.pdf",
         "confidence": "published",
-        "sourceStatus": "dead",
-        "checkedAt": "2026-12-26",
-        "figureFound": "unchecked",
-        "auditStatus": "temporarily_unavailable"
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "figureFound": true,
+        "notes": "Porsche Newsroom: Diameter 410 mm Thickness 32 mm."
       },
       "discThicknessMM": {
         "value": 32,
         "unit": "mm",
-        "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+        "source": "https://newsroom.porsche.com/dam/jcr:c96cbebc-3745-4700-b385-981a9c4fe91d/pag-taycan-turbo-gt-weissachpaket-td-en.pdf",
         "confidence": "published",
-        "sourceStatus": "dead",
-        "checkedAt": "2026-12-26",
-        "figureFound": "unchecked",
-        "auditStatus": "temporarily_unavailable"
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "figureFound": true,
+        "notes": "Porsche Newsroom: Diameter 410 mm Thickness 32 mm."
       },
       "caliperPistons": 4
     },
@@ -383,32 +381,32 @@
     "acceleration0to100KMH": {
       "value": 2.2,
       "unit": "s",
-      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "source": "https://newsroom.porsche.com/dam/jcr:c96cbebc-3745-4700-b385-981a9c4fe91d/pag-taycan-turbo-gt-weissachpaket-td-en.pdf",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "auditStatus": "temporarily_unavailable"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Porsche Newsroom: 0 – 100 km/h 2.2 s."
     },
     "acceleration0to200KMH": {
       "value": 6.4,
       "unit": "s",
-      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "source": "https://newsroom.porsche.com/dam/jcr:c96cbebc-3745-4700-b385-981a9c4fe91d/pag-taycan-turbo-gt-weissachpaket-td-en.pdf",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "auditStatus": "temporarily_unavailable"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Porsche Newsroom: 0 – 200 km/h 6.4 s."
     },
     "topSpeedKMH": {
       "value": 305,
       "unit": "km/h",
-      "source": "https://newsroom.porsche.com/en/2024/products/porsche-taycan-turbo-gt-world-premiere-35492.html",
+      "source": "https://newsroom.porsche.com/dam/jcr:c96cbebc-3745-4700-b385-981a9c4fe91d/pag-taycan-turbo-gt-weissachpaket-td-en.pdf",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "auditStatus": "temporarily_unavailable"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Porsche Newsroom: Top speed 305 km/h."
     },
     "braking100to0M": {
       "value": 29.5,

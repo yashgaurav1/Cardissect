@@ -126,21 +126,21 @@
     "curbWeightDIN_KG": {
       "value": 1138,
       "unit": "kg",
-      "source": "https://cars.mclaren.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.autocar.co.uk/car-review/mclaren/f1",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Autocar: combined with the F1's 1138kg kerb weight.",
+      "figureFound": true
     },
     "dryWeightKG": {
       "value": 1018,
       "unit": "kg",
-      "source": "https://cars.mclaren.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.evo.co.uk/mclaren/f1/17794/the-original-mclaren-f1-press-release-in-full-every-detail-of-the-incredible-v12/page/0/8",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo (republishing 1992 McLaren Cars press release): lean target weight of only 1,018kg (2,244lbs).",
       "figureFound": "unchecked"
     },
     "weightDistributionFront": {
@@ -168,12 +168,12 @@
     "dragCoefficientCd": {
       "value": 0.32,
       "unit": "Cd",
-      "source": "https://cars.mclaren.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.autocar.co.uk/car-review/mclaren/f1",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Autocar: and a drag coefficient of just 0.32.",
+      "figureFound": true
     },
     "frontalAreaM2": {
       "value": 1.79,
@@ -220,32 +220,32 @@
     "displacementCC": {
       "value": 6064,
       "unit": "cc",
-      "source": "https://cars.mclaren.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.evo.co.uk/mclaren/f1/17794/the-original-mclaren-f1-press-release-in-full-every-detail-of-the-incredible-v12/page/0/17",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo (republishing 1992 McLaren Cars press release): 86mm bore and 87mm stroke displace 6,064cc.",
       "figureFound": "unchecked"
     },
     "boreMM": {
       "value": 86,
       "unit": "mm",
-      "source": "https://cars.mclaren.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/mclaren/f1/17794/the-original-mclaren-f1-press-release-in-full-every-detail-of-the-incredible-v12/page/0/17",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo (republishing 1992 McLaren Cars press release): 86mm bore and 87mm stroke displace 6,064cc.",
+      "figureFound": true
     },
     "strokeMM": {
       "value": 87,
       "unit": "mm",
-      "source": "https://cars.mclaren.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/mclaren/f1/17794/the-original-mclaren-f1-press-release-in-full-every-detail-of-the-incredible-v12/page/0/17",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo (republishing 1992 McLaren Cars press release): 86mm bore and 87mm stroke displace 6,064cc.",
+      "figureFound": true
     },
     "compressionRatio": {
       "value": 11,
@@ -263,12 +263,12 @@
     "redlineRPM": {
       "value": 7500,
       "unit": "rpm",
-      "source": "https://cars.mclaren.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.autocar.co.uk/car-review/mclaren/f1",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Autocar: before the engine slammed into its 7500rpm limiter.",
+      "figureFound": true
     },
     "peakPowerKW": {
       "value": 461,
@@ -293,21 +293,21 @@
     "peakPowerRPM": {
       "value": 7400,
       "unit": "rpm",
-      "source": "https://cars.mclaren.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.autocar.co.uk/car-review/mclaren/f1",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Autocar: It produced 627bhp at 7400rpm.",
+      "figureFound": true
     },
     "peakTorqueNM": {
       "value": 650,
       "unit": "Nm",
-      "source": "https://cars.mclaren.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.autocar.co.uk/car-review/mclaren/f1",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Autocar: more than 479lb ft of torque.",
       "figureFound": "unchecked"
     },
     "peakTorqueRPM": {

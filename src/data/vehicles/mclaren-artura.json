@@ -220,11 +220,11 @@
     "displacementCC": {
       "value": 2993,
       "unit": "cc",
-      "source": "https://cars.mclaren.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://cms-assets-production.mclaren.com/1208/Global_Artura_Features_and_Options_Guide.pdf",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren Automotive: M630, 120° V6, 3.0L (2,993cc).",
       "figureFound": "unchecked"
     },
     "boreMM": {
@@ -263,21 +263,21 @@
     "redlineRPM": {
       "value": 8500,
       "unit": "rpm",
-      "source": "https://cars.mclaren.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.autocar.co.uk/car-news/new-cars/205mph-mclaren-artura-gets-uk-public-debut-goodwood",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Autocar: delivers 577bhp at 7500rpm, redlines at 8500rpm.",
+      "figureFound": true
     },
     "peakPowerKW": {
       "value": 445,
       "unit": "kW",
-      "source": "https://cars.mclaren.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://cms-assets-production.mclaren.com/1208/Global_Artura_Features_and_Options_Guide.pdf",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren Automotive: 605PS ICE + 95PS E-motor.",
       "figureFound": "unchecked"
     },
     "peakPowerHP": {
@@ -293,21 +293,21 @@
     "peakPowerRPM": {
       "value": 7500,
       "unit": "rpm",
-      "source": "https://cars.mclaren.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://cms-assets-production.mclaren.com/1208/Global_Artura_Features_and_Options_Guide.pdf",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren Automotive: 700PS* (690bph) (515kW) @7,500rpm.",
       "figureFound": "unchecked"
     },
     "peakTorqueNM": {
       "value": 585,
       "unit": "Nm",
-      "source": "https://cars.mclaren.com/",
-      "confidence": "estimated",
-      "notes": "Combined hybrid system torque reaches 720 Nm from 2,250 rpm.; Source is a bare domain or homepage, not specific document evidence",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
+      "source": "https://www.autocar.co.uk/car-review/mclaren/artura",
+      "confidence": "published",
+      "notes": "Autocar: the V6's 596bhp (up from 577- in 2022) and 431lb ft.",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
       "figureFound": "unchecked"
     },
     "peakTorqueRPM": {
@@ -337,12 +337,12 @@
     "batteryGrossKWH": {
       "value": 7.4,
       "unit": "kWh",
-      "source": "https://cars.mclaren.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://cms-assets-production.mclaren.com/1208/Global_Artura_Features_and_Options_Guide.pdf",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren Automotive: Refrigerant Cooled Li-ion, 7.4 kW/H.",
+      "figureFound": true
     },
     "batteryNetKWH": {
       "value": 7,
@@ -357,22 +357,22 @@
     "combinedOutputPowerKW": {
       "value": 515,
       "unit": "kW",
-      "source": "https://cars.mclaren.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://cms-assets-production.mclaren.com/1208/Global_Artura_Features_and_Options_Guide.pdf",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren Automotive: Maximum power 700PS* (690bph) (515kW) @7,500rpm.",
+      "figureFound": true
     },
     "combinedOutputTorqueNM": {
       "value": 720,
       "unit": "Nm",
-      "source": "https://cars.mclaren.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://cms-assets-production.mclaren.com/1208/Global_Artura_Features_and_Options_Guide.pdf",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren Automotive: Maximum torque 720Nm (531lb-ft) @ 2,250rpm.",
+      "figureFound": true
     },
     "thermalManagement": "Dielectric refrigerant fluid loop cooled directly by vehicle air-conditioning chiller"
   },
@@ -458,12 +458,12 @@
       "discDiameterMM": {
         "value": 390,
         "unit": "mm",
-        "source": "https://cars.mclaren.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://cms-assets-production.mclaren.com/1208/Global_Artura_Features_and_Options_Guide.pdf",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "McLaren Automotive: Carbon Ceramic Discs (390 mm front; 380 mm rear).",
+        "figureFound": true
       },
       "discThicknessMM": {
         "value": 34,
@@ -482,12 +482,12 @@
       "discDiameterMM": {
         "value": 380,
         "unit": "mm",
-        "source": "https://cars.mclaren.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://cms-assets-production.mclaren.com/1208/Global_Artura_Features_and_Options_Guide.pdf",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "McLaren Automotive: Carbon Ceramic Discs (390 mm front; 380 mm rear).",
+        "figureFound": true
       },
       "discThicknessMM": {
         "value": 34,
@@ -511,12 +511,12 @@
     "acceleration0to100KMH": {
       "value": 3,
       "unit": "s",
-      "source": "https://cars.mclaren.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://cms-assets-production.mclaren.com/1208/Global_Artura_Features_and_Options_Guide.pdf",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "McLaren Automotive: 0-100 km/h (0-62 mph) 3.0 seconds.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
       "value": 8.3,

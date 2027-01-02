@@ -126,12 +126,12 @@
     "curbWeightDIN_KG": {
       "value": 1450,
       "unit": "kg",
-      "source": "https://press.porsche.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://newsroom.porsche.com/en/christophorus/top-secret-10540.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Porsche Newsroom: Weight empty: 1,450 kg.",
+      "figureFound": true
     },
     "dryWeightKG": {
       "value": 1350,
@@ -168,12 +168,12 @@
     "dragCoefficientCd": {
       "value": 0.31,
       "unit": "Cd",
-      "source": "https://press.porsche.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://newsroom.porsche.com/en/christophorus/top-secret-10540.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Porsche Newsroom: resulted in a low Cd-value of 0.31.",
+      "figureFound": true
     },
     "frontalAreaM2": {
       "value": 1.84,
@@ -283,42 +283,42 @@
     "peakPowerHP": {
       "value": 444,
       "unit": "hp",
-      "source": "https://press.porsche.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/porsche/959",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Evo: claimed 444bhp at 6500rpm and 369lb ft at 5000rpm.",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 6500,
       "unit": "rpm",
-      "source": "https://press.porsche.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/porsche/959",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Evo: claimed 444bhp at 6500rpm and 369lb ft at 5000rpm.",
+      "figureFound": true
     },
     "peakTorqueNM": {
       "value": 500,
       "unit": "Nm",
-      "source": "https://press.porsche.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.evo.co.uk/porsche/959",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Evo: claimed 444bhp at 6500rpm and 369lb ft at 5000rpm.",
       "figureFound": "unchecked"
     },
     "peakTorqueRPM": {
       "value": 5000,
       "unit": "rpm",
-      "source": "https://press.porsche.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/porsche/959",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Evo: claimed 444bhp at 6500rpm and 369lb ft at 5000rpm.",
+      "figureFound": true
     }
   },
   "electricDrive": null,
@@ -449,12 +449,12 @@
     "acceleration0to100KMH": {
       "value": 3.7,
       "unit": "s",
-      "source": "https://press.porsche.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://newsroom.porsche.com/en/history/porsche-history-959-iaa-cut-away-model-12386.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Porsche Newsroom: with its 3.7 seconds from 0 to 100.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
       "value": 12.7,
@@ -469,12 +469,12 @@
     "topSpeedKMH": {
       "value": 317,
       "unit": "km/h",
-      "source": "https://press.porsche.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://newsroom.porsche.com/en/history/porsche-history-959-iaa-cut-away-model-12386.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Porsche Newsroom: top speed of 317 km/h.",
+      "figureFound": true
     },
     "braking100to0M": {
       "value": 33.5,

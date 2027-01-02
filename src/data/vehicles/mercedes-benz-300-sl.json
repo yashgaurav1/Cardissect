@@ -126,12 +126,12 @@
     "curbWeightDIN_KG": {
       "value": 1295,
       "unit": "kg",
-      "source": "https://mercedes-benz-publicarchive.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/mercedes/sl/208879/mercedes-benz-300-sl-gullwing-1954-1957-review-the-porsche-911-turbo-of-the",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo: Weight 1295kg (169bhp/ton).",
+      "figureFound": true
     },
     "dryWeightKG": {
       "value": 1160,
@@ -219,12 +219,12 @@
     "displacementCC": {
       "value": 2996,
       "unit": "cc",
-      "source": "https://mercedes-benz-publicarchive.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/mercedes/sl/208879/mercedes-benz-300-sl-gullwing-1954-1957-review-the-porsche-911-turbo-of-the",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo: In-line 6-cyl, 2996cc.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 85,
@@ -272,52 +272,52 @@
     "peakPowerKW": {
       "value": 158,
       "unit": "kW",
-      "source": "https://mercedes-benz-publicarchive.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.evo.co.uk/mercedes/sl/208879/mercedes-benz-300-sl-gullwing-1954-1957-review-the-porsche-911-turbo-of-the",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo: 215bhp @ 5800rpm.",
       "figureFound": "unchecked"
     },
     "peakPowerHP": {
       "value": 215,
       "unit": "hp",
-      "source": "https://mercedes-benz-publicarchive.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/mercedes/sl/208879/mercedes-benz-300-sl-gullwing-1954-1957-review-the-porsche-911-turbo-of-the",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo: 215bhp @ 5800rpm.",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 5800,
       "unit": "rpm",
-      "source": "https://mercedes-benz-publicarchive.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/mercedes/sl/208879/mercedes-benz-300-sl-gullwing-1954-1957-review-the-porsche-911-turbo-of-the",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo: 215bhp @ 5800rpm.",
+      "figureFound": true
     },
     "peakTorqueNM": {
       "value": 275,
       "unit": "Nm",
-      "source": "https://mercedes-benz-publicarchive.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.evo.co.uk/mercedes/sl/208879/mercedes-benz-300-sl-gullwing-1954-1957-review-the-porsche-911-turbo-of-the",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo: 203lb ft @ 4600rpm.",
       "figureFound": "unchecked"
     },
     "peakTorqueRPM": {
       "value": 4600,
       "unit": "rpm",
-      "source": "https://mercedes-benz-publicarchive.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/mercedes/sl/208879/mercedes-benz-300-sl-gullwing-1954-1957-review-the-porsche-911-turbo-of-the",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo: 203lb ft @ 4600rpm.",
+      "figureFound": true
     }
   },
   "electricDrive": null,
@@ -460,12 +460,12 @@
     "topSpeedKMH": {
       "value": 260,
       "unit": "km/h",
-      "source": "https://mercedes-benz-publicarchive.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://cars.bonhams.com/auction/31696/lot/136P/1955-mercedes-benz-300-sl-gullwing-coupe-chassis-no-1980405500614-engine-no-1989805500650/",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Bonhams Cars: permettant de dépasser les 260 km/h.",
+      "figureFound": true
     },
     "braking100to0M": {
       "value": 46,

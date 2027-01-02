@@ -273,22 +273,22 @@
     "peakPowerKW": {
       "value": 362,
       "unit": "kW",
-      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "source": "https://www.evo.co.uk/ford/ford-gt40/21384/ford-gt40-heads-to-auction-with-12m-estimate",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
       "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "notes": "Evo: develops 485bhp and 475lb ft of torque."
     },
     "peakPowerHP": {
       "value": 485,
       "unit": "hp",
-      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "source": "https://www.evo.co.uk/ford/ford-gt40/21384/ford-gt40-heads-to-auction-with-12m-estimate",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Evo: develops 485bhp and 475lb ft of torque."
     },
     "peakPowerRPM": {
       "value": 6200,
@@ -303,12 +303,12 @@
     "peakTorqueNM": {
       "value": 644,
       "unit": "Nm",
-      "source": "https://www.shelby.com/Vehicles/Ford-GT40",
+      "source": "https://www.evo.co.uk/ford/ford-gt40/21384/ford-gt40-heads-to-auction-with-12m-estimate",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
       "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "notes": "Evo: develops 485bhp and 475lb ft of torque."
     },
     "peakTorqueRPM": {
       "value": 3200,

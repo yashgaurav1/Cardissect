@@ -126,12 +126,12 @@
     "curbWeightDIN_KG": {
       "value": 1630,
       "unit": "kg",
-      "source": "https://www.astonmartin.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.astonmartin.com/en/models/past-models/one-77",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Aston Martin Lagonda: Weight: 1630 kg.",
+      "figureFound": true
     },
     "dryWeightKG": {
       "value": 1500,
@@ -220,12 +220,12 @@
     "displacementCC": {
       "value": 7312,
       "unit": "cc",
-      "source": "https://www.astonmartin.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.astonmartin.com/en/models/past-models/one-77",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Aston Martin Lagonda: 7312 cc V12, Alloy quad overhead camshaft, 48-valve.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 94,
@@ -273,22 +273,22 @@
     "peakPowerKW": {
       "value": 559,
       "unit": "kW",
-      "source": "https://www.astonmartin.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.topgear.com/car-reviews/aston-martin/one-77",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Top Gear: Rated at 750bhp and 553lb ft.",
       "figureFound": "unchecked"
     },
     "peakPowerHP": {
       "value": 750,
       "unit": "hp",
-      "source": "https://www.astonmartin.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.topgear.com/car-reviews/aston-martin/one-77",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Top Gear: Rated at 750bhp and 553lb ft.",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 7500,
@@ -303,12 +303,12 @@
     "peakTorqueNM": {
       "value": 750,
       "unit": "Nm",
-      "source": "https://www.astonmartin.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.topgear.com/car-reviews/aston-martin/one-77",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Top Gear: Rated at 750bhp and 553lb ft.",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 5000,
@@ -396,12 +396,12 @@
       "discDiameterMM": {
         "value": 398,
         "unit": "mm",
-        "source": "https://www.astonmartin.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://www.astonmartin.com/en/models/past-models/one-77",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "Aston Martin Lagonda: Front ventilated carbon ceramic discs, 398 mm diameter.",
+        "figureFound": true
       },
       "discThicknessMM": {
         "value": 36,
@@ -420,12 +420,12 @@
       "discDiameterMM": {
         "value": 360,
         "unit": "mm",
-        "source": "https://www.astonmartin.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://www.astonmartin.com/en/models/past-models/one-77",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "Aston Martin Lagonda: Rear ventilated carbon ceramic discs, 360 mm diameter.",
+        "figureFound": true
       },
       "discThicknessMM": {
         "value": 32,
@@ -447,14 +447,14 @@
   },
   "performance": {
     "acceleration0to100KMH": {
-      "value": 3.5,
+      "value": 3.7,
       "unit": "s",
-      "source": "https://www.astonmartin.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.topgear.com/car-reviews/aston-martin/one-77",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Top Gear: with 0-62mph achievable in 3.7 seconds.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
       "value": 10.2,
@@ -469,11 +469,11 @@
     "topSpeedKMH": {
       "value": 354,
       "unit": "km/h",
-      "source": "https://www.astonmartin.com/",
-      "confidence": "estimated",
-      "notes": "Officially clocked at 220.007 mph (354.067 km/h) in engineering high-speed testing in December 2009.; Source is a bare domain or homepage, not specific document evidence",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
+      "source": "https://www.astonmartin.com/en/models/past-models/one-77",
+      "confidence": "published",
+      "notes": "Aston Martin Lagonda: with a top speed of 220 mph.",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
       "figureFound": "unchecked"
     },
     "braking100to0M": {

@@ -136,11 +136,11 @@
     "dryWeightKG": {
       "value": 1385,
       "unit": "kg",
-      "source": "https://media.ford.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.topgear.com/car-reviews/ford/gt",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Top Gear: it has a dry weight of 1,385kg.",
       "figureFound": "unchecked"
     },
     "weightDistributionFront": {
@@ -271,54 +271,54 @@
       "figureFound": "unchecked"
     },
     "peakPowerKW": {
-      "value": 492,
+      "value": 482,
       "unit": "kW",
-      "source": "https://media.ford.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.topgear.com/car-reviews/ford/gt",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Top Gear: 3497cc V6 that develops 647bhp at 6250rpm.",
       "figureFound": "unchecked"
     },
     "peakPowerHP": {
-      "value": 660,
+      "value": 647,
       "unit": "hp",
-      "source": "https://media.ford.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.topgear.com/car-reviews/ford/gt",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Top Gear: 3497cc V6 that develops 647bhp at 6250rpm.",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 6250,
       "unit": "rpm",
-      "source": "https://media.ford.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.topgear.com/car-reviews/ford/gt",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Top Gear: develops 647bhp at 6250rpm and 550lb ft at 5900rpm.",
+      "figureFound": true
     },
     "peakTorqueNM": {
       "value": 746,
       "unit": "Nm",
-      "source": "https://media.ford.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.topgear.com/car-reviews/ford/gt",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Top Gear: and 550lb ft at 5900rpm.",
       "figureFound": "unchecked"
     },
     "peakTorqueRPM": {
       "value": 5900,
       "unit": "rpm",
-      "source": "https://media.ford.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.topgear.com/car-reviews/ford/gt",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Top Gear: and 550lb ft at 5900rpm.",
+      "figureFound": true
     }
   },
   "electricDrive": null,
@@ -400,12 +400,12 @@
       "discDiameterMM": {
         "value": 394,
         "unit": "mm",
-        "source": "https://media.ford.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://www.topgear.com/car-reviews/ford/gt",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "Top Gear: six piston Brembo front calipers clamping 394mm discs.",
+        "figureFound": true
       },
       "discThicknessMM": {
         "value": 36,
@@ -424,12 +424,12 @@
       "discDiameterMM": {
         "value": 360,
         "unit": "mm",
-        "source": "https://media.ford.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://www.topgear.com/car-reviews/ford/gt",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "Top Gear: four piston calipers work the 360mm rear discs.",
+        "figureFound": true
       },
       "discThicknessMM": {
         "value": 32,

@@ -555,14 +555,13 @@
     "nurburgringLapTimeSec": {
       "value": 409.3,
       "unit": "s",
-      "source": "https://newsroom.porsche.com/en/2022/motorsports/porsche-911-gt3-rs-nuerburgring-nordschleife-lap-record-30232.html",
+      "source": "https://newsroom.porsche.com/pdf/f9af84cd-14a7-46ed-bfb0-7386ef352c87?print",
       "confidence": "published",
-      "notes": "6:49.328 on 20.832 km Nordschleife circuit, Jörg Bergmeister",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
+      "notes": "Porsche Newsroom: completed the 20.8-kilometre Nordschleife of the Nürburgring in 6:49.328 minutes.",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
       "archiveUrl": "https://web.archive.org/web/20220817173617/https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29388.html",
-      "figureFound": "unchecked",
-      "auditStatus": "temporarily_unavailable"
+      "figureFound": "unchecked"
     }
   },
   "partsTree": [

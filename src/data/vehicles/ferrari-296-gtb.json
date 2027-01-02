@@ -24,22 +24,22 @@
     "lengthMM": {
       "value": 4565,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/296-gtb",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Length 4565 mm.",
+      "figureFound": true
     },
     "widthMM": {
       "value": 1958,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/296-gtb",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Width 1958 mm.",
+      "figureFound": true
     },
     "widthWithMirrorsMM": {
       "value": 2159,
@@ -54,42 +54,42 @@
     "heightMM": {
       "value": 1187,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/296-gtb",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Height 1187 mm.",
+      "figureFound": true
     },
     "wheelbaseMM": {
       "value": 2600,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "notes": "Compact 2,600 mm wheelbase (50 mm shorter than F8 Tributo) maximizing agile yaw response.; Source is a bare domain or homepage, not specific document evidence",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/296-gtb",
+      "confidence": "published",
+      "notes": "Ferrari S.p.A.: Wheelbase 2600 mm.",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true
     },
     "trackFrontMM": {
       "value": 1665,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/296-gtb",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Front track 1665 mm.",
+      "figureFound": true
     },
     "trackRearMM": {
       "value": 1632,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/296-gtb",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Rear track 1632 mm.",
+      "figureFound": true
     },
     "groundClearanceMM": {
       "value": 115,
@@ -136,32 +136,32 @@
     "dryWeightKG": {
       "value": 1470,
       "unit": "kg",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/296-gtb",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Dry weight 1470 kg.",
+      "figureFound": true
     },
     "weightDistributionFront": {
       "value": 40.5,
       "unit": "%",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/296-gtb",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Weight distribution 40.5 % front / 59.5 % rear.",
+      "figureFound": true
     },
     "weightDistributionRear": {
       "value": 59.5,
       "unit": "%",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/296-gtb",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Weight distribution 40.5 % front / 59.5 % rear.",
+      "figureFound": true
     }
   },
   "aerodynamics": {
@@ -220,12 +220,12 @@
     "displacementCC": {
       "value": 2992,
       "unit": "cc",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/296-gtb",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Overall displacement 2992 cc.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 88,
@@ -263,21 +263,21 @@
     "redlineRPM": {
       "value": 8500,
       "unit": "rpm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/296-gtb",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Max. revs 8500 rpm.",
+      "figureFound": true
     },
     "peakPowerKW": {
       "value": 488,
       "unit": "kW",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.ferrari.com/en-EN/auto/296-gtb",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Max. power (ICE) 663 cv.",
       "figureFound": "unchecked"
     },
     "peakPowerHP": {
@@ -303,22 +303,22 @@
     "peakTorqueNM": {
       "value": 740,
       "unit": "Nm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/296-gtb",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Max. torque 740 Nm at 6250 rpm.",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 6250,
       "unit": "rpm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/296-gtb",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Max. torque 740 Nm at 6250 rpm.",
+      "figureFound": true
     }
   },
   "electricDrive": {
@@ -337,12 +337,12 @@
     "batteryGrossKWH": {
       "value": 7.45,
       "unit": "kWh",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/296-gtb",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: High voltage battery capacity 7.45 kWh.",
+      "figureFound": true
     },
     "batteryNetKWH": {
       "value": 7,
@@ -357,22 +357,22 @@
     "combinedOutputPowerKW": {
       "value": 610,
       "unit": "kW",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.ferrari.com/en-EN/auto/296-gtb",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Max. power (hybrid) 830 cv.",
       "figureFound": "unchecked"
     },
     "combinedOutputTorqueNM": {
       "value": 740,
       "unit": "Nm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/296-gtb",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Max. torque 740 Nm at 6250 rpm.",
+      "figureFound": true
     },
     "thermalManagement": "Cell-laser-welded underfloor liquid cooling plate with dedicated low-temperature radiator loop"
   },
@@ -458,22 +458,22 @@
       "discDiameterMM": {
         "value": 398,
         "unit": "mm",
-        "source": "https://www.ferrari.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://www.ferrari.com/en-EN/auto/296-gtb",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "Ferrari S.p.A.: Front 398 x 223 x 38 mm.",
+        "figureFound": true
       },
       "discThicknessMM": {
         "value": 38,
         "unit": "mm",
-        "source": "https://www.ferrari.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://www.ferrari.com/en-EN/auto/296-gtb",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "Ferrari S.p.A.: Front 398 x 223 x 38 mm.",
+        "figureFound": true
       },
       "caliperPistons": 6,
       "material": "Brembo Carbon-Ceramic CCM-R discs with 6-piston monobloc aluminum calipers"
@@ -482,22 +482,22 @@
       "discDiameterMM": {
         "value": 360,
         "unit": "mm",
-        "source": "https://www.ferrari.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://www.ferrari.com/en-EN/auto/296-gtb",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "Ferrari S.p.A.: Rear 360 x 233 x 32 mm.",
+        "figureFound": true
       },
       "discThicknessMM": {
         "value": 32,
         "unit": "mm",
-        "source": "https://www.ferrari.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://www.ferrari.com/en-EN/auto/296-gtb",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "Ferrari S.p.A.: Rear 360 x 233 x 32 mm.",
+        "figureFound": true
       },
       "caliperPistons": 4,
       "material": "Brembo Carbon-Ceramic CCM-R discs with 4-piston calipers and integrated park brake"
@@ -511,32 +511,32 @@
     "acceleration0to100KMH": {
       "value": 2.9,
       "unit": "s",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/296-gtb",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: 0-100 KM/H 2.9 sec.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
       "value": 7.3,
       "unit": "s",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/296-gtb",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: 0-200 KM/H 7.3 sec.",
+      "figureFound": true
     },
     "topSpeedKMH": {
       "value": 330,
       "unit": "km/h",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/296-gtb",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Max. speed > 330 km/h.",
+      "figureFound": true
     },
     "braking100to0M": {
       "value": 29.5,

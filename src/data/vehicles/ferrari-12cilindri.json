@@ -24,72 +24,72 @@
     "lengthMM": {
       "value": 4733,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Length 4733 mm.",
+      "figureFound": true
     },
     "widthMM": {
       "value": 2176,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Width 2176 mm.",
+      "figureFound": true
     },
     "widthWithMirrorsMM": {
       "value": 2176,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Width 2176 mm.",
+      "figureFound": true
     },
     "heightMM": {
       "value": 1292,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Height 1292 mm.",
+      "figureFound": true
     },
     "wheelbaseMM": {
       "value": 2700,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "notes": "20 mm shorter wheelbase than 812 Superfast, paired with independent 4-wheel steering.; Source is a bare domain or homepage, not specific document evidence",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+      "confidence": "published",
+      "notes": "Ferrari S.p.A.: Wheelbase 2700 mm.",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true
     },
     "trackFrontMM": {
       "value": 1686,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Front track 1686 mm.",
+      "figureFound": true
     },
     "trackRearMM": {
       "value": 1645,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Rear track 1645 mm.",
+      "figureFound": true
     },
     "groundClearanceMM": {
       "value": 115,
@@ -136,32 +136,32 @@
     "dryWeightKG": {
       "value": 1560,
       "unit": "kg",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Dry weight** 1560 kg.",
+      "figureFound": true
     },
     "weightDistributionFront": {
       "value": 48.4,
       "unit": "%",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Weight distribution 48.4% front / 51.6% rear.",
+      "figureFound": true
     },
     "weightDistributionRear": {
       "value": 51.6,
       "unit": "%",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Weight distribution 48.4% front / 51.6% rear.",
+      "figureFound": true
     }
   },
   "aerodynamics": {
@@ -220,42 +220,42 @@
     "displacementCC": {
       "value": 6496,
       "unit": "cc",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Overall displacement 6496 cm3.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 94,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Bore and stroke 94 mm x 78 mm.",
+      "figureFound": true
     },
     "strokeMM": {
       "value": 78,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Bore and stroke 94 mm x 78 mm.",
+      "figureFound": true
     },
     "compressionRatio": {
       "value": 13.5,
       "unit": ":1",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Compression ratio 13.5:1.",
+      "figureFound": true
     },
     "valvetrain": "DOHC 4 valves per cylinder (48 valves total) with titanium connecting rods and Diamond-Like Carbon (DLC) finger followers",
     "firingOrder": "1-12-5-8-3-10-6-7-2-11-4-9",
@@ -263,21 +263,21 @@
     "redlineRPM": {
       "value": 9500,
       "unit": "rpm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Max. revs 9500 rpm.",
+      "figureFound": true
     },
     "peakPowerKW": {
       "value": 610,
       "unit": "kW",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Max. power output* 830 cv @ 9250 rpm.",
       "figureFound": "unchecked"
     },
     "peakPowerHP": {
@@ -293,32 +293,32 @@
     "peakPowerRPM": {
       "value": 9250,
       "unit": "rpm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Max. power output* 830 cv @ 9250 rpm.",
+      "figureFound": true
     },
     "peakTorqueNM": {
       "value": 678,
       "unit": "Nm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "notes": "80% of peak torque available from just 2,500 rpm.; Source is a bare domain or homepage, not specific document evidence",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+      "confidence": "published",
+      "notes": "Ferrari S.p.A.: Max. torque 678 Nm @ 7250 rpm.",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 7250,
       "unit": "rpm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Max. torque 678 Nm @ 7250 rpm.",
+      "figureFound": true
     }
   },
   "electricDrive": null,
@@ -404,22 +404,22 @@
       "discDiameterMM": {
         "value": 398,
         "unit": "mm",
-        "source": "https://www.ferrari.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "Ferrari S.p.A.: Front 398 x 223 x 38 mm.",
+        "figureFound": true
       },
       "discThicknessMM": {
         "value": 38,
         "unit": "mm",
-        "source": "https://www.ferrari.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "Ferrari S.p.A.: Front 398 x 223 x 38 mm.",
+        "figureFound": true
       },
       "caliperPistons": 6,
       "material": "Brembo Carbon-Ceramic CCM discs with 6-piston monobloc calipers"
@@ -428,22 +428,22 @@
       "discDiameterMM": {
         "value": 360,
         "unit": "mm",
-        "source": "https://www.ferrari.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "Ferrari S.p.A.: Rear 360 x 233 x 32 mm.",
+        "figureFound": true
       },
       "discThicknessMM": {
         "value": 32,
         "unit": "mm",
-        "source": "https://www.ferrari.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "Ferrari S.p.A.: Rear 360 x 233 x 32 mm.",
+        "figureFound": true
       },
       "caliperPistons": 4,
       "material": "Brembo Carbon-Ceramic CCM discs with 4-piston monobloc calipers"
@@ -457,42 +457,42 @@
     "acceleration0to100KMH": {
       "value": 2.9,
       "unit": "s",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: 0-100 km/h 2.9 s.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
       "value": 7.9,
       "unit": "s",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: 0-200 km/h <7.9 s.",
+      "figureFound": true
     },
     "topSpeedKMH": {
       "value": 340,
       "unit": "km/h",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Max. speed > 340 km/h.",
+      "figureFound": true
     },
     "braking100to0M": {
       "value": 31.4,
       "unit": "m",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/ferrari-12cilindri",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: 100-0 km/h 31.4 m.",
+      "figureFound": true
     },
     "nurburgringLapTimeSec": null
   },

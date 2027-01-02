@@ -24,22 +24,22 @@
     "lengthMM": {
       "value": 4290,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/gto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Length 4290 mm.",
+      "figureFound": true
     },
     "widthMM": {
       "value": 1910,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/gto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Width 1910 mm.",
+      "figureFound": true
     },
     "widthWithMirrorsMM": {
       "value": 2010,
@@ -54,42 +54,42 @@
     "heightMM": {
       "value": 1120,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/gto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Height 1120 mm.",
+      "figureFound": true
     },
     "wheelbaseMM": {
       "value": 2450,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/gto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Wheelbase 2450 mm.",
+      "figureFound": true
     },
     "trackFrontMM": {
       "value": 1559,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/gto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Front track 1559 mm.",
+      "figureFound": true
     },
     "trackRearMM": {
       "value": 1562,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/gto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Rear track 1562 mm.",
+      "figureFound": true
     },
     "groundClearanceMM": {
       "value": 120,
@@ -124,24 +124,24 @@
   },
   "mass": {
     "curbWeightDIN_KG": {
-      "value": 1160,
+      "value": null,
       "unit": "kg",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.ferrari.com/en-EN/auto/gto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "The maker gives this weight as dry only; no kerb weight found.",
       "figureFound": "unchecked"
     },
     "dryWeightKG": {
-      "value": 1060,
+      "value": 1160,
       "unit": "kg",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/gto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Weight 1160 kg (dry).",
+      "figureFound": true
     },
     "weightDistributionFront": {
       "value": 44,
@@ -230,32 +230,32 @@
     "boreMM": {
       "value": 80,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/gto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Bore/stroke 80 x 71 mm.",
+      "figureFound": true
     },
     "strokeMM": {
       "value": 71,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/gto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Bore/stroke 80 x 71 mm.",
+      "figureFound": true
     },
     "compressionRatio": {
       "value": 7.6,
       "unit": ":1",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/gto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Compression ratio 7.6 : 1.",
+      "figureFound": true
     },
     "valvetrain": "DOHC 4 valves per cylinder with belt-driven camshafts and Weber-Marelli electronic fuel injection",
     "firingOrder": "1-5-3-7-4-8-2-6",
@@ -273,52 +273,52 @@
     "peakPowerKW": {
       "value": 294,
       "unit": "kW",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/gto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Maximum power 294 kW (400 hp) at 7000 rpm.",
+      "figureFound": true
     },
     "peakPowerHP": {
       "value": 400,
       "unit": "hp",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/gto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Maximum power 294 kW (400 hp) at 7000 rpm.",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 7000,
       "unit": "rpm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/gto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Maximum power 294 kW (400 hp) at 7000 rpm.",
+      "figureFound": true
     },
     "peakTorqueNM": {
       "value": 496,
       "unit": "Nm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/gto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Maximum torque 496 Nm (51 kgm) at 3800 rpm.",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 3800,
       "unit": "rpm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/gto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Maximum torque 496 Nm (51 kgm) at 3800 rpm.",
+      "figureFound": true
     }
   },
   "electricDrive": null,
@@ -443,14 +443,14 @@
   },
   "performance": {
     "acceleration0to100KMH": {
-      "value": 4.8,
+      "value": 4.9,
       "unit": "s",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/gto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Acceleration 0-100 km/h 4.9 sec.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
       "value": 15.2,
@@ -465,12 +465,12 @@
     "topSpeedKMH": {
       "value": 305,
       "unit": "km/h",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/gto",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Top speed 305 km/h.",
+      "figureFound": true
     },
     "braking100to0M": {
       "value": 36.5,

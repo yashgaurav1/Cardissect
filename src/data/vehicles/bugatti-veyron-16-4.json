@@ -126,12 +126,12 @@
     "curbWeightDIN_KG": {
       "value": 1888,
       "unit": "kg",
-      "source": "https://newsroom.bugatti.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/bugatti/veyron",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo: Weight 1888kg.",
+      "figureFound": true
     },
     "dryWeightKG": {
       "value": 1788,
@@ -273,22 +273,22 @@
     "peakPowerKW": {
       "value": 736,
       "unit": "kW",
-      "source": "https://newsroom.bugatti.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://newsroom.bugatti.com/en/press-releases/15-years-of-the-bugatti-veyron-164-six-personal-favorites",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Bugatti Automobiles S.A.S.: the Veyron 16.4 generates 1,001 PS.",
       "figureFound": "unchecked"
     },
     "peakPowerHP": {
       "value": 987,
       "unit": "hp",
-      "source": "https://newsroom.bugatti.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/bugatti/veyron",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo: Max power 987bhp.",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 6000,
@@ -303,11 +303,11 @@
     "peakTorqueNM": {
       "value": 1250,
       "unit": "Nm",
-      "source": "https://newsroom.bugatti.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.evo.co.uk/bugatti/veyron",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo: Max torque 922lb ft.",
       "figureFound": "unchecked"
     },
     "peakTorqueRPM": {
@@ -400,12 +400,12 @@
       "discDiameterMM": {
         "value": 400,
         "unit": "mm",
-        "source": "https://newsroom.bugatti.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://www.evo.co.uk/bugatti/veyron",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "evo: fitted with 400mm front, 380mm rear carbon ceramic discs.",
+        "figureFound": true
       },
       "discThicknessMM": {
         "value": 38,
@@ -424,12 +424,12 @@
       "discDiameterMM": {
         "value": 380,
         "unit": "mm",
-        "source": "https://newsroom.bugatti.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://www.evo.co.uk/bugatti/veyron",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "evo: fitted with 400mm front, 380mm rear carbon ceramic discs.",
+        "figureFound": true
       },
       "discThicknessMM": {
         "value": 36,
@@ -453,12 +453,12 @@
     "acceleration0to100KMH": {
       "value": 2.5,
       "unit": "s",
-      "source": "https://newsroom.bugatti.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://newsroom.bugatti.com/en/press-releases/15-years-of-the-bugatti-veyron-164-six-personal-favorites",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Bugatti Automobiles S.A.S.: accelerates from 0 to 100 in 2.5 seconds.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
       "value": 7.3,
@@ -473,12 +473,12 @@
     "topSpeedKMH": {
       "value": 407,
       "unit": "km/h",
-      "source": "https://newsroom.bugatti.com/",
-      "confidence": "estimated",
-      "notes": "Verified at Volkswagen's Ehra-Lessien high-speed proving test track in April 2005.; Source is a bare domain or homepage, not specific document evidence",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "source": "https://newsroom.bugatti.com/en/press-releases/15-years-of-the-bugatti-veyron-164-six-personal-favorites",
+      "confidence": "published",
+      "notes": "Bugatti Automobiles S.A.S.: reaches speeds of 407 km/h.",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true
     },
     "braking100to0M": {
       "value": 31.4,

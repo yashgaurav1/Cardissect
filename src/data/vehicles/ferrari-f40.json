@@ -168,12 +168,12 @@
     "dragCoefficientCd": {
       "value": 0.34,
       "unit": "Cd",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.longstonetyres.co.uk/classic-car-tyres/ferrari/f40.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Longstone Tyres: the F40 had an extremely low Cd of 0.34.",
+      "figureFound": true
     },
     "frontalAreaM2": {
       "value": 1.83,
@@ -230,32 +230,32 @@
     "boreMM": {
       "value": 82,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/f40",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Bore/stroke 82 x 69.5 mm.",
+      "figureFound": true
     },
     "strokeMM": {
       "value": 69.5,
       "unit": "mm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/f40",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Bore/stroke 82 x 69.5 mm.",
+      "figureFound": true
     },
     "compressionRatio": {
       "value": 7.7,
       "unit": ":1",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/f40",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Compression ratio 7.7 : 1.",
+      "figureFound": true
     },
     "valvetrain": "DOHC 4 valves per cylinder (32 valves total), belt-driven camshafts",
     "firingOrder": "1-8-3-6-4-5-2-7",
@@ -263,12 +263,12 @@
     "redlineRPM": {
       "value": 7750,
       "unit": "rpm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.autocar.co.uk/car-review/ferrari/f40-1987-1992",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Autocar: seeing that needle slash towards the 7750 redline.",
+      "figureFound": true
     },
     "peakPowerKW": {
       "value": 352,
@@ -283,42 +283,42 @@
     "peakPowerHP": {
       "value": 471,
       "unit": "hp",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.longstonetyres.co.uk/classic-car-tyres/ferrari/f40.html",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Longstone Tyres: dual IHI turbocharged V8 producing 471 horsepower.",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 7000,
       "unit": "rpm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/f40",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: 351.5 kW (478 hp) at 7000 rpm.",
+      "figureFound": true
     },
     "peakTorqueNM": {
       "value": 577,
       "unit": "Nm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/f40",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Maximum torque 577 Nm (58.8 kgm) at 4000 rpm.",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 4000,
       "unit": "rpm",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/f40",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Maximum torque 577 Nm (58.8 kgm) at 4000 rpm.",
+      "figureFound": true
     }
   },
   "electricDrive": null,
@@ -445,32 +445,32 @@
     "acceleration0to100KMH": {
       "value": 4.1,
       "unit": "s",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/f40",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Ferrari S.p.A.: Acceleration 0-100 km/h 4.1 sec.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
-      "value": 11,
+      "value": 12,
       "unit": "s",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.autocar.co.uk/car-review/ferrari/f40-1987-1992",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Autocar: 0-100kph in 4.1sec and 0-200km/h (125mph) in 12secs.",
+      "figureFound": true
     },
     "topSpeedKMH": {
       "value": 324,
       "unit": "km/h",
-      "source": "https://www.ferrari.com/",
-      "confidence": "estimated",
-      "notes": "First officially certified production automobile to break the 200 mph (321.8 km/h) barrier.; Source is a bare domain or homepage, not specific document evidence",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "source": "https://www.ferrari.com/en-EN/auto/f40",
+      "confidence": "published",
+      "notes": "Ferrari S.p.A.: Top speed 324 km/h.",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true
     },
     "braking100to0M": {
       "value": 37.5,

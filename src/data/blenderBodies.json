@@ -1,6 +1,6 @@
 {
  "aston-martin-dbx707": {
-  "version": "34b94413",
+  "version": "6273c581",
   "drop": [
    "15-12-C-grille-louver-lower",
    "15-12-C-grille-louver-centre",
@@ -12,7 +12,7 @@
   ]
  },
  "aston-martin-one-77": {
-  "version": "0425ff32",
+  "version": "9da416bf",
   "drop": [
    "15-12-C-grille-louver-lower",
    "15-12-C-grille-louver-centre",
@@ -83,7 +83,7 @@
   ]
  },
  "aston-martin-vanquish-2025": {
-  "version": "e14cb1ef",
+  "version": "bec0e673",
   "drop": [
    "15-12-C-grille-louver-lower",
    "15-12-C-grille-louver-centre",
@@ -108,7 +108,7 @@
   ]
  },
  "bentley-continental-gt-speed": {
-  "version": "94028975",
+  "version": "1eb26c5b",
   "drop": [
    "15-12-C-grille-vane-1",
    "15-12-C-grille-vane-2",
@@ -135,7 +135,7 @@
   ]
  },
  "bentley-flying-spur-speed": {
-  "version": "8ea8ed49",
+  "version": "c5d1e3f7",
   "drop": [
    "15-12-C-grille-vane-1",
    "15-12-C-grille-vane-2",
@@ -318,7 +318,7 @@
   ]
  },
  "ferrari-12cilindri": {
-  "version": "5cd7b960",
+  "version": "b482b000",
   "drop": [
    "15-12-C-grille-louver-lower",
    "15-12-C-grille-louver-centre",
@@ -597,7 +597,7 @@
   ]
  },
  "ferrari-purosangue": {
-  "version": "5cc426dd",
+  "version": "dfa2de1a",
   "drop": [
    "15-12-C-grille-louver-lower",
    "15-12-C-grille-louver-upper",
@@ -973,7 +973,7 @@
   ]
  },
  "lamborghini-urus-performante": {
-  "version": "41c800a0",
+  "version": "cfa342ec",
   "drop": [
    "15-12-C-grille-louver-lower",
    "15-12-C-grille-louver-upper",
@@ -991,7 +991,7 @@
   ]
  },
  "lexus-lfa": {
-  "version": "29454b28",
+  "version": "2d00f819",
   "drop": [
    "15-12-C-grille-louver-lower",
    "15-12-C-grille-louver-upper",
@@ -1382,7 +1382,7 @@
   ]
  },
  "mercedes-amg-sl-63-e-perf": {
-  "version": "f772a676",
+  "version": "a1ceefdc",
   "drop": [
    "15-12-C-grille-louver-lower",
    "15-12-C-grille-louver-centre",
@@ -1406,7 +1406,7 @@
   ]
  },
  "mercedes-benz-300-sl": {
-  "version": "12038805",
+  "version": "8fca2422",
   "drop": [
    "15-12-C-grille-louver-lower",
    "15-12-C-grille-louver-centre",
@@ -1470,7 +1470,7 @@
   ]
  },
  "mercedes-maybach-s-680": {
-  "version": "c84a0f82",
+  "version": "b851a7f3",
   "drop": [
    "15-12-C-grille-vane-1",
    "15-12-C-grille-vane-2",
@@ -1842,7 +1842,7 @@
   ]
  },
  "porsche-taycan-turbo-gt": {
-  "version": "baa0efa5",
+  "version": "e2c021c8",
   "drop": [
    "15-12-C-grille-louver-lower",
    "15-12-C-grille-louver-centre",
@@ -1857,6 +1857,7 @@
    "15-78-R-a-pillar-trim-right"
   ],
   "poke": [
+   "80-30-L-door-card-left",
    "80-30-R-door-card-right"
   ]
  },
@@ -1894,7 +1895,7 @@
   ]
  },
  "rolls-royce-phantom-viii": {
-  "version": "5635d924",
+  "version": "c6c58c8b",
   "drop": [
    "15-12-C-grille-vane-1",
    "15-12-C-grille-vane-2",
@@ -1919,7 +1920,7 @@
   ]
  },
  "rolls-royce-spectre": {
-  "version": "bdc9d6e0",
+  "version": "e29d3ed9",
   "drop": [
    "15-12-C-grille-vane-1",
    "15-12-C-grille-vane-2",

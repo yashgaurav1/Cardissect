@@ -220,12 +220,12 @@
     "displacementCC": {
       "value": 3500,
       "unit": "cc",
-      "source": "https://newsroom.bugatti.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/features/13246/a-z-supercars-bugatti-eb110-gt",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo: Engine V12, 3500cc, quad-turbo.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 81,
@@ -273,22 +273,22 @@
     "peakPowerKW": {
       "value": 450,
       "unit": "kW",
-      "source": "https://newsroom.bugatti.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://newsroom.bugatti.com/en/press-releases/bugatti-eb110-vs-chiron-super-sports-and-hyper-sports-cars-compared",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Bugatti Automobiles S.A.S.: able to deliver power from 560 hp to 611 hp.",
       "figureFound": "unchecked"
     },
     "peakPowerHP": {
       "value": 603,
       "unit": "hp",
-      "source": "https://newsroom.bugatti.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/features/13246/a-z-supercars-bugatti-eb110-gt",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "evo: power rose from 550bhp to 603bhp.",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 8250,
@@ -447,14 +447,14 @@
   },
   "performance": {
     "acceleration0to100KMH": {
-      "value": 3.26,
+      "value": 3.3,
       "unit": "s",
-      "source": "https://newsroom.bugatti.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://newsroom.bugatti.com/en/press-releases/bugatti-eb110-vs-chiron-super-sports-and-hyper-sports-cars-compared",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Bugatti Automobiles S.A.S.: sprint from zero to 100 km/h in just 3.3 seconds.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
       "value": 10.9,
@@ -467,14 +467,14 @@
       "figureFound": "unchecked"
     },
     "topSpeedKMH": {
-      "value": 355,
+      "value": 351,
       "unit": "km/h",
-      "source": "https://newsroom.bugatti.com/",
-      "confidence": "estimated",
-      "notes": "Verified at Nardo Ring test facility in May 1993, achieving official 351 km/h and later 355 km/h recorded run.; Source is a bare domain or homepage, not specific document evidence",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "source": "https://newsroom.bugatti.com/en/press-releases/bugatti-eb110-vs-chiron-super-sports-and-hyper-sports-cars-compared",
+      "confidence": "published",
+      "notes": "Bugatti Automobiles S.A.S.: with a top speed of 351 km/h.",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true
     },
     "braking100to0M": {
       "value": 34,

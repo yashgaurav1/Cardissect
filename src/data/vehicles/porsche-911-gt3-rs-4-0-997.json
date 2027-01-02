@@ -127,12 +127,12 @@
     "curbWeightDIN_KG": {
       "value": 1360,
       "unit": "kg",
-      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "source": "https://www.topgear.com/car-news/porsche-911-gt3-rs-40-driven",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
       "figureFound": "unchecked",
-      "auditStatus": "temporarily_unavailable"
+      "notes": "Top Gear: a car that weighs 1,360kg with all fluids aboard."
     },
     "dryWeightKG": {
       "value": 1290,
@@ -264,33 +264,32 @@
     "redlineRPM": {
       "value": 8500,
       "unit": "rpm",
-      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "source": "https://www.evo.co.uk/porsche/911-gt3/7017/porsche-911-gt3-rs-40-video-review",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "auditStatus": "temporarily_unavailable"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Evo: a delicious kick as you head to 8500rpm."
     },
     "peakPowerHP": {
-      "value": 500,
+      "value": 493,
       "unit": "hp",
-      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "source": "https://www.evo.co.uk/porsche/911-gt3/7017/porsche-911-gt3-rs-40-video-review",
       "confidence": "published",
-      "notes": "125 PS/L naturally aspirated specific output (peak of the Hans Mezger engine dynasty)",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
-      "figureFound": "unchecked",
-      "auditStatus": "temporarily_unavailable"
+      "notes": "Evo: Video and review of the 493bhp Porsche 911 GT3 RS 4.0.",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true
     },
     "peakPowerKW": {
       "value": 368,
       "unit": "kW",
-      "source": "https://newsroom.porsche.com/en/press-kits/911-gt3-rs-4-0.html",
+      "source": "https://www.evo.co.uk/porsche/911-gt3/7017/porsche-911-gt3-rs-40-video-review",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-12-26",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
       "figureFound": "unchecked",
-      "auditStatus": "temporarily_unavailable"
+      "notes": "Evo: Video and review of the 493bhp Porsche 911 GT3 RS 4.0."
     },
     "peakPowerRPM": {
       "value": 8250,

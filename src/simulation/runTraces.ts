@@ -36,7 +36,7 @@ export function modelInputsFromRecord(r: any): ModelInputs | null {
   if (!r || r.electricDrive) return null;
   const ratios: number[] = (r.transmission?.gearRatios ?? []).map((g: { ratio: number }) => g.ratio).filter((x: number) => x > 0);
   const finalDrive = val(r.transmission?.finalDriveRatio);
-  const mass = val(r.mass?.curbWeightDIN_KG);
+  const mass = val(r.mass?.curbWeightDIN_KG) || val(r.mass?.dryWeightKG);
   const cd = val(r.aerodynamics?.dragCoefficientCd);
   const area = val(r.aerodynamics?.frontalAreaM2);
   const radius = tyreRadiusM(r.chassis?.tyresRear);

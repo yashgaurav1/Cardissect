@@ -24,12 +24,12 @@
     "lengthMM": {
       "value": 4756,
       "unit": "mm",
-      "source": "https://media.mercedes-benz.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.topgear.com/car-news/supercars/mercedes-amg-one-all-stats-and-facts-v6-f1-car-road",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Top Gear: Dimensions (LxWxH): 4,756 x 2,010 x 1,261mm.",
+      "figureFound": true
     },
     "widthMM": {
       "value": 2014,
@@ -54,11 +54,11 @@
     "heightMM": {
       "value": 1261,
       "unit": "mm",
-      "source": "https://media.mercedes-benz.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.topgear.com/car-news/supercars/mercedes-amg-one-all-stats-and-facts-v6-f1-car-road",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Top Gear: Dimensions (LxWxH): 4,756 x 2,010 x 1,261mm.",
       "figureFound": "unchecked"
     },
     "wheelbaseMM": {
@@ -126,12 +126,12 @@
     "curbWeightDIN_KG": {
       "value": 1695,
       "unit": "kg",
-      "source": "https://media.mercedes-benz.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/mercedes/18211/the-mercedes-amg-one-has-broken-its-own-nurburgring-lap-record",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Evo: tips the scales at 1695kg (DIN).",
+      "figureFound": true
     },
     "dryWeightKG": {
       "value": 1590,
@@ -221,12 +221,12 @@
     "displacementCC": {
       "value": 1599,
       "unit": "cc",
-      "source": "https://media.mercedes-benz.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/mercedes/18211/the-mercedes-amg-one-has-broken-its-own-nurburgring-lap-record",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Evo: The 1599cc V6 petrol combustion engine.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 80,
@@ -264,42 +264,42 @@
     "redlineRPM": {
       "value": 11000,
       "unit": "rpm",
-      "source": "https://media.mercedes-benz.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/mercedes/18211/the-mercedes-amg-one-has-broken-its-own-nurburgring-lap-record",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Evo: with a peak rev limiter of 11,000.",
+      "figureFound": true
     },
     "peakPowerKW": {
       "value": 422,
       "unit": "kW",
-      "source": "https://media.mercedes-benz.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.topgear.com/car-reviews/mercedes-benz/amg-one/driving",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Top Gear: 574 internally combusted horsepower get jiggy with another 489.",
       "figureFound": "unchecked"
     },
     "peakPowerHP": {
       "value": 574,
       "unit": "hp",
-      "source": "https://media.mercedes-benz.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.topgear.com/car-reviews/mercedes-benz/amg-one/driving",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Top Gear: 574 internally combusted horsepower get jiggy with another 489.",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 9000,
       "unit": "rpm",
-      "source": "https://media.mercedes-benz.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/mercedes/18211/the-mercedes-amg-one-has-broken-its-own-nurburgring-lap-record",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Evo: rated at 565bhp generated at 9000rpm.",
+      "figureFound": true
     },
     "peakTorqueNM": {
       "value": 550,
@@ -328,22 +328,22 @@
     "systemVoltageV": {
       "value": 800,
       "unit": "V",
-      "source": "https://media.mercedes-benz.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/mercedes/18211/the-mercedes-amg-one-has-broken-its-own-nurburgring-lap-record",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Evo: the 800-volt high voltage system.",
+      "figureFound": true
     },
     "batteryGrossKWH": {
       "value": 8.4,
       "unit": "kWh",
-      "source": "https://media.mercedes-benz.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/mercedes/18211/the-mercedes-amg-one-has-broken-its-own-nurburgring-lap-record",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Evo: four times the capacity used in F1 at 8.4kWh.",
+      "figureFound": true
     },
     "batteryNetKWH": {
       "value": 7.8,
@@ -358,11 +358,11 @@
     "combinedOutputPowerKW": {
       "value": 782,
       "unit": "kW",
-      "source": "https://media.mercedes-benz.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.autocar.co.uk/car-news/new-cars/production-1049bhp-mercedes-amg-one-hypercar-begins-uk",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Autocar: Production of 1049bhp Mercedes-AMG One hypercar begins in UK.",
       "figureFound": "unchecked"
     },
     "combinedOutputTorqueNM": {
@@ -455,12 +455,12 @@
       "discDiameterMM": {
         "value": 398,
         "unit": "mm",
-        "source": "https://media.mercedes-benz.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://www.evo.co.uk/mercedes/18211/the-mercedes-amg-one-has-broken-its-own-nurburgring-lap-record",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "Evo: six-piston setup up at the front with 398mm discs.",
+        "figureFound": true
       },
       "discThicknessMM": {
         "value": 38,
@@ -479,12 +479,12 @@
       "discDiameterMM": {
         "value": 380,
         "unit": "mm",
-        "source": "https://media.mercedes-benz.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://www.evo.co.uk/mercedes/18211/the-mercedes-amg-one-has-broken-its-own-nurburgring-lap-record",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "Evo: four-piston calipers on 380mm discs in use out back.",
+        "figureFound": true
       },
       "discThicknessMM": {
         "value": 34,
@@ -508,31 +508,31 @@
     "acceleration0to100KMH": {
       "value": 2.9,
       "unit": "s",
-      "source": "https://media.mercedes-benz.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/mercedes/18211/the-mercedes-amg-one-has-broken-its-own-nurburgring-lap-record",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Evo: 0-62mph comes in 2.9sec.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
       "value": 7,
       "unit": "s",
-      "source": "https://media.mercedes-benz.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.topgear.com/car-reviews/mercedes-benz/amg-one",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Top Gear: 0-124mph in 7.0sec and a 219mph maximum.",
+      "figureFound": true
     },
     "topSpeedKMH": {
       "value": 352,
       "unit": "km/h",
-      "source": "https://media.mercedes-benz.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.evo.co.uk/mercedes/18211/the-mercedes-amg-one-has-broken-its-own-nurburgring-lap-record",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Evo: top speed comes at 219mph.",
       "figureFound": "unchecked"
     },
     "braking100to0M": {
@@ -548,11 +548,11 @@
     "nurburgringLapTimeSec": {
       "value": 389.09,
       "unit": "s",
-      "source": "https://media.mercedes-benz.com/",
-      "confidence": "estimated",
-      "notes": "6:29.090 set by Maro Engel on 20.832km Nürburgring Nordschleife; Source is a bare domain or homepage, not specific document evidence",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
+      "source": "https://www.evo.co.uk/mercedes/18211/the-mercedes-amg-one-has-broken-its-own-nurburgring-lap-record",
+      "confidence": "published",
+      "notes": "Evo: new Nürburgring record, setting a time of 6:29.09.",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
       "figureFound": "unchecked"
     }
   },

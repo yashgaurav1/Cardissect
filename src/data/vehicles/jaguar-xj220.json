@@ -54,22 +54,22 @@
     "heightMM": {
       "value": 1150,
       "unit": "mm",
-      "source": "https://www.jaguar.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.autocar.co.uk/car-news/slideshow/jaguar-xj220-has-90s-supercar-been-badly-treated",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Autocar: Height: 1150mm.",
+      "figureFound": true
     },
     "wheelbaseMM": {
       "value": 2640,
       "unit": "mm",
-      "source": "https://www.jaguar.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.autocar.co.uk/car-news/slideshow/jaguar-xj220-has-90s-supercar-been-badly-treated",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Autocar: Wheelbase: 2640mm.",
+      "figureFound": true
     },
     "trackFrontMM": {
       "value": 1650,
@@ -126,12 +126,12 @@
     "curbWeightDIN_KG": {
       "value": 1470,
       "unit": "kg",
-      "source": "https://www.jaguar.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.autocar.co.uk/car-news/slideshow/jaguar-xj220-has-90s-supercar-been-badly-treated",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Autocar: Kerb weight: 1470kg.",
+      "figureFound": true
     },
     "dryWeightKG": {
       "value": 1372,
@@ -220,12 +220,12 @@
     "displacementCC": {
       "value": 3498,
       "unit": "cc",
-      "source": "https://www.jaguar.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.autocar.co.uk/car-news/slideshow/jaguar-xj220-has-90s-supercar-been-badly-treated",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Autocar: Engine layout: V6, 3498cc, twin-turbo, petrol.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 94,
@@ -263,42 +263,42 @@
     "redlineRPM": {
       "value": 7200,
       "unit": "rpm",
-      "source": "https://www.jaguar.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.autocar.co.uk/car-news/slideshow/jaguar-xj220-has-90s-supercar-been-badly-treated",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Autocar: And it goes without ceasing to 7200rpm.",
+      "figureFound": true
     },
     "peakPowerKW": {
       "value": 404,
       "unit": "kW",
-      "source": "https://www.jaguar.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.autocar.co.uk/car-news/slideshow/jaguar-xj220-has-90s-supercar-been-badly-treated",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Autocar: Power: 542bhp at 7000rpm.",
       "figureFound": "unchecked"
     },
     "peakPowerHP": {
       "value": 542,
       "unit": "hp",
-      "source": "https://www.jaguar.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.autocar.co.uk/car-news/slideshow/jaguar-xj220-has-90s-supercar-been-badly-treated",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Autocar: Power: 542bhp at 7000rpm.",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 7000,
       "unit": "rpm",
-      "source": "https://www.jaguar.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.autocar.co.uk/car-news/slideshow/jaguar-xj220-has-90s-supercar-been-badly-treated",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Autocar: Power: 542bhp at 7000rpm.",
+      "figureFound": true
     },
     "peakTorqueNM": {
       "value": 644,
@@ -313,12 +313,12 @@
     "peakTorqueRPM": {
       "value": 4500,
       "unit": "rpm",
-      "source": "https://www.jaguar.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.autocar.co.uk/car-news/slideshow/jaguar-xj220-has-90s-supercar-been-badly-treated",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Autocar: Torque: 476lb ft at 4500rpm.",
+      "figureFound": true
     }
   },
   "electricDrive": null,
@@ -392,12 +392,12 @@
       "discDiameterMM": {
         "value": 330,
         "unit": "mm",
-        "source": "https://www.jaguar.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://www.autocar.co.uk/car-news/slideshow/jaguar-xj220-has-90s-supercar-been-badly-treated",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "Autocar: Brakes: 330mm ventilated discs (f), 304mm ventilated discs (r).",
+        "figureFound": true
       },
       "discThicknessMM": {
         "value": 32,
@@ -463,14 +463,14 @@
       "figureFound": "unchecked"
     },
     "topSpeedKMH": {
-      "value": 349.4,
+      "value": 343,
       "unit": "km/h",
-      "source": "https://www.jaguar.com/",
-      "confidence": "estimated",
-      "notes": "Verified at Nardo Ring test track with Martin Brundle driving; 217.1 mph world production speed record in 1992.; Source is a bare domain or homepage, not specific document evidence",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked"
+      "source": "https://www.jaguarheritage.com/vehicle-collection/1988-jaguar-xj220-concept-car/",
+      "confidence": "published",
+      "notes": "Jaguar Daimler Heritage Trust: top speed was around 213 mph (343 km/h).",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true
     },
     "braking100to0M": {
       "value": 36.5,

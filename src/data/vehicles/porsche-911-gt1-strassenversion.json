@@ -219,12 +219,12 @@
     "displacementCC": {
       "value": 3164,
       "unit": "cc",
-      "source": "https://presskit.porsche.de/museum/en/2021/25-years-of-the-porsche-911-gt1",
+      "source": "https://www.goodingco.com/lot/1998-porsche-911-gt1-strassenversion",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Gooding Christie's: 3,164 CC DOHC Type M96/83 Flat 6-Cylinder Engine."
     },
     "boreMM": {
       "value": 95,
@@ -272,22 +272,22 @@
     "peakPowerKW": {
       "value": 400,
       "unit": "kW",
-      "source": "https://presskit.porsche.de/museum/en/2021/25-years-of-the-porsche-911-gt1",
+      "source": "https://www.goodingco.com/lot/1998-porsche-911-gt1-strassenversion",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-11-19",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
       "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "notes": "Gooding Christie's: 544 BHP at 7,000 RPM."
     },
     "peakPowerHP": {
       "value": 544,
       "unit": "hp",
-      "source": "https://presskit.porsche.de/museum/en/2021/25-years-of-the-porsche-911-gt1",
+      "source": "https://www.goodingco.com/lot/1998-porsche-911-gt1-strassenversion",
       "confidence": "published",
-      "sourceStatus": "dead",
-      "checkedAt": "2026-11-19",
-      "figureFound": "unchecked",
-      "auditStatus": "retired_unresolved"
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "figureFound": true,
+      "notes": "Gooding Christie's: 544 BHP at 7,000 RPM."
     },
     "peakPowerRPM": {
       "value": 7200,

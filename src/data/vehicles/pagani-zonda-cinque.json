@@ -136,32 +136,32 @@
     "dryWeightKG": {
       "value": 1210,
       "unit": "kg",
-      "source": "https://www.pagani.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.pagani.com/zonda-cinque/",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Pagani Automobili: Dry weight 1.210 kgi.",
       "figureFound": "unchecked"
     },
     "weightDistributionFront": {
       "value": 47,
       "unit": "%",
-      "source": "https://www.pagani.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.pagani.com/zonda-cinque/",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Pagani Automobili: Weight distribution: In driving condition: 47% front, 53% rear.",
+      "figureFound": true
     },
     "weightDistributionRear": {
       "value": 53,
       "unit": "%",
-      "source": "https://www.pagani.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.pagani.com/zonda-cinque/",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Pagani Automobili: Weight distribution: In driving condition: 47% front, 53% rear.",
+      "figureFound": true
     }
   },
   "aerodynamics": {
@@ -188,22 +188,22 @@
     "downforceMaxKG": {
       "value": 750,
       "unit": "kg",
-      "source": "https://www.pagani.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.pagani.com/zonda-cinque/",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Pagani Automobili: aerodynamic load of 750 Kg when the car is raced.",
+      "figureFound": true
     },
     "downforceSpeedKMH": {
       "value": 300,
       "unit": "km/h",
-      "source": "https://www.pagani.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.pagani.com/zonda-cinque/",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Pagani Automobili: 750 Kg when the car is raced beyond 300 km/h.",
+      "figureFound": true
     },
     "activeElements": [
       "Roof-Mounted Ram-Air Carbon Snorkel Feeding AMG V12",
@@ -220,12 +220,12 @@
     "displacementCC": {
       "value": 7291,
       "unit": "cc",
-      "source": "https://www.pagani.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/reviews/6773/pagani-zonda-cinque",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Evo: Displacement 7291cc.",
+      "figureFound": true
     },
     "boreMM": {
       "value": 91.5,
@@ -273,22 +273,22 @@
     "peakPowerKW": {
       "value": 499,
       "unit": "kW",
-      "source": "https://www.pagani.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.pagani.com/zonda-cinque/",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Pagani Automobili: a V12 Mercedes-AMG 678 CV engine able to unleash up to 780Nm.",
       "figureFound": "unchecked"
     },
     "peakPowerHP": {
       "value": 669,
       "unit": "hp",
-      "source": "https://www.pagani.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.evo.co.uk/reviews/6773/pagani-zonda-cinque",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Evo: Max power 669bhp @ n/a rpm.",
+      "figureFound": true
     },
     "peakPowerRPM": {
       "value": 6150,
@@ -303,12 +303,12 @@
     "peakTorqueNM": {
       "value": 780,
       "unit": "Nm",
-      "source": "https://www.pagani.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.pagani.com/zonda-cinque/",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Pagani Automobili: a V12 Mercedes-AMG 678 CV engine able to unleash up to 780Nm.",
+      "figureFound": true
     },
     "peakTorqueRPM": {
       "value": 4000,
@@ -396,22 +396,22 @@
       "discDiameterMM": {
         "value": 380,
         "unit": "mm",
-        "source": "https://www.pagani.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://www.pagani.com/zonda-cinque/",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "Pagani Automobili: Size: front 380x34 mm, monolitic 6 piston caliper.",
+        "figureFound": true
       },
       "discThicknessMM": {
         "value": 34,
         "unit": "mm",
-        "source": "https://www.pagani.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://www.pagani.com/zonda-cinque/",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "Pagani Automobili: Size: front 380x34 mm, monolitic 6 piston caliper.",
+        "figureFound": true
       },
       "caliperPistons": 6,
       "material": "Brembo Carbon-Ceramic (CCM) ventilated discs with 6-piston monobloc calipers"
@@ -420,22 +420,22 @@
       "discDiameterMM": {
         "value": 380,
         "unit": "mm",
-        "source": "https://www.pagani.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://www.pagani.com/zonda-cinque/",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "Pagani Automobili: rear 380x34 mm, monolitic 4 piston caliper.",
+        "figureFound": true
       },
       "discThicknessMM": {
         "value": 34,
         "unit": "mm",
-        "source": "https://www.pagani.com/",
-        "confidence": "estimated",
-        "sourceStatus": "not-evidence",
-        "checkedAt": "2026-11-19",
-        "notes": "Source is a bare domain or homepage, not specific document evidence",
-        "figureFound": "unchecked"
+        "source": "https://www.pagani.com/zonda-cinque/",
+        "confidence": "published",
+        "sourceStatus": "live",
+        "checkedAt": "2027-01-02",
+        "notes": "Pagani Automobili: rear 380x34 mm, monolitic 4 piston caliper.",
+        "figureFound": true
       },
       "caliperPistons": 4,
       "material": "Brembo Carbon-Ceramic (CCM) ventilated discs with 4-piston monobloc calipers"
@@ -449,31 +449,31 @@
     "acceleration0to100KMH": {
       "value": 3.4,
       "unit": "s",
-      "source": "https://www.pagani.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.pagani.com/zonda-cinque/",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Pagani Automobili: Acceleration: 0-100 Km in 3.4 sec., 0-200 km in 9.6 sec.",
+      "figureFound": true
     },
     "acceleration0to200KMH": {
       "value": 9.6,
       "unit": "s",
-      "source": "https://www.pagani.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
-      "figureFound": "unchecked"
+      "source": "https://www.pagani.com/zonda-cinque/",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Pagani Automobili: Acceleration: 0-100 Km in 3.4 sec., 0-200 km in 9.6 sec.",
+      "figureFound": true
     },
     "topSpeedKMH": {
       "value": 350,
       "unit": "km/h",
-      "source": "https://www.pagani.com/",
-      "confidence": "estimated",
-      "sourceStatus": "not-evidence",
-      "checkedAt": "2026-11-19",
-      "notes": "Source is a bare domain or homepage, not specific document evidence",
+      "source": "https://www.evo.co.uk/reviews/6773/pagani-zonda-cinque",
+      "confidence": "published",
+      "sourceStatus": "live",
+      "checkedAt": "2027-01-02",
+      "notes": "Evo: Top speed 217mph+ (claimed).",
       "figureFound": "unchecked"
     },
     "braking100to0M": {
