@@ -335,3 +335,73 @@ FRONTS = {
         grille=[[(-1, .05), (.34, .05), (.47, .40), (.42, .48), (-1, .50)]], corner=[[(.45, .05), (.93, .09), (.95, .74), (.60, .50)]], blades=[("corner0", .42, "trim", .010)],
         bonnet_vents=[[(.44, -1), (.44, .28), (.94, .44), (.94, -1)]]),
 }
+
+# The other mid- and rear-engined cars, drawn by eye from what each is known for; no photo checklist yet.
+SIDE = lambda x0, x1, x2, x3, h, low=.05: [(x0, low), (x1, low + .04), (x2, h), (x3, h - .14)]  # an opening at the corner: foot in and out, top out and in
+FRONTS.update({
+    "bugatti-eb110-super-sport": dict(
+        lamps=[("strip", [(.16, .50), (.32, .48), (.36, .84), (.24, .90)])], eyes=(3, .028), drl=False, corner=[], grille_frame=.006, frame_metal="trim", grille_round=.006,
+        grille=[[(-1, .10), (.055, .10), (.085, .30), (.075, .50), (.045, .60), (-1, .63)], [(.16, .07), (.80, .09), (.80, .30), (.16, .30)], [(.16, .36), (.60, .36), (.60, .46), (.16, .46)]]),
+    "chevrolet-corvette-zr1-c8": dict(
+        grille=[[(-1, .05), (.42, .05), (.48, .36), (-1, .36)]], corner=[SIDE(.54, .93, .94, .62, .78)], corner_mesh=True, blades=[("corner0", .45, "trim", .012)],
+        bonnet_vents=[[(.60, -1), (.60, .30), (1.00, .44), (1.00, -1)]], splitter=True),
+    "ferrari-laferrari": dict(
+        lean=.08, grille=[[(.09, .05), (.52, .05), (.60, .44), (.15, .50)]], corner=[SIDE(.64, .93, .94, .70, .68)], corner_mesh=True, broad=1, wing_up=.01),
+    "ford-gt-2017": dict(
+        grille=[[(-1, .06), (.32, .06), (.42, .34), (.34, .54), (-1, .54)]], blades=[("grille0", .5, "paint", .014)], corner=[SIDE(.50, .93, .93, .58, .66)], corner_mesh=True),
+    "ford-gt40-mk2": dict(
+        eyes=(2, .052), grille_round=.030, grille=[[(-1, .12), (.40, .12), (.46, .32), (.40, .52), (-1, .52)]], corner=[[(.57, .16), (.75, .16), (.75, .46), (.57, .46)]], corner_mesh=True),
+    "gordon-murray-t50": dict(
+        eyes=(2, .034), grille=[[(.07, .06), (.50, .06), (.55, .30), (.10, .32)]], corner=[[(.66, .08), (.90, .10), (.90, .38), (.69, .34)]], corner_mesh=True),
+    "jaguar-xj220": dict(
+        bow=.52, eyes=(2, .036), grille_round=.030, grille_frame=.006, frame_metal="trim", grille=[[(-1, .20), (.36, .20), (.46, .34), (.36, .48), (-1, .48)]], corner=[[(.52, .06), (.84, .09), (.82, .28), (.54, .26)]], corner_mesh=True),
+    "koenigsegg-jesko": dict(
+        grille=[[(-1, .05), (.50, .05), (.60, .32), (.46, .44), (-1, .36)]], corner=[SIDE(.68, .94, .95, .72, .74)], corner_mesh=True, blades=[("grille0", .45, "trim", .010)], splitter=True),
+    "lamborghini-huracan-sto": dict(
+        grille=[[(-1, .05), (.30, .05), (.25, .26), (-1, .26)]], corner=[[(.38, .05), (.93, .08), (.95, .62), (.62, .66)]], corner_mesh=True, blades=[("corner0", .42, "paint", .013)]),
+    "lamborghini-revuelto": dict(
+        broad=1, wing_up=.03,
+        grille=[[(-1, .05), (.24, .05), (.20, .24), (-1, .24)]], corner=[[(.32, .05), (.93, .08), (.95, .80), (.72, .76), (.52, .40)]], corner_mesh=True, blades=[("corner0", .36, "paint", .013)], drl=True),
+    "maserati-mc20": dict(
+        bow=.50, grille_round=.040, grille=[[(-1, .05), (.54, .05), (.70, .26), (.58, .50), (-1, .56)]], grille_frame=.006, frame_metal="trim", corner=[[(.79, .10), (.92, .12), (.92, .44), (.80, .40)]], corner_mesh=True),
+    "mclaren-675lt": dict(
+        grille=[[(-1, .04), (.40, .04), (.46, .26), (-1, .26)]], corner=[SIDE(.52, .94, .95, .66, .76, .04)], corner_mesh=True, blades=[("corner0", .40, "trim", .010)], splitter=True),
+    "mclaren-750s": dict(
+        lamps=[("strip", [(.19, .62), (.28, .56), (.56, .72), (.76, .90), (.52, .95), (.27, .92)])], eyes=(3, .024), drl_top=True,
+        grille=[[(-1, .05), (.60, .05), (.68, .28), (.56, .36), (-1, .34)]], corner=[SIDE(.77, .93, .94, .80, .62)], corner_mesh=True),
+    "mclaren-artura": dict(
+        lamps=[("strip", [(.22, .64), (.27, .60), (.47, .80), (.55, .93), (.35, .93)])], eyes=(2, .024), drl_top=True,
+        grille=[[(-1, .04), (.28, .04), (.34, .22), (-1, .22)]], corner=[[(.38, .04), (.93, .08), (.95, .74), (.66, .56)]], corner_mesh=True, blades=[("corner0", .44, "paint", .012)]),
+    "mclaren-f1-gtr": dict(
+        eyes=(2, .050), splitter=True, grille=[[(-1, .08), (.54, .08), (.62, .40), (.52, .50), (-1, .50)]], corner=[[(.71, .10), (.89, .12), (.89, .46), (.73, .44)]], corner_mesh=True),
+    "mclaren-p1": dict(
+        grille=[[(-1, .04), (.30, .04), (.34, .22), (-1, .22)]], corner=[[(.40, .04), (.93, .08), (.96, .88), (.76, .66), (.52, .32)]], corner_mesh=True, blades=[("corner0", .36, "trim", .012)]),
+    "mclaren-w1": dict(
+        grille=[[(-1, .04), (.28, .04), (.22, .40), (-1, .44)]], corner=[[(.36, .04), (.94, .08), (.96, .90), (.60, .62)]], corner_mesh=True, blades=[("corner0", .40, "trim", .012)], broad=1, wing_up=.02),
+    "mercedes-amg-one": dict(
+        grille_round=.030, grille=[[(-1, .05), (.50, .05), (.62, .30), (.48, .50), (-1, .50)]], blades=[("grille0", .5, "trim", .010)], corner=[SIDE(.73, .94, .95, .78, .74)], corner_mesh=True, broad=1, wing_up=.02),
+    "mercedes-benz-clk-gtr": dict(
+        lamps=[("oval", (.24, .56, .085, .085)), ("oval", (.33, .77, .115, .105))], eyes=(1, .050), drl=False, grille_frame=.007, grille_vanes=3, grille_mesh=False,
+        grille=[[(-1, .60), (.20, .60), (.27, .88), (-1, .88)], [(-1, .08), (.56, .08), (.58, .40), (-1, .40)]], corner=[[(.67, .08), (.92, .11), (.92, .50), (.69, .46)]], corner_mesh=True),
+    "nissan-r390-gt1": dict(
+        eyes=(2, .046), splitter=True, grille=[[(-1, .07), (.38, .07), (.42, .40), (-1, .40)]], corner=[[(.52, .07), (.91, .10), (.91, .50), (.56, .46)]], corner_mesh=True),
+    "pagani-huayra-bc": dict(
+        eyes=(2, .036), grille_frame=.008, grille_round=.030, splitter=True, grille=[[(-1, .38), (.20, .38), (.28, .54), (.20, .70), (-1, .70)], [(-1, .05), (.46, .05), (.52, .26), (-1, .26)]], corner=[SIDE(.62, .93, .94, .68, .68)], corner_mesh=True),
+    "pagani-utopia": dict(
+        eyes=(2, .046), grille_frame=.010, grille_round=.036, grille=[[(-1, .14), (.36, .14), (.50, .34), (.38, .55), (-1, .55)]], corner=[[(.64, .09), (.87, .11), (.87, .42), (.67, .40)]], corner_mesh=True),
+    "pagani-zonda-cinque": dict(
+        broad=1, wing_up=.03,
+        eyes=(2, .044), splitter=True, grille=[[(-1, .06), (.20, .06), (.20, .40), (-1, .40)], [(.26, .06), (.56, .06), (.58, .44), (.26, .40)]], corner=[[(.66, .08), (.92, .10), (.93, .52), (.68, .46)]], corner_mesh=True),
+    "porsche-911-gt1-strassenversion": dict(
+        eyes=(2, .046), grille=[[(-1, .06), (.34, .06), (.38, .38), (-1, .38)]], corner=[[(.46, .06), (.91, .10), (.91, .50), (.53, .46)]], corner_mesh=True, blades=[("corner0", .5, "trim", .009)]),
+    "porsche-911-gt3-rs-4-0-997": dict(
+        eyes=(1, .078), grille=[[(-1, .06), (.33, .06), (.37, .44), (-1, .44)]], corner=[[(.45, .08), (.90, .11), (.89, .52), (.47, .48)]], corner_mesh=True, blades=[("corner0", .5, "trim", .010)]),
+    "porsche-918-spyder": dict(
+        eyes=(4, .018), grille=[[(-1, .05), (.38, .05), (.42, .28), (-1, .28)]], corner=[[(.49, .05), (.93, .08), (.95, .70), (.68, .56)]], corner_mesh=True, blades=[("corner0", .46, "paint", .012)]),
+    "porsche-carrera-gt": dict(
+        bow=.46, eyes=(2, .040), grille=[[(-1, .07), (.26, .07), (.30, .42), (-1, .42)]], corner=[[(.38, .07), (.92, .10), (.91, .52), (.45, .48)]], corner_mesh=True, blades=[("corner0", .5, "trim", .009)]),
+    "sauber-mercedes-c9": dict(
+        eyes=(2, .040), broad=1.2, wing_up=.03, grille_deep=.006, grille_mesh=False, grille=[[(-1, .20), (.32, .20), (.34, .52), (-1, .52)]], corner=[]),
+    "toyota-gt-one-ts020": dict(
+        eyes=(3, .030), broad=1.2, wing_up=.03, grille_deep=.006, grille_mesh=False, grille=[[(-1, .20), (.32, .20), (.34, .56), (-1, .56)]], corner=[[(.73, .22), (.90, .25), (.90, .62), (.77, .54)]]),
+})

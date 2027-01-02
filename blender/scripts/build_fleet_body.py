@@ -337,7 +337,7 @@ def build(slug):
     for k in (k for k in g if k.startswith(("well", "pipe_well")) and len(g[k].tri)):
         part.put(BODY, k, "dark", recess(g[k], .03 if k[0] == "w" else .12))
     for k in (k for k in g if k.startswith("grille")):
-        part.put("15-12-C-front-grille", k, "dark", recess(g[k], .075))
+        part.put("15-12-C-front-grille", k, "dark", recess(g[k], o.get("grille_deep", .075)))
         if o.get("grille_mesh", True):
             w = mesh_wires(g[k], .022)
             if w is not None:
