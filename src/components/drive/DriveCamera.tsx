@@ -48,12 +48,22 @@ export function DriveCamera({ mode, stateRef, eye, noseM, roofM }: {
     let fov = 50;
 
     if (mode === 'cockpit' || mode === 'hood') {
-      const [x, y, z] = mode === 'cockpit' ? [eye[0] + side.current * 0.018, eye[1], eye[2] + pull.current * 0.025] : [0, roofM * 0.84, -noseM + 1.55];
+      const [x, y, z] = mode === 'cockpit' ? [eye[0] + side.current * 0.018, eye[1], eye[2] + pull.current * 0.025] : [0, THREE.MathUtils.clamp(roofM * 0.42, 0.5, 0.72), -noseM - 0.04];
       const [f0, f1] = [Math.sin(s.yaw), Math.cos(s.yaw)];
       // Model frame to the world: its right is the road's right, its back is behind the car
       cam.position.set(s.x - f1 * x - f0 * z, s.y + y - z * Math.sin(s.slopeRad), s.z + f0 * x - f1 * z);
+      if (mode === 'hood') {
+        // Nose first into the barrier: the view stops short of the tyres instead of ending up inside them
+        const at = projectOntoTrack(PROVING_CIRCUIT, cam.position.x, cam.position.z);
+        const over = Math.abs(at.lateral) - at.sample.barrierHalf + 1.5;
+        if (over > 0) {
+          cam.position.x -= at.sample.nx * Math.sign(at.lateral) * over;
+          cam.position.z -= at.sample.nz * Math.sign(at.lateral) * over;
+          cam.position.y += Math.min(0.5, over * 0.4);
+        }
+      }
       const turn = s.yaw + (mode === 'cockpit' ? s.steerAngleRad * 0.3 : 0);
-      look.current.set(cam.position.x + Math.sin(turn) * 20, cam.position.y + Math.sin(s.slopeRad) * 20 - (mode === 'cockpit' ? 1.1 : 1.5), cam.position.z + Math.cos(turn) * 20);
+      look.current.set(cam.position.x + Math.sin(turn) * 20, cam.position.y + Math.sin(s.slopeRad) * 20 - (mode === 'cockpit' ? 1.1 : 0.4), cam.position.z + Math.cos(turn) * 20);
       cam.up.set(0, 1, 0);
       fov = (mode === 'cockpit' ? 60 : 62) + fast * 12;
     } else if (mode === 'cinematic') {

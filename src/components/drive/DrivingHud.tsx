@@ -155,7 +155,7 @@ export function DrivingHud({ cfg, stateRef, timeRef, rivals, race, totalLaps, un
         </p>
       )}
 
-      <p data-hud="hurt" className="absolute left-7 top-[46%] hidden font-sans text-[14px] sm:block" />
+      <p data-hud="hurt" className="absolute bottom-[148px] left-5 hidden rounded-full bg-[rgba(14,13,11,0.5)] px-4 py-1.5 font-sans text-[14px] empty:!hidden sm:block" />
 
       {/* Map */}
       <svg width={MAP.w} height={MAP.h} className="absolute bottom-7 left-7 hidden overflow-visible [@media(min-height:520px)_and_(min-width:640px)]:block" aria-hidden>

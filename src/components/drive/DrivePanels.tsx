@@ -42,8 +42,8 @@ const LIGHTS = ENVIRONMENT_ORDER.map((id): [EnvironmentProfileId, string] => [id
 const KEYS: [string, string][] = [['W S', 'Go and brake'], ['A D', 'Steer'], ['Space', 'Handbrake'], ['Z X', 'Change gear'], ['C', 'Camera'], ['R', 'Back on track'], ['Esc', 'Pause']];
 
 const Controls = () => (
-  <dl className="grid grid-cols-2 gap-x-6 gap-y-1.5 font-sans text-[13px] text-ivory-muted sm:grid-cols-4 [@media(pointer:coarse)]:hidden">
-    {KEYS.map(([k, what]) => <div key={k} className="flex gap-2"><dt className="whitespace-nowrap font-mono text-ivory">{k}</dt><dd>{what}</dd></div>)}
+  <dl className="grid grid-cols-2 gap-x-5 gap-y-2 font-sans text-[13px] text-ivory-muted sm:grid-cols-[repeat(4,auto)] [@media(pointer:coarse)]:hidden">
+    {KEYS.map(([k, what]) => <div key={k} className="flex gap-2 whitespace-nowrap"><dt className="font-mono text-ivory">{k}</dt><dd>{what}</dd></div>)}
   </dl>
 );
 
