@@ -22,7 +22,7 @@ import { heldInSeat, inCabin } from './cabinSkin';
 import { useCabinSkin } from './useCabinSkin';
 import { ASIDE, AXLES, CASING, MODELLED_CASING, RUNNING, SETTLE } from './levelRules';
 import { blenderBodyOf, hasBlenderBody, hasMechanics, isBodywork } from './blenderBodies';
-import { bodyMaterials, createClearGlass, inPartFrame, paintedShell, useBlenderBody, type BlenderBody } from './blenderBody';
+import { bodyMaterials, UNSEEN, createClearGlass, inPartFrame, paintedShell, useBlenderBody, type BlenderBody } from './blenderBody';
 import { XrayShell } from './XrayShell';
 import { relatedParts } from './relatedParts';
 
@@ -92,9 +92,9 @@ function FleetAssembly({ model, paint, displayOnly, body, mechanics }: FleetAsse
   }, [paint, isWhite, mechanics]);
   const clearGlass = useMemo(createClearGlass, []);
   useEffect(() => () => clearGlass.dispose(), [clearGlass]);
-  const finishOf = (p: FleetPart, plain: THREE.Material): THREE.Material | THREE.Material[] => {
+  const finishOf = (p: FleetPart, plain: THREE.Material, paint: THREE.Material = materials.paint): THREE.Material | THREE.Material[] => {
     const made = body?.parts.get(p.genericId ?? p.id);
-    return made ? bodyMaterials(made.materials, { paint: materials.paint, glass: clearGlass }) : plain;
+    return made ? bodyMaterials(made.materials, { paint, glass: clearGlass }) : plain;
   };
 
   useEffect(() => () => disposeFleetMaterials(materials), [materials]);
@@ -362,7 +362,7 @@ function FleetAssembly({ model, paint, displayOnly, body, mechanics }: FleetAsse
           key={part.id}
           ref={(el) => { bodyMeshRefs.current[originalIndex] = el; }}
           geometry={geometries[originalIndex]}
-          material={level >= 1 && selectedPartId && selectedPartId !== part.id ? materials.dim : finishOf(part, materials.trim)}
+          material={level >= 1 && selectedPartId && selectedPartId !== part.id ? materials.dim : finishOf(part, materials.trim, level === 1 && !selectedPartId && !isolatedPartId ? UNSEEN : undefined)}
           {...(displayOnly ? {} : { onClick: (ev: any) => { ev.stopPropagation(); selectPart(part.id === selectedPartId ? null : part.id); } })}
         />
       ))}

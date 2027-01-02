@@ -168,7 +168,7 @@ function CircuitWorld(p: CircuitWorldProps) {
       </Environment>
 
       {track.parts.map((part) => <mesh key={part.geo.uuid} geometry={part.geo} material={part.mat} receiveShadow castShadow={shadows && !!part.cast} />)}
-      <CircuitScenery countdownActive={countdownActive} />
+      <CircuitScenery countdownActive={countdownActive} tier={qualityTier} stateRef={playerStateRef} />
       <Woods tier={qualityTier} />
       <Grass tier={qualityTier} />
       <TyreEffects stateRef={playerStateRef} cfg={playerCfg} />

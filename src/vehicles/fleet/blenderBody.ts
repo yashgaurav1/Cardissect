@@ -85,6 +85,9 @@ export function createClearGlass(): THREE.MeshPhysicalMaterial {
   return new THREE.MeshPhysicalMaterial({ color: '#0b0f12', roughness: 0.22, metalness: 0, clearcoat: 0.55, clearcoatRoughness: 0.2, envMapIntensity: 0.8, transparent: true, opacity: 0.5, depthWrite: false });
 }
 
+/** In place of paint while the x-ray shell shows the same panel. */
+export const UNSEEN = new THREE.MeshBasicMaterial({ visible: false });
+
 const SEE_THROUGH = /Glass|Screen|Lens|Dark|Trim|Lamp|Reflector|Steel/;
 
 /** All painted panels as one shape: the x-ray shell and, with the wall ahead of the footwell, the cabin seen from the driver's seat. */
@@ -94,6 +97,8 @@ export function paintedShell(body: BlenderBody, seated = false): THREE.BufferGeo
     if (seated && /roof-intake|snorkel/.test(id)) return; // it reaches down into the headroom, and no one inside would see it
     geometry.groups.forEach((g) => {
       const name = materials[g.materialIndex ?? 0].name;
+      // A painted wing turns to glass with the body; a bare one stays solid, drawn on its own
+      if (!seated && id.startsWith('65-') && name !== 'BodyPaint') return;
       if (SEE_THROUGH.test(name) || (name === 'BodyBulkhead' && !seated)) return;
       const one = geometry.clone();
       one.clearGroups();
